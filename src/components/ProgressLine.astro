@@ -1,0 +1,4 @@
+---
+const { label, total, link } = Astro.props;
+---
+<div class="prog" id="pprog"><div class="l"><span>{label} <b id="pdone">٠</b> من {total}</span>{link ? <a href={link.href}>{link.label}</a> : <span id="pnote">لسه ما بدأتش</span>}</div><div class="track"><i id="pbar" style="width:0"></i></div></div>

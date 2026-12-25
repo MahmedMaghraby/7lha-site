@@ -1,0 +1,4 @@
+---
+const { n, title, text, href, label } = Astro.props;
+---
+<div class="step-card"><span class="n">{n}</span><span><b>{title}</b><p>{text}</p><a class="btn-sm ghost" href={href}>{label}</a></span></div>

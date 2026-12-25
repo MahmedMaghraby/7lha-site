@@ -1,0 +1,8 @@
+---
+const { name, meta, label, href } = Astro.props;
+---
+<div class="card">
+<span class="ct">{name}</span>
+<span class="cm">{meta}</span>
+<a class="btn-sm" href={href}>{label}</a>
+</div>

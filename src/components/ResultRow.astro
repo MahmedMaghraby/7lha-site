@@ -1,0 +1,4 @@
+---
+const { href, title, meta } = Astro.props;
+---
+<a class="res" href={href}><span class="qt" set:html={title}></span><span class="rm" set:html={meta}></span></a>

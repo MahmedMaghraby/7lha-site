@@ -1,0 +1,11 @@
+---
+const { copyright = false, footNote = '' } = Astro.props;
+---
+<footer class="site-foot"><div class="wrap wrap-wide">
+<div class="fcols">
+<div class="fcol"><b>حلّها ٣ث</b><p style="font-size:14px;line-height:1.6;color:var(--ink2);max-width:38ch">أسئلة النماذج الاسترشادية للصف الثالث الثانوي، مقسمة على أبواب كتاب الوزارة، ومحلولة خطوة بخطوة.</p></div>
+<div class="fcol"><b>المواد</b><a href="/الفيزياء/">الفيزياء</a><a href="/التاريخ/">التاريخ</a><a href="/">كل المواد</a></div>
+<div class="fcol"><b>الموقع</b><a href="/بحث/">بحث</a><a href="/sitemap.xml">خريطة الموقع</a></div>
+</div>
+<div class="fnote">{copyright ? '© ٢٠٢٦ حلّها' : 'الأسئلة من النماذج الاسترشادية لوزارة التربية والتعليم المصرية. الحلول والشرح من إعداد الموقع.' + (footNote ? ' ' + footNote : '')}</div>
+</div></footer>

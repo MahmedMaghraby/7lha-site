@@ -1,0 +1,8 @@
+---
+import { ar } from '../data/index.js';
+const { steps = [], open = false } = Astro.props;
+---
+<div class="sol" hidden={!open}>
+{open && <div class="h"><b>الحل خطوة بخطوة</b><span class="sm">{ar(steps.length)} خطوات</span></div>}
+{steps.map((st, i) => <div class="step"><h3>الخطوة {ar(i + 1)}</h3><p>{st}</p></div>)}
+</div>

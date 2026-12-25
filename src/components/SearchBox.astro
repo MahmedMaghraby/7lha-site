@@ -1,0 +1,8 @@
+---
+const { variant = 'block', id = undefined, placeholder = 'ابحث في نص الأسئلة' } = Astro.props;
+const cls = variant === 'block' ? 'searchblock' : 'search';
+---
+<form class={cls} action="/بحث/" method="get" role="search" id={id}>
+<label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="M15.6 15.6 20 20"></path></svg>
+<input type="search" name="q" placeholder={placeholder} aria-label="ابحث في نص الأسئلة" enterkeyhint="search" /></label>
+<button class="sbtn" type="submit">ابحث</button></form>

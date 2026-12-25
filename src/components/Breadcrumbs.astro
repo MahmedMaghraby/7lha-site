@@ -1,0 +1,4 @@
+---
+const { items = [] } = Astro.props;
+---
+<div class="crumbstrip"><div class="wrap">{items.map((c, i) => (<Fragment>{i > 0 && <span>/</span>}{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</Fragment>))}</div></div>

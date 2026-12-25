@@ -1,0 +1,4 @@
+---
+const { items = [] } = Astro.props;
+---
+<div class="pagebar">{items.map((a) => <a class={'btn-sm' + (a.ghost ? ' ghost' : '')} href={a.href}>{a.label}</a>)}</div>

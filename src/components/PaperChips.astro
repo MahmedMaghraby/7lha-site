@@ -1,0 +1,4 @@
+---
+const { label, items = [] } = Astro.props;
+---
+<div class="chips"><span class="lbl">{label}</span>{items.map((c) => <a class="chip" href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined}>{c.label}</a>)}</div>

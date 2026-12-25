@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchBox from '../components/SearchBox.astro';
+import StepCard from '../components/StepCard.astro';
+import SubjectCard from '../components/SubjectCard.astro';
+import { allSubjects, subjectList, chaptersOf, questionsOf, chapterQuestions, ar, subjectUrl, practiceUrl } from '../data/index.js';
+
+const subs = allSubjects();
+const ready = subs.filter((s) => s.ready);
+const soon = subjectList().filter((s) => !s.ready);
+const unitWord = (s) => (s.stream === 'arts' ? 'فصول' : 'أبواب');
+const plural = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? few : many);
+const pracFirst = (sid) => chaptersOf(sid).filter((c) => chapterQuestions(sid, c.id).length)[0];
+const pracHref = practiceUrl(ready[0].id, pracFirst(ready[0].id));
+---
+<Base
+  wide
+  copyright
+  title="حلّها — أسئلة ٣ث ونماذج الوزارة بالحل"
+  description="أسئلة النماذج الاسترشادية للصف الثالث الثانوي، مقسمة على أبواب كتاب الوزارة، مع بحث في نص السؤال وحل خطوة بخطوة. فيزياء وتاريخ."
+  path="/"
+>
+<section class="hero">
+<div class="kicker">الثانوية العامة · ٢٠٢٦ / ٢٠٢٧</div>
+<h1>أسئلة الوزارة، محلولة خطوة بخطوة.</h1>
+<p class="lede">اختار المادة والباب، اقرا السؤال وحاول، وبعدها شوف الحل خطوة بخطوة مع سبب كل اختيار. مفيش حساب ومفيش تسجيل.</p>
+<SearchBox />
+<div class="ctarow"><a class="btn-lg" href="/الفيزياء/">ابدأ من الفيزياء</a><a class="quiet" href="/التاريخ/">أو ابدأ بالتاريخ</a></div>
+</section>
+
+<div class="steps">
+  <StepCard n="١" title="اختار المادة والباب" text="كل مادة مقسمة على أبواب كتاب الوزارة، والأسئلة مرقمة زي الورقة." href="/الفيزياء/" label="افتح صفحة الفيزياء" />
+  <StepCard n="٢" title="حل سؤال ورا سؤال" text="اختار إجابتك، وبعدها افتح الحل. سؤال واحد في الصفحة، ومن غير إعلان فوقه." href={pracHref} label="ابدأ التدريب" />
+  <StepCard n="٣" title="شوف الحل خطوة بخطوة" text="كل خطوة مشروحة، والإجابة في شريط لوحدها في الآخر." href="/الفيزياء/الورقة/النموذج-الأول/7/" label="شوف سؤال محلول" />
+</div>
+
+<div class="sect"><b>المواد</b><span class="sm">{plural(ready.length, 'مادة واحدة متاحة', 'مادتان متاحتان', ar(ready.length) + ' مواد متاحة', ar(ready.length) + ' مادة متاحة')}</span></div>
+<div class="cards">
+{ready.map((s) => (
+  <SubjectCard
+    name={s.name}
+    meta={`${ar(chaptersOf(s.id).length)} ${unitWord(s)} · ${ar(questionsOf(s.id).length)} سؤالًا · نماذج ٢٠٢٦`}
+    href={subjectUrl(s.id)}
+    label={`افتح ${unitWord(s) === 'فصول' ? 'فصول التاريخ' : 'أبواب الفيزياء'}`}
+  />
+))}
+</div>
+<div class="soon">{soon.map((s) => <span class="tag">{s.name} · قريباً</span>)}</div>
+
+<div class="source">الأسئلة من النماذج الاسترشادية لوزارة التربية والتعليم المصرية. الحلول والشرح من إعدادنا.</div>
+</Base>

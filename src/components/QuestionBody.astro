@@ -1,0 +1,30 @@
+---
+import { ar } from '../data/index.js';
+import PageBar from './PageBar.astro';
+import SolutionSteps from './SolutionSteps.astro';
+import AnswerBar from './AnswerBar.astro';
+import ResultRow from './ResultRow.astro';
+
+const { q, chapter, paper, total, prev, next, related = [], chapterHref, prevHref, nextHref } = Astro.props;
+const letters = ['أ', 'ب', 'ج', 'د'];
+const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
+---
+<div class="q-head"><h1 class="q-text">{q.text}</h1>
+<p class="q-meta">{chapter.name} · {paper.label} · <b>٢٠٢٦</b> · سؤال {ar(q.qno)} من {ar(total)}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
+<PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
+{q.fig && <div class="fig"><b>الشكل</b><Fragment set:html={q.fig} /></div>}
+{q.choices && q.choices.length > 0 && (
+  <div class="opts">{q.choices.map((c, i) => (<div class="opt"><span class="l">{letters[i]}</span><span>{clean(c)}</span></div>))}</div>
+)}
+<SolutionSteps steps={q.steps.map(clean)} open />
+<AnswerBar text={clean(q.final)} />
+{related.length > 0 && (
+  <>
+    <div class="sect"><b>أسئلة تانية في نفس الباب</b><span class="sm"><a href={chapterHref}>كل الباب</a></span></div>
+    {related.map((r) => <ResultRow href={r.href} title={r.text} meta={`سؤال <b>${ar(r.qno)}</b> · ${r.paper} · ٢٠٢٦`} />)}
+  </>
+)}
+<div class="bar">
+{prev ? <a class="btn ghost2" href={prevHref}>السؤال السابق</a> : <span class="btn ghost2" aria-disabled="true" style="opacity:.55">السؤال السابق</span>}
+{next ? <a class="btn" href={nextHref}>السؤال التالي</a> : <a class="btn" href={chapterHref}>كل أسئلة الباب</a>}
+</div>
