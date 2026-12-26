@@ -4,7 +4,8 @@ import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
-const clean = (t) => String(t == null ? '' : t).replace(/\s*—\s*/g, ' · ');
+// «·» بين أرقام عربية بيتقري «٠» في بعض الخطوط، فالفاصل بقى شرطة.
+const clean = (t) => String(t == null ? '' : t).replace(/\s*—\s*/g, ' — ');
 const BM = 'halha:bm';
 const REASONS = ['السؤال ناقص', 'الإجابة غلط', 'غلطة مطبعية'];
 
@@ -30,7 +31,9 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     let pick = [];
     try { pick = (new URLSearchParams(window.location.search).get('l') || '').split(',').filter(Boolean); } catch (e) {}
     if (!pick.length) return all;
-    const chosen = all.filter((q) => q.lesson && pick.indexOf(String(q.lesson)) !== -1);
+    // الدرس بقى كائن {number,title}، والرابط بيشيل رقم الدرس. بنقبل الشكلين.
+    const lkey = (l) => (l && typeof l === 'object' ? String(l.number ?? '') : String(l ?? ''));
+    const chosen = all.filter((q) => q.lesson && pick.indexOf(lkey(q.lesson)) !== -1);
     return chosen.length ? chosen : all;
   }, [all]);
 

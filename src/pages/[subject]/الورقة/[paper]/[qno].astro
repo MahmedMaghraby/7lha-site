@@ -132,12 +132,15 @@ if(rb&&rx){
   rx.addEventListener('click',function(e){
     var b=e.target.closest('button[data-reason]');if(!b)return;
     rx.hidden=true;
-    if(rt)rt.textContent='تم';
-    if(window.__report)window.__report(qid,b.getAttribute('data-reason'));
+    if(rt)rt.textContent='بنبعت…';
+    var p = window.__report ? window.__report(qid, b.getAttribute('data-reason')) : null;
+    Promise.resolve(p).then(function(ok){ if(rt) rt.textContent = ok ? 'تم' : 'مقدرناش، جرّب تاني'; })
+      .catch(function(){ if(rt) rt.textContent = 'مقدرناش، جرّب تاني'; });
   });
 }
 })();`}></script>
 <script>
 import { postReport } from '../../../../lib/stats.js';
-window.__report = (id, reason) => { try { postReport(id, reason, '').catch(() => {}); } catch (e) {} };
+// بيرجّع النتيجة: الزرار مبيقولش «تم» غير لما السيرفر يقبل.
+window.__report = (id, reason) => Promise.resolve().then(() => postReport(id, reason, '')).catch(() => false);
 </script>

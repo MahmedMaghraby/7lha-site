@@ -16,6 +16,19 @@ const chapters = chaptersOf(sid);
 const c = chapters.find((x) => x.id === chId);
 const list = chapterQuestions(sid, c.id);
 const items = list.map(qForClient);
+// الدروس: الصفوف اللي ليها درس بتتجمع بالدرس، والطالب يختار درس أو أكتر من الرابط.
+// مفيش درس = الشابتر كله زي الأول.
+const lessonGroups = [];
+{
+  const byKey = new Map();
+  for (const it of items) {
+    if (!it.lesson) continue;
+    const k = String(it.lesson.number ?? '');
+    if (!k) continue;
+    if (!byKey.has(k)) { byKey.set(k, { key: k, title: it.lesson.title || '', count: 0 }); lessonGroups.push(byKey.get(k)); }
+    byKey.get(k).count += 1;
+  }
+}
 const i = chapters.findIndex((x) => x.id === c.id);
 const prev = chapters[i - 1];
 const next = chapters[i + 1];
@@ -27,6 +40,16 @@ const next = chapters[i + 1];
 >
 <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a> · {unitWord(sid)} {ar(c.id)}</p>
 <h1 class="q-h1">{c.name}</h1>
+{lessonGroups.length > 1 && (
+  <div class="q-lessons">
+    <p class="q-sub">دروس {c.name}: اختار درس، أو حلّ الشابتر كله.</p>
+    <div class="q-lchips">
+      {lessonGroups.map((l) => (
+        <a class="q-btn ghost" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>{l.title || l.key} · {ar(l.count)}</a>
+      ))}
+    </div>
+  </div>
+)}
 {list.length > 0
   ? <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} backHref={subjectUrl(sid)} backLabel={info.name} />
   : <p class="q-sub" style="margin-top:24px">مفيش أسئلة في {unitWord(sid)} ده لسه.</p>}

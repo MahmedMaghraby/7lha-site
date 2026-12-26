@@ -117,7 +117,7 @@ const main = async () => {
     console.log('[content] no Supabase env vars, keeping the local question files');
     return;
   }
-  const [subjects, papers, chaptersRaw, questionsRaw] = await Promise.all([
+  const [subjects, papers, chaptersRaw, questionsRaw, lessonsRaw] = await Promise.all([
     get('subjects', 'select=*&order=sort_order'),
     get('papers', 'select=*'),
     get('chapters', 'select=*'),
@@ -125,6 +125,9 @@ const main = async () => {
     // returning partial pages (1200 of 1964 rows) and sometimes an empty first
     // page, which silently truncated the bank. Sort here instead.
     get('questions', 'select=*'),
+    // الدروس: العمود lesson_id كان في الداتابيز من الأول ومحدش كان بيقراه، فالصفحة
+    // مكانت تعرف تعرض درس. بنجيب الجدول كله ونربطه في الذاكرة.
+    get('lessons', 'select=*'),
   ]);
 
   const chaptersSorted = chaptersRaw.slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
@@ -132,10 +135,12 @@ const main = async () => {
   const subjById = new Map(subjects.map((s) => [s.id, s]));
   const paperById = new Map(papers.map((p) => [p.id, p]));
   const chapterById = new Map(chaptersSorted.map((c) => [c.id, c]));
+  const lessonById = new Map((lessonsRaw || []).map((l) => [l.id, l]));
 
   const mapQuestions = (rows) => rows.map((q) => {
     const p = paperById.get(q.paper_id);
     const c = chapterById.get(q.chapter_id);
+    const l = q.lesson_id ? lessonById.get(q.lesson_id) : null;
     // المادة من الورقة، مش من عمود السؤال: عمودين لنفس الحقيقة هيتعارضوا يوم،
     // والنقل النصّي (paper_id اتغيّر وsubject_id لأ) بيعرض ٣٠ صف تحت مادة غلط
     // من غير ما حد ياخد باله. الورقة هي المصدر، والسؤال fallback لو مالوش ورقة.
@@ -147,6 +152,7 @@ const main = async () => {
       chapter_number: c ? (c.number ?? c.sort_order ?? 0) : 0,
       chapter_name: c ? c.name_ar : '',
       question_no: q.question_no,
+      lesson: l ? { number: l.number, title: l.title } : null,
       type: q.type || 'mcq',
       question_text: q.question_text,
       choice_a: q.choice_a, choice_b: q.choice_b, choice_c: q.choice_c, choice_d: q.choice_d,
