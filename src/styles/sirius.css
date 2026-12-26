@@ -42,7 +42,7 @@ html.sx .h-nav{margin-inline:auto;display:flex;align-items:center;gap:2px;paddin
 html.sx .h-link{height:40px;min-height:0;padding:0 18px;border-radius:11px;font-size:12.8px;font-weight:600;color:var(--warm);display:inline-flex;align-items:center;transition:background .16s var(--ease-1),color .16s}
 html.sx .h-link:hover{background:rgba(201,155,61,.12);color:var(--ink)}
 html.sx .h-link[aria-current="page"]{background:rgba(255,255,255,.78);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.9),0 6px 14px -10px rgba(50,43,31,.5)}
-html.sx .h-theme{display:none} /* الوضع الليلي في الرئيسية الجديدة لسه مش متعمل — الزرار مخفي لحد ما يتعمل */
+html.sx .h-theme{width:40px;height:40px;min-width:40px;border-radius:11px;color:var(--warm)}
 html.sx .h-theme:hover{background:rgba(201,155,61,.12);color:var(--ink)}
 html.sx .h-login{width:44px;height:44px;min-width:44px;padding:0;border-radius:999px;border:1px solid rgba(69,63,53,.13);background:rgba(255,255,255,.5);color:var(--warm);display:inline-flex;align-items:center;justify-content:center}
 html.sx .h-login span{display:none}
@@ -209,3 +209,30 @@ html.sx .sx-ask{
 html.sx .sx-ask:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 24px 40px -18px rgba(120,86,26,.8),inset 0 1px 0 rgba(255,255,255,.6)}
 html.sx .sx-ask b{display:block;font-size:15px;line-height:1}
 @media (max-width:760px){html.sx .sx-ask{width:56px;height:56px;inset-block-end:16px;inset-inline-end:12px;font-size:10px}}
+
+/* ── الوضع الليلي: نفس التوكنز، دافية مش سودا صريحة، والذهبي يفضل ذهبي ── */
+html.sx[data-theme="night"]{
+  --bg:#14110c;--surface:#1d1913;--surface-soft:#241d14;--surface-strong:#2b2318;
+  --text:#f3eee3;--ink:#f3eee3;--muted:#b3a894;--muted-2:#b3a894;--warm:#c9bfae;
+  --line:#332c22;--hair:rgba(255,240,214,.12);
+  --gold:#d2aa5c;--gold-text:#e2bd76;--gold-fill:#c19a4c;
+}
+html.sx[data-theme="night"] body{
+  background:radial-gradient(circle at top left,rgba(210,170,92,.10),transparent 34rem),
+             linear-gradient(135deg,#14110c,#1a150f);
+}
+html.sx[data-theme="night"] .h-bar-in{background:rgba(30,25,18,.55);border-color:rgba(255,240,214,.12);box-shadow:0 12px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+html.sx[data-theme="night"] .h-nav{background:rgba(255,255,255,.06);border-color:rgba(255,240,214,.10)}
+html.sx[data-theme="night"] .h-link[aria-current="page"]{background:rgba(255,255,255,.1);color:#f3eee3}
+html.sx[data-theme="night"] .h-login{background:rgba(255,255,255,.06);border-color:rgba(255,240,214,.14)}
+html.sx[data-theme="night"] .sx-av{background:#2a2318;border-color:rgba(226,189,118,.3)}
+html.sx[data-theme="night"] .sx-orbits ellipse{stroke:rgba(226,214,190,.16)}
+html.sx[data-theme="night"] .sx-orbits ellipse.o3{stroke:rgba(226,214,190,.28)}
+html.sx[data-theme="night"] .sx-star{color:#a89b84}
+html.sx[data-theme="night"] .sx-moon::after{background:#7d7466}
+html.sx[data-theme="night"] .sx-act.gold{background:linear-gradient(rgba(210,170,92,.10),rgba(255,255,255,.03)),#241d14;border-color:rgba(210,170,92,.28)}
+html.sx[data-theme="night"] .sx-act.plain{background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.02)),#201a12;border-color:rgba(255,240,214,.1)}
+html.sx[data-theme="night"] .sx-stats{background:linear-gradient(114deg,transparent 31%,rgba(255,255,255,.06) 47%,transparent 63%),linear-gradient(#241d14,#1e1810);border-color:rgba(255,240,214,.1)}
+html.sx[data-theme="night"] .sx-target{background:linear-gradient(125deg,rgba(255,255,255,.05),transparent 36%),linear-gradient(#221c14,#1b1610);border-color:rgba(255,240,214,.1)}
+html.sx[data-theme="night"] .sx-target-btn{background:rgba(255,255,255,.06);border-color:rgba(255,240,214,.16);color:#f3eee3}
+html.sx[data-theme="night"] .h-foot{border-color:rgba(255,240,214,.1)}

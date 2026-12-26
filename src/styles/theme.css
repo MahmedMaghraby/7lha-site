@@ -13,8 +13,17 @@
 
 /* الحقول والحواف */
 .field,input[type="text"],input[type="email"],input[type="password"],input[type="tel"],input[type="search"],select,textarea{border-radius:10px}
-.chip,.seg,.seg a,.q-seg,.q-seg>*{border-radius:999px}
-.seg a,.q-seg>*{border-radius:999px}
+.card,.q-card,.resumecard,.q-gate,.q-solset,.searchblock{border-radius:22px}
+
+/* التاب المقسوم: مسار واحد جوه حاوية كبسولة، والمختار كارت أبيض جوّه — مش طبقتين فوق بعض */
+.seg,.q-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#f0ece2;border:1px solid var(--line);overflow:hidden}
+.seg a,.q-seg button{flex:1;height:44px;min-height:44px;border:0;background:transparent;border-radius:999px;color:var(--ink2);font-size:15px;display:grid;place-items:center;text-decoration:none}
+.seg a+a,.q-seg button+button{border:0}
+.seg a.on,.q-seg button[aria-selected="true"]{background:#fffefa;color:var(--ink);font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.9),0 6px 14px -10px rgba(50,43,31,.45)}
+:root[data-theme="night"] .seg,:root[data-theme="night"] .q-seg,
+:root[data-theme="dark"] .seg,:root[data-theme="dark"] .q-seg{background:#1d1913}
+:root[data-theme="night"] .seg a.on,:root[data-theme="night"] .q-seg button[aria-selected="true"],
+:root[data-theme="dark"] .seg a.on,:root[data-theme="dark"] .q-seg button[aria-selected="true"]{background:#2a2318;color:#f3eee3}
 
 /* الوضع الليلي: نفس التوكنز، بس دافية */
 :root[data-theme="night"] .sbtn,:root[data-theme="dark"] .sbtn,
