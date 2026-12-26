@@ -25,7 +25,7 @@ const questions = list.map((q) => ({
 }));
 ---
 <Base
-  title={`تدريب ${c.name} — ${info.name} ٣ث`}
+  title={`تدريب ${c.name} — ${info.name} ${gradeShort(sid)}`}
   description={`تدريب على أسئلة ${c.name} من نماذج الوزارة، سؤال ورا سؤال مع الحل خطوة بخطوة. ${ar(list.length)} أسئلة.`}
   path={practiceUrl(sid, c)}
   noindex

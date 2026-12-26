@@ -60,7 +60,18 @@ export const figureExists = (img) => {
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
 
-export const subjectInfo = (sid) => SUBJECT_INFO[sid];
+// الصف بيتحسب من المادة، مش ثابت للموقع كله: البرمجة مادة تانية بكالوريا
+// (كتاب الوزارة بيقول 2nd Year)، والباقي تالتة. العنوان اللي جاي من المحتوى
+// فيه «الصف الثالث الثانوي» مكتوب جواه، فبنستبدله هنا بدل ما نعدّل ملف مولّد.
+const SECOND_YEAR = new Set(['programming-ai', 'programming-ai_en']);
+export const gradeLabel = (sid) => (SECOND_YEAR.has(sid) ? 'الصف الثاني الثانوي' : 'الصف الثالث الثانوي');
+export const gradeShort = (sid) => (SECOND_YEAR.has(sid) ? '٢ث' : '٣ث');
+export const subjectInfo = (sid) => {
+  const info = SUBJECT_INFO[sid];
+  if (!info) return info;
+  const grade = gradeLabel(sid);
+  return { ...info, title: String(info.title || '').replace(/الصف الثالث الثانوي/, grade), grade };
+};
 export const subjectName = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].name : (CATALOG.find((s) => s.id === sid) || {}).name || '');
 export const chaptersOf = (sid) => CHAPTERS[sid] || [];
 export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);

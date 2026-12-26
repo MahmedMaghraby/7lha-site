@@ -1,7 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import QuestionBody from '../../../../components/QuestionBody.astro';
-import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, papersOf, neighbours, relatedInChapter, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, absUrl, paperYear, unitWord, subjectPath } from '../../../../data/index.js';
+import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, papersOf, neighbours, relatedInChapter, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, absUrl, paperYear, unitWord, subjectPath, gradeShort } from '../../../../data/index.js';
 
 export function getStaticPaths() {
   return allQuestions().filter((q) => q.paper).map((q) => {
@@ -21,7 +21,7 @@ const shareUrl = absUrl(questionUrl(q));
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Quiz',
-  name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name} ٣ث`,
+  name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name} ${gradeShort(q.subject)}`,
   inLanguage: 'ar',
   educationalLevel: 'الثانوية العامة',
   about: { '@type': 'Thing', name: s.name },

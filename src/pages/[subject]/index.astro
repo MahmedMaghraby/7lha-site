@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageBar from '../../components/PageBar.astro';
 import PaperChips from '../../components/PaperChips.astro';
 import ChapterRow from '../../components/ChapterRow.astro';
-import { allSubjects, subjectInfo, chaptersOf, questionsOf, chapterQuestions, paperQuestions, heldCountOf, ar, subjectUrl, chapterUrl, paperUrl, paperOf, practiceUrl, subjectDescription, unitWord, subjectPath } from '../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, questionsOf, chapterQuestions, paperQuestions, heldCountOf, ar, subjectUrl, chapterUrl, paperUrl, paperOf, practiceUrl, subjectDescription, unitWord, subjectPath, gradeLabel } from '../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
@@ -21,7 +21,7 @@ const chips = [
 ];
 ---
 <Base
-  title={`أسئلة ${info.name} للصف الثالث الثانوي — ${ar(qs.length)} سؤالًا بالحل`}
+  title={`أسئلة ${info.name} ${gradeLabel(sid)} — ${ar(qs.length)} سؤالًا بالحل`}
   description={subjectDescription(sid)}
   path={subjectUrl(sid)}
   crumbs={[{ href: '/', label: 'المواد' }, { label: info.name }]}

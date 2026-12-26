@@ -25,7 +25,7 @@ const chips = [
 const years = yearsIn(list).filter(Boolean);
 ---
 <Base
-  title={`أسئلة ${c.name} — ${info.name} ٣ث (${ar(list.length)})`}
+  title={`أسئلة ${c.name} — ${info.name} ${gradeShort(sid)} (${ar(list.length)})`}
   description={chapterDescription(sid, c)}
   path={chapterUrl(sid, c)}
   crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { label: c.name }]}
