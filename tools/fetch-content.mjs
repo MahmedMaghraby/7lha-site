@@ -133,6 +133,11 @@ const main = async () => {
         key_terms: q.key_terms || [],
         image: q.image || '',
         image_alt: q.image_alt || '',
+        // Held rows travel with the snapshot so the build can count them, and
+        // the build drops them from the pages. Clearing a flag shows the row
+        // again on the next build without re-fetching.
+        flagged: q.flagged === true || q.flagged === 'true',
+        flag_reason: q.flag_reason || '',
       };
     }),
   };

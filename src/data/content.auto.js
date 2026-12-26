@@ -287,7 +287,7 @@ export function buildAuto() {
   for (const sid of Object.keys(order)) order[sid].forEach((o, i) => { rank[o.pid] = i; });
   questions.sort((a, b) => (rank[a.paper] - rank[b.paper]) || (a.qno - b.qno));
 
-  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions };
+  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions, HELD: { bySubject: heldBySubject, byPaper: heldByPaper } };
 }
 
 
@@ -299,6 +299,8 @@ export function buildFromSnapshot(snap) {
   const chapters = {};
   const questions = [];
   const order = {};
+  const heldBySubject = {};
+  const heldByPaper = {};
   const yearOf = (y) => toAr(String(y || '').replace(/[^0-9]/g, '') || '٢٠٢٦');
 
   for (const p of snap.papers || []) {
@@ -358,6 +360,13 @@ export function buildFromSnapshot(snap) {
   for (const q of snap.questions || []) {
     const sid = q.subject_slug;
     if (!sid || !papers[q.paper_slug]) continue;
+    // Held rows: counted, never built into a page. Clearing the flag brings
+    // the row back on the next build with no re-fetch.
+    if (q.flagged === true || q.flagged === 'true') {
+      heldBySubject[sid] = (heldBySubject[sid] || 0) + 1;
+      heldByPaper[q.paper_slug] = (heldByPaper[q.paper_slug] || 0) + 1;
+      continue;
+    }
     const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
     const choices = type === 'mcq'
       ? (() => {
@@ -398,7 +407,7 @@ export function buildFromSnapshot(snap) {
   for (const sid of Object.keys(order)) order[sid].forEach((pid, i) => { rank[pid] = i; });
   questions.sort((a, b) => (rank[a.paper] ?? 0) - (rank[b.paper] ?? 0) || a.qno - b.qno);
 
-  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions };
+  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions, HELD: { bySubject: heldBySubject, byPaper: heldByPaper } };
 }
 
 export const AUTO = SNAPSHOT && Array.isArray(SNAPSHOT.questions) && SNAPSHOT.questions.length

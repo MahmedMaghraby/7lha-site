@@ -1,12 +1,14 @@
 // One door to the content. Every page and component imports from here.
 // To move the questions into a database later, change these functions to query
 // it — nothing else in src/ reads content.js directly.
-import { QUESTIONS, CHAPTERS, PAPERS, SUBJECT_INFO, SUBJECTS } from './content.js';
+import { QUESTIONS, CHAPTERS, PAPERS, SUBJECT_INFO, SUBJECTS, HELD } from './content.js';
 import * as S from '../lib/site.js';
 
 export * from '../lib/site.js';
 
 export const allQuestions = () => QUESTIONS;
+export const heldCountOf = (sid) => HELD.bySubject[sid] || 0;
+export const heldCountOfPaper = (pid) => HELD.byPaper[pid] || 0;
 export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);
 export const chapterQuestions = (sid, ch) => questionsOf(sid).filter((q) => q.ch === ch);
 export const paperQuestions = (pid) => QUESTIONS.filter((q) => q.paper === pid).sort((a, b) => a.qno - b.qno);

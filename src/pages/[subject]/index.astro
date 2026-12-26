@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageBar from '../../components/PageBar.astro';
 import PaperChips from '../../components/PaperChips.astro';
 import ChapterRow from '../../components/ChapterRow.astro';
-import { allSubjects, subjectInfo, chaptersOf, questionsOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, practiceUrl, subjectDescription, unitWord, subjectPath } from '../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, questionsOf, chapterQuestions, heldCountOf, ar, subjectUrl, chapterUrl, paperUrl, paperOf, practiceUrl, subjectDescription, unitWord, subjectPath } from '../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
@@ -12,6 +12,7 @@ const { sid } = Astro.props;
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const qs = questionsOf(sid);
+const held = heldCountOf(sid);
 const countLabel = (n) => (n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : ar(n) + ' أسئلة');
 const firstCh = chapters.filter((c) => chapterQuestions(sid, c.id).length)[0] || chapters[0];
 const chips = [
@@ -26,7 +27,7 @@ const chips = [
   crumbs={[{ href: '/', label: 'المواد' }, { label: info.name }]}
 >
 <div class="hd"><div class="kicker">{info.title}</div><h1>{info.name}</h1>
-<p class="sub">{ar(chapters.length)} {unitWord(sid, true)} · {ar(qs.length)} سؤالًا من النماذج الاسترشادية</p></div>
+<p class="sub">{ar(chapters.length)} {unitWord(sid, true)} · {ar(qs.length)} سؤالًا من النماذج الاسترشادية{held > 0 && <> · {ar(held)} سؤال معلّق للمراجعة</>}</p></div>
 <PageBar items={[{ href: '/حل/شابتر/', label: 'رجوع لكل المواد', ghost: true }, { href: chapterUrl(sid, firstCh), label: 'افتح ' + unitWord(sid) + ' ١' }]} />
 {chips.length > 0 && <PaperChips label="الورقة" items={chips} />}
 <div class="prog"><div class="l"><span>حللت <b id="solved">٠</b> من {ar(qs.length)} سؤالًا</span><span id="pct">٠٪</span></div><div class="track"><i id="track" style="width:0"></i></div></div>

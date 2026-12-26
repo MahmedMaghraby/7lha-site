@@ -1209,6 +1209,8 @@ for (const [sid, info] of Object.entries(AUTO.SUBJECT_INFO)) {
 }
 
 export const QUESTIONS = [...QUESTIONS_MANUAL, ...autoQuestions];
+// Held questions stay in the data and out of the site.
+export const HELD = AUTO.HELD || { bySubject: {}, byPaper: {} };
 
 const countOf = (sid) => AUTO.QUESTIONS.filter((q) => q.subject === sid).length;
 
