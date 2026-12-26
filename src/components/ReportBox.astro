@@ -1,0 +1,58 @@
+---
+// «فيه غلط في السؤال؟» — المكان اللي الطالب يقول فيه إن حاجة غلط من غير ما
+// يقفل الموقع. موقع بيبيع إجابات، أول غلطة تتنشر في جروب مشكلة أكبر من الغلطة
+// نفسها، فالتقرير لازم يكون سهل ومقروء. مفيش تسجيل: الطالب اللي هيتطلب منه
+// حساب مش هيبلغ.
+const { qid, compact = false } = Astro.props;
+const reasons = [
+  ['answer', 'الإجابة غلط'],
+  ['solution', 'الشرح غلط أو ناقص'],
+  ['figure', 'الشكل غلط أو ناقص'],
+  ['question', 'نص السؤال نفسه'],
+  ['other', 'حاجة تانية'],
+];
+---
+<details class="reportbox" data-qid={qid}>
+  <summary>فيه حاجة غلط؟</summary>
+  <form class="rform">
+    <label class="rl">إيه المشكلة؟
+      <select name="reason" required>
+        {reasons.map(([v, l]) => <option value={v}>{l}</option>)}
+      </select>
+    </label>
+    <label class="rl">تفاصيل (اختياري)
+      <textarea name="note" rows="2" maxlength="600" placeholder="اكتب اللي شوفته، بكلامك."></textarea>
+    </label>
+    <div class="rrow"><button class="btn-sm" type="submit">ابعت</button><span class="rmsg" aria-live="polite"></span></div>
+  </form>
+</details>
+
+<script>
+import { postReport } from '../lib/stats.js';
+document.querySelectorAll('.reportbox').forEach((box) => {
+  const form = box.querySelector('form');
+  const msg = box.querySelector('.rmsg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    const reason = form.reason.value;
+    const note = form.note.value.trim();
+    btn.disabled = true;
+    msg.textContent = 'بنبعت…';
+    const ok = await postReport(box.dataset.qid, reason, note);
+    msg.textContent = ok ? 'وصل، شكرًا. هنراجعه.' : 'مقدرناش نبعته. جرّب تاني بعد شوية.';
+    if (ok) { form.reset(); box.open = false; }
+    btn.disabled = false;
+  });
+});
+</script>
+
+<style>
+.reportbox{margin-top:10px;font-size:14px}
+.reportbox summary{cursor:pointer;color:var(--ink2);min-height:44px;display:inline-flex;align-items:center}
+.rform{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-width:420px}
+.rl{display:flex;flex-direction:column;gap:4px;color:var(--ink2)}
+.rl select,.rl textarea{font-family:inherit;font-size:14px;padding:8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rrow{display:flex;align-items:center;gap:10px}
+.rmsg{font-size:13px;color:var(--ink2)}
+</style>

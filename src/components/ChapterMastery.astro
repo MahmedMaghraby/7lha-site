@@ -1,0 +1,56 @@
+---
+// نسبة إتقان الباب، من إجابات الجهاز ده.
+//
+// مفيش حسابات لسه، فهوية الطالب هي UUID في localStorage. الرقم بيتقال صريح
+// إنه «على الجهاز ده»، لأن الطالب اللي يدخل من موبايل تاني ويلاقي صفر هيفتكر
+// إنه ضاع منه حاجة. أول ما الحسابات تيجي، نفس الحساب بيشتغل على user_id.
+const { qids = [] } = Astro.props;
+---
+<div class="mastery" id="mastery" data-qids={JSON.stringify(qids)} hidden>
+  <b id="mPct"></b>
+  <span class="sm" id="mSub"></span>
+</div>
+
+<script>
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../lib/supabase-public.js';
+const URL_BASE = (import.meta.env.PUBLIC_SUPABASE_URL || SUPABASE_URL || '').replace(/\/$/, '');
+const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '';
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
+
+const box = document.getElementById('mastery');
+if (box && URL_BASE && KEY) {
+  const qids = JSON.parse(box.dataset.qids || '[]');
+  let userKey = null;
+  try { userKey = localStorage.getItem('halha:user'); } catch (e) {}
+  if (userKey && qids.length) {
+    const want = new Set(qids);
+    fetch(`${URL_BASE}/rest/v1/attempts?select=is_correct,questions(external_id)&user_key=eq.${encodeURIComponent(userKey)}`, {
+      headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
+    })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => {
+        const seen = new Map();
+        for (const row of rows) {
+          const ext = row.questions && row.questions.external_id;
+          if (!ext || !want.has(ext)) continue;
+          // آخر محاولة للسؤال هي اللي تتحسب، مش كل محاولة
+          if (!seen.has(ext) || row.is_correct) seen.set(ext, !!row.is_correct);
+        }
+        const done = seen.size;
+        if (!done) return;
+        const right = [...seen.values()].filter(Boolean).length;
+        const pct = Math.round((right / done) * 100);
+        box.querySelector('#mPct').textContent = `${ar(pct)}٪ إتقان في ${ar(box.parentElement.dataset.unit || 'الباب')} ده`;
+        box.querySelector('#mSub').textContent = `على الجهاز ده: حليت ${ar(done)} من ${ar(qids.length)} · ${ar(right)} صح`;
+        box.hidden = false;
+      })
+      .catch(() => {});
+  }
+}
+</script>
+
+<style>
+.mastery{display:flex;flex-direction:column;gap:2px;margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
+.mastery b{font-size:16px}
+</style>

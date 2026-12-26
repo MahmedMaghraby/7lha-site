@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageBar from '../../../components/PageBar.astro';
+import ChapterMastery from '../../../components/ChapterMastery.astro';
 import PaperChips from '../../../components/PaperChips.astro';
 import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, paperYear, paperCleanLabel, yearsIn, questionUrl, practiceUrl, chapterDescription, unitWord, subjectPath, slug } from '../../../data/index.js';
 
@@ -45,6 +46,7 @@ const years = yearsIn(list).filter(Boolean);
       </div>
     )}
     <div class="sect"><b>الأسئلة</b><span class="sm" id="qcount">{ar(list.length)} سؤالًا</span></div>
+    <ChapterMastery qids={list.map((q) => q.id)} />
     <div id="qrows">
     {list.map((q, qi) => (
       <a class="res" data-year={paperYear(q.paper)} href={questionUrl(q)}>

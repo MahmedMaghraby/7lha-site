@@ -4,6 +4,7 @@ import { sourceLine } from '../data/paper-meta.js';
 import PageBar from './PageBar.astro';
 import ResultRow from './ResultRow.astro';
 import CrowdStats from './CrowdStats.jsx';
+import ReportBox from './ReportBox.astro';
 
 const { q, chapter, paper, year = '', pos, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
 const letters = ['أ', 'ب', 'ج', 'د'];
@@ -42,6 +43,7 @@ const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${pap
 <PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
 {shareUrl && (
   <p class="share"><a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a></p>
+  <ReportBox qid={q.id} />
 )}
 
 {img ? (
