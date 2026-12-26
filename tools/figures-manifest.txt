@@ -1,6 +1,5 @@
 # sha256  path  -- stamped by tools/stamp_figures.py
 # a figure that changes without being named here stops the loader
-# baseline: origin/main b9eabdc, 26 Dec 2026
 32d17a6f1f11dc80853c0600649add4cc0631cf1c0294ed03fc97be2754c8372  public/figures/bio_2021_june_trial-12.webp
 5060f013e60acf6c72b43118286553719ffd99931d989cd531a1857116974bc5  public/figures/bio_2023_first_session-1.webp
 323630a281b3cf71707af7626e908ac24c82135e8be1e5b7c449a5f338227e7f  public/figures/bio_2023_first_session-12.webp
@@ -135,7 +134,7 @@ bf4a5ebd7678a7f97761c32d8db85ab3b25e44e449f4c9bd98c7d156f29df604  public/figures
 317278f535114c12ba215f12c44c79eec2e2eec0121e3915822cbd157ce8d8ea  public/figures/chem_model3_2026-19.webp
 52fdeb749b5ec446008b68a599d5fb7e74cdc5519fc51521de0ae836238afb0c  public/figures/chem_model3_2026-2.webp
 bc7bda5ec551167071d2f8184eea029e03779e7f0ef87c4b21107348ee7fa73b  public/figures/chem_model3_2026-21.webp
-606eaf2b69e5bc4e1eb8869433edd7d9d8a5fbdd1fbc403d6d6a6f24656094d2  public/figures/chem_model3_2026-22.webp
+3a9b28220f870a4d489f410dc726f63f4ceb7aeede93d150bf48828df0542950  public/figures/chem_model3_2026-22.webp
 4e0e1b70b59bb16f9894e31dd7dbb0719f01af0aadcca9ed5185672faa2510d2  public/figures/chem_model3_2026-23.webp
 78ab000b199af4d2297fdd42f6250679b6555a64148d0a48be0adcedf9370b31  public/figures/chem_model3_2026-28.webp
 3e486b67fe99ea0cb220791ca3ce1d1e1fd1d473c029e7d271f992b34ee6a5e1  public/figures/chem_model3_2026-39.webp
