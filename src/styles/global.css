@@ -97,6 +97,18 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 /* where the paper came from, shown only when it is not the ministry's own paper */
 .q-orig{font-size:12.5px;line-height:1.6;color:var(--ink2);opacity:.85;margin-top:2px}
 .q-orig::before{content:"◦ ";opacity:.7}
+/* essay rows: the statements are the question, the answers are what the student checks */
+.qparts{margin:14px 0 4px}
+.qparts>b{font-size:13px;color:var(--ink2)}
+.qparts ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qparts li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.7}
+.qparts .l{flex:0 0 22px;font-weight:700;color:var(--accent)}
+.pairs{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.pairs .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.pair{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line,#e3e3e3);border-radius:10px}
+.pair .pl{font-weight:700;color:var(--accent)}
+.pair .pt{font-size:15px;line-height:1.7;color:var(--ink2)}
+.pair .pa{font-weight:700;font-size:15px}
 .fig{font-size:14px;line-height:1.6;color:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px}
 .fig b{color:var(--ink);display:block;margin-bottom:4px}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
