@@ -348,6 +348,28 @@ const main = async () => {
   // One line, always, no list: a jump in this number is what matters. Wide
   // drawings and chemistry option tables are normal and stay out of the log.
   console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
+  // The maps name the figure files they bind. A map that names a file the repo
+  // does not hold is a whole paper's drawings missing while every other count
+  // still looks right, so it is printed on every build. It is not fatal: the
+  // files may simply not have been sent yet, and the rows above already say
+  // which questions are waiting.
+  const mapDir = path.join(process.cwd(), 'tools/figure-maps');
+  let mapFiles = 0;
+  const mapMissing = [];
+  if (fs.existsSync(mapDir)) {
+    for (const f of fs.readdirSync(mapDir).filter((f) => f.endsWith('.csv'))) {
+      mapFiles += 1;
+      const lines = fs.readFileSync(path.join(mapDir, f), 'utf8').split('\n');
+      for (const line of lines.slice(1)) {
+        const name = (line.split(',')[1] || '').trim();
+        if (!name) continue;
+        if (!fs.existsSync(path.join(figureDir, name))) mapMissing.push(`${name} (${f})`);
+      }
+    }
+  }
+  console.log(`[content] figure maps: ${mapFiles} maps, ${mapMissing.length} of the files they name are not on disk`);
+  if (mapMissing.length) console.log(`[content] figure maps MISSING FILES: ${mapMissing.join(', ')}`);
+
   if (dropped.length) {
     // Named every build on purpose: a row that has waited a week for its crop
     // is a forgotten crop, and the only way that gets caught is by being read.
