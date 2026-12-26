@@ -107,12 +107,13 @@ public/figures/<اسم ملف الأسئلة>-<رقم السؤال>.webp     م�
 القائمة العادية أو النص المفصول بفاصلة بيشتغلوا كمان. الصف اللي مفيهوش `key_terms`
 بيتقيّم يدويًا من الطالب.
 
-## Content: the physics paper merge
+## Content: the physics paper merge (done, 26 Dec 2026)
 
-Ministry physics models 1 and 2 were imported as three slice papers each
-(`physics-batch1`..`physics-batch6`). They are one paper each on the site, and
-the join lives in `PAPER_MERGE` at the top of `tools/fetch-content.mjs`, not in
-the database. Edit or rename those papers in Supabase and you must change that
-map in the same commit, or the site starts showing the slices again. The old
-slice URLs redirect from `astro.config.mjs`. The database is still unmerged
-because writes need the service key.
+Ministry physics models 1 and 2 used to be imported as three slice papers each
+(`physics-batch1`..`physics-batch6`), so the site showed three papers called
+«النموذج الاسترشادي الأول». They were merged in the database into
+`physics_model1_2026` and `physics_model2_2026`, rows and question numbers
+untouched. The empty slice rows still exist so old links resolve, and the slice
+URLs redirect from `astro.config.mjs`. The build-time merge map that stood in
+for this is gone: the database is the single source. Do not re-import the
+slices.

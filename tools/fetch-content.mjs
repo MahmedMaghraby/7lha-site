@@ -11,31 +11,11 @@ const URL_BASE = process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || 
 const KEY = process.env.SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || '';
 const OUT = path.join(process.cwd(), 'src/data/supabase/index.js');
 
-// THE PAPER MERGE MAP. Read this before you touch the papers table.
-//
-// Ministry guidance models 1 and 2 were imported in slices: three papers each,
-// all carrying the same display name, so the site showed three papers called
-// «النموذج الاسترشادي الأول» with 10, 3 and 6 questions and no way to tell them
-// apart. They are one paper each. The six slice slugs are mapped onto two paper
-// slugs here, at fetch time: the rows keep their original question numbers, the
-// slice URLs redirect (see astro.config.mjs), and the two papers that are now
-// empty (physics-batch7, physics-batch8) are held out of the site because every
-// row in them is flagged.
-//
-// The DATABASE still holds the six slice rows under their original slugs. This
-// map is the only thing joining them, so if you edit, rename or re-import those
-// papers in Supabase, change this map in the same commit or the site will show
-// the slices again. When the service key is available we consolidate the table
-// and this map goes away.
-const PAPER_MERGE = {
-  'physics-batch1': { slug: 'physics_model1_2026', label: 'النموذج الاسترشادي الأول' },
-  'physics-batch2': { slug: 'physics_model1_2026' },
-  'physics-batch3': { slug: 'physics_model1_2026' },
-  'physics-batch4': { slug: 'physics_model2_2026', label: 'النموذج الاسترشادي الثاني' },
-  'physics-batch5': { slug: 'physics_model2_2026' },
-  'physics-batch6': { slug: 'physics_model2_2026' },
-};
-const mergedSlug = (slug) => (PAPER_MERGE[slug] ? PAPER_MERGE[slug].slug : slug);
+// The physics paper merge is DONE IN THE DATABASE (26 Dec 2026): the six
+// slice papers (physics-batch1..6) were merged into physics_model1_2026 and
+// physics_model2_2026, and the empty slice rows are kept only so old links
+// resolve. There is no merge map here any more, and there must not be one
+// again: the database is the single source. Do not re-import the slices.
 
 
 const get = async (table, query = 'select=*') => {
@@ -51,7 +31,14 @@ const get = async (table, query = 'select=*') => {
       },
     });
     if (!res.ok) throw new Error(`${table}: ${res.status} ${await res.text()}`);
-    const rows = await res.json();
+    let rows = await res.json();
+    if (!rows.length && from === 0 && page > 0) {
+      // A silent empty first page has happened; ask once more before believing it.
+      const again = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${query}&limit=${page}&offset=0`, {
+        headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
+      });
+      if (again.ok) rows = await again.json();
+    }
     out.push(...rows);
     if (rows.length < page) break;
   }
@@ -96,13 +83,17 @@ const main = async () => {
     console.log('[content] no Supabase env vars, keeping the local question files');
     return;
   }
-  const [subjects, papers, chapters, questions] = await Promise.all([
+  const [subjects, papers, chapters, questionsRaw] = await Promise.all([
     get('subjects', 'select=*&order=sort_order'),
     get('papers', 'select=*'),
     get('chapters', 'select=*&order=sort_order'),
-    get('questions', 'select=*&order=paper_id,question_no'),
+    // No server-side order: after the paper merge the ordered scan started
+    // returning partial pages (1200 of 1964 rows) and sometimes an empty first
+    // page, which silently truncated the bank. Sort here instead.
+    get('questions', 'select=*'),
   ]);
 
+  const questions = questionsRaw.slice().sort((a, b) => String(a.paper_id).localeCompare(String(b.paper_id)) || (a.question_no || 0) - (b.question_no || 0));
   const subjById = new Map(subjects.map((s) => [s.id, s]));
   const paperById = new Map(papers.map((p) => [p.id, p]));
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
@@ -120,25 +111,16 @@ const main = async () => {
     })),
     papers: papers.map((p) => {
       const s = subjById.get(p.subject_id);
-      const merge = PAPER_MERGE[p.slug];
       return {
-        slug: merge ? merge.slug : p.slug,
+        slug: p.slug,
         subject_slug: s ? s.slug : '',
-        label: (merge && merge.label) || p.label || p.slug,
-        name_ar: (merge && merge.label) || p.name_ar || '',
+        label: p.label || p.slug,
+        name_ar: p.name_ar || '',
         year: p.year ? String(p.year) : '',
         kind: p.kind || 'model',
         url: p.url || '',
-        merged_from: merge ? [p.slug] : [],
       };
-    }).reduce((list, p) => {
-      // A slice that lands on a slug already listed folds into it: the first
-      // slice supplies the label and the PDF, the rest only add their rows.
-      const seen = list.find((x) => x.slug === p.slug);
-      if (seen) { seen.merged_from = [...seen.merged_from, ...p.merged_from]; return list; }
-      list.push(p);
-      return list;
-    }, []),
+    }),
     chapters: chapters.map((c) => {
       const s = subjById.get(c.subject_id);
       return {
@@ -154,7 +136,7 @@ const main = async () => {
       return {
         external_id: q.external_id || q.id,
         subject_slug: s ? s.slug : '',
-        paper_slug: p ? mergedSlug(p.slug) : '',
+        paper_slug: p ? p.slug : '',
         chapter_number: c ? (c.number ?? c.sort_order ?? 0) : 0,
         chapter_name: c ? c.name_ar : '',
         question_no: q.question_no,
