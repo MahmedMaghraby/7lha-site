@@ -1,0 +1,133 @@
+---
+import Quiet from '../../../layouts/Quiet.astro';
+import { allSubjects, subjectInfo, subjectPath, subjectUrl, questionUrl, ar } from '../../../data/index.js';
+import { chapterTree } from '../../../lib/dash.js';
+
+export function getStaticPaths() {
+  return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
+}
+
+const { sid } = Astro.props;
+const info = subjectInfo(sid);
+const chapters = chapterTree(sid);
+const total = chapters.reduce((n, c) => n + c.count, 0);
+---
+<Quiet
+  title={`لوحتك في ${info.name} — حلّها`}
+  description={`تقدمك في ${info.name}: كل درس فيه كام سؤال حليته من كام، وتكمّل من حيث ما وقفت.`}
+  path={`/لوحتي/${subjectPath(sid)}/`}
+  noindex
+>
+<p class="q-crumb"><a href="/لوحتي/">لوحتك</a> · <a href={subjectUrl(sid)}>{info.name}</a></p>
+<h1 class="q-h1">{info.name}</h1>
+<p class="q-sub" id="sum">…</p>
+<div class="q-prog" aria-hidden="true"><i id="bar"></i></div>
+
+<div class="q-list" id="chs">
+{chapters.map((c) => (
+  <details class="q-acc" data-group={`ch-${c.id}`}>
+    <summary class="q-row">
+      <span class="q-t">{c.name}</span>
+      <span class="q-m" data-cnt={`ch-${c.id}`}>{ar(c.count)} سؤال</span>
+      <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+    </summary>
+    <div class="q-acc-body">
+      {c.lessons.map((l) => (
+        <details class="q-acc q-acc2" data-group={`l-${c.id}-${l.key}`}>
+          <summary class="q-row q-row-sm">
+            <span class="q-t">{l.title || `درس ${l.key}`}</span>
+            <span class="q-m" data-cnt={`l-${c.id}-${l.key}`}>{ar(l.questions.length)} سؤال</span>
+            <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+          </summary>
+          <div class="q-acc-body">
+            <div class="q-chips">
+              {l.questions.map((q, i) => (
+                <a class="q-chip" data-q={q.id} href={questionUrl(q)} aria-label={`سؤال ${i + 1}`}>{ar(i + 1)}</a>
+              ))}
+            </div>
+            <div class="q-nav2">
+              <a class="q-btn sm" data-cont href={questionUrl(l.questions[0])}>كمّل من اللي لسه</a>
+              <a class="q-btn ghost sm" href={questionUrl(l.questions[0])}>من الأول</a>
+            </div>
+          </div>
+        </details>
+      ))}
+      {c.lessons.length === 0 && (
+        <div data-group={`q-${c.id}`}>
+          <div class="q-chips">
+            {c.loose.map((q, i) => (
+              <a class="q-chip" data-q={q.id} href={questionUrl(q)} aria-label={`سؤال ${i + 1}`}>{ar(i + 1)}</a>
+            ))}
+          </div>
+          <div class="q-nav2">
+            <a class="q-btn sm" data-cont href={questionUrl(c.loose[0])}>كمّل من اللي لسه</a>
+            <a class="q-btn ghost sm" href={questionUrl(c.loose[0])}>من الأول</a>
+          </div>
+        </div>
+      )}
+      {c.lessons.length > 0 && c.loose.length > 0 && (
+        <details class="q-acc q-acc2" data-group={`r-${c.id}`}>
+          <summary class="q-row q-row-sm">
+            <span class="q-t">باقي أسئلة الباب</span>
+            <span class="q-m" data-cnt={`r-${c.id}`}>{ar(c.loose.length)} سؤال</span>
+            <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+          </summary>
+          <div class="q-acc-body">
+            <div class="q-chips">
+              {c.loose.map((q, i) => (
+                <a class="q-chip" data-q={q.id} href={questionUrl(q)} aria-label={`سؤال ${i + 1}`}>{ar(i + 1)}</a>
+              ))}
+            </div>
+            <div class="q-nav2">
+              <a class="q-btn sm" data-cont href={questionUrl(c.loose[0])}>كمّل من اللي لسه</a>
+              <a class="q-btn ghost sm" href={questionUrl(c.loose[0])}>من الأول</a>
+            </div>
+          </div>
+        </details>
+      )}
+    </div>
+  </details>
+))}
+</div>
+<p class="q-note"><a href={`/لوحتي/`}>كل موادك</a></p>
+</Quiet>
+<script>
+import { ar, solved } from '../../../lib/dash.client.js';
+
+const chips = [].slice.call(document.querySelectorAll('[data-q]'));
+const done = solved(chips.map((c) => c.getAttribute('data-q')));
+chips.forEach((c) => { if (done[c.getAttribute('data-q')]) c.classList.add('on'); });
+
+let doneAll = 0;
+[].slice.call(document.querySelectorAll('[data-group]')).forEach((g) => {
+  const key = g.getAttribute('data-group');
+  const mine = [].slice.call(g.querySelectorAll('[data-q]'));
+  if (!mine.length) return;
+  const n = mine.filter((c) => c.classList.contains('on')).length;
+  const cell = document.querySelector(`[data-cnt="${key}"]`);
+  if (cell) cell.textContent = `${ar(n)} من ${ar(mine.length)}`;
+  if (n === mine.length) g.setAttribute('data-done', '1');
+  if (key.indexOf('ch-') === 0) doneAll += n;
+});
+
+document.getElementById('sum').textContent = doneAll
+  ? `حليت ${ar(doneAll)} من ${ar(chips.length)} سؤالًا.`
+  : 'لسه ما حليتش حاجة هنا. افتح باب وابدأ من أول سؤال.';
+if (chips.length) document.getElementById('bar').style.width = `${Math.round((doneAll / chips.length) * 100)}%`;
+
+[].slice.call(document.querySelectorAll('[data-cont]')).forEach((b) => {
+  const g = b.closest('[data-group]');
+  const mine = [].slice.call(g.querySelectorAll('[data-q]'));
+  const doneCount = mine.filter((c) => c.classList.contains('on')).length;
+  const next = mine.filter((c) => !c.classList.contains('on'))[0];
+  const again = b.nextElementSibling;
+  if (next) b.setAttribute('href', next.getAttribute('href'));
+  if (!doneCount) {
+    b.textContent = 'ابدأ من الأول';
+    if (again) again.hidden = true;
+  } else if (!next) {
+    b.textContent = 'راجع من الأول';
+    if (again) again.hidden = true;
+  }
+});
+</script>

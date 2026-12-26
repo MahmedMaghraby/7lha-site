@@ -140,3 +140,20 @@ button{font-family:inherit;color:inherit}
 .q-foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
 .q-foot p{margin:0 0 8px}
 .q-foot a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+
+/* لوحة الطالب: شريط تقدم رفيع، وشبكة أرقام الأسئلة (المحلول منها بتيل). */
+.q-prog{height:2px;background:var(--line);margin:12px 0 0;overflow:hidden}
+.q-prog i{display:block;height:2px;width:0;background:var(--accent)}
+.q-chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 14px}
+.q-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.q-chip:hover{border-color:var(--ink3)}
+.q-chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.q-nav2{display:flex;gap:8px}
+.q-nav2 .q-btn{flex:1}
+.q-acc2{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);margin-top:2px;padding-inline-start:12px;margin-inline-start:2px}
+.q-acc-body>div[data-group]{padding-inline-start:14px}
+.q-acc-body>.q-acc2:last-of-type{border-bottom:0}
+.q-row-sm{min-height:44px;padding:10px 0;border-bottom:0}
+.q-row-sm .q-t{font-size:15px}
+.q-acc[data-done="1"]>summary .q-m{color:var(--accent)}
+.q-row[data-done="1"] .q-m{color:var(--accent)}

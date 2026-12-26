@@ -43,7 +43,16 @@ import { TRACKS } from '../lib/tracks.js';
   function name(id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label; return ''; }
   function paint() {
     var id = read();
-    if (id && name(id)) { cur.hidden = false; cur.textContent = 'مسارك دلوقتي: ' + name(id) + ' — اختار تاني لو عايز تغيّره.'; }
+    if (id && name(id)) {
+      cur.hidden = false;
+      cur.textContent = 'مسارك دلوقتي: ' + name(id) + ' — ';
+      var a = document.createElement('a');
+      a.href = '/لوحتي/';
+      a.textContent = 'افتح لوحتك';
+      a.style.textDecoration = 'underline';
+      a.style.textUnderlineOffset = '3px';
+      cur.appendChild(a);
+    }
     else { cur.hidden = true; }
   }
   document.getElementById('tracks').addEventListener('click', function (e) {
