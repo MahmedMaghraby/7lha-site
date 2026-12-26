@@ -318,8 +318,58 @@ const main = async () => {
   // file is a failed write, not a pending crop, and it still fails the build.
   const figureDir = path.join(process.cwd(), 'public/figures');
   const figuresOnDisk = fs.existsSync(figureDir) ? fs.readdirSync(figureDir).length : 0;
+  // One direction only: does every filename the map names exist on disk? That
+  // is the check that catches a map binding a paper's rows to drawings nobody
+  // holds, which no other count shows. The reverse question (a figure named by
+  // nothing) has legitimate answers, because rows not yet wired name nothing,
+  // so it would produce a list nobody could act on.
+  //
+  // The map's `state` column is a claim about the row, not about the file:
+  //   cut     the file exists and the row points at it
+  //   pending the row is published and the figure is still to be cut  -> the count
+  //   never   the row is published and no figure will ever be cut     -> not a fault
+  // A `cut` entry whose file is absent is a broken promise, not pending work,
+  // and it is reported separately so it can never hide inside the pending list.
+  const mapDir = path.join(process.cwd(), 'tools/figure-maps');
+  const mapNamed = new Set();
+  const neverFigures = new Set();
+  let mapCount = 0;
+  const pending = [];
+  const cutButAbsent = [];
+  let neverCount = 0;
+  if (fs.existsSync(mapDir)) {
+    for (const f of fs.readdirSync(mapDir).filter((f) => f.endsWith('.csv'))) {
+      mapCount += 1;
+      const lines = fs.readFileSync(path.join(mapDir, f), 'utf8').split('\n');
+      const head = (lines[0] || '').split(',').map((c) => c.trim());
+      const stateAt = head.indexOf('state');
+      for (const line of lines.slice(1)) {
+        if (!line.trim()) continue;
+        const cells = line.split(',');
+        const name = (cells[1] || '').trim();
+        if (!name) continue;
+        const state = stateAt >= 0 ? (cells[stateAt] || '').trim() : '';
+        mapNamed.add(name);
+        const onDisk = fs.existsSync(path.join(figureDir, name));
+        if (state === 'never') {
+          neverCount += 1;
+          neverFigures.add(name);
+          if (onDisk) console.log(`[content] figure maps: ${name} is marked never but a file with that name is on disk`);
+          continue;
+        }
+        if (onDisk) continue;
+        if (state === 'pending') pending.push(name);
+        else cutButAbsent.push(`${name} (${f}${state ? `, state ${state}` : ', no state column'})`);
+      }
+    }
+  }
+  console.log(`[content] figure maps: ${mapCount} maps naming ${mapNamed.size} files — ${pending.length} pending (still to be cut), ${neverCount} never, ${cutButAbsent.length} cut but absent`);
+  if (pending.length) console.log(`[content] figure maps PENDING: ${pending.join(', ')}`);
+  if (cutButAbsent.length) console.log(`[content] figure maps BROKEN — marked cut but no file: ${cutButAbsent.join(', ')}`);
+
   const dropped = [];
   const broken = [];
+  let neverRows = 0;
   for (const q of snapshot.questions) {
     if (q.flagged || !q.image || /^https?:/i.test(q.image)) continue;
     const file = path.join(process.cwd(), 'public', q.image.replace(/^\//, ''));
@@ -330,6 +380,14 @@ const main = async () => {
       size = null;
     }
     if (size === null) {
+      if (neverFigures.has(q.image.split('/').pop())) {
+        // The map says no figure will ever exist for this row, so the row is
+        // published without one by decision. It is not a missing figure.
+        q.image = '';
+        q.image_alt = '';
+        neverRows += 1;
+        continue;
+      }
       dropped.push({ where: `${q.paper_slug} Q${q.question_no}`, img: q.image });
       q.image = '';
       q.image_alt = '';
@@ -348,29 +406,6 @@ const main = async () => {
   // One line, always, no list: a jump in this number is what matters. Wide
   // drawings and chemistry option tables are normal and stay out of the log.
   console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
-  // One direction only: does every filename the map names exist on disk? That
-  // is the check that catches a map binding a paper's rows to drawings nobody
-  // holds, which no other count shows. The reverse question (a figure named by
-  // nothing) has legitimate answers, because rows not yet wired name nothing,
-  // so it would produce a list nobody could act on.
-  const mapDir = path.join(process.cwd(), 'tools/figure-maps');
-  const mapNamed = new Set();
-  let mapCount = 0;
-  const mapMissing = [];
-  if (fs.existsSync(mapDir)) {
-    for (const f of fs.readdirSync(mapDir).filter((f) => f.endsWith('.csv'))) {
-      mapCount += 1;
-      for (const line of fs.readFileSync(path.join(mapDir, f), 'utf8').split('\n').slice(1)) {
-        const name = (line.split(',')[1] || '').trim();
-        if (!name) continue;
-        mapNamed.add(name);
-        if (!fs.existsSync(path.join(figureDir, name))) mapMissing.push(`${name} (${f})`);
-      }
-    }
-  }
-  console.log(`[content] figure maps: ${mapCount} maps naming ${mapNamed.size} files, ${mapMissing.length} of them not on disk`);
-  if (mapMissing.length) console.log(`[content] figure maps MISSING FILES: ${mapMissing.join(', ')}`);
-
   if (dropped.length) {
     // Named every build on purpose: a row that has waited a week for its crop
     // is a forgotten crop, and the only way that gets caught is by being read.
