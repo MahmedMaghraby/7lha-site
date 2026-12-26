@@ -129,3 +129,14 @@ button{font-family:inherit;color:inherit}
 .q-sol summary::after{content:"";width:8px;height:8px;border-inline-start:1.5px solid var(--ink3);border-block-start:1.5px solid var(--ink3);transform:rotate(45deg);margin-inline-start:2px}
 .q-sol[open] summary::after{transform:rotate(225deg)}
 .q-sol[open] summary{margin-bottom:4px}
+
+/* اللاندنج: عنوان، تلات سطور، وبعدها اختيار المسار. مفيش كروت ولا أرقام. */
+.q-lede{font-size:17px;line-height:1.7;color:var(--ink2);margin:8px 0 0;max-width:34em}
+.q-steps{list-style:none;counter-reset:s;margin:24px 0 0;border-top:1px solid var(--line)}
+.q-steps li{counter-increment:s;position:relative;padding:12px 34px 12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--ink2)}
+.q-steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:12px;width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:12px;font-weight:600;color:var(--ink2)}
+.q-steps b{color:var(--ink);font-weight:600}
+.q-h2{font-size:17px;font-weight:600;margin:32px 0 0}
+.q-foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.q-foot p{margin:0 0 8px}
+.q-foot a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}

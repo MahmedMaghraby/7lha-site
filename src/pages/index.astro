@@ -3,12 +3,20 @@ import Quiet from '../layouts/Quiet.astro';
 import { TRACKS } from '../lib/tracks.js';
 ---
 <Quiet
-  title="حلّها — اختار مسارك"
-  description="أسئلة النماذج الاسترشادية للصف الثالث الثانوي، محلولة خطوة بخطوة."
+  title="حلّها — أسئلة النماذج الاسترشادية لثالثة ثانوي، محلولة خطوة بخطوة"
+  description="أسئلة نماذج الوزارة الاسترشادية لثالثة ثانوي، مرتبة على أبواب كتاب الوزارة ودروسها: اختار إجابتك، الصح بينوّر في مكانه، والشرح خطوة بخطوة. من غير تسجيل."
   path="/"
 >
-<h1 class="q-h1">اختار مسارك</h1>
-<p class="q-sub">مرة واحدة، وبعدها بتشوف موادك بس.</p>
+<h1 class="q-h1">أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة.</h1>
+<p class="q-lede">ثالثة ثانوي، كل مادة بأبواب كتاب الوزارة ودروسها. تختار إجابتك، والصح بينوّر في مكانه.</p>
+
+<ol class="q-steps">
+  <li><b>اختار مسارك.</b> المسار بيحدد المواد اللي تشوفها، وتقدر تغيّره في أي وقت.</li>
+  <li><b>اختار المادة</b>، وبعدها الباب — ولا الورقة الكاملة لو عايز امتحان.</li>
+  <li><b>ابدأ الحل.</b> تقدمك بيتحفظ على جهازك من غير تسجيل.</li>
+</ol>
+
+<h2 class="q-h2">اختار مسارك</h2>
 <div class="q-list" id="tracks">
 {TRACKS.map((t) => (
   <button class="q-row" type="button" data-track={t.id}>
@@ -19,6 +27,11 @@ import { TRACKS } from '../lib/tracks.js';
 ))}
 </div>
 <p class="q-note" id="cur" hidden></p>
+
+<footer class="q-foot">
+  <p>الأسئلة والشرح مفتوحين من غير تسجيل — للطالب وللمدرس. التسجيل اختياري.</p>
+  <p><a href="/بحث/">دوّر على سؤال</a> · <a href="/الخصوصية/">الخصوصية</a> · <a href="/الشروط/">الشروط</a></p>
+</footer>
 </Quiet>
 <script is:inline set:html={`window.__T=${JSON.stringify(TRACKS.map((t) => ({ id: t.id, label: t.label })))};`}></script>
 <script is:inline>
