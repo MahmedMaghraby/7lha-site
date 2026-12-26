@@ -136,7 +136,10 @@ const main = async () => {
   const mapQuestions = (rows) => rows.map((q) => {
     const p = paperById.get(q.paper_id);
     const c = chapterById.get(q.chapter_id);
-    const s = subjById.get(q.subject_id);
+    // المادة من الورقة، مش من عمود السؤال: عمودين لنفس الحقيقة هيتعارضوا يوم،
+    // والنقل النصّي (paper_id اتغيّر وsubject_id لأ) بيعرض ٣٠ صف تحت مادة غلط
+    // من غير ما حد ياخد باله. الورقة هي المصدر، والسؤال fallback لو مالوش ورقة.
+    const s = subjById.get(p ? p.subject_id : q.subject_id);
     return {
       external_id: q.external_id || q.id,
       subject_slug: s ? s.slug : '',
