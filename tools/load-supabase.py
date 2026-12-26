@@ -157,6 +157,50 @@ def chapter_number(row, meta):
             return n
     return None
 
+def verify_figure_manifest(root):
+    """Every committed figure must match its stamp, and nothing may sit unstamped.
+
+    The figure maps always had a manifest, so a swapped map stopped the run. The
+    images had none, so one agent could overwrite another agent's cut at the same
+    path and nothing noticed: same name, different bytes, and the site keeps
+    serving whatever was committed last. This is the same guard for the images.
+    A deliberate re-cut is not a failure, so it has to be named:
+    tools/stamp_figures.py --update <name> re-stamps it in a commit that says so.
+    """
+    import hashlib as _h
+    manifest = os.path.join(root, 'tools', 'figures-manifest.txt')
+    if not os.path.exists(manifest):
+        raise SystemExit('STOP: tools/figures-manifest.txt is missing, so a changed '
+                         'figure cannot be detected. Restore it or run tools/stamp_figures.py.')
+    listed = {}
+    for line in open(manifest, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        digest, path = line.split(None, 1)
+        listed[path.strip()] = digest
+    figdir = os.path.join(root, 'public', 'figures')
+    on_disk = ({'public/figures/' + n for n in os.listdir(figdir) if n.lower().endswith('.webp')}
+               if os.path.isdir(figdir) else set())
+    missing = sorted(p for p in listed if p not in on_disk)
+    unlisted = sorted(p for p in on_disk if p not in listed)
+    changed = []
+    for p in sorted(set(listed) & on_disk):
+        got = _h.sha256(open(os.path.join(root, p), 'rb').read()).hexdigest()
+        if got != listed[p]:
+            changed.append(p)
+    if missing or unlisted or changed:
+        raise SystemExit(
+            'STOP: the figures do not match tools/figures-manifest.txt.\n'
+            '  changed (a file that was already stamped, re-cut): %s\n'
+            '  missing (stamped but not on disk): %s\n'
+            '  unstamped (on disk, not in the manifest): %s\n'
+            'A re-cut is a decision, not an accident: name it with '
+            'tools/stamp_figures.py --update <name>, or --add for a new figure.'
+            % (', '.join(changed[:6]) or 'none', ', '.join(missing[:6]) or 'none',
+               ', '.join(unlisted[:6]) or 'none'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--banks', default='/workspace/banks')
@@ -251,6 +295,7 @@ def main():
                 if first:
                     has_figure.add(first)
 
+    verify_figure_manifest(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     figures_on_disk = {os.path.basename(p) for p in glob.glob(os.path.join(args.banks, '*.webp'))}
     figures_on_disk |= {os.path.basename(p) for p in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'figures', '*.webp'))}
     figures = set()
