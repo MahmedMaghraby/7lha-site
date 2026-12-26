@@ -1,0 +1,22 @@
+# STATE
+
+Rules that came out of real failures. Each one is here because something broke without it.
+
+- **A page that writes must read first.** A form that only writes shows defaults, and the student
+  who comes back to change one thing silently overwrites the choice they made before. The
+  preferences page reads the profile and the saved subjects, prefills from them, and deletes the
+  subjects the student unchecked.
+- **A save is not a save until it is read back.** After a write, the next read has to return what was
+  written; a 2xx on the write proves only that the request was accepted.
+- **Never submit without JavaScript.** The save button ships `disabled` and the script enables it, so
+  a page without JS does nothing rather than submitting a GET and looking saved.
+- **A number counted in one batch over a paginated API is not a measurement.** PostgREST and
+  Supabase storage both cap a page at 1000 rows; page with `Range` or `offset` before quoting a total.
+- **Record the old value before an UPDATE on live content.** A rename that touched 12 rows lost the
+  previous image URLs because nobody read them first.
+- **Search before inserting.** Six rows were inserted on top of six that already existed.
+- **Two columns for one fact will disagree.** A question takes its subject from its paper, not from
+  its own column.
+- **Grade belongs to the subject, not the site.** Programming is second year; baccalaureate is a
+  track and carries no grade at all.
+- **A 200 on an image is not the image on the page.** Open the page and look at it.
