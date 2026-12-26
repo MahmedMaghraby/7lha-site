@@ -31,3 +31,27 @@ geology (minerals, crystal systems, rocks, folds/faults, plate boundaries, Earth
 volcanoes), 0 are fossils/eras/evolution, 1 is ambiguous (`biology_en_model2-24`, Wadi
 El-Hitan fossil photo but the question tests branches of geology). So the flag is right for
 21 of 22. Nothing moved; awaiting main's decision.
+
+## 2026-12-26 — OPEN CONTENT GAP: biology_en has no real "Biology and Earth Sciences" chapter
+The 21 geology rows that sat in `biology_en` chapter 7 were moved out to the geology subject, so
+`biology_en` is now 6 chapters / 70 published / 1 held. The one held row is
+`biology_en_model2-24` (Wadi El-Hitan fossil photo, tests branches of geology) — kept held by
+main's decision. Chapter 7 «الأحياء وعلوم الأرض» is still in the table with that single held row,
+so the subject page shows 6 chapters.
+
+That means the actual content of the Egyptian biology unit «الأحياء وعلوم الأرض» — fossils,
+geological eras, evolution, origin of life — is MISSING from biology_en. This is a content gap,
+not a layout issue: the chapter was never filled with biology material, it had been holding
+geology questions that belonged to the geology subject. Someone has to author or import that unit.
+
+## 2026-12-26 — moving questions between subjects needs papers too
+Question pages are only generated for rows with a `paper_id` (`getStaticPaths` filters `q.paper`),
+so a question moved to another subject with its old paper would get a chip pointing at a paper
+that does not exist under the new subject. When the 21 geology rows moved, two geology papers
+were created — `geo_model1_en`, `geo_model2_en` («نموذج تدريبي (1)/(2) — جيولوجيا (إنجليزي) —
+٢٠٢٥/٢٠٢٦», kind `model`, sort 148/149) — and the rows were renumbered 1..n inside them. The
+two English biology model papers keep their question numbers with gaps where the geology rows
+were (1..23, 33..42, 45, 46). `external_id` was left untouched, so the moved rows still carry
+`biology_en_model1-*` keys. Chapters were assigned by topic: الجيولوجيا الطبيعية 4, المعادن 6,
+الصخور 8, التراكيب الجيولوجية 3.
+Geology after the move: 109 rows, 5 chapters (14/35/27/32/1), 2 held.
