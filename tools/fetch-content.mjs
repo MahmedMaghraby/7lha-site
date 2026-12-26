@@ -297,11 +297,37 @@ const main = async () => {
   }
   const publishedBySubject = new Map();
   for (const q of snapshot.questions) if (!q.flagged) publishedBySubject.set(q.subject_slug, (publishedBySubject.get(q.subject_slug) || 0) + 1);
+
+  // A subject whose questions are not linked to any chapter yet cannot produce
+  // chapter pages, and it must not stop the whole site from shipping: one
+  // subject with an unfinished data link is not a reason to hold back every
+  // correction behind it. It is dropped from this build and named here, so it
+  // is visible rather than silently half-published.
+  const chapteredBySubject = new Set();
+  for (const q of snapshot.questions) {
+    if (!q.flagged && q.chapter_number !== null && q.chapter_number !== undefined && q.chapter_number !== '') chapteredBySubject.add(q.subject_slug);
+  }
+  const unchaptered = [...publishedBySubject.keys()].filter((sid) => !chapteredBySubject.has(sid));
+  if (unchaptered.length) {
+    const dropped = new Set(unchaptered);
+    snapshot.questions = snapshot.questions.filter((q) => !dropped.has(q.subject_slug));
+    snapshot.chapters = snapshot.chapters.filter((c) => !dropped.has(c.subject_slug));
+    snapshot.papers = snapshot.papers.filter((p) => !dropped.has(p.subject_slug));
+    snapshot.subjects = snapshot.subjects.filter((s) => !dropped.has(s.slug));
+    for (const sid of unchaptered) publishedBySubject.delete(sid);
+    console.log(`[content] SUBJECT SKIPPED, no question is linked to a chapter so it cannot be published yet: ${unchaptered.join(', ')} (its questions stay in the database)`);
+  }
+
+  // An empty chapter page is a visible defect (defect 7 from the first audit), so
+  // it is never published. But it must not stop the site either: a chapter whose
+  // questions are not linked yet is a data job in progress, and holding every
+  // other correction behind it takes the whole site down for one unfinished
+  // chapter. So the empty chapter is dropped from this build and named here.
   const emptyChapters = snapshot.chapters.filter((c) => (publishedBySubject.get(c.subject_slug) || 0) > 0 && !publishedByChapter.get(`${c.subject_slug}|${c.number}`));
   if (emptyChapters.length) {
-    const err = new Error(`${emptyChapters.length} chapter pages would be empty (a subject that has published questions has a chapter with none): ${emptyChapters.slice(0, 10).map((c) => `${c.subject_slug}/${c.number} ${c.name_ar}`).join(', ')}`);
-    err.fatal = true;
-    throw err;
+    const gone = new Set(emptyChapters.map((c) => `${c.subject_slug}|${c.number}`));
+    snapshot.chapters = snapshot.chapters.filter((c) => !gone.has(`${c.subject_slug}|${c.number}`));
+    console.log(`[content] CHAPTER SKIPPED, no published question is linked to it so the page is not built: ${emptyChapters.slice(0, 10).map((c) => `${c.subject_slug}/${c.number} ${c.name_ar}`).join(', ')}${emptyChapters.length > 10 ? ` (+${emptyChapters.length - 10} more)` : ''}`);
   }
 
   // Reading while another writer is mid-migration produces half-merged pages.
