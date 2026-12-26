@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { allSubjects, paperTree, paperQuestions, ar } from '../../../data/index.js';
+const subs = allSubjects().filter((s) => (s.id.endsWith('_en') ? false : true));
+const trees = subs.map((s) => ({ s, years: paperTree(s.id) })).filter((x) => x.years.length > 0);
+const yearOrder = (y) => (y.year ? parseInt(String(y.year).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10) : 0);
+---
+<Base title="امتحان كامل — النماذج الاسترشادية والسنوات | حلّها ٣ث" description="الامتحان الكامل: النماذج الاسترشادية ٢٠٢٦ و٢٠٢٥، ونماذج السنوات القديمة بالدور الأول والنموذج التجريبي، ورقة كاملة محلولة." path="/حل/امتحان/" crumbs={[{ href: '/', label: 'الرئيسية' }, { href: '/حل/', label: 'حل' }, { label: 'امتحان كامل' }]}>
+<div class="hd"><div class="kicker">امتحان كامل</div><h1>الورقة كاملة</h1>
+<p class="sub">اختار المادة، وبعدها السنة، وبعدها الورقة. كل ورقة بسؤالها ورقمها زي الأصل.</p></div>
+{trees.map(({ s, years }) => (
+  <section class="yearblock">
+    <div class="yhead"><b>{s.name}</b><span class="sm">{ar(years.reduce((n, y) => n + y.papers.length, 0))} ورقة</span></div>
+    {years.sort((a, b) => yearOrder(b) - yearOrder(a)).map((y) => (
+      <div style="margin-top:8px">
+        <div class="sect"><b>{y.year || 'نماذج بدون سنة'}</b><span class="sm">{ar(y.papers.length)} {y.papers.length === 1 ? 'ورقة' : 'أوراق'}</span></div>
+        <div class="chips">
+          {y.papers.map((p) => (<a class="chip" href={p.url}>{p.label} · {ar(p.count)} سؤالًا{p.unofficial ? ' · نسخة غير رسمية' : ''}</a>))}
+        </div>
+      </div>
+    ))}
+  </section>
+))}
+<div class="emptybox" style="margin-top:32px">
+  <p>السنوات القديمة (الدور الأول والنموذج التجريبي) هتظهر هنا أول ما نماذجها تتضاف.</p>
+  <p class="sm">اللي موجود دلوقتي هو اللي بنيناه من نماذج الوزارة المتاحة.</p>
+</div>
+</Base>

@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
+import '../styles/app.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_URL } from '../data/index.js';
 
 const {
   title,
@@ -12,13 +14,13 @@ const {
   jsonld = null,
   crumbs = null,
   wide = false,
-  copyright = false,
   footNote = '',
   searchIcon = true,
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://questions-3s.pages.dev');
-const canonical = new URL(encodeURI(path), site).href;
+const site = Astro.site ?? new URL(SITE_URL);
+const canonical = new URL(path, site).href;
+const ogImage = new URL('/og.png', site).href;
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -35,7 +37,16 @@ const canonical = new URL(encodeURI(path), site).href;
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta name="theme-color" content="#ffffff" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImage} />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)" />
+<script is:inline>
+(function(){try{var t=localStorage.getItem('halha:theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();
+</script>
 <link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/plex-ar-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="alternate" type="application/xml" href="/sitemap.xml" />
@@ -49,7 +60,34 @@ const canonical = new URL(encodeURI(path), site).href;
 <main id="main" class={wide ? 'wrap wrap-wide' : 'wrap'}>
 <slot />
 </main>
-<Footer copyright={copyright} footNote={footNote} />
-<style>.skip{position:absolute;right:-9999px;top:0;background:#fff;color:var(--ink);padding:8px 16px;border:1px solid var(--line2);border-radius:10px;z-index:50}.skip:focus{right:16px;top:8px}</style>
+<Footer footNote={footNote} />
+<script is:inline>
+(function(){
+  var btn=document.getElementById('solveBtn'),menu=document.getElementById('solveMenu');
+  if(btn&&menu){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=menu.hidden;
+      menu.hidden=!open;
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    document.addEventListener('click',function(e){
+      if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;btn.setAttribute('aria-expanded','false')}
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});
+  }
+  var tbtn=document.getElementById('themeBtn');
+  if(tbtn){
+    tbtn.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      if(!cur){cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+      var next=cur==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',next);
+      try{localStorage.setItem('halha:theme',next)}catch(e){}
+    });
+  }
+})();
+</script>
+<style>.skip{position:absolute;right:-9999px;top:0;background:var(--bg);color:var(--ink);padding:8px 16px;border:1px solid var(--line2);border-radius:10px;z-index:50}.skip:focus{right:16px;top:8px}</style>
 </body>
 </html>

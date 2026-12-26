@@ -1,18 +1,13 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import QuestionBody from '../../../../components/QuestionBody.astro';
-import { allQuestions, subjectInfo, chapterById, paperOf, paperBySlug, subjectBySlug, allSubjects, papersOf, neighbours, relatedInChapter, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, slug } from '../../../../data/index.js';
-
-const SITE = 'https://questions-3s.pages.dev';
+import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, papersOf, neighbours, relatedInChapter, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, absUrl, paperYear, unitWord, subjectPath } from '../../../../data/index.js';
 
 export function getStaticPaths() {
-  return allQuestions().map((q) => {
+  return allQuestions().filter((q) => q.paper).map((q) => {
     const s = subjectInfo(q.subject);
     const p = paperOf(q.paper);
-    return {
-      params: { subject: s.name, paper: slug(p.label), qno: String(q.qno) },
-      props: { qid: q.id },
-    };
+    return { params: { subject: subjectPath(q.subject), paper: p.id, qno: String(q.qno) }, props: { qid: q.id } };
   });
 }
 const { qid } = Astro.props;
@@ -21,22 +16,22 @@ const s = subjectInfo(q.subject);
 const ch = chapterById(q.subject, q.ch);
 const p = paperOf(q.paper);
 const nb = neighbours(q);
-const related = relatedInChapter(q, 3).map((r) => ({ ...r, href: questionUrl(r), paper: paperOf(r.paper).label }));
-const shareUrl = new URL(encodeURI(questionUrl(q)), Astro.site ?? 'https://questions-3s.pages.dev').href;
+const related = relatedInChapter(q, 3).map((r) => ({ ...r, href: questionUrl(r), paper: paperOf(r.paper) ? paperOf(r.paper).label : '' }));
+const shareUrl = absUrl(questionUrl(q));
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Quiz',
-  name: `سؤال ${ar(q.qno)} — ${ch.name} — ${s.name} ٣ث`,
+  name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name} ٣ث`,
   inLanguage: 'ar',
   educationalLevel: 'الثانوية العامة',
   about: { '@type': 'Thing', name: s.name },
-  isPartOf: { '@type': 'CreativeWork', name: p.full, url: SITE + encodeURI(paperUrl(q.subject, q.paper)) },
+  isPartOf: { '@type': 'CreativeWork', name: p.full, url: absUrl(paperUrl(q.subject, q.paper)) },
   hasPart: {
     '@type': 'Question',
     eduQuestionType: q.type === 'essay' ? 'Essay' : 'Multiple choice',
     text: q.text,
     acceptedAnswer: { '@type': 'Answer', text: q.final },
-    ...(q.choices && q.choices.length ? { suggestedAnswer: q.choices.map((c) => ({ '@type': 'Answer', text: c })) } : {}),
+    ...(q.choices && q.choices.length ? { suggestedAnswer: q.choices.filter(Boolean).map((c) => ({ '@type': 'Answer', text: c })) } : {}),
   },
 };
 ---
@@ -45,20 +40,21 @@ const jsonld = {
   description={questionDescription(q)}
   path={questionUrl(q)}
   jsonld={jsonld}
-  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(q.subject), label: s.name }, { href: chapterUrl(q.subject, ch), label: ch.name }, { label: 'سؤال ' + ar(q.qno) }]}
+  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(q.subject), label: s.name }, ...(ch ? [{ href: chapterUrl(q.subject, ch), label: ch.name }] : []), { label: 'سؤال ' + ar(nb.index) }]}
 >
 <QuestionBody
   q={q}
   chapter={ch}
   paper={p}
+  year={paperYear(q.paper)}
+  pos={nb.index}
   total={nb.total}
   prev={nb.prev}
   next={nb.next}
   prevHref={nb.prev ? questionUrl(nb.prev) : undefined}
   nextHref={nb.next ? questionUrl(nb.next) : undefined}
-  chapterHref={chapterUrl(q.subject, ch)}
+  chapterHref={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}
   shareUrl={shareUrl}
   related={related}
 />
-<script is:inline set:html={`(function(){try{var k='solved:${q.subject}';var d=JSON.parse(localStorage.getItem(k)||'[]');if(d.indexOf('${q.id}')===-1){d.push('${q.id}');localStorage.setItem(k,JSON.stringify(d))}}catch(e){}})();`}></script>
 </Base>

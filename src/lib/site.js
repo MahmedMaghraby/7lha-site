@@ -1,20 +1,141 @@
+import { existsSync } from 'node:fs';
 import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
 
+/* الصورة بتتحط في الصفحة بس لو الملف موجود فعلاً في public/figures.
+   صف بيشاور على صورة مش موجودة بيتعامل كسؤال من غير شكل، مش كصورة مكسورة. */
+const PUBLIC_DIR = new URL('../../public/', import.meta.url).pathname;
+export const figureExists = (img) => {
+  if (!img) return false;
+  try {
+    const rel = String(img).replace(/^\//, '').split('?')[0];
+    return existsSync(decodeURIComponent(PUBLIC_DIR + rel));
+  } catch (e) {
+    return false;
+  }
+};
+
 export const SITE_NAME = 'حلّها';
+export const SITE_URL = (import.meta.env && import.meta.env.SITE) || 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
+export const absUrl = (path) => new URL(path, SITE_URL).href;
+
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
 
 export const subjectInfo = (sid) => SUBJECT_INFO[sid];
-export const subjectName = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].name : '');
+export const subjectName = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].name : (CATALOG.find((s) => s.id === sid) || {}).name || '');
 export const chaptersOf = (sid) => CHAPTERS[sid] || [];
 export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);
-export const paperOf = (pid) => PAPERS[pid];
+const MIRROR_RE = /(مرآة|مراة|aloostaz|nezakr|archive\.org|wayback|toptalim)/i;
+const REPOST_RE = /(إعادة\s*نشر|اعادة\s*نشر|غير\s*موثّ?ق|مرآة|مراة)/;
+
+/* عنوان الورقة اللي الطالب بيشوفه: اسم الورقة والسنة والمادة بس.
+   اسم موقع النسخة أو إنها إعادة نشر يفضل في البيانات ومش بيظهر للطالب. */
+export const cleanPaperLabel = (raw) =>
+  String(raw || '')
+    .replace(/\([^)]*[A-Za-z_][^)]*\)/g, ' ')
+    .replace(/\(([^)]*)\)/g, (m, inner) => (MIRROR_RE.test(inner) || REPOST_RE.test(inner) ? ' ' : m))
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\S*\.(com|org|net|dev|info|me)\b\S*/gi, ' ')
+    .replace(/من\s+مصدر\s+غير\s+موثّ?ق(\s+من)?/g, ' ')
+    .replace(/من\s+مرآة/g, ' ')
+    .replace(/نسخة\s+إعادة\s+نشر|نسخة\s+اعادة\s+نشر/g, ' ')
+    .replace(/\s*(مرآة|مراة)\s*/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s*[—–-]\s*$/, '')
+    .trim();
+
+export const paperIsUnofficial = (pid) => {
+  const p = PAPERS[pid] || {};
+  const t = `${p.label || ''} ${p.full || ''}`;
+  return MIRROR_RE.test(t) || REPOST_RE.test(t);
+};
+
+export const paperOf = (pid) => {
+  const p = PAPERS[pid];
+  if (!p) return p;
+  const label = cleanPaperLabel(p.label) || p.label;
+  const full = cleanPaperLabel(p.full) || p.full;
+  return { ...p, labelRaw: p.label, label, full, unofficial: paperIsUnofficial(pid) };
+};
 export const questionCount = (sid) => questionsOf(sid).length;
 
-export const allSubjects = () =>
-  ['science', 'arts'].flatMap((stream) =>
-    SUBJECTS[stream].map((s) => ({ ...s, stream, name: subjectName(s.id) || s.name }))
-  );
+/* ---- الشعب ----
+   تلات شعب رسمية: علمي علوم، علمي رياضة، أدبي.
+   البوابة سؤالين: علمي ولا أدبي، ولو علمي: علوم ولا رياضة. */
+export const TRACKS = [
+  { id: 'science', name: 'علمي', sub: [{ id: 'bio', name: 'علوم' }, { id: 'math', name: 'رياضة' }] },
+  { id: 'arts', name: 'أدبي' },
+];
+export const trackKey = (branch, track) => (branch === 'arts' ? 'arts' : `science-${track || 'bio'}`);
+
+/* مين بيدرس إيه. المفاتيح هي سلاجات المواد، والمادة اللي مش مذكورة بتظهر في كل الشعب. */
+const SUBJECT_TRACKS = {
+  biology: ['science-bio'],
+  biology_en: ['science-bio'],
+  geology: ['science-bio'],
+  math: ['science-math'],
+  math_en: ['science-math'],
+  chemistry: ['science-bio', 'science-math'],
+  chemistry_en: ['science-bio', 'science-math'],
+  physics: ['science-bio', 'science-math'],
+  physics_en: ['science-bio', 'science-math'],
+  history: ['arts'],
+  statistics: ['arts'],
+  statistics_en: ['arts'],
+};
+
+export const subjectStream = (sid) => ((SUBJECT_INFO[sid] || {}).stream === 'arts' ? 'arts' : 'science');
+export const tracksOf = (sid) => SUBJECT_TRACKS[sid] || ['arts', 'science-bio', 'science-math'];
+
+export const isReady = (sid) => !!(SUBJECT_INFO[sid] && (SUBJECT_INFO[sid].papers || []).length) && questionsOf(sid).length > 0;
+
+export const unitWord = (sid, plural = false) => {
+  const info = SUBJECT_INFO[sid] || {};
+  const fallback = subjectStream(sid) === 'arts' ? (plural ? 'فصول' : 'فصل') : (plural ? 'أبواب' : 'باب');
+  return (plural ? (info.unitPlural || info.unit_plural) : (info.unitName || info.unit_name)) || fallback;
+};
+
+/* مواد رسمية لسه من غير محتوى — بتظهر «قريبًا» عشان الطالب يشوف اللي جاي */
+const SOON = [
+  { id: 'arabic', name: 'اللغة العربية', tracks: ['arts', 'science-bio', 'science-math'] },
+  { id: 'lang1', name: 'اللغة الأجنبية الأولى', tracks: ['arts', 'science-bio', 'science-math'] },
+  { id: 'geography', name: 'الجغرافيا', tracks: ['arts'] },
+];
+
+/* كل المواد اللي في قاعدة البيانات */
+export const subjectList = () => {
+  const known = Object.keys(SUBJECT_INFO).map((sid) => {
+    const info = SUBJECT_INFO[sid];
+    return {
+      id: sid,
+      name: info.name,
+      nameEn: info.nameEn || '',
+      stream: info.stream === 'arts' ? 'arts' : 'science',
+      tracks: tracksOf(sid),
+      unitName: unitWord(sid),
+      unitPlural: unitWord(sid, true),
+      ready: isReady(sid),
+      count: questionsOf(sid).length,
+      chapterCount: chaptersOf(sid).length,
+    };
+  });
+  const soon = SOON.filter((s) => !known.some((k) => k.id === s.id)).map((s) => ({
+    id: s.id, name: s.name, nameEn: '', stream: s.tracks.includes('arts') && s.tracks.length === 1 ? 'arts' : 'science',
+    tracks: s.tracks, unitName: 'باب', unitPlural: 'أبواب', ready: false, count: 0, chapterCount: 0,
+  }));
+  return [...known, ...soon];
+};
+
+export const allSubjects = () => subjectList().filter((s) => s.ready);
+
+export const subjectsForTrack = (key) => subjectList().filter((s) => s.tracks.includes(key));
+
+/* مسار المادة في اللينك: الاسم العربي لو عربي، والسلاج لو فيه حروف لاتينية */
+const isArabicName = (n) => /^[\u0600-\u06FF0-9\sـ]+$/.test(String(n || ''));
+export const subjectPath = (sid) => {
+  const info = SUBJECT_INFO[sid] || {};
+  return isArabicName(info.name) ? info.name : sid;
+};
 
 export const chapterById = (sid, id) => chaptersOf(sid).find((c) => c.id === Number(id));
 
@@ -30,11 +151,11 @@ export function slug(text, max = 56) {
   return cut.slice(0, Math.max(cut.lastIndexOf('-'), 12)).replace(/-$/, '');
 }
 
-export const subjectUrl = (sid) => `/${subjectName(sid)}/`;
-export const chapterUrl = (sid, ch) => `${subjectUrl(sid)}الباب/${slug(ch.name)}/`;
-export const paperUrl = (sid, pid) => `${subjectUrl(sid)}الورقة/${slug(paperOf(pid).label)}/`;
+export const subjectUrl = (sid) => `/${subjectPath(sid)}/`;
+export const chapterUrl = (sid, ch) => `${subjectUrl(sid)}الباب/${ch.slug || slug(ch.name)}/`;
+export const paperUrl = (sid, pid) => `${subjectUrl(sid)}الورقة/${paperOf(pid).id || slug(paperOf(pid).label)}/`;
 export const questionUrl = (q) => `${paperUrl(q.subject, q.paper)}${q.qno}/`;
-export const practiceUrl = (sid, ch) => `${subjectUrl(sid)}تدريب/${slug(ch.name)}/`;
+export const practiceUrl = (sid, ch) => `${subjectUrl(sid)}تدريب/${ch.slug || slug(ch.name)}/`;
 export const chapterPath = (sid, chId) => chapterUrl(sid, chapterById(sid, chId));
 
 const firstClause = (text, n = 60) => {
@@ -56,7 +177,7 @@ export const questionDescription = (q) => {
 
 export const subjectDescription = (sid) => {
   const info = subjectInfo(sid);
-  return `أسئلة ${info.name} للصف الثالث الثانوي مقسمة على ${ar(chaptersOf(sid).length)} أبواب من كتاب الوزارة، ${ar(questionCount(sid))} سؤالًا من النماذج الاسترشادية، بحث في نص السؤال وحل خطوة بخطوة لكل سؤال.`;
+  return `أسئلة ${info.name} للصف الثالث الثانوي مقسمة على ${ar(chaptersOf(sid).length)} ${unitWord(sid, true)} من كتاب الوزارة، ${ar(questionCount(sid))} سؤالًا من النماذج الاسترشادية، بحث في نص السؤال وحل خطوة بخطوة لكل سؤال.`;
 };
 
 export const chapterDescription = (sid, ch) => {
@@ -84,3 +205,8 @@ export const relatedInChapter = (q, limit = 4) =>
   chapterQuestions(q.subject, q.ch).filter((x) => x.id !== q.id).slice(0, limit);
 
 export const answerLetter = (q) => ['أ', 'ب', 'ج', 'د'][q.answer] || '';
+
+/* الورقة: نوعها وسنتها */
+export const paperKind = (pid) => (paperOf(pid) && paperOf(pid).kind) || 'model';
+export const paperYear = (pid) => (paperOf(pid) && paperOf(pid).year) || '٢٠٢٦';
+export const paperLabel = (pid) => (paperOf(pid) && (paperOf(pid).label || paperOf(pid).short)) || '';
