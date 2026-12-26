@@ -11,15 +11,20 @@ export const subjectInfo = (sid) => SUBJECT_INFO[sid];
 export const subjectName = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].name : (CATALOG.find((s) => s.id === sid) || {}).name || '');
 export const chaptersOf = (sid) => CHAPTERS[sid] || [];
 export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);
-const MIRROR_RE = /(مرآة|مراة|aloostaz|archive\.org|wayback|toptalim)/i;
+const MIRROR_RE = /(مرآة|مراة|aloostaz|nezakr|archive\.org|wayback|toptalim)/i;
+const REPOST_RE = /(إعادة\s*نشر|اعادة\s*نشر|غير\s*موثّ?ق|مرآة|مراة)/;
 
 /* عنوان الورقة اللي الطالب بيشوفه: اسم الورقة والسنة والمادة بس.
-   اسم موقع النسخة أو تاريخ السحب يفضل في البيانات ومش بيظهر في الواجهة. */
+   اسم موقع النسخة أو إنها إعادة نشر يفضل في البيانات ومش بيظهر للطالب. */
 export const cleanPaperLabel = (raw) =>
   String(raw || '')
-    .replace(/\(([^)]*)\)/g, (m, inner) => (MIRROR_RE.test(inner) ? ' ' : m))
+    .replace(/\([^)]*[A-Za-z_][^)]*\)/g, ' ')
+    .replace(/\(([^)]*)\)/g, (m, inner) => (MIRROR_RE.test(inner) || REPOST_RE.test(inner) ? ' ' : m))
     .replace(/https?:\/\/\S+/g, ' ')
     .replace(/\S*\.(com|org|net|dev|info|me)\b\S*/gi, ' ')
+    .replace(/من\s+مصدر\s+غير\s+موثّ?ق(\s+من)?/g, ' ')
+    .replace(/من\s+مرآة/g, ' ')
+    .replace(/نسخة\s+إعادة\s+نشر|نسخة\s+اعادة\s+نشر/g, ' ')
     .replace(/\s*(مرآة|مراة)\s*/g, ' ')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*[—–-]\s*$/, '')
@@ -27,7 +32,8 @@ export const cleanPaperLabel = (raw) =>
 
 export const paperIsUnofficial = (pid) => {
   const p = PAPERS[pid] || {};
-  return MIRROR_RE.test(String(p.label || '')) || MIRROR_RE.test(String(p.full || ''));
+  const t = `${p.label || ''} ${p.full || ''}`;
+  return MIRROR_RE.test(t) || REPOST_RE.test(t);
 };
 
 export const paperOf = (pid) => {
