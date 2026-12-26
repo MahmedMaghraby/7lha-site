@@ -293,3 +293,8 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .crumbstrip .wrap{padding-top:0;padding-bottom:0}
 .pagebar .btn-sm{min-height:44px}
 .share a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+
+/* علامة العلامة في الهيدر: ٣٢ بكسل، ومش بديل عن الاسم. أيقونة ١٦ بتبقى كومة
+   خضرا، فمش بتستخدم هنا. */
+.brand{display:inline-flex;align-items:center;gap:8px}
+.brandmark{width:32px;height:32px;border-radius:8px;flex:0 0 32px}
