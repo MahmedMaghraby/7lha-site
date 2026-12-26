@@ -17,15 +17,20 @@ import SNAPSHOT from './supabase/index.js';
 
 const FILES = import.meta.glob('./questions/*.json', { eager: true, import: 'default' });
 
-const LETTERS = ['أ', 'ب', 'ج', 'د'];
-// The banks mix Arabic letters (أ ب ج د) with Latin ones (A-D, a-d) and the odd
-// numeric index. All of them mean the same four options.
-const CHOICE_INDEX = { 'أ': 0, 'ا': 0, 'ب': 1, 'ج': 2, 'د': 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
-const choiceIndex = (v) => {
-  const s = String(v ?? '').trim();
-  if (s in CHOICE_INDEX) return CHOICE_INDEX[s];
+const ANSWER_LETTERS = {
+  'أ': 0, 'ا': 0, 'a': 0, 'A': 0, '1': 0, '١': 0,
+  'ب': 1, 'b': 1, 'B': 1, '2': 1, '٢': 1,
+  'ج': 2, 'c': 2, 'C': 2, '3': 2, '٣': 2,
+  'د': 3, 'd': 3, 'D': 3, '4': 3, '٤': 3,
+  'هـ': 4, 'ه': 4, 'e': 4, 'E': 4, '5': 4, '٥': 4,
+};
+export const answerIndex = (v) => {
+  const t = String(v ?? '').trim();
+  if (t in ANSWER_LETTERS) return ANSWER_LETTERS[t];
   return -1;
 };
+
+const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const toAr = (v) => String(v).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
 
@@ -94,6 +99,14 @@ const SUBJECT_META = {
 
 // Official paper PDFs, checked page by page against the extracted questions.
 const PAPER_PDF = {
+  history_all-1: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_1.pdf',
+  history_all-4: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_2.pdf',
+  physics-batch1: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf',
+  physics-batch2: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf',
+  physics-batch3: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf',
+  physics-batch4: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf',
+  physics-batch5: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf',
+  physics-batch6: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf',
   bio_model1_2026: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_1.pdf',
   bio_model2_2026: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_2.pdf',
   chem_model1_2026: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_1.pdf',
@@ -137,6 +150,17 @@ export const splitSteps = (text) => {
 
 const sortKey = (ord, isBank) => (isBank ? 90 : ord || 50);
 
+// A paper's own name is what a student should read. Anything about the mirror it
+// came from, or the capture date, stays in `provenance` and shows as one badge.
+export const badgeOf = (label) => {
+  const t = String(label || '');
+  const mirror = t.match(/مرآة\s*([a-z0-9.-]+\.[a-z]{2,})/i);
+  if (mirror) return `مرآة ${mirror[1]}`;
+  if (/إعادة نشر/.test(t)) return 'نسخة إعادة نشر';
+  if (/غير موثّق|غير رسمي/.test(t)) return 'نسخة غير رسمية';
+  return '';
+};
+
 export function buildAuto() {
   const papers = {};
   const subjectInfo = {};
@@ -167,6 +191,8 @@ export function buildAuto() {
       id: pid,
       year,
       subject: sid,
+      provenance: raw,
+      badge: badgeOf(raw),
       label: explicit || (isBank ? `بنك ${year}` : slugLabel ? raw : `استرشادي ${ORDINAL_SHORT[ord] || word} ${year}`.trim()),
       short: explicit || (isBank ? `${meta.name} — بنك ${year}` : slugLabel ? `${meta.name} — ${raw}` : `${meta.name} — استرشادي ${ORDINAL_SHORT[ord] || word}`),
       full: isBank
@@ -186,10 +212,11 @@ export function buildAuto() {
       if (flag === '1' || flag === 'true') continue;
 
       const type = String(r.type || '').trim() === 'essay' ? 'essay' : 'mcq';
-      const choices = type === 'mcq'
-        ? ['choice_a', 'choice_b', 'choice_c', 'choice_d'].map((k) => String(r[k] ?? '').trim())
-        : null;
-      const answer = type === 'mcq' ? choiceIndex(r.correct_choice) : null;
+      const rawChoices = ['choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e']
+        .map((k) => String(r[k] ?? '').trim());
+      while (rawChoices.length && !rawChoices[rawChoices.length - 1]) rawChoices.pop();
+      const choices = type === 'mcq' ? rawChoices : null;
+      const answer = type === 'mcq' ? answerIndex(r.correct_choice) : null;
       if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
 
       const chapterIsNumber = typeof r.chapter === 'number' || /^\d+$/.test(String(r.chapter || '').trim());
@@ -277,14 +304,17 @@ export function buildFromSnapshot(snap) {
   for (const p of snap.papers || []) {
     if (!p.subject_slug) continue;
     const meta = SUBJECT_META[p.subject_slug] || {};
-    const label = p.label || p.slug;
+    const clean = String(p.name_ar || p.label || p.slug).trim();
+    const provenance = String(p.label || '').trim();
     papers[p.slug] = {
       id: p.slug,
       year: yearOf(p.year),
       subject: p.subject_slug,
-      label,
-      short: `${meta.name || p.subject_slug} — ${label}`,
-      full: `${label} — ${meta.name || p.subject_slug} — ${yearOf(p.year)}`,
+      label: clean,
+      provenance,
+      badge: badgeOf(provenance),
+      short: `${meta.name || p.subject_slug} — ${clean}`,
+      full: `${clean} — ${meta.name || p.subject_slug} — ${yearOf(p.year)}`,
       url: p.url || '',
       kind: p.kind || 'model',
     };
@@ -330,9 +360,13 @@ export function buildFromSnapshot(snap) {
     if (!sid || !papers[q.paper_slug]) continue;
     const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
     const choices = type === 'mcq'
-      ? ['choice_a', 'choice_b', 'choice_c', 'choice_d'].map((k) => String(q[k] ?? '').trim())
+      ? (() => {
+          const c = ['choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e'].map((k) => String(q[k] ?? '').trim());
+          while (c.length && !c[c.length - 1]) c.pop();
+          return c;
+        })()
       : null;
-    const answer = type === 'mcq' ? choiceIndex(q.correct_choice) : null;
+    const answer = type === 'mcq' ? answerIndex(q.correct_choice) : null;
     if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
     const chName = String(q.chapter_name || '').trim();
     const ch = chapterIdBy[`${sid}|${chName}`] || firstChapter[sid] || 1;

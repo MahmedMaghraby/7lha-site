@@ -57,6 +57,70 @@ def key_terms_of(row, sid):
 # held back until its figure is bound to it.
 FIGURE_REF = re.compile(r'الشكل|المقابل|الرسم|قطعة|منظر|المخطط|كما هو موضح|موضح بالشكل|figure|diagram|shown', re.I)
 
+# Papers nobody could trace to a source. Kept in the archive, never published:
+# a physics paper with no known origin is how wrong answers got in before.
+UNSOURCED_PAPERS = {'نموذج تدريبي (2)'}
+
+# A second copy of a paper we already publish in full: same printed
+# model, different mirror. Retired so its questions are not served twice.
+RETIRED_BANKS = {'physics-batch9'}
+
+# The figure agent checked these pages by eye and the paper has no drawing:
+# they publish as figure-less, never as "waiting for a figure".
+NO_DRAWING = ({'physics-batch1-13'}
+              | {f'bio_2025_models-{n}' for n in (19, 30, 78, 79, 135, 137)}
+              | {f'physics_model9_2026-{n}' for n in (1, 2, 7, 9, 11, 12, 13, 16, 18, 20, 23, 24, 25, 26, 27, 28, 30, 31, 35, 38, 41, 42)}
+              | {f'physics_model6_2026-{n}' for n in (4, 6, 9, 10, 11, 12, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30, 44, 45)}
+              | {'statistics_model1-15', 'statistics_model1-30', 'math_model2_2026-3'}) | {f'physics_model7_2026-{n}' for n in
+    (1, 2, 5, 11, 15, 17, 18, 19, 21, 22, 24, 26, 27, 29, 30, 31, 33, 37, 38, 41, 42, 43, 45, 46)}
+
+# No embedded drawing was found on these pages, but it was not verified, so they
+# stay held rather than being published as figure-less on a guess.
+UNVERIFIED_NO_DRAWING = {'bio_model2_2026-24', 'bio_model2_2026-26', 'bio_model3_2026-6', 'bio_model3_2026-18',
+}
+
+# The figure agent delivered a crop that is unusable (it bleeds the neighbouring
+# question stems), so the row must not publish figure-less while a clean crop is
+# still coming.
+CROP_NEEDS_REDO = set()
+
+# Flags the collector itself resolved: the row's own derivation beats the
+# third-party answer key that came with the PDF, so the row publishes.
+PUBLISH_DESPITE_FLAG = {'physics_model9_2026-6', 'physics_model9_2026-35'}
+
+# Banks that landed before their drawings did. Every row in them declares a
+# figure, so publishing now would either serve a question with no figure or
+# label it "no drawing in the paper" when the drawing exists. They wait, and the
+# physics batch slice carrying the same label stays in place until they land.
+PENDING_FIGURE_BANKS = set()
+
+# Partial banks that already name their drawings: a row waits for its own file
+# even when the stem does not talk about the figure.
+STRICT_MISSING = set()
+
+PROV_PAREN = re.compile(r'\([^)]*(?:مرآة|إعادة نشر|نسخة|\.pdf|\.com|\.net|Drive|Physics_AR|nezakr|moadla|aloostaz)[^)]*\)', re.I)
+
+def clean_name(label, year):
+    """The paper's own name, without the mirror or the capture date."""
+    t = str(label or '').strip()
+    if re.fullmatch(r'[a-z0-9._-]+', t, re.I):
+        return t
+    first = re.split(r'\s*[\u2014\u2013]\s*', t)[0].strip()
+    first = PROV_PAREN.sub('', first).strip(' -\u2014\u2013')
+    first = re.sub(r'\s{2,}', ' ', first)
+    if not re.search(r'[0-9\u0660-\u0669]{4}', first):
+        y = str(year or '').strip()
+        if y:
+            first = f'{first} {y}'
+    return first or t
+
+PAPER_PDF = {
+    'history_all-1': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_1.pdf',
+    'history_all-4': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_2.pdf',
+'bio_model1_2026': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_1.pdf', 'bio_model2_2026': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_2.pdf', 'chem_model1_2026': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_1.pdf', 'chem_model2_2026': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_2.pdf', 'physics-batch1': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf', 'physics-batch2': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf', 'physics-batch3': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf', 'physics-batch4': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf', 'physics-batch5': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf', 'physics-batch6': 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf'}
+
+AR_LETTER = {'a': 'أ', 'b': 'ب', 'c': 'ج', 'd': 'د', 'e': 'هـ'}
+
 TYPE_MAP = {'اختيار من متعدد': 'mcq', 'مقالي': 'essay', 'mcq': 'mcq', 'essay': 'essay'}
 
 def ordinal_of_label(label):
@@ -77,11 +141,9 @@ AR2LAT = {ord(c): str(i) for i, c in enumerate('٠١٢٣٤٥٦٧٨٩')}
 
 def year_of(text, fallback=''):
     t = str(text or '').translate(AR2LAT)
-    for m in YEAR_RE.finditer(t):
-        y = int(m.group(1))
-        if 2020 <= y <= 2027:
-            return str(y)
-    return fallback
+    years = [int(m.group(1)) for m in YEAR_RE.finditer(t) if 2020 <= int(m.group(1)) <= 2027]
+    # "2025/2026" is the 2026 school year
+    return str(max(years)) if years else fallback
 
 def chapter_number(row, meta):
     ch = row.get('chapter')
@@ -99,6 +161,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--banks', default='/workspace/banks')
     ap.add_argument('--out', default='/workspace/load-out')
+    ap.add_argument('--maps', default='/workspace/maps', help='folder with the figure agents mapping CSVs')
     ap.add_argument('--post', action='store_true')
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
@@ -110,15 +173,30 @@ def main():
     # lands, its batch rows stay, so physics never goes empty.
     physics_real_models = set()
     for path in files:
+        if os.path.basename(path)[:-5] in PENDING_FIGURE_BANKS:
+            continue
         m = re.search(r'physics_model(\d+)_20\d\d\.json$', path)
         if m:
             physics_real_models.add(ORD.get('', 0) or int(m.group(1)))
     # history_batch*.json is a subset of history_all.json (checked: every batch
     # question appears in history_all). history_papers.json is an index.
-    skip = lambda p: bool(re.search(r'history_batch\d+\.json$', p)) or p.endswith('history_papers.json')
+    skip = lambda p: (bool(re.search(r'history_batch\d+\.json$', p))
+                       or p.endswith('history_papers.json')
+                       or os.path.basename(p)[:-5] in RETIRED_BANKS)
 
     subjects, papers, chapters, questions, held = {}, {}, {}, [], []
     next_chapter_no = {}
+    # The figure agent's mapping files are the authority for "this paper has a
+    # drawing for this question". A row that refers to a figure and is not in
+    # here never had one, so it publishes as figure-less instead of being held.
+    has_figure = set()
+    for csv_path in glob.glob(os.path.join(args.maps, '*.csv')):
+        with open(csv_path, encoding='utf-8') as fh:
+            for line in fh.read().splitlines()[1:]:
+                first = line.split(',')[0].strip()
+                if first:
+                    has_figure.add(first)
+
     figures_on_disk = {os.path.basename(p) for p in glob.glob(os.path.join(args.banks, '*.webp'))}
     figures_on_disk |= {os.path.basename(p) for p in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'figures', '*.webp'))}
     figures = set()
@@ -146,13 +224,15 @@ def main():
             for l in labels:
                 y = year_of(l) or year_of(base) or ('2026' if sid.endswith('_en') else '')
                 papers[f'{sid}/{paper_of_row[l]}'] = {'subject_slug': sid, 'slug': paper_of_row[l], 'label': l,
-                                                      'year': y or '', 'kind': 'model', 'url': ''}
+                                                      'name_ar': clean_name(l, y), 'year': y or '', 'kind': 'model', 'url': PAPER_PDF.get(paper_of_row[l], '')}
         else:
             y = year_of(labels[0]) or year_of(base) or ('2026' if sid.endswith('_en') else '')
             label = f'بنك {y or ""}'.strip() if messy else labels[0]
             paper_of_row = {l: slug(base) for l in labels}
             papers[f'{sid}/{slug(base)}'] = {'subject_slug': sid, 'slug': slug(base), 'label': label,
-                                             'year': y or '', 'kind': 'bank' if messy else 'model', 'url': ''}
+                                             'name_ar': clean_name(label, y), 'year': y or '',
+                                             'kind': 'bank' if messy else 'model',
+                                             'url': PAPER_PDF.get(slug(base), '')}
         for r in rows:
             img = str(r.get('image') or '').strip()
             qid_for_img = f'{paper_of_row.get(str(r.get("paper", "")).strip(), slug(base))}-{r.get("question_no")}'
@@ -167,22 +247,55 @@ def main():
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     import shutil as _sh
                     _sh.copyfile(src, dst)
+            # a delivered figure binds even when the row never named one: the
+            # mapping plus the file is the binding
+            if not img and qid_for_img in has_figure and f'{qid_for_img}.webp' in figures_on_disk:
+                img = f'/figures/{qid_for_img}.webp'
             img_missing = bool(img) and os.path.basename(img) not in figures_on_disk
             if img and img_missing:
+                if (FIGURE_REF.search(str(r.get('question_text') or '')) or base in STRICT_MISSING) and qid_for_img not in NO_DRAWING:
+                    held.append({'file': base, 'subject': sid, 'paper': label,
+                                 'question_no': r.get('question_no'), 'reason': 'ملف الشكل مش موجود',
+                                 'flag_reason': r.get('flag_reason'),
+                                 'question_text': str(r.get('question_text') or '')[:160]})
+                    continue
+                img = ''
+            if base in PENDING_FIGURE_BANKS:
                 held.append({'file': base, 'subject': sid, 'paper': label,
-                             'question_no': r.get('question_no'), 'reason': 'ملف الشكل مش موجود',
+                             'question_no': r.get('question_no'), 'reason': 'مستني ملفات الشكل',
+                             'flag_reason': r.get('flag_reason'),
+                             'question_text': str(r.get('question_text') or '')[:160]})
+                continue
+            if str(label).strip() in UNSOURCED_PAPERS:
+                held.append({'file': base, 'subject': sid, 'paper': label,
+                             'question_no': r.get('question_no'), 'reason': 'الورقة من غير مصدر معروف',
                              'flag_reason': r.get('flag_reason'),
                              'question_text': str(r.get('question_text') or '')[:160]})
                 continue
             if sid == 'physics' and not base.startswith('physics_model') and (ordinal_of_label(label) in physics_real_models):
                 continue  # a real model for this paper has landed; the slice is retired
-            if FIGURE_REF.search(str(r.get('question_text') or '')) and not img:
+            if qid_for_img in CROP_NEEDS_REDO and not img:
                 held.append({'file': base, 'subject': sid, 'paper': label,
-                             'question_no': r.get('question_no'), 'reason': 'الشكل مش مربوط',
+                             'question_no': r.get('question_no'), 'reason': 'الشكل محتاج قص تاني',
                              'flag_reason': r.get('flag_reason'),
                              'question_text': str(r.get('question_text') or '')[:160]})
                 continue
-            if is_flagged(r):
+            if FIGURE_REF.search(str(r.get('question_text') or '')) and not img:
+                if qid_for_img in UNVERIFIED_NO_DRAWING:
+                    held.append({'file': base, 'subject': sid, 'paper': label,
+                                 'question_no': r.get('question_no'), 'reason': 'الشكل مش متأكد إنه مش موجود',
+                                 'flag_reason': r.get('flag_reason'),
+                                 'question_text': str(r.get('question_text') or '')[:160]})
+                    continue
+                if qid_for_img in NO_DRAWING or qid_for_img not in has_figure:
+                    pass  # confirmed, or never had one: publish figure-less
+                else:
+                    held.append({'file': base, 'subject': sid, 'paper': label,
+                                 'question_no': r.get('question_no'), 'reason': 'الشكل مش مربوط',
+                                 'flag_reason': r.get('flag_reason'),
+                                 'question_text': str(r.get('question_text') or '')[:160]})
+                    continue
+            if is_flagged(r) and qid_for_img not in PUBLISH_DESPITE_FLAG:
                 held.append({'file': base, 'subject': sid, 'paper': label,
                              'question_no': r.get('question_no'), 'reason': 'معلّم من جامع المحتوى',
                              'flag_reason': r.get('flag_reason'),
@@ -214,7 +327,9 @@ def main():
                 'question_text': str(r.get('question_text') or '').strip(),
                 'choice_a': r.get('choice_a'), 'choice_b': r.get('choice_b'),
                 'choice_c': r.get('choice_c'), 'choice_d': r.get('choice_d'),
-                'correct_choice': r.get('correct_choice'),
+                'choice_e': r.get('choice_e') or r.get('choice_5'),
+                'correct_choice': AR_LETTER.get(str(r.get('correct_choice') or '').strip().lower(),
+                                                r.get('correct_choice')),
                 'solution_ar': r.get('solution_ar'),
                 'hint_ar': r.get('hint_ar'),
                 'final_answer': r.get('final_answer'),
@@ -222,8 +337,23 @@ def main():
                 'image': img,
                 'image_alt': r.get('image_alt') or '',
                 'flagged': False,
-                'flag_reason': None,
+                'flag_reason': ('الشكل غير موجود في الورقة الأصلية'
+                                if (FIGURE_REF.search(str(r.get('question_text') or '')) and not img) else None),
             })
+
+    # two papers in the same subject cannot share a display name: the site builds
+    # its paper URLs from it
+    by_name = {}
+    for pkey, pv in papers.items():
+        by_name.setdefault((pv['subject_slug'], pv.get('name_ar') or pv['label']), []).append(pkey)
+    for (_sid, nm), keys in by_name.items():
+        if len(keys) < 2:
+            continue
+        for i, pkey in enumerate(sorted(keys)):
+            pv = papers[pkey]
+            host = re.search(r'([a-z0-9-]+\.[a-z]{2,})', str(pv['label']), re.I)
+            suffix = ('مرآة ' + host.group(1)) if host else f'نسخة {i + 1}'
+            pv['name_ar'] = f'{nm} — {suffix}'
 
     seen_keys = set()
     uniq = []
@@ -243,6 +373,11 @@ def main():
     unused_figs = sorted(have - figures)
     no_terms = sum(1 for q in questions if q['type'] == 'essay' and not q['key_terms'])
 
+    # a paper or chapter with nothing published is not shown at all
+    used_papers = {q['paper_slug'] for q in questions}
+    used_chapters = {(q['subject_slug'], q['chapter_name']) for q in questions}
+    papers = {k: v for k, v in papers.items() if v['slug'] in used_papers}
+    chapters = {k: v for k, v in chapters.items() if (v['subject_slug'], v['name_ar']) in used_chapters}
     def dump(name, data):
         with open(os.path.join(args.out, name), 'w', encoding='utf-8') as fh:
             json.dump(data, fh, ensure_ascii=False, indent=1)

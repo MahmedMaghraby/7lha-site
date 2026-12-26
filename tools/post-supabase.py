@@ -61,7 +61,7 @@ def main():
     print('subjects', len(have), f'(+{len(new)})')
 
     paper_rows = [{'subject_id': have[p['subject_slug']], 'slug': p['slug'], 'label': p['label'],
-                   'name_ar': p['label'], 'year': p['year'] or None, 'kind': p['kind'],
+                   'name_ar': p.get('name_ar') or p['label'], 'year': p['year'] or None, 'kind': p['kind'],
                    'url': p['url'] or None, 'sort_order': i}
                   for i, p in enumerate([x for x in papers if x['subject_slug'] in have])]
     existing = {(r['subject_id'], r['slug']): r['id'] for r in call(args.url, key, 'papers', params='?select=id,subject_id,slug')}
@@ -109,6 +109,7 @@ def main():
             'paper_id': pid, 'chapter_id': cid, 'question_no': q['question_no'],
             'type': q['type'], 'question_text': q['question_text'],
             'choice_a': q['choice_a'], 'choice_b': q['choice_b'], 'choice_c': q['choice_c'], 'choice_d': q['choice_d'],
+            'choice_e': q.get('choice_e') or None,
             'correct_choice': q['correct_choice'], 'solution_ar': q['solution_ar'], 'hint_ar': q['hint_ar'],
             'final_answer': q['final_answer'], 'key_terms': q['key_terms'],
             'image': q['image'] or None, 'image_alt': q['image_alt'] or None,
