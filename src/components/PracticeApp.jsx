@@ -25,9 +25,18 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       }
       const lay = localStorage.getItem('halha:layout');
       if (lay === 'stacked' || lay === 'one') setLayout(lay);
+      const md = localStorage.getItem('halha:mode');
+      if (md === 'exam' || md === 'training') setMode(md);
     } catch (e) {}
     setReady(true);
   }, [storageKey]);
+
+  const chooseMode = (next) => {
+    setMode(next);
+    try { localStorage.setItem('halha:mode', next); } catch (e) {}
+    if (next === 'exam') restart();
+    else window.scrollTo(0, 0);
+  };
 
   const chooseLayout = (next) => {
     setLayout(next);
@@ -77,6 +86,20 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     } else { persist({ ...state, pos: i + 1 }); window.scrollTo(0, 0); }
   };
 
+  // التسليم: الإجابات كلها بتتبعت مرة واحدة، وبعدها المحاولة مقفولة. اللي
+  // اتسلّم مش بيتغير — عشان كده «درجتي» لها معنى.
+  const submitExam = async () => {
+    const answered = questions.filter((q) => state.a[q.id] !== undefined && state.a[q.id] !== -1);
+    if (statsEnabled()) {
+      await Promise.all(answered.filter((q) => q.type === 'mcq').map((q) => {
+        const c = state.a[q.id];
+        return postAttempt(q.id, c, String(c) === String(q.answer));
+      }));
+    }
+    persist({ ...state, fin: true });
+    window.scrollTo(0, 0);
+  };
+
   const restart = () => {
     persist({ pos: 0, a: {}, rev: {}, fin: false });
     window.scrollTo(0, 0);
@@ -93,8 +116,18 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
           <button type="button" className={layout === 'one' ? 'on' : ''} onClick={() => chooseLayout('one')}>سؤال واحد</button>
           <button type="button" className={layout === 'stacked' ? 'on' : ''} onClick={() => chooseLayout('stacked')}>تحت بعض</button>
         </span>
+        <span className="layouttoggle" role="group" aria-label="الوضع">
+          <button type="button" className={mode === 'training' ? 'on' : ''} onClick={() => chooseMode('training')}>تدريب</button>
+          <button type="button" className={mode === 'exam' ? 'on' : ''} onClick={() => chooseMode('exam')}>امتحان</button>
+        </span>
       </div>
       <div className="track"><i style={{ width: Math.round((done / total) * 100) + '%' }} /></div>
+      {mode === 'exam' && !state.fin && (
+        <div className="exambar">
+          <span className="sm">جاوبت {ar(done)} من {ar(total)}. الإجابات مش بتتبعت غير لما تسلّم.</span>
+          <button className="btn-sm" type="button" onClick={() => { const left = total - done; if (left > 0 && !window.confirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`)) return; submitExam(); }}>سلّم الامتحان</button>
+        </div>
+      )}
 
       {!state.fin && (
         <div>
@@ -143,9 +176,10 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                   </div>
                 )}
                 <div className="pbtns">
-                  {!open && (() => { const blocked = mcq && picked === null; return (<button className="btn" type="button" disabled={blocked} style={blocked ? { opacity: 0.6 } : undefined} onClick={() => reveal(i)}>{blocked ? 'اختار إجابة الأول' : 'شوف الحل والإجابة'}</button>); })()}
-                  {!open && mcq && picked === null && <p className="tryhint">اختار إجابة الأول عشان تفتح الحل.</p>}
-                  {open && <button className="btn" type="button" onClick={() => next(i)}>{i === total - 1 ? 'شوف النتيجة' : 'السؤال التالي'}</button>}
+                  {mode === 'exam' && i !== total - 1 && <button className="btn ghost2" type="button" onClick={() => next(i)}>السؤال التالي</button>}
+                  {mode === 'exam' && i === total - 1 && <button className="btn" type="button" onClick={() => { const left = total - done; if (left > 0 && !window.confirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`)) return; submitExam(); }}>سلّم الامتحان</button>}
+                  {mode === 'training' && !open && !mcq && <button className="btn" type="button" onClick={() => reveal(i)}>شوف الحل والإجابة</button>}
+                  {mode === 'training' && open && <button className="btn" type="button" onClick={() => next(i)}>{i === total - 1 ? 'شوف النتيجة' : 'السؤال التالي'}</button>}
                 </div>
               </section>
             );
