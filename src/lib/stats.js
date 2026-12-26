@@ -88,8 +88,9 @@ export const postAttempt = async (externalId, chosen, isCorrect) => {
   if (!statsEnabled()) return;
   const id = await uuidFor(externalId);
   if (!id) return;
+  const payload = { question_id: id, user_key: userKey(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect, referral_code: readRef() };
   try {
-    await fetch(`${URL_BASE}/rest/v1/attempts`, {
+    const res = await fetch(`${URL_BASE}/rest/v1/attempts`, {
       method: 'POST',
       headers: headers({ Prefer: 'return=minimal' }),
       // the shares view counts by option letter (a-d), not by index
@@ -97,8 +98,20 @@ export const postAttempt = async (externalId, chosen, isCorrect) => {
       // A code the table does not know is still recorded: a typo'd code is a fact
       // about a visit, and the only way anyone ever sees a centre handing out a
       // wrong one.
-      body: JSON.stringify({ question_id: id, user_key: userKey(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect, referral_code: readRef() }),
+      body: JSON.stringify(payload),
     });
+    // If the referral_code column is not in the table yet, the insert is rejected
+    // for the whole row and the student's answer is lost. So a rejected write is
+    // retried without the column: a lost attribution is a missing number, a lost
+    // attempt is a broken site.
+    if (!res.ok) {
+      const { referral_code: _drop, ...base } = payload;
+      await fetch(`${URL_BASE}/rest/v1/attempts`, {
+        method: 'POST',
+        headers: headers({ Prefer: 'return=minimal' }),
+        body: JSON.stringify(base),
+      });
+    }
   } catch (e) {}
 };
 
