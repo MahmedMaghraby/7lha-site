@@ -33,7 +33,8 @@ const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 </div>
 </Home>
 <script is:inline set:html={`window.__Q=${JSON.stringify(picks)};window.__L=${JSON.stringify(letters)};`}></script>
-<script is:inline>
+<script>
+import { mathHtml } from '../../lib/bidi.js';
 (function () {
   var Q = window.__Q || [];
   var L = window.__L || [];
@@ -48,17 +49,20 @@ const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
   function render() {
     var q = Q[pos];
     answered = false;
-    step.textContent = 'سؤال ' + ar(pos + 1) + ' من ' + ar(Q.length);
-    qt.textContent = q.text;
+    step.textContent = q.lang === 'en' ? 'Question ' + (pos + 1) + ' of ' + Q.length : 'سؤال ' + ar(pos + 1) + ' من ' + ar(Q.length);
+    qt.innerHTML = mathHtml(q.text);
+    qt.setAttribute('dir', q.lang === 'en' ? 'ltr' : 'rtl');
     qsub.textContent = q.subject;
+    qsub.setAttribute('dir', q.lang === 'en' ? 'ltr' : 'rtl');
     opts.innerHTML = '';
     q.choices.forEach(function (c, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 't-opt';
       b.setAttribute('data-i', String(i));
+      b.setAttribute('dir', q.lang === 'en' ? 'ltr' : 'rtl');
       var l = document.createElement('span'); l.className = 't-l'; l.textContent = L[i] || (i + 1);
-      var t = document.createElement('span'); t.className = 't-c'; t.textContent = c;
+      var t = document.createElement('span'); t.className = 't-c'; t.innerHTML = mathHtml(c);
       b.appendChild(l); b.appendChild(t);
       b.addEventListener('click', function () { pick(i); });
       opts.appendChild(b);
@@ -66,9 +70,10 @@ const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
     sol.hidden = true;
     solTxt.hidden = true;
     solTxt.textContent = '';
+    showSol.textContent = q.lang === 'en' ? 'Show the explanation' : 'شوف الشرح';
     showSol.hidden = false;
     next.hidden = true;
-    next.textContent = pos === Q.length - 1 ? 'شوف نتيجتك' : 'التالي';
+    next.textContent = pos === Q.length - 1 ? (q.lang === 'en' ? 'See your result' : 'شوف نتيجتك') : (q.lang === 'en' ? 'Next' : 'التالي');
     window.scrollTo(0, 0);
   }
 
@@ -97,7 +102,8 @@ const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
       if (String(b.getAttribute('data-i')) === String(ans)) b.classList.add('is-right');
       else if (b === opts.children[i]) b.classList.add('is-wrong');
     });
-    solTxt.textContent = q.__sol || 'الشرح مش متاح للسؤال ده دلوقتي.';
+    solTxt.innerHTML = q.__sol ? mathHtml(q.__sol) : (q.lang === 'en' ? 'The explanation is not available for this question yet.' : 'الشرح مش متاح للسؤال ده دلوقتي.');
+    solTxt.setAttribute('dir', q.lang === 'en' ? 'ltr' : 'rtl');
     sol.hidden = false;
     next.hidden = false;
   }

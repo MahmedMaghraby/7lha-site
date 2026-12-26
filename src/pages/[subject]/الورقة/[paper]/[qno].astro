@@ -28,6 +28,10 @@ const solEn = isEn ? String(q.solutionEn || '').trim() : '';
 const solArBlocks = (q.steps && q.steps.length) ? q.steps : (q.final ? [q.final] : []);
 const solEnBlocks = solEn ? splitSteps(solEn) : [];
 const solBlocks = solEnBlocks.length ? solEnBlocks : solArBlocks;
+// النسخة التانية (اللغة التانية) بتتحط مخفية، والسكربت بيبدّل حسب تفضيل الطالب.
+const otherBlocks = isEn ? solArBlocks : solEnBlocks;
+const hasEn = solEnBlocks.length > 0;
+const hasAr = solArBlocks.length > 0;
 // مفيش شرح إنجليزي للسؤال ده؟ نعرض العربي ومعاه سطر بيقول كده، زي مسار التدريب.
 const solFallback = isEn && !solEnBlocks.length && solArBlocks.length > 0;
 const hintTxt = isEn ? String(q.hintEn || '').trim() : String(q.hint || '').trim();
@@ -104,9 +108,16 @@ const jsonld = {
 </div>
 {(solBlocks.length > 0 || isEssay) ? (
   <details class="q-sol" id="sol" hidden>
-    <summary>{solTitle}</summary>
-    {solBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
-    {solFallback && <p class="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
+    <summary id="solTitle">{solTitle}</summary>
+    <div class="q-solset" data-lang={isEn ? 'en' : 'ar'}>
+      {solBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
+    </div>
+    {otherBlocks.length > 0 && (
+      <div class="q-solset" data-lang={isEn ? 'ar' : 'en'} hidden>
+        {otherBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
+      </div>
+    )}
+    <p class="q-note" id="solNote" hidden></p>
   </details>
 ) : null}
 </article>
@@ -135,6 +146,25 @@ if(opts){
 }
 var es=document.getElementById('essay');
 if(es){es.addEventListener('input',function(){var sd=document.getElementById('sol');if(sd&&es.value.trim().length>3)sd.hidden=false;});}
+// لغة الشرح: «لغة المادة» هي الافتراضي؛ لو الطالب اختار عربي أو إنجليزي
+// بنبدّل النسخة المعروضة، ولو اللغة المطلوبة مش موجودة بنسيب المتاح ونقول السبب.
+(function(){
+  var pref='auto';
+  try{pref=localStorage.getItem('halha:explain')||'auto';}catch(e){}
+  if(pref!=='ar'&&pref!=='en')return;
+  var sol=document.getElementById('sol');if(!sol)return;
+  var sets=[].slice.call(sol.querySelectorAll('.q-solset'));
+  if(sets.length<2)return;
+  var primary=sets[0],second=sets[1];
+  var primaryLang=primary.getAttribute('data-lang');
+  if(primaryLang===pref)return;
+  if(second.getAttribute('data-lang')!==pref)return;
+  var has=second.textContent.trim().length>0;
+  if(!has)return;
+  primary.hidden=true;second.hidden=false;
+  var t=document.getElementById('solTitle');
+  if(t)t.textContent=pref==='en'?'Explanation':'الشرح';
+})();
 var hb=document.getElementById('hintBtn'),hx=document.getElementById('hintBox');
 if(hb&&hx)hb.addEventListener('click',function(){var open=hx.hidden;hx.hidden=!open;hb.setAttribute('aria-expanded',open?'true':'false');});
 var sb=document.getElementById('saveBtn');

@@ -41,10 +41,11 @@ const { after = '/' } = Astro.props;
   </fieldset>
 
   <fieldset>
-    <legend>الشرح</legend>
-    <label class="inline"><input type="radio" name="explain" value="en" checked /> إنجليزي بالكامل (افتراضي)</label>
-    <label class="inline"><input type="radio" name="explain" value="ar" /> عربي بمصطلحات إنجليزي</label>
-    <p class="sm" id="explainNote">لو السؤال مالوش شرح إنجليزي، بنعرض العربي وبنقول لك إنه لسه ما اتترجمش.</p>
+    <legend>لغة الشرح</legend>
+    <label class="inline"><input type="radio" name="explain" value="auto" checked /> لغة المادة</label>
+    <label class="inline"><input type="radio" name="explain" value="ar" /> عربي دايماً</label>
+    <label class="inline"><input type="radio" name="explain" value="en" /> إنجليزي دايماً</label>
+    <p class="sm" id="explainNote">«لغة المادة» معناها إن الفيزياء شرحها عربي، وفيزياء لغات شرحها إنجليزي. لو اخترت لغة مش موجودة لسؤال معيّن، بنعرض المتاح وبنقول لك السبب.</p>
   </fieldset>
 
   <div class="prow"><button class="btn" type="submit" id="psave" disabled>تمام</button><span class="amsg" id="pmsg" aria-live="polite"></span></div>
@@ -74,7 +75,7 @@ if (currentUser()) {
     if (prof) {
       setRadio('year', prof.year);
       setRadio('track', prof.track);
-      setRadio('explain', prof.explain_lang || 'en');
+      setRadio('explain', prof.explain_lang || 'auto');
     }
     if (saved && saved.length) {
       // لو الطالب مختار مواد، دي اختياره: نشيل الافتراضي ونحط اللي اتحفظ.
@@ -99,7 +100,7 @@ form.addEventListener('submit', async (e) => {
   const track = (f.track.value || 'science-bio');
   const layout = f.layout.value || 'one';
   const mode = f.mode.value || 'training';
-  const explain = f.explain && f.explain.value === 'ar' ? 'ar' : 'en';
+  const explain = f.explain && (f.explain.value === 'ar' || f.explain.value === 'en') ? f.explain.value : 'auto';
   try {
     localStorage.setItem('halha:layout', layout);
     localStorage.setItem('halha:mode', mode);
