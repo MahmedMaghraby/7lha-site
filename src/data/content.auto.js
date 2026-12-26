@@ -253,6 +253,8 @@ export function buildAuto() {
         steps: splitSteps(r.solution_ar),
         final: String(r.final_answer || '').trim(),
         hint: String(r.hint_ar || '').trim(),
+        solutionEn: String(r.solution_en || '').trim(),
+        hintEn: String(r.hint_en || '').trim(),
         lesson: r.lesson || null,
         keyTerms: Array.isArray(r.key_terms)
           ? r.key_terms.map((x) => String(x).trim()).filter(Boolean)
@@ -398,6 +400,8 @@ export function buildFromSnapshot(snap) {
       steps: splitSteps(q.solution_ar),
       final: String(q.final_answer || '').trim(),
       hint: String(q.hint_ar || '').trim(),
+      solutionEn: String(q.solution_en || '').trim(),
+      hintEn: String(q.hint_en || '').trim(),
       keyTerms: Array.isArray(q.key_terms) ? q.key_terms : [],
       // الدرس اللي السؤال تابع له، لو اللودر جابه. الشابتر بيقسم بيه.
       lesson: q.lesson || null,

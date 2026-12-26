@@ -159,6 +159,8 @@ const main = async () => {
       choice_e: q.choice_e || '',
       correct_choice: q.correct_choice,
       solution_ar: q.solution_ar,
+      solution_en: q.solution_en || '',
+      hint_en: q.hint_en || '',
       hint_ar: q.hint_ar,
       final_answer: q.final_answer,
       key_terms: q.key_terms || [],

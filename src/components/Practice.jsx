@@ -26,6 +26,11 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [reportOpen, setReportOpen] = useState(false);
   const [reported, setReported] = useState('');
   const [ready, setReady] = useState(false);
+  // لغة الشرح: إنجليزي افتراضي، وعربي لو الطالب اختاره في الإعدادات.
+  const [explain, setExplain] = useState('en');
+  useEffect(() => {
+    try { setExplain(localStorage.getItem('halha:explain') === 'ar' ? 'ar' : 'en'); } catch (e) {}
+  }, []);
 
   const questions = useMemo(() => {
     let pick = [];
@@ -58,6 +63,15 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
 
   const total = questions.length;
   const q = questions[Math.min(pos, Math.max(total - 1, 0))];
+  // النص المعروض: العمود اللي الطالب اختاره. لو الإنجليزي مش موجود بنعرض
+  // العربي ونقول له إنه لسه ما اتترجمش — الفراغ أسوأ من لغة تانية.
+  const wantEn = explain === 'en';
+  const solEn = (q && q.solutionEn) || '';
+  const hintEn = (q && q.hintEn) || '';
+  const solTxt = wantEn ? (solEn || (q && q.solution) || '') : ((q && q.solution) || '');
+  const hintTxt = wantEn ? (hintEn || (q && q.hint) || '') : ((q && q.hint) || '');
+  const solFallback = wantEn && !solEn && !!(q && q.solution);
+  const hintFallback = wantEn && !hintEn && !!(q && q.hint);
   const score = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;
   const answeredCount = questions.filter((x) => answers[x.id] !== undefined).length;
 
@@ -146,17 +160,19 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           {reported || 'بلّغ'}
         </button>
       </div>
-      {hintOpen && <p className="q-hint">{q.hint || 'مفيش تلميح للسؤال ده.'}</p>}
+      {hintOpen && <p className="q-hint">{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
+      {hintOpen && hintFallback && <p className="q-note">التلميح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
       {reportOpen && (
         <div className="q-report">
           {REASONS.map((r) => (<button key={r} type="button" onClick={() => report(r)}>{r}</button>))}
         </div>
       )}
 
-      {(q.solution || q.hint) && (
+      {(solTxt || hintTxt) && (
         <details className="q-sol">
           <summary>الشرح</summary>
-          {q.solution && <p className="q-p">{clean(q.solution)}</p>}
+          {solTxt && <p className="q-p">{clean(solTxt)}</p>}
+          {solFallback && <p className="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
         </details>
       )}
 

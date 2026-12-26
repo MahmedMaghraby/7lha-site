@@ -42,8 +42,9 @@ const { after = '/' } = Astro.props;
 
   <fieldset>
     <legend>الشرح</legend>
-    <label class="inline"><input type="radio" name="explain" value="ar" checked /> عربي بمصطلحات إنجليزي</label>
-    <label class="inline muted"><input type="radio" name="explain" value="en" disabled /> إنجليزي بس — لسه مش متاح</label>
+    <label class="inline"><input type="radio" name="explain" value="en" checked /> إنجليزي بالكامل (افتراضي)</label>
+    <label class="inline"><input type="radio" name="explain" value="ar" /> عربي بمصطلحات إنجليزي</label>
+    <p class="sm" id="explainNote">لو السؤال مالوش شرح إنجليزي، بنعرض العربي وبنقول لك إنه لسه ما اتترجمش.</p>
   </fieldset>
 
   <div class="prow"><button class="btn" type="submit" id="psave" disabled>تمام</button><span class="amsg" id="pmsg" aria-live="polite"></span></div>
@@ -73,6 +74,7 @@ if (currentUser()) {
     if (prof) {
       setRadio('year', prof.year);
       setRadio('track', prof.track);
+      setRadio('explain', prof.explain_lang || 'en');
     }
     if (saved && saved.length) {
       // لو الطالب مختار مواد، دي اختياره: نشيل الافتراضي ونحط اللي اتحفظ.
@@ -97,15 +99,18 @@ form.addEventListener('submit', async (e) => {
   const track = (f.track.value || 'science-bio');
   const layout = f.layout.value || 'one';
   const mode = f.mode.value || 'training';
+  const explain = f.explain && f.explain.value === 'ar' ? 'ar' : 'en';
   try {
     localStorage.setItem('halha:layout', layout);
     localStorage.setItem('halha:mode', mode);
+    // صفحة السؤال بتقرا ده فورًا من غير ما تنتظر الشبكة.
+    localStorage.setItem('halha:explain', explain);
   } catch (err) {}
   if (currentUser()) {
     msg.textContent = 'بنحفظ…';
     const before = await loadSubjects();
     const subjects = checkedSubjects();
-    const prof = await saveProfile({ year: f.year.value, track });
+    const prof = await saveProfile({ year: f.year.value, track, explain_lang: explain });
     const subs = await saveSubjects(subjects);
     // اللي كان محفوظ ومش مختار دلوقتي بيتشال، وإلا القاعدة بتفضل فيها مواد
     // الطالب شالها بنفسه.

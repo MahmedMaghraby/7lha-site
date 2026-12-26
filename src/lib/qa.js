@@ -13,6 +13,8 @@ export const qForClient = (q) => {
     choices,
     answer: q.answer,
     hint: q.hint || '',
+    solutionEn: q.solutionEn || '',
+    hintEn: q.hintEn || '',
     solution: (q.steps && q.steps.length ? q.steps.join('\n\n') : '') || q.final || '',
     image: figureExists(img) ? img : '',
     imageAlt: q.imgAlt || q.image_alt || '',
