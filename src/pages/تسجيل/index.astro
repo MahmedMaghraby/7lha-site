@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="إنشاء حساب — حلّها" description="سجّل عشان نحفظ تقدمك وتكمّل من حيث وقفت. الحل والتصفح شغالين من غير حساب." path="/تسجيل/" noindex crumbs={[{ href: '/', label: 'المواد' }, { label: 'إنشاء حساب' }]}>
+<div class="hd"><div class="kicker">حساب</div><h1>سجّل عشان نحفظ تقدمك</h1>
+<p class="sub">الحل والتصفح شغالين من غير حساب. الحساب بس عشان تكمّل من حيث وقفت على أي جهاز.</p></div>
+
+<form class="authform" id="signup">
+  <label>الاسم <input name="name" autocomplete="name" required /></label>
+  <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
+  <label>الإيميل <input name="email" type="email" autocomplete="email" required /></label>
+  <label>الباسورد <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+  <div class="arow"><button class="btn" type="submit">اعمل الحساب</button><span class="amsg" id="msg" aria-live="polite"></span></div>
+  <p class="sm">عندك حساب؟ <a href="/دخول/">ادخل من هنا</a></p>
+</form>
+
+<script>
+import { signUp, saveProfile, claimLocalAttempts } from '../../lib/auth.js';
+const form = document.getElementById('signup');
+const msg = document.getElementById('msg');
+const say = (t) => { msg.textContent = t; };
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = form.elements;
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  say('بنعمل الحساب…');
+  const up = await signUp(f.email.value.trim(), f.password.value);
+  if (!up.ok) {
+    say(up.error === 'offline' ? 'الحسابات مش متاحة دلوقتي.' : 'مقدرناش نعمل الحساب. اتأكد من الإيميل والباسورد (٨ حروف على الأقل).');
+    btn.disabled = false;
+    return;
+  }
+  if (up.needsConfirm) {
+    say('بعتنا لك إيميل تأكيد. افتحه وبعدها ادخل.');
+    btn.disabled = false;
+    return;
+  }
+  await saveProfile({ name: f.name.value.trim(), phone: f.phone.value.trim() });
+  const moved = await claimLocalAttempts();
+  say(moved > 0 ? `تمام. نقلنا ${moved} إجابة من الجهاز لحسابك.` : 'تمام، حسابك جاهز.');
+  setTimeout(() => { location.href = '/'; }, 1200);
+});
+</script>
+
+<style>
+.authform{display:flex;flex-direction:column;gap:12px;max-width:420px;margin-top:16px}
+.authform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
+.authform input{font-family:inherit;font-size:16px;padding:10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.arow{display:flex;align-items:center;gap:12px}
+.amsg{font-size:14px;color:var(--ink2)}
+</style>
+</Base>

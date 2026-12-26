@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="دخول — حلّها" description="ادخل على حسابك عشان تكمّل من حيث وقفت." path="/دخول/" noindex crumbs={[{ href: '/', label: 'المواد' }, { label: 'دخول' }]}>
+<div class="hd"><div class="kicker">حساب</div><h1>ادخل على حسابك</h1>
+<p class="sub">عشان تكمّل من حيث وقفت، على أي جهاز.</p></div>
+
+<form class="authform" id="signin">
+  <label>الإيميل <input name="email" type="email" autocomplete="email" required /></label>
+  <label>الباسورد <input name="password" type="password" autocomplete="current-password" required /></label>
+  <div class="arow"><button class="btn" type="submit">ادخل</button><span class="amsg" id="msg" aria-live="polite"></span></div>
+  <p class="sm">لسه معندكش حساب؟ <a href="/تسجيل/">اعمل حساب</a></p>
+</form>
+
+<script>
+import { signIn, claimLocalAttempts } from '../../lib/auth.js';
+const form = document.getElementById('signin');
+const msg = document.getElementById('msg');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = form.elements;
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  msg.textContent = 'بندخل…';
+  const res = await signIn(f.email.value.trim(), f.password.value);
+  if (!res.ok) {
+    msg.textContent = 'الإيميل أو الباسورد مش مظبوطين.';
+    btn.disabled = false;
+    return;
+  }
+  await claimLocalAttempts();
+  location.href = '/';
+});
+</script>
+
+<style>
+.authform{display:flex;flex-direction:column;gap:12px;max-width:420px;margin-top:16px}
+.authform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
+.authform input{font-family:inherit;font-size:16px;padding:10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.arow{display:flex;align-items:center;gap:12px}
+.amsg{font-size:14px;color:var(--ink2)}
+</style>
+</Base>

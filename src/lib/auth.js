@@ -1,0 +1,105 @@
+// حسابات الطالب: سوبابيز Auth بإيميل وباسورد.
+//
+// الدخول بالإيميل مش بالموبايل: التسجيل بالموبايل في سوبابيز لازمه OTP،
+// والـSMS محدود على الخطة المجانية (٣٠ في الساعة). الموبايل بناخده كحقل
+// تواصل في البروفايل، مش كهوية.
+//
+// الزائر مش محتاج أي حاجة من ده: الحل والتصفح بيشتغلوا من غيره. ده بس
+// لحفظ التقدم لما الطالب يختار.
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-public.js';
+
+const URL_BASE = (import.meta.env.PUBLIC_SUPABASE_URL || SUPABASE_URL || '').replace(/\/$/, '');
+const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '';
+const SESSION_KEY = 'halha:session';
+
+export const authEnabled = () => Boolean(URL_BASE && KEY);
+
+const readSession = () => {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+  } catch (e) {
+    return null;
+  }
+};
+
+const writeSession = (s) => {
+  try {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+};
+
+export const currentUser = () => {
+  const s = readSession();
+  return s && s.access_token ? s.user || null : null;
+};
+
+const post = async (path, body, token) => {
+  const res = await fetch(`${URL_BASE}${path}`, {
+    method: 'POST',
+    headers: {
+      apikey: KEY,
+      Authorization: `Bearer ${token || KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+};
+
+export const signUp = async (email, password) => {
+  if (!authEnabled()) return { ok: false, error: 'offline' };
+  const { ok, data } = await post('/auth/v1/signup', { email, password });
+  if (!ok) return { ok: false, error: data.msg || data.error_description || data.message || 'signup_failed' };
+  if (data.access_token) writeSession(data);
+  return { ok: true, needsConfirm: !data.access_token, user: data.user || null };
+};
+
+export const signIn = async (email, password) => {
+  if (!authEnabled()) return { ok: false, error: 'offline' };
+  const { ok, data } = await post('/auth/v1/token?grant_type=password', { email, password });
+  if (!ok) return { ok: false, error: data.error_description || data.msg || 'signin_failed' };
+  writeSession(data);
+  return { ok: true, user: data.user || null };
+};
+
+export const signOut = () => writeSession(null);
+
+export const accessToken = () => {
+  const s = readSession();
+  return s && s.access_token ? s.access_token : null;
+};
+
+// البروفايل: الاسم والموبايل والسنة والشعبة. صف واحد لكل مستخدم.
+export const saveProfile = async (profile) => {
+  const token = accessToken();
+  if (!token) return { ok: false, error: 'no_session' };
+  const res = await fetch(`${URL_BASE}/rest/v1/profiles`, {
+    method: 'POST',
+    headers: {
+      apikey: KEY,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=merge-duplicates,return=minimal',
+    },
+    body: JSON.stringify({ ...profile, id: (currentUser() || {}).id }),
+  });
+  return { ok: res.ok, error: res.ok ? null : await res.text() };
+};
+
+// نقل إجابات الجهاز لحساب الطالب، مرة واحدة عند أول تسجيل.
+export const claimLocalAttempts = async () => {
+  const token = accessToken();
+  let localKey = null;
+  try { localKey = localStorage.getItem('halha:user'); } catch (e) {}
+  if (!token || !localKey) return 0;
+  const res = await fetch(`${URL_BASE}/rest/v1/rpc/claim_attempts`, {
+    method: 'POST',
+    headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ local_key: localKey }),
+  });
+  if (!res.ok) return 0;
+  const n = await res.json().catch(() => 0);
+  return Number(n) || 0;
+};
