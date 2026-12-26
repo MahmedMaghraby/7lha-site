@@ -40,11 +40,6 @@ const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${pap
 ---
 <div class="q-head"><h1 class="q-text">{q.text}</h1>
 <p class="q-meta">{chapter ? chapter.name + ' · ' : ''}{srcLine || (paper ? paper.label : '')}{!srcLine && year && paper && String(paper.label).indexOf(year) === -1 ? ' · ' + year : ''} · <b>سؤال {ar(pos)} من {ar(total)}</b>{String(q.qno) !== String(pos) ? ` · رقمه في الورقة ${ar(q.qno)}` : ''}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
-<PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
-{shareUrl && (
-  <p class="share"><a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a></p>
-  <ReportBox qid={q.id} />
-)}
 
 {img ? (
   <figure class="fig">
@@ -88,6 +83,11 @@ const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${pap
     </div>
   ) : q.final && <div class="ans"><b>الإجابة</b><span>{clean(q.final)}</span></div>}
 </details>
+<PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
+{shareUrl && (
+  <p class="share"><a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a></p>
+  <ReportBox qid={q.id} />
+)}
 <CrowdStats client:visible qid={q.id} />
 
 {related.length > 0 && (
