@@ -195,6 +195,22 @@ const main = async () => {
     throw err;
   }
 
+  // Content lives in the database. Questions written into src/data/content.js
+  // drift away from it silently: they carry no flag, no held state, no source
+  // line, and they double-serve rows that are already in the table. The build
+  // stops if that array ever holds a question again.
+  const contentSrc = fs.readFileSync(path.join(process.cwd(), 'src/data/content.js'), 'utf8');
+  const manualAt = contentSrc.indexOf('QUESTIONS_MANUAL');
+  if (manualAt !== -1) {
+    const openAt = contentSrc.indexOf('[', manualAt);
+    const nextChar = contentSrc.slice(openAt + 1).trimStart()[0];
+    if (openAt !== -1 && nextChar === '{') {
+      const err = new Error('src/data/content.js contains hand-written questions. Content belongs in the database: import the rows and empty the array.');
+      err.fatal = true;
+      throw err;
+    }
+  }
+
   // Every published row that carries a figure must point at a file that exists.
   // A path in the data that resolves to nothing is a broken image on a live page
   // and it is invisible in every count, so a new miss stops the build. Known
