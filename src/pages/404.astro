@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { allSubjects, subjectUrl, subjectPath } from '../data/index.js';
+
+// A held question, an old link, or a link a friend sent. The page names what the
+// student was looking for when the URL tells us, and offers a way back in when it does not.
+const subjects = allSubjects().map((s) => ({ name: s.name, href: subjectUrl(s.id), path: subjectPath(s.id) }));
+const subjJson = JSON.stringify(subjects);
+---
+<Base
+  title="الصفحة مش موجودة — حلّها"
+  description="الصفحة اللي بتدور عليها مش متاحة دلوقتي. اختار مادتك وكمّل من هناك."
+  path="/404/"
+  noindex={true}
+  crumbs={[{ href: '/', label: 'المواد' }, { label: 'الصفحة مش موجودة' }]}
+>
+<div class="hd">
+  <div class="kicker">حلّها</div>
+  <h1>الصفحة دي مش متاحة</h1>
+  <p class="sub" id="what">يمكن اللينك قديم، أو السؤال لسه بنراجعه قبل ما ننشره.</p>
+</div>
+<div class="sect"><b>كمّل من هنا</b></div>
+<p class="sub" id="where"><a href="/">كل المواد</a></p>
+<div class="sect"><b>لو اللينك جالك من حد</b><span class="sm">اطلب منه يبعته تاني من الموقع</span></div>
+<p class="sm">إحنا بنراجع الأسئلة قبل ما تنزل، وبعض الأسئلة بتفضل شوية برة لحد ما نتأكد منها. اللي كان موجود قبل كده واتشال، سببه إنه لسه تحت المراجعة، مش إنه غلط.</p>
+
+<script is:inline set:html={`(function(){
+var SUBS = ${subjJson};
+var segs = [];
+try { segs = location.pathname.split('/').filter(Boolean).map(decodeURIComponent); } catch (e) { segs = location.pathname.split('/').filter(Boolean); }
+if (!segs.length) return;
+var hit = null;
+for (var i = 0; i < SUBS.length; i++) { if (SUBS[i].path === segs[0] || SUBS[i].name === segs[0]) { hit = SUBS[i]; break; } }
+var what = document.getElementById('what');
+var where = document.getElementById('where');
+var paper = (segs[1] === 'الورقة' || segs[1] === 'امتحان') && segs[2] ? segs[2].replace(/-/g, ' ') : '';
+if (hit) {
+  if (what) what.textContent = paper
+    ? 'كنت بتدور على سؤال في ' + hit.name + ' — ' + paper + '. السؤال ده لسه بنراجعه، أو اللينك بقى قديم.'
+    : 'كنت بتدور على حاجة في ' + hit.name + '. الصفحة دي لسه بنراجعها، أو اللينك بقى قديم.';
+  if (where) {
+    where.innerHTML = '';
+    var a = document.createElement('a'); a.href = hit.href; a.textContent = 'كل أسئلة ' + hit.name;
+    where.appendChild(a);
+  }
+}
+})();`}></script>
+</Base>

@@ -9,7 +9,28 @@ const { q, chapter, paper, year = '', pos, total, prev, next, related = [], chap
 const letters = ['أ', 'ب', 'ج', 'د'];
 const srcLine = sourceLine(q.paper);
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
-const choices = (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
+const isEssay = q.type === 'essay';
+const rawChoices = (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
+// On an essay row, choice_a..d are statements that belong to the question, never
+// options to click: the student answers them on paper and checks himself in the toggle.
+const choices = isEssay ? [] : rawChoices;
+const parts = isEssay
+  ? rawChoices.map((c) => String(c).replace(/^\s*[\(\[]?\s*[أ-يa-eA-E]\s*[\)\]]?\s*[).:\-–]\s*/, '').trim())
+  : [];
+// Pair each answer with the statement it answers, when the row lists them as «أ = C».
+const PART_INDEX = { 'أ': 0, 'ا': 0, 'ب': 1, 'ج': 2, 'د': 3, 'هـ': 4, 'ه': 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
+const pairedAnswers = (() => {
+  if (!isEssay || parts.length < 2) return [];
+  const txt = String(q.final || '');
+  const re = /(?:^|[\s،,؛;\n(])([أ-يa-eA-E])\s*[\)\].:\-=–]+\s*([^،,؛;\n]+)/g;
+  const out = [];
+  let m;
+  while ((m = re.exec(txt)) !== null) {
+    const idx = PART_INDEX[m[1]];
+    if (idx !== undefined && idx < parts.length && !out.some((x) => x.idx === idx)) out.push({ idx, ans: m[2].trim() });
+  }
+  return out.length >= 2 ? out : [];
+})();
 const asksFigure = /الشكل|يوضح|الأشكال|شكل/.test(String(q.text || ''));
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const alt = q.imgAlt || q.image_alt || `شكل سؤال ${ar(q.qno)}`;
@@ -37,7 +58,13 @@ const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${pap
 ) : (
   <p class="note">{q.type === 'essay' ? 'سؤال مقالي: اكتب إجابتك على ورقة قبل ما تفتح الحل.' : ''}</p>
 )}
-<p class="tryhint" id="tryhint">اختار إجابتك الأول، وبعدها افتح الحل.</p>
+{parts.length > 0 && (
+  <div class="qparts">
+    <b>البيانات</b>
+    <ol>{parts.map((p, i) => (<li><span class="l">{letters[i]}</span><span>{clean(p)}</span></li>))}</ol>
+  </div>
+)}
+{choices.length > 0 && <p class="tryhint" id="tryhint">اختار إجابتك الأول، وبعدها افتح الحل.</p>}
 
 <details class="solwrap" id="sol">
   <summary>شوف الحل والإجابة</summary>
@@ -49,7 +76,14 @@ const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${pap
       {q.steps.map((st, i) => (q.steps.length > 1 ? <div class="step"><h3>الخطوة {ar(i + 1)}</h3><p>{clean(st)}</p></div> : <p class="stepone">{clean(st)}</p>))}
     </div>
   )}
-  {q.final && <div class="ans"><b>الإجابة</b><span>{clean(q.final)}</span></div>}
+  {pairedAnswers.length > 0 ? (
+    <div class="pairs">
+      <div class="h"><b>الإجابات</b><span class="sm">كل إجابة جانب العبارة اللي بتجاوب عليها</span></div>
+      {pairedAnswers.map((x) => (
+        <div class="pair"><span class="pl">{letters[x.idx]}</span><span class="pt">{clean(parts[x.idx])}</span><span class="pa">{clean(x.ans)}</span></div>
+      ))}
+    </div>
+  ) : q.final && <div class="ans"><b>الإجابة</b><span>{clean(q.final)}</span></div>}
 </details>
 <CrowdStats client:visible qid={q.id} />
 

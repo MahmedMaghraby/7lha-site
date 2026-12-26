@@ -11,10 +11,22 @@ const URL_BASE = process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || 
 const KEY = process.env.SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || '';
 const OUT = path.join(process.cwd(), 'src/data/supabase/index.js');
 
+// THE PAPER MERGE MAP. Read this before you touch the papers table.
+//
 // Ministry guidance models 1 and 2 were imported in slices: three papers each,
-// all carrying the same display name, which read as three papers called
-// «النموذج الاسترشادي الأول». They are one paper each. The rows move under one
-// slug, keep their original question numbers, and the slice URLs redirect.
+// all carrying the same display name, so the site showed three papers called
+// «النموذج الاسترشادي الأول» with 10, 3 and 6 questions and no way to tell them
+// apart. They are one paper each. The six slice slugs are mapped onto two paper
+// slugs here, at fetch time: the rows keep their original question numbers, the
+// slice URLs redirect (see astro.config.mjs), and the two papers that are now
+// empty (physics-batch7, physics-batch8) are held out of the site because every
+// row in them is flagged.
+//
+// The DATABASE still holds the six slice rows under their original slugs. This
+// map is the only thing joining them, so if you edit, rename or re-import those
+// papers in Supabase, change this map in the same commit or the site will show
+// the slices again. When the service key is available we consolidate the table
+// and this map goes away.
 const PAPER_MERGE = {
   'physics-batch1': { slug: 'physics_model1_2026', label: 'النموذج الاسترشادي الأول' },
   'physics-batch2': { slug: 'physics_model1_2026' },

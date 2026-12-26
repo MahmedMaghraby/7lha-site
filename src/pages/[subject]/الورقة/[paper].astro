@@ -17,6 +17,10 @@ const p = paperOf(pid);
 const list = paperQuestions(pid);
 const held = heldCountOfPaper(pid);
 const used = [...new Set(list.map((q) => q.ch))];
+const nums = list.map((q) => Number(q.qno) || 0);
+const maxNo = nums.length ? Math.max(...nums) : 0;
+const onHand = list.length + held;
+const missing = maxNo > onHand ? maxNo - onHand : 0;
 const srcLine = sourceLine(pid);
 const srcNote = sourceNote(pid);
 ---
@@ -28,6 +32,7 @@ const srcNote = sourceNote(pid);
 >
 <div class="hd"><div class="kicker">{srcLine || `ورقة كاملة${p.year ? ` · ${p.year}` : ''}`}</div><h1>{p.label} — {info.name}</h1>
 <p class="sub">{ar(list.length)} سؤالًا{held > 0 && <> ({ar(held)} معلّق للمراجعة)</>}، {ar(used.length)} {used.length === 1 ? 'باب' : 'أبواب'}. {p.url && <a href={p.url} target="_blank" rel="noopener">الورقة الأصلية (PDF)</a>}</p>
+{missing > 0 && <p class="q-orig">المتوفّر من الورقة {ar(onHand)} سؤالًا من {ar(maxNo)} — الباقي مش عندنا</p>}
 {srcNote && <p class="q-orig">{srcNote}</p>}</div>
 <PageBar items={[{ href: subjectUrl(sid), label: 'رجوع لصفحة ' + info.name, ghost: true }, ...(list.length ? [{ href: questionUrl(list[0]), label: 'افتح أول سؤال في الورقة' }] : [])]} />
 <div class="sect"><b>الأبواب في الورقة</b><span class="sm">{ar(used.length)}</span></div>
