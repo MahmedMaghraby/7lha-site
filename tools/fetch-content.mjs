@@ -271,10 +271,22 @@ const main = async () => {
   }
 
   // Reading while another writer is mid-migration produces half-merged pages.
-  // Two reads a moment apart that disagree mean the table is moving: stop.
-  const [q2, c2] = await Promise.all([countRows('questions'), countRows('chapters')]);
-  if ((q2 != null && dbQuestions != null && q2 !== dbQuestions) || (c2 != null && dbChapters != null && c2 !== dbChapters)) {
-    const err = new Error(`the table changed while it was being read (questions ${dbQuestions} then ${q2}, chapters ${dbChapters} then ${c2}). Something is writing: rebuild once it settles.`);
+  // Rather than refusing the deploy outright and leaving the site on an old
+  // build indefinitely, wait for a quiet moment: poll for a stable read for up
+  // to about ninety seconds, and only then give up loudly.
+  const stableRead = async () => {
+    for (let attempt = 1; attempt <= 6; attempt += 1) {
+      const [q2, c2] = await Promise.all([countRows('questions'), countRows('chapters')]);
+      const moved = (q2 != null && dbQuestions != null && q2 !== dbQuestions) || (c2 != null && dbChapters != null && c2 !== dbChapters);
+      if (!moved) return { ok: true, attempt };
+      console.log(`[content] the table moved while reading it (questions ${dbQuestions} then ${q2}, chapters ${dbChapters} then ${c2}) — waiting for it to settle, attempt ${attempt} of 6`);
+      await new Promise((r) => setTimeout(r, 15000));
+    }
+    return { ok: false };
+  };
+  const stable = await stableRead();
+  if (!stable.ok) {
+    const err = new Error('the table kept changing for ninety seconds, so this read cannot be trusted. Rebuild once the writes stop.');
     err.fatal = true;
     throw err;
   }
