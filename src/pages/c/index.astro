@@ -1,0 +1,66 @@
+---
+// A centre's own numbers, by token only: /c/?t=TOKEN
+//
+// There are no accounts on this site, and a code like khaled1626 is printed on a
+// poster — it is a share code, not a secret. The token is the secret: long,
+// random, in no link a student ever sees, and revocable by rotation. The page
+// asks the database for the one row belonging to that token and can reach no
+// other, because the function takes a token and nothing else.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="أرقام المركز — حلّها" description="أرقام الأجهزة اللي جت من كود المركز." path="/c/">
+<div class="hd"><div class="kicker">للمركز / للمدرس</div><h1>أرقام كودك</h1></div>
+<div id="centre" class="c-wrap">
+  <p class="c-loading">بنجيب الأرقام…</p>
+</div>
+<div class="c-note">
+  <p><b>العدد ده أجهزة، مش طلبة.</b> جهازين = ٢، ولو الطالب مسح بيانات الموقع يبقى ٣.</p>
+  <p>والجهاز بيتحسب أول ما الطالب يجاوب سؤال على الموقع، مش لما يسجل، لأن مفيش تسجيل.</p>
+</div>
+<script>
+  import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../lib/supabase-public.js';
+  const AR = '٠١٢٣٤٥٦٧٨٩';
+  const ar = (n) => String(n ?? 0).replace(/[0-9]/g, (d) => AR[+d]);
+  const box = document.getElementById('centre');
+  const token = new URLSearchParams(location.search).get('t') || (location.pathname.split('/')[2] || '');
+  const show = (html) => { box.innerHTML = html; };
+  (async () => {
+    if (!token) return show('<p class="c-empty">اللينك ده ناقصه الرمز. خد اللينك كامل من اللي بعتلك الكود.</p>');
+    const url = SUPABASE_URL;
+    const key = SUPABASE_ANON_KEY;
+    if (!url || !key) return show('<p class="c-empty">الأرقام مش متاحة دلوقتي.</p>');
+    try {
+      const res = await fetch(`${String(url).replace(/\/$/, '')}/rest/v1/rpc/centre_stats`, {
+        method: 'POST',
+        headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_token: token }),
+      });
+      if (!res.ok) return show('<p class="c-empty">الأرقام مش متاحة دلوقتي. جرّب تاني بعد شوية.</p>');
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) return show('<p class="c-empty">الرمز ده مش معروف أو اتوقف. لو اللينك قديم، اطلب لينك جديد.</p>');
+      const r = rows[0];
+      show(`
+        <div class="c-name">${r.label || ''}</div>
+        <div class="c-grid">
+          <div class="c-cell"><b>${ar(r.browsers)}</b><span>جهاز</span></div>
+          <div class="c-cell"><b>${ar(r.answers)}</b><span>إجابة</span></div>
+        </div>
+        <p class="c-when">أول ظهور ${new Date(r.first_seen).toLocaleDateString('ar-EG')} · آخر ظهور ${new Date(r.last_seen).toLocaleDateString('ar-EG')}</p>
+      `);
+    } catch (e) {
+      show('<p class="c-empty">الأرقام مش متاحة دلوقتي. جرّب تاني بعد شوية.</p>');
+    }
+  })();
+</script>
+<style>
+.c-wrap{max-width:520px;margin:6px 0 18px}
+.c-loading,.c-empty{background:var(--fill,#F6F8F7);border:1px solid var(--line,#DFE3E1);border-radius:12px;padding:16px;font-size:14px;color:var(--ink2,#5A6763)}
+.c-name{font-size:15px;font-weight:600;margin-bottom:10px}
+.c-grid{display:flex;gap:12px}
+.c-cell{flex:1;border:1px solid var(--line,#DFE3E1);border-radius:12px;padding:14px 16px;background:#fff}
+.c-cell b{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.c-cell span{font-size:12.5px;color:var(--ink2,#5A6763)}
+.c-when{font-size:12.5px;color:var(--ink2,#5A6763);margin-top:10px}
+.c-note{max-width:520px;font-size:13px;color:var(--ink2,#5A6763);border-top:1px solid var(--line,#DFE3E1);padding-top:12px;display:grid;gap:6px}
+</style>
+</Base>

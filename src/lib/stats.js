@@ -4,8 +4,10 @@
 // at build time the functions are no-ops and the UI hides itself, so the site
 // works exactly the same without the database.
 
-const URL_BASE = (import.meta.env.PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
-const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-public.js';
+
+const URL_BASE = (import.meta.env.PUBLIC_SUPABASE_URL || SUPABASE_URL || '').replace(/\/$/, '');
+const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '';
 
 export const statsEnabled = () => Boolean(URL_BASE && KEY);
 
@@ -17,6 +19,42 @@ const headers = (extra = {}) => ({
 });
 
 const idCache = new Map();
+
+// A centre or teacher hands out a code; a visitor arriving with ?ref=CODE has it
+// kept in this browser until they answer a question, and it travels on the
+// attempt row. No account, no name: the browser is the only identity there is.
+//
+// First code wins. A second code arriving later in the same browser changes
+// nothing, because an automatic last-one-wins rule would let one centre take
+// another's students simply by handing out a link to students who already have
+// one. Moving a browser is a deliberate act, recorded in attribution_overrides.
+export const REF_KEY = 'halha:ref';
+
+export const normalizeRef = (value) => String(value ?? '')
+  .trim()
+  .toLowerCase()
+  .replace(/[^a-z0-9._-]/g, '')
+  .slice(0, 40);
+
+export const readRef = () => {
+  try {
+    return normalizeRef(localStorage.getItem(REF_KEY)) || null;
+  } catch (e) {
+    return null;
+  }
+};
+
+export const captureRefFromUrl = (search) => {
+  try {
+    if (readRef()) return readRef();
+    const code = normalizeRef(new URLSearchParams(search === undefined ? window.location.search : search).get('ref'));
+    if (!code) return null;
+    localStorage.setItem(REF_KEY, code);
+    return code;
+  } catch (e) {
+    return null;
+  }
+};
 
 export const uuidFor = async (externalId) => {
   if (!statsEnabled() || !externalId) return null;
@@ -55,7 +93,11 @@ export const postAttempt = async (externalId, chosen, isCorrect) => {
       method: 'POST',
       headers: headers({ Prefer: 'return=minimal' }),
       // the shares view counts by option letter (a-d), not by index
-      body: JSON.stringify({ question_id: id, user_key: userKey(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect }),
+      // referral_code is whatever code this browser first arrived with, or null.
+      // A code the table does not know is still recorded: a typo'd code is a fact
+      // about a visit, and the only way anyone ever sees a centre handing out a
+      // wrong one.
+      body: JSON.stringify({ question_id: id, user_key: userKey(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect, referral_code: readRef() }),
     });
   } catch (e) {}
 };
