@@ -13,6 +13,8 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   // إعداد العرض: سؤال واحد في الشاشة (الافتراضي) أو الأسئلة تحت بعض. الإعداد
   // للجهاز، ومش بيغيّر أي حاجة في الحفظ: الإجابة بتتحفظ زي ما هي في الحالتين.
   const [layout, setLayout] = useState('one');
+  // الوضع: تدريب (تصحيح فوري) أو امتحان (الإجابات بتتجمع وبتتبعت عند التسليم).
+  const [mode, setMode] = useState('training');
 
   useEffect(() => {
     try {
@@ -52,10 +54,19 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     persist({ ...state, rev: { ...state.rev, [q.id]: true }, ts: { ...(state.ts || {}), [q.id]: Date.now() } });
   };
 
+  // وضع التدريب: الاختيار بيفتح التصحيح فوراً. الطالب بيختار، بيعرف صح ولا غلط
+  // في اللحظة، من غير زرار تسليم. ده اللي بيخلي التدريب تدريب.
   const pick = (i, c) => {
     const q = questions[i];
     if (state.rev[q.id]) return;
-    setState((s) => ({ ...s, a: { ...s.a, [q.id]: c } }));
+    const nextState = { ...state, a: { ...state.a, [q.id]: c } };
+    if (mode === 'training') {
+      const right = String(c) === String(q.answer);
+      if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, c, right);
+      persist({ ...nextState, rev: { ...state.rev, [q.id]: true }, ts: { ...(state.ts || {}), [q.id]: Date.now() } });
+      return;
+    }
+    setState(nextState);
   };
 
   const next = (i) => {
