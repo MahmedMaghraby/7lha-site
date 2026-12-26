@@ -3,12 +3,12 @@ import '../styles/home.css';
 import '../styles/motion.css';
 import { SITE_URL } from '../data/index.js';
 
-const { title, description = '', path = '/' } = Astro.props;
+const { title, description = '', path = '/', sirius = false } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
 ---
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class={sirius ? 'sx' : undefined}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,23 +41,29 @@ const canonical = new URL(path, site).href;
   <div class="h-bar-in">
     <a class="h-brand" href="/">حلّها <span>٣ث</span></a>
     <span class="h-grow"></span>
-    <a class="h-link" href="/المواد/">المواد</a>
-    <a class="h-link" href="/بحث/">بحث</a>
+    <nav class="h-nav" aria-label="التنقل">
+      <a class="h-link" href="/" aria-current={path === '/' ? 'page' : undefined}>الرئيسية</a>
+      <a class="h-link" href="/المواد/">المواد</a>
+      <a class="h-link" href="/بحث/">بحث</a>
+    </nav>
     <button class="h-theme" id="theme" type="button" aria-label="الوضع الليلي" aria-pressed="false">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
     </button>
-    <a class="h-login" href="/دخول/">دخول</a>
+    <a class="h-login" href="/دخول/"><svg class="i-user" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M4.8 20c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"></path></svg><span>دخول</span></a>
   </div>
 </header>
 <main id="main"><slot /></main>
 <footer class="h-foot">
   <div class="h-foot-in">
+    <a class="h-foot-brand" href="/">حلّها</a>
     <span>حلّها ٣ث — أسئلة النماذج الاسترشادية محلولة خطوة بخطوة.</span>
     <span class="sp"></span>
+    <a href="/عن-الموقع/">عن الموقع</a>
     <a href="/بحث/">بحث</a>
     <a href="/الخصوصية/">الخصوصية</a>
     <a href="/الشروط/">الشروط</a>
+    <a href="/تواصل/">تواصل</a>
   </div>
 </footer>
 <script is:inline>

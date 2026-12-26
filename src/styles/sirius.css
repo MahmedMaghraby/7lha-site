@@ -1,0 +1,211 @@
+/* حلّها — الرئيسية بنظام سيريس المقاس (كريمي + ذهبي + زر أسود).
+   كل حاجة هنا متقيّدة بـhtml.sx، فاللي بيتغيّر هو الرئيسية بس. */
+
+@font-face{font-family:"Amiri It";src:url("/fonts/amiri-ar-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+html.sx{
+  --bg:#f7f5ef;--surface:#fffefa;--surface-soft:#f0ece2;--surface-strong:#e5ded0;
+  --text:#15120e;--ink:#211f1b;--muted:#6f685e;--muted-2:#716c62;--warm:#5d584f;
+  --line:#d7cdbb;--hair:rgba(69,63,53,.11);
+  --gold:#c99b3d;--gold-text:#795a25;--gold-fill:#94702f;
+  --sans:"Plex Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --serif:Amiri,Georgia,serif;--serif-it:"Amiri It",Amiri,Georgia,serif;
+  --ease-1:cubic-bezier(.22,1,.36,1);--ease-liquid:cubic-bezier(.34,1.3,.5,1);
+  --g:32px;--frame:1180px;
+}
+@media (max-width:760px){html.sx{--g:12px}}
+
+html.sx body{
+  background:
+    radial-gradient(circle at top left,rgba(201,155,61,.16),transparent 34rem),
+    linear-gradient(135deg,#f7f5ef,#f0ece2);
+  background-attachment:scroll;background-repeat:no-repeat;background-size:auto,100% 100%;
+  color:var(--ink);
+  font-family:var(--sans);
+}
+
+/* ── الهيدر: شريط عائم زجاجي ── */
+html.sx .h-bar{position:sticky;inset-block-start:17px;z-index:40;background:transparent;border:0;margin-block-start:17px}
+html.sx .h-bar-in{
+  width:min(var(--frame),calc(100% - 2 * var(--g)));height:72px;padding:10px 16px;gap:18px;
+  border:1px solid rgba(69,63,53,.11);border-radius:22px;
+  background:rgba(248,246,240,.4);
+  -webkit-backdrop-filter:blur(24px) saturate(1.85) brightness(1.06);
+  backdrop-filter:blur(24px) saturate(1.85) brightness(1.06);
+  box-shadow:0 12px 32px -14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.14);
+}
+html.sx .h-brand{font-family:var(--serif);font-weight:700;font-size:21.6px;line-height:1;color:var(--ink);gap:6px}
+html.sx .h-brand span{font-family:var(--sans);font-size:12px;color:var(--gold-text);font-weight:600}
+html.sx .h-brand:hover{transform:translateY(-1px)}
+html.sx .h-grow{display:none}
+html.sx .h-nav{margin-inline:auto;display:flex;align-items:center;gap:2px;padding:4px;border-radius:14px;background:rgba(255,255,255,.42);border:1px solid rgba(69,63,53,.08)}
+html.sx .h-link{height:40px;min-height:0;padding:0 18px;border-radius:11px;font-size:12.8px;font-weight:600;color:var(--warm);display:inline-flex;align-items:center;transition:background .16s var(--ease-1),color .16s}
+html.sx .h-link:hover{background:rgba(201,155,61,.12);color:var(--ink)}
+html.sx .h-link[aria-current="page"]{background:rgba(255,255,255,.78);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.9),0 6px 14px -10px rgba(50,43,31,.5)}
+html.sx .h-theme{display:none} /* الوضع الليلي في الرئيسية الجديدة لسه مش متعمل — الزرار مخفي لحد ما يتعمل */
+html.sx .h-theme:hover{background:rgba(201,155,61,.12);color:var(--ink)}
+html.sx .h-login{width:44px;height:44px;min-width:44px;padding:0;border-radius:999px;border:1px solid rgba(69,63,53,.13);background:rgba(255,255,255,.5);color:var(--warm);display:inline-flex;align-items:center;justify-content:center}
+html.sx .h-login span{display:none}
+html.sx .i-user{display:block;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.sx .h-login:hover{background:rgba(255,255,255,.85);color:var(--ink)}
+
+/* ── الفوتر: سطر واحد ── */
+html.sx .h-foot{border-block-start:1px solid var(--hair);background:transparent}
+html.sx .h-foot-in{width:min(var(--frame),calc(100% - 2 * var(--g)));padding:44px 0 28px;gap:26px;font-size:13.12px;color:var(--warm)}
+html.sx .h-foot-brand{display:inline-flex;align-items:center;min-height:0;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}
+html.sx .h-foot-in>span{display:none}
+html.sx .h-foot-in a[href="/بحث/"]{display:none}
+html.sx .h-foot-in a:not(.h-foot-brand){min-height:0;font-size:13.12px;font-weight:600;letter-spacing:.13px;color:var(--warm);text-decoration:none;padding:0 6px;border-radius:999px}
+html.sx .h-foot-in a:not(.h-foot-brand):hover{color:var(--gold-text)}
+
+/* ── الظهور مع النزول ── */
+@media (prefers-reduced-motion: no-preference){
+  html.sx .sx-rv{opacity:0;transform:translate3d(0,14px,0) scale(.995);transition:opacity .52s var(--ease-1),transform .62s cubic-bezier(.2,.78,.22,1)}
+  html.sx .sx-rv.in{opacity:1;transform:none}
+}
+
+/* ── إطار الصفحة ── */
+html.sx .sx-page{width:min(var(--frame),calc(100% - 2 * var(--g)));margin-inline:auto;padding-block-end:8px}
+
+/* ── كتلة الترحيب ── */
+html.sx .sx-hello{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:15px;padding:24px 8px 0;margin-block-start:3px}
+html.sx .sx-av{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#e8e3d8;border:1px solid rgba(121,90,37,.2);color:var(--gold-text);font-family:var(--serif);font-size:24px;font-weight:700;line-height:1}
+html.sx .sx-eyebrow{margin:0;font-size:13.28px;font-weight:800;letter-spacing:.06em;color:var(--muted-2);line-height:1.6}
+html.sx .sx-name{margin:2px 0 0;font-size:31.2px;font-weight:700;line-height:1.2;color:#716a5e;font-family:var(--sans)}
+html.sx .sx-meta{margin:2px 0 0;font-size:12px;color:var(--muted-2)}
+html.sx .sx-streak{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:9px;align-items:center;margin-block-start:14px}
+html.sx .sx-fire{width:30px;height:38px;display:grid;place-items:center;color:var(--gold-fill)}
+html.sx .sx-fire svg{width:20px;height:22px;fill:currentColor}
+html.sx .sx-streak b{display:block;font-size:14.08px;font-weight:700;color:var(--gold-text);line-height:1.5}
+html.sx .sx-streak span.sx-s{display:block;font-size:11.52px;color:var(--muted-2);line-height:1.5}
+
+/* ── الهيرو: مدارات + عنوان ── */
+html.sx .sx-hero{padding-block:6px 24px;text-align:center}
+html.sx .sx-orbits{position:relative;width:100%;max-width:1160px;margin-inline:auto;aspect-ratio:1160/500;overflow:hidden}
+html.sx .sx-orbits svg{position:absolute;inset:0;width:100%;height:100%}
+html.sx .sx-orbits ellipse{fill:none;stroke:rgba(146,146,140,.32);stroke-width:1;vector-effect:non-scaling-stroke}
+html.sx .sx-orbits ellipse.o3{stroke:rgba(146,146,140,.44)}
+html.sx .sx-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:700;font-size:126px;line-height:1;color:var(--gold);background:linear-gradient(160deg,#d8ab52,#a97f2c 62%,#8d6522);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 24px rgba(148,112,47,.28));user-select:none}
+html.sx .sx-star{position:absolute;color:#777064;font-size:13px;line-height:1}
+html.sx .sx-star.s1{left:8%;top:32%}
+html.sx .sx-star.s2{right:9%;top:26%;font-size:16px}
+html.sx .sx-star.s3{left:24%;top:74%;font-size:11px}
+html.sx .sx-moon-wrap{position:absolute;inset:0;transform:rotate(-16deg)}
+html.sx .sx-moon{position:absolute;left:0;top:0;width:0;height:0;offset-anchor:0 0;offset-rotate:0deg;offset-path:ellipse(41% 42.8% at 50% 50%);animation:sxOrbit linear infinite}
+html.sx .sx-moon::after{content:"";position:absolute;left:calc(var(--d) / -2);top:calc(var(--d) / -2);width:var(--d);height:var(--d);border-radius:50%;background:#8b857a}
+html.sx .m1{--d:14px;animation-duration:65s}
+html.sx .m4{--d:22px;animation-duration:95s;animation-delay:-8s}
+html.sx .m5{--d:16px;animation-duration:125s;animation-delay:-40s}
+html.sx .m2{--d:26px;animation-duration:95s;animation-delay:-30s}
+html.sx .m3{--d:19px;animation-duration:125s;animation-delay:-70s}
+html.sx .w2{transform:rotate(-16deg)}
+html.sx .w2 .sx-moon{offset-path:ellipse(30.7% 32.1% at 50% 50%)}
+html.sx .w3 .sx-moon{offset-path:ellipse(20.5% 21.4% at 50% 50%)}
+@keyframes sxOrbit{from{offset-distance:0%}to{offset-distance:100%}}
+html.sx .sx-h2{margin:0 auto;max-width:440px;font-size:70px;font-weight:400;line-height:1.06;letter-spacing:-2.4px;color:var(--ink);font-family:var(--sans)}
+html.sx .sx-h2 em{display:block;font-family:var(--serif-it);font-style:italic;font-weight:450;font-size:1.07em;color:rgb(121,90,37);letter-spacing:-2.184px}
+html.sx .sx-lede{margin:14px auto 0;max-width:440px;font-size:14.4px;line-height:1.7;color:var(--muted-2)}
+
+/* ── كرتان إجراء (كبسولة) ── */
+html.sx .sx-acts{display:grid;grid-template-columns:354px 354px;gap:12px;justify-content:center;margin:10px auto 76px}
+html.sx .sx-hero+.sx-acts{margin-block-start:10px}
+html.sx .sx-act{
+  display:grid;grid-template-columns:44px minmax(0,1fr) 30px;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:999px;text-decoration:none;min-height:78px;
+  transition:transform .2s var(--ease-1),box-shadow .2s var(--ease-1),border-color .2s;
+}
+html.sx .sx-act.gold{
+  background:linear-gradient(rgba(148,112,47,.09),rgba(255,255,255,.13)),#e4dac8;
+  border:1px solid rgba(121,90,37,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 16px 32px -27px rgba(50,43,31,.3);
+}
+html.sx .sx-act.plain{
+  background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.08)),#e1d9cb;
+  border:1px solid rgba(69,63,53,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 16px 32px -27px rgba(50,43,31,.3);
+}
+html.sx .sx-act:hover{transform:translateY(-2px);border-color:rgba(201,155,61,.52);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 22px 40px -26px rgba(50,43,31,.42)}
+html.sx .sx-act-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .2s var(--ease-1)}
+html.sx .gold .sx-act-ic{background:var(--gold-fill);color:#fff}
+html.sx .plain .sx-act-ic{background:rgba(73,67,57,.055);color:var(--warm)}
+html.sx .sx-act-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.sx .gold .sx-act-ic svg{fill:currentColor;stroke:none}
+html.sx .sx-act:hover .sx-act-ic{transform:scale(1.08)}
+html.sx .sx-act-t{display:block;text-align:start;min-width:0}
+html.sx .sx-act-t i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.6px;color:var(--warm);opacity:.9}
+html.sx .sx-act-t b{display:block;font-size:16px;font-weight:600;color:var(--ink);line-height:1.45}
+html.sx .sx-act-t u{display:block;text-decoration:none;font-size:11px;color:var(--warm);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.sx .sx-act-go{width:30px;height:30px;border-radius:50%;background:rgba(73,67,57,.05);display:grid;place-items:center;color:var(--warm)}
+html.sx .sx-act-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── كارت الأرقام ── */
+html.sx .sx-stats{
+  border:1px solid var(--hair);border-radius:24px;padding:44px 34px 38px;
+  background:linear-gradient(114deg,transparent 31%,rgba(255,255,255,.19) 47%,transparent 63%),linear-gradient(#eae3d6,#dfd7c9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 28px 54px -48px rgba(45,38,27,.28);
+  text-align:center;
+}
+html.sx .sx-stats .sx-eyebrow{font-size:11px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--warm)}
+html.sx .sx-stats h2{margin:6px 0 0;font-size:27px;font-weight:500;line-height:1.5;color:var(--ink);font-family:var(--sans)}
+html.sx .sx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-block-start:24px;border-block-start:1px solid rgba(69,63,53,.09);padding-block-start:20px}
+html.sx .sx-cell{padding:6px 12px 5px}
+html.sx .sx-cell+.sx-cell{border-inline-start:1px solid rgba(69,63,53,.09)}
+html.sx .sx-cell b{display:block;font-size:32px;font-weight:600;color:var(--gold-text);line-height:1.3;font-variant-numeric:tabular-nums}
+html.sx .sx-cell span{display:block;font-size:12.16px;font-weight:700;color:var(--warm);margin-block-start:2px}
+
+/* ── كارت الهدف الجاي ── */
+html.sx .sx-target{
+  margin-block-start:16px;border:1px solid var(--hair);border-radius:24px;padding:22px 34px;
+  background:linear-gradient(125deg,rgba(255,255,255,.24),transparent 36%),linear-gradient(#e8e0d3,#ddd4c5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 28px 54px -48px rgba(45,38,27,.28);
+}
+html.sx .sx-target-top{display:flex;align-items:center;gap:16px;justify-content:space-between}
+html.sx .sx-target h2{margin:0;font-size:19.2px;font-weight:500;line-height:1.5;color:var(--ink);font-family:var(--sans)}
+html.sx .sx-target-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 18px;
+  border-radius:14px;background:rgba(245,240,226,.58);border:1px solid rgba(221,211,192,.86);
+  font-size:16px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;
+  transition:transform .2s var(--ease-1),background .2s;
+}
+html.sx .sx-target-btn:hover{transform:translateY(-2px);background:rgba(255,253,246,.9)}
+html.sx .sx-target p{margin:10px 0 0;max-width:636px;font-size:13.6px;line-height:1.5;color:var(--warm)}
+
+/* ── الموبايل ── */
+@media (max-width:760px){
+  html.sx .h-bar-in{height:auto;flex-wrap:wrap;padding:10px 12px;gap:8px;border-radius:18px}
+  html.sx .h-nav{order:3;width:100%;justify-content:space-between;padding:3px}
+  html.sx .h-link{flex:1;justify-content:center;height:44px;padding:0 8px;font-size:12px}
+  html.sx .sx-hello{grid-template-columns:56px minmax(0,1fr);padding:18px 2px 0}
+  html.sx .sx-av{width:56px;height:56px;font-size:22px}
+  html.sx .sx-name{font-size:24px}
+  html.sx .sx-orbits{aspect-ratio:366/250}
+  html.sx .sx-mark{font-size:82px}
+  html.sx .sx-h2{font-size:46.8px;letter-spacing:-2px;max-width:330px}
+  html.sx .sx-h2 em{letter-spacing:-1.6px}
+  html.sx .sx-acts{grid-template-columns:1fr;gap:10px;margin-block-end:50px}
+  html.sx .sx-act{min-height:72px;padding:9px 11px}
+  html.sx .sx-stats{padding:27px 12px 20px;border-radius:20px}
+  html.sx .sx-grid{grid-template-columns:1fr 1fr}
+  html.sx .sx-cell{padding:10px 8px}
+  html.sx .sx-cell:nth-child(3){border-inline-start:0}
+  html.sx .sx-cell:nth-child(n+3){border-block-start:1px solid rgba(69,63,53,.09)}
+  html.sx .sx-target{padding:22px 18px;border-radius:20px}
+  html.sx .sx-target-top{flex-wrap:wrap;gap:10px}
+  html.sx .h-foot-in{flex-wrap:wrap;gap:10px 18px;padding:24px 0;font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  html.sx .sx-moon{animation:none}
+}
+
+/* ── الزر العائم: اسألني ── */
+html.sx .sx-ask{
+  position:fixed;inset-block-end:24px;inset-inline-end:24px;z-index:45;
+  width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,#d8ab52,#a97f2c 70%);color:#fffefa;text-decoration:none;
+  font-size:11px;font-weight:700;line-height:1.1;text-align:center;
+  box-shadow:0 18px 34px -18px rgba(120,86,26,.7),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .2s var(--ease-1),box-shadow .2s var(--ease-1);
+}
+html.sx .sx-ask:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 24px 40px -18px rgba(120,86,26,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+html.sx .sx-ask b{display:block;font-size:15px;line-height:1}
+@media (max-width:760px){html.sx .sx-ask{width:58px;height:58px;inset-block-end:16px;inset-inline-end:12px}}

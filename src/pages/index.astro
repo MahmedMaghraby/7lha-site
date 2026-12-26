@@ -1,129 +1,172 @@
 ---
 import Home from '../layouts/Home.astro';
-import { TRACKS } from '../lib/tracks.js';
-import { allSubjects, subjectUrl, subjectInfo, ar } from '../data/index.js';
+import { allSubjects, subjectInfo, ar } from '../data/index.js';
+import '../styles/sirius.css';
 
 const subs = allSubjects();
-const byId = Object.fromEntries(subs.map((s) => [s.id, s]));
-// المواد مقسومة على مسارات الموقع نفسه (src/lib/tracks.js)، مش على الشعبة:
-// لغات وبكالوريا مسارين لوحدهم، ولو خلطناهم مع «علمي» بيطلع «Biology» جنب
-// «الأحياء» في نفس القايمة والطالب مش عارف يختار إيه.
-const trackIds = (id) => (TRACKS.find((t) => t.id === id) || { subjects: [] }).subjects;
-const groupOf = (label, ids) => ({
-  label,
-  rows: [...new Set(ids)].map((id) => byId[id]).filter(Boolean),
-});
-const GROUPS = [
-  groupOf('ثانوية عامة · علمي', [...trackIds('sci-bio'), ...trackIds('sci-math')]),
-  groupOf('ثانوية عامة · أدبي', trackIds('arts')),
-  groupOf('ثانوية عامة · لغات', trackIds('sci-en')),
-  groupOf('بكالوريا', trackIds('bac')),
-].filter((g) => g.rows.length);
 const questions = subs.reduce((n, s) => n + s.count, 0);
 const chapters = subs.reduce((n, s) => n + s.chapterCount, 0);
 const papers = subs.reduce((n, s) => n + (subjectInfo(s.id).papers || []).length, 0);
+const stats = [
+  { n: questions, label: 'سؤال محلول' },
+  { n: papers, label: 'ورقة' },
+  { n: chapters, label: 'باب' },
+  { n: subs.length, label: 'مادة' },
+];
+const GREET = ['جاهز؟', 'أهلاً بيك', 'مساء الخير', 'يلا نكمل', 'لسه صاحي؟', 'منور'];
 ---
 <Home
+  sirius
   title="حلّها — أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة"
   description="أسئلة نماذج الوزارة الاسترشادية، مرتبة على أبواب كتاب الوزارة: تختار إجابتك، الصح بينوّر في مكانه، والشرح خطوة بخطوة. من غير تسجيل."
   path="/"
 >
-<div class="h-main">
-  <section class="h-hero">
-    <div class="h-hero-in">
-      <h1 class="h-h1">حلمك يستاهل تذاكر صح.</h1>
-      <p class="h-lede">أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة — من غير تسجيل.</p>
-      <div class="h-acts">
-        <a class="h-cta" href="/مسارات/">ثانوية عامة</a>
-        <a class="h-cta ghost" href="/المواد/?t=bac" data-track="bac">بكالوريا</a>
-      </div>
-    </div>
-  </section>
-</div>
+<div class="sx-page">
 
-<div class="pg-frame hm">
-  <section class="hm-sec reveal">
-    <h2 class="hm-h2">إزاي بيشتغل</h2>
-    <ol class="hm-steps">
-      <li class="hm-step"><span class="hm-n">١</span><div><b>اختار مسارك</b><span>المسار بيحدد المواد اللي تشوفها، وتقدر تغيّره في أي وقت.</span></div></li>
-      <li class="hm-step"><span class="hm-n">٢</span><div><b>اختار المادة والباب</b><span>أبواب كتاب الوزارة، وتحت كل باب دروسه وأسئلته.</span></div></li>
-      <li class="hm-step"><span class="hm-n">٣</span><div><b>جاوب، وشوف الشرح لو حبيت</b><span>الصح بينوّر في مكانه، والشرح بيتفتح بعد ما تجاوب.</span></div></li>
-    </ol>
-  </section>
-
-  <section class="hm-sec reveal">
-    <h2 class="hm-h2">المواد</h2>
-    <p class="hm-sub">كل مادة بأبوابها وأسئلتها. اختار مادة وابدأ من غير ما تعمل حساب.</p>
-
-    {GROUPS.map((g) => (
-      <>
-        <p class="hm-grp">{g.label}</p>
-        <div class="h-list">
-          {g.rows.map((s, i) => (
-            <a class="h-row" href={subjectUrl(s.id)}>
-              <span class="h-m" style="min-width:22px">{ar(i + 1)}</span>
-              <span class="h-t">{s.name}</span>
-              <span class="h-m">{ar(s.count)} سؤال</span>
-              <svg class="h-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-            </a>
-          ))}
-        </div>
-      </>
-    ))}
-  </section>
-
-  <section class="hm-sec reveal">
-    <h2 class="hm-h2">الموقع بالأرقام</h2>
-    <p class="hm-sub">محسوبة من المحتوى اللي على الموقع دلوقتي، مش أرقام على الورق.</p>
-    <div class="hm-nums">
-      <div class="hm-num"><b data-n={ar(questions).length}>{ar(questions)}</b><span>سؤال محلول بشرح</span></div>
-      <div class="hm-num"><b data-n={ar(papers).length}>{ar(papers)}</b><span>نموذج وورقة</span></div>
-      <div class="hm-num"><b data-n={ar(chapters).length}>{ar(chapters)}</b><span>باب من كتاب الوزارة</span></div>
-      <div class="hm-num"><b data-n={ar(subs.length).length}>{ar(subs.length)}</b><span>مادة</span></div>
-    </div>
-  </section>
-
-  <section class="hm-sec reveal">
-    <h2 class="hm-h2">امتحن نفسك</h2>
-    <div class="hm-exam">
-      <p>الورقة الكاملة زي الامتحان: أسئلة الورقة كلها ورا بعض، والإجابة الصح بتظهر لما تجاوب. مناسب قبل الامتحان لما تكون خلصت الباب.</p>
-      <p>ولو لسه بتذاكر، ابدأ من الباب وشوف أسئلته درس درس.</p>
-      <div class="h-acts" style="margin-top:4px">
-        <a class="h-cta" href="/مسارات/">افتح ورقة كاملة</a>
+  <section class="sx-hello sx-rv">
+    <div class="sx-av" data-sx-initial>ح</div>
+    <div>
+      <p class="sx-eyebrow" data-sx-greet>{GREET[0]}</p>
+      <h1 class="sx-name" data-sx-name>يا بطل</h1>
+      <p class="sx-meta" data-sx-meta>ثانوية عامة · مسارك الدراسي</p>
+      <div class="sx-streak">
+        <span class="sx-fire" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2c.6 3.2 2.6 4.6 4.1 6.4A6.9 6.9 0 0 1 18 13a6 6 0 0 1-12 0c0-2.2.9-3.7 2-5 .2 1.4.9 2.2 1.8 2.5C9.6 8.4 10.8 5.6 12 2Z"/></svg>
+        </span>
+        <span>
+          <b>ابدأ سلسلتك</b>
+          <span class="sx-s" data-sx-streak>جاوب ٥ أسئلة النهاردة وابدأ سلسلتك</span>
+        </span>
       </div>
     </div>
   </section>
 
-  <section class="hm-cta reveal">
-    <a class="h-cta" href="/تجربة/">جرّب ٥ أسئلة</a>
-    <p>خمس دقايق، من غير تسجيل — ولو عايز تكمّل، سجّل بعدها.</p>
+  <section class="sx-hero sx-rv">
+    <div class="sx-orbits" aria-hidden="true">
+      <svg viewBox="0 0 1160 500" preserveAspectRatio="xMidYMid meet">
+        <g transform="rotate(-16 580 250)">
+          <ellipse cx="580" cy="250" rx="475" ry="214"></ellipse>
+          <ellipse cx="580" cy="250" rx="356.5" ry="160.5"></ellipse>
+          <ellipse class="o3" cx="580" cy="250" rx="237.5" ry="107"></ellipse>
+        </g>
+      </svg>
+      <span class="sx-mark">٣</span>
+      <span class="sx-star s1">✦</span>
+      <span class="sx-star s2">✧</span>
+      <span class="sx-star s3">·</span>
+      <div class="sx-moon-wrap"><span class="sx-moon m1"></span></div>
+      <div class="sx-moon-wrap w2"><span class="sx-moon m2"></span><span class="sx-moon m4"></span></div>
+      <div class="sx-moon-wrap w3"><span class="sx-moon m3"></span><span class="sx-moon m5"></span></div>
+    </div>
+    <h2 class="sx-h2">لاقي إيقاعك. <em>وابقى أبعد.</em></h2>
+    <p class="sx-lede">جرّب اللي تعرفه، واكتشف اللي لسه.</p>
   </section>
+
+  <div class="sx-acts sx-rv">
+    <a class="sx-act gold" href="/مسارات/">
+      <span class="sx-act-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+      <span class="sx-act-t"><i>بداية جديدة</i><b>ابدأ جلسة</b><u>اختار مواضيعك، وامشي على سرعتك.</u></span>
+      <span class="sx-act-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg></span>
+    </a>
+    <a class="sx-act plain" href="/لوحتي/">
+      <span class="sx-act-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg></span>
+      <span class="sx-act-t"><i>من آخر نقطة</i><b>كمّل جلستك</b><u>افتح من السؤال اللي وقفت عنده.</u></span>
+      <span class="sx-act-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg></span>
+    </a>
+  </div>
+
+  <section class="sx-stats sx-rv">
+    <p class="sx-eyebrow">اللي على الموقع</p>
+    <h2>عالم كامل تذاكره لوحدك.</h2>
+    <div class="sx-grid">
+      {stats.map((s) => (
+        <div class="sx-cell"><b data-count={s.n}>{ar(s.n)}</b><span>{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sx-target sx-rv">
+    <div class="sx-target-top">
+      <h2>هدفك الجاي</h2>
+      <a class="sx-target-btn" href="/مسارات/">＋ ضيف هدف</a>
+    </div>
+    <p>مفيش خطة قريبة لسه. اختار مادتك وامتحانك، والخطة هتظهر هنا أول ما تبدأ.</p>
+  </section>
+
+  <a class="sx-ask" href="/تواصل/" aria-label="اسألني">اسألني <b>✨</b></a>
+
 </div>
 </Home>
-<script is:inline>
-(function () {
-  var b = document.querySelector('[data-track="bac"]');
-  if (b) b.addEventListener('click', function () {
-    try { localStorage.setItem('halha:track2', JSON.stringify({ id: 'bac' })); } catch (e) {}
-  });
-  var items = [].slice.call(document.querySelectorAll('.reveal'));
-  if (!items.length) return;
-  // ظهور عند النزول: بنتحقق من موضع كل قسم مع كل scroll. أرخص وأضمن من
-  // IntersectionObserver مع السحب السريع، ومفيش قسم بيفضل مخفي.
-  var tick = false;
-  function check() {
-    tick = false;
-    var h = window.innerHeight;
-    for (var i = items.length - 1; i >= 0; i--) {
-      if (items[i].getBoundingClientRect().top < h * 0.92) {
-        items[i].classList.add('in');
-        items.splice(i, 1);
-      }
+
+<script>
+import { currentUser, loadProfile } from '../lib/auth.js';
+
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const arNum = (v) => String(v).replace(/[0-9]/g, (d) => AR[+d]);
+
+// السطر الصغير فوق الاسم بيتغيّر كل تحميل، زي سيريس.
+const greet = document.querySelector('[data-sx-greet]');
+if (greet) {
+  const list = ['جاهز؟', 'أهلاً بيك', 'مساء الخير', 'يلا نكمل', 'لسه صاحي؟', 'منور'];
+  greet.textContent = list[Math.floor(Math.random() * list.length)];
+}
+
+// ظهور الأقسام مع النزول: فحص موضع، مش IntersectionObserver، عشان مفيش قسم يفضل مخفي.
+const items = [].slice.call(document.querySelectorAll('.sx-rv'));
+let tick = false;
+const check = () => {
+  tick = false;
+  const h = window.innerHeight;
+  for (let i = items.length - 1; i >= 0; i -= 1) {
+    if (items[i].getBoundingClientRect().top < h * 0.92) {
+      items[i].classList.add('in');
+      items.splice(i, 1);
     }
   }
-  function onScroll() { if (!tick) { tick = true; requestAnimationFrame(check); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  check();
-})();
+};
+const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(check); } };
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll, { passive: true });
+check();
+
+// الأرقام عدّادات حيّة لما الكارت يبان.
+const counters = [].slice.call(document.querySelectorAll('[data-count]'));
+const run = (el) => {
+  const target = Number(el.getAttribute('data-count')) || 0;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = arNum(target); return; }
+  const start = performance.now();
+  const dur = 1100;
+  const step = (now) => {
+    const p = Math.min(1, (now - start) / dur);
+    const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    el.textContent = arNum(v);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+const seen = new WeakSet();
+const tick2 = () => {
+  counters.forEach((el) => {
+    if (seen.has(el)) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.95) { seen.add(el); run(el); }
+  });
+};
+window.addEventListener('scroll', tick2, { passive: true });
+tick2();
+
+// الاسم والمسار من البروفايل لو الطالب مسجّل دخول. الزائر بيشوف النص الافتراضي.
+if (currentUser()) {
+  loadProfile().then((p) => {
+    if (!p) return;
+    const name = (p.name || '').trim();
+    if (name) {
+      document.querySelector('[data-sx-name]').textContent = name;
+      document.querySelector('[data-sx-initial]').textContent = name[0];
+    }
+    const bits = [];
+    if (p.year) bits.push(`سنة ${arNum(p.year)}`);
+    if (p.track) bits.push(p.track);
+    if (bits.length) document.querySelector('[data-sx-meta]').textContent = bits.join(' · ');
+  }).catch(() => {});
+}
 </script>
