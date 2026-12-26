@@ -231,8 +231,17 @@ const main = async () => {
   short('chapters', snapshot.chapters.length, dbChapters, 2);
   const prevCount = snapshotCount();
   if (prevCount > snapshot.questions.length) {
-    console.log(`[content] fetch returned ${snapshot.questions.length} questions but the snapshot on disk has ${prevCount} — keeping the snapshot`);
-    return;
+    // A short read keeps the last good snapshot. A table that genuinely lost
+    // rows does not: the fetch and the database agree on the smaller number,
+    // and the rows were deleted on purpose (the geology questions printed
+    // inside the biology papers). Refusing that would pin the site to rows
+    // nobody wants published any more.
+    if (dbQuestions != null && snapshot.questions.length >= dbQuestions) {
+      console.log(`[content] the table shrank: ${prevCount} rows in the snapshot, ${snapshot.questions.length} now, and the database agrees — accepting the smaller snapshot`);
+    } else {
+      console.log(`[content] fetch returned ${snapshot.questions.length} questions but the snapshot on disk has ${prevCount} — keeping the snapshot`);
+      return;
+    }
   }
   const expected = dbQuestions || snapshot.questions.length;
   if (snapshot.questions.length < expected * 0.9) {
