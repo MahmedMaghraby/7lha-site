@@ -1,6 +1,6 @@
 /* ---------- الوضع الليلي ---------- */
 :root{--bg:#f7f5ef;--bg2:#f0ece2;color-scheme:light}
-:root[data-theme="dark"]{
+:root[data-theme="dark"],:root[data-theme="night"]{
   --bg:#14110c;--bg2:#1d1913;
   --ink:#f3eee3;--ink2:#b3a894;--line:#332c22;--line2:#453b2c;--fill:#1d1913;
   --accent:#d2aa5c;--accent-d:#c19a4c;--accent-x:#a9853d;

@@ -52,7 +52,7 @@ const ogImage = new URL('/og.png', site).href;
 <meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)" />
 <script is:inline>
 (function(){try{if(!localStorage.getItem('halha:ref')){var c=new URLSearchParams(location.search).get('ref');if(c){c=String(c).trim().toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40);if(c)localStorage.setItem('halha:ref',c)}}}catch(e){}})();
-(function(){try{var t=localStorage.getItem('halha:theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();
+(function(){try{var t=localStorage.getItem('halha:theme');if(t==='night'||t==='dark'){t='night'}if(t==='night'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();
 </script>
 <link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/plex-ar-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
@@ -87,8 +87,7 @@ const ogImage = new URL('/og.png', site).href;
   if(tbtn){
     tbtn.addEventListener('click',function(){
       var cur=document.documentElement.getAttribute('data-theme');
-      if(!cur){cur='light'}
-      var next=cur==='dark'?'light':'dark';
+      var next=(cur==='night'||cur==='dark')?'light':'night';
       document.documentElement.setAttribute('data-theme',next);
       try{localStorage.setItem('halha:theme',next)}catch(e){}
     });

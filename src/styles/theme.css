@@ -23,7 +23,10 @@
 :root[data-theme="night"] .seg,:root[data-theme="night"] .q-seg,
 :root[data-theme="dark"] .seg,:root[data-theme="dark"] .q-seg{background:#1d1913}
 :root[data-theme="night"] .seg a.on,:root[data-theme="night"] .q-seg button[aria-selected="true"],
-:root[data-theme="dark"] .seg a.on,:root[data-theme="dark"] .q-seg button[aria-selected="true"]{background:#2a2318;color:#f3eee3}
+:root[data-theme="dark"] .seg a.on,:root[data-theme="dark"] .q-seg button[aria-selected="true"]{
+  background:#2a2318;color:#f3eee3;
+  box-shadow:0 1px 0 rgba(255,255,255,.05),0 6px 14px -10px rgba(0,0,0,.65);
+}
 
 /* الوضع الليلي: نفس التوكنز، بس دافية */
 :root[data-theme="night"] .sbtn,:root[data-theme="dark"] .sbtn,
