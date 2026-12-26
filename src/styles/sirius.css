@@ -102,7 +102,7 @@ html.sx .w2{transform:rotate(-16deg)}
 html.sx .w2 .sx-moon{offset-path:ellipse(30.7% 32.1% at 50% 50%)}
 html.sx .w3 .sx-moon{offset-path:ellipse(20.5% 21.4% at 50% 50%)}
 @keyframes sxOrbit{from{offset-distance:0%}to{offset-distance:100%}}
-html.sx .sx-h2{margin:0 auto;max-width:440px;font-size:70px;font-weight:400;line-height:1.06;letter-spacing:-2.4px;color:var(--ink);font-family:var(--sans)}
+html.sx .sx-h2{margin:0 auto;max-width:440px;font-size:70px;font-weight:400;line-height:1.08;letter-spacing:-1.4px;color:var(--ink);font-family:var(--sans)}
 html.sx .sx-h2 em{display:block;font-family:var(--serif-it);font-style:italic;font-weight:450;font-size:1.07em;color:rgb(121,90,37);letter-spacing:-2.184px}
 html.sx .sx-lede{margin:14px auto 0;max-width:440px;font-size:14.4px;line-height:1.7;color:var(--muted-2)}
 
@@ -208,4 +208,4 @@ html.sx .sx-ask{
 }
 html.sx .sx-ask:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 24px 40px -18px rgba(120,86,26,.8),inset 0 1px 0 rgba(255,255,255,.6)}
 html.sx .sx-ask b{display:block;font-size:15px;line-height:1}
-@media (max-width:760px){html.sx .sx-ask{width:58px;height:58px;inset-block-end:16px;inset-inline-end:12px}}
+@media (max-width:760px){html.sx .sx-ask{width:56px;height:56px;inset-block-end:16px;inset-inline-end:12px;font-size:10px}}

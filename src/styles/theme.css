@@ -1,0 +1,26 @@
+/* حلّها — التوكنز الموحّدة: زر أساسي أسود، حواف ١٠ للحقول، والكبسولات ٩٩٩.
+   بيتحمّل بعد كل ستايل تاني في الـlayouts عشان يكسب من غير !important. */
+
+.sbtn,.btn-lg,.btn-sm,.bar .btn,.pbtns .btn,.q-btn,.h-cta:not(.ghost){
+  background:var(--btn,#1c1c1c);color:var(--btn-text,#fbfaf5);border-color:var(--btn,#1c1c1c);
+}
+.sbtn:hover,.btn-lg:hover,.btn-sm:hover,.bar .btn:hover,.pbtns .btn:hover,.q-btn:hover,.h-cta:not(.ghost):hover{
+  background:#2b2b2b;border-color:#2b2b2b;color:var(--btn-text,#fbfaf5);
+}
+.sbtn:disabled,.btn-lg:disabled,.btn-sm:disabled,.pbtns .btn:disabled,.q-btn:disabled{
+  background:#b7ae9d;border-color:#b7ae9d;color:#fffefa;
+}
+
+/* الحقول والحواف */
+.field,input[type="text"],input[type="email"],input[type="password"],input[type="tel"],input[type="search"],select,textarea{border-radius:10px}
+.chip,.seg,.seg a,.q-seg,.q-seg>*{border-radius:999px}
+.seg a,.q-seg>*{border-radius:999px}
+
+/* الوضع الليلي: نفس التوكنز، بس دافية */
+:root[data-theme="night"] .sbtn,:root[data-theme="dark"] .sbtn,
+:root[data-theme="night"] .btn-lg,:root[data-theme="dark"] .btn-lg,
+:root[data-theme="night"] .btn-sm,:root[data-theme="dark"] .btn-sm,
+:root[data-theme="night"] .q-btn,:root[data-theme="dark"] .q-btn,
+:root[data-theme="night"] .h-cta:not(.ghost),:root[data-theme="dark"] .h-cta:not(.ghost){
+  background:var(--btn,#f3eee3);color:var(--btn-text,#14110c);border-color:var(--btn,#f3eee3);
+}

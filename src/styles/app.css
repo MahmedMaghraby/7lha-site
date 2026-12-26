@@ -1,9 +1,9 @@
 /* ---------- الوضع الليلي ---------- */
-:root{--bg:#fff;--bg2:#FAFBFA;color-scheme:light}
+:root{--bg:#f7f5ef;--bg2:#f0ece2;color-scheme:light}
 :root[data-theme="dark"]{
-  --bg:#0E1412;--bg2:#141B19;
-  --ink:#E9EDEB;--ink2:#A7B3AF;--line:#26302D;--line2:#39443F;--fill:#1A2320;
-  --accent:#37B79C;--accent-d:#2A9A82;--accent-x:#1F7A67;
+  --bg:#14110c;--bg2:#1d1913;
+  --ink:#f3eee3;--ink2:#b3a894;--line:#332c22;--line2:#453b2c;--fill:#1d1913;
+  --accent:#d2aa5c;--accent-d:#c19a4c;--accent-x:#a9853d;
   color-scheme:dark;
 }
 body{background:var(--bg)}

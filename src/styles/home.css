@@ -8,15 +8,15 @@
 @font-face{font-family:"Plex Arabic";src:url("/fonts/plex-ar-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
 :root{
-  --bg:#fff;--surface:#F5F7F6;--text:#14201D;--muted:#5B6663;--faint:#8C9693;--line:#E4E7E6;
-  --accent:#0E7C66;--accent-soft:#E8F2EF;--on-accent:#fff;
+  --bg:#f7f5ef;--surface:#fffefa;--text:#15120e;--muted:#6f685e;--faint:#8a8377;--line:#d7cdbb;
+  --accent:#795a25;--accent-soft:#f0e6d2;--on-accent:#fbfaf5;--btn:#1c1c1c;--btn-text:#fbfaf5;--gold:#c99b3d;
   --display:Amiri,Georgia,serif;
   --body:"Plex Arabic","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
   --w:600px;--g:16px;
 }
 :root[data-theme="night"]{
-  --bg:#0b0f0e;--surface:#141a18;--text:#f1efe9;--muted:#a8a49b;--faint:#7d8a85;--line:#242e2b;
-  --accent:#6FD0B4;--accent-soft:#162a25;--on-accent:#08110e;
+  --bg:#14110c;--surface:#1d1913;--text:#f3eee3;--muted:#b3a894;--faint:#8c8271;--line:#332c22;
+  --accent:#d2aa5c;--accent-soft:#2a2318;--on-accent:#14110c;--btn:#f3eee3;--btn-text:#14110c;--gold:#d2aa5c;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .h-cta.ghost:hover{background:var(--surface);border-color:var(--faint)}
 .h-cta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .h-cta:hover{background:#0B6653}
-:root[data-theme="night"] .h-cta:hover{background:#8BDDC5}
+:root[data-theme="night"] .h-cta:hover{background:#d9d3c6}
 
 /* الخطوات: صفوف مرقّمة، فاصل ١px */
 .h-steps{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
