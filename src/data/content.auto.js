@@ -362,6 +362,8 @@ export function buildFromSnapshot(snap) {
     if (chapters[sid].length) firstChapter[sid] = chapters[sid][0].id;
   }
 
+  const unmatchedChapters = new Map(); // «مادة · اسم الباب» -> عدد الأسئلة
+  const dropped = []; // أسئلة ملهاش إجابة مقروءة أو فيها اختيار فاضي
   for (const q of snap.questions || []) {
     const sid = q.subject_slug;
     if (!sid || !papers[q.paper_slug]) continue;
@@ -381,9 +383,23 @@ export function buildFromSnapshot(snap) {
         })()
       : null;
     const answer = type === 'mcq' ? answerIndex(q.correct_choice) : null;
-    if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
+    // A row that fails these two rules never reaches a page. It used to leave
+    // silently, so a subject could lose questions and no one would see it.
+    if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) {
+      dropped.push(q.external_id);
+      continue;
+    }
     const chName = String(q.chapter_name || '').trim();
-    const ch = chapterIdBy[`${sid}|${chName}`] || firstChapter[sid] || 1;
+    const chKey = `${sid}|${chName}`;
+    // الشابتر بيتحدد باسم الباب. لو الاسم مش مطابق بالحرف كان السؤال بيروح
+    // بصمت لأول باب في المادة — عيب محتوى مخفي. بنسجّل الاسم بدل ما نخبّيه،
+    // والبناء بيطبع تحذير بيه في الآخر (مش خطأ: النشر بيكمّل).
+    let ch = chapterIdBy[chKey];
+    if (!ch) {
+      ch = firstChapter[sid] || 1;
+      const k = `${sid} · ${chName || '(بلا اسم)'}`;
+      unmatchedChapters.set(k, (unmatchedChapters.get(k) || 0) + 1);
+    }
     const img = String(q.image || '').trim();
     const text = String(q.question_text || '').trim();
     questions.push({
@@ -410,6 +426,16 @@ export function buildFromSnapshot(snap) {
       imgAlt: String(q.image_alt || '').trim() || `شكل سؤال ${q.question_no}`,
       figNote: FIGURE.test(text) && !img,
     });
+  }
+
+  if (unmatchedChapters.size) {
+    console.warn(`[content] ${unmatchedChapters.size} اسم باب مش مطابق: الأسئلة دي اتحطت في أول باب في المادة. الأسماء والعدد:`);
+    for (const [k, n] of [...unmatchedChapters].sort((a, b) => b[1] - a[1])) console.warn(`[content]   ${n} سؤال · ${k}`);
+  } else {
+    console.log('[content] chapter names: every question matched its chapter by name');
+  }
+  if (dropped.length) {
+    console.warn(`[content] ${dropped.length} سؤال مش هيظهر على الموقع: إجابة مش مقروءة أو اختيار فاضي — ${dropped.slice(0, 20).join(', ')}${dropped.length > 20 ? ' …' : ''}`);
   }
 
   const rank = {};
