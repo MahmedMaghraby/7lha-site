@@ -156,7 +156,7 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .mainnav a{font-size:14px;color:var(--ink2);text-decoration:none;white-space:nowrap}
 .mainnav a:hover{color:var(--ink)}
 .mainnav a.on{color:var(--ink);font-weight:600}
-.hds{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;border:1px solid var(--line2);border-radius:10px;color:var(--ink2);text-decoration:none}
+.hds{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border:1px solid var(--line2);border-radius:10px;color:var(--ink2);text-decoration:none}
 .hds svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
 .hds:hover{color:var(--ink);border-color:var(--ink2)}
 .hds:active{background:var(--fill)}
