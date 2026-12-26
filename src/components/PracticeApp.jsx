@@ -111,7 +111,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                   </div>
                 )}
                 <div className="pbtns">
-                  {!open && <button className="btn" type="button" disabled={mcq && picked === null} onClick={() => reveal(i)}>شوف الحل والإجابة</button>}
+                  {!open && (() => { const blocked = mcq && picked === null; return (<button className="btn" type="button" disabled={blocked} style={blocked ? { opacity: 0.6 } : undefined} onClick={() => reveal(i)}>{blocked ? 'اختار إجابة الأول' : 'شوف الحل والإجابة'}</button>); })()}
                   {!open && mcq && picked === null && <p className="tryhint">اختار إجابة الأول عشان تفتح الحل.</p>}
                   {open && <button className="btn" type="button" onClick={() => next(i)}>{i === total - 1 ? 'شوف النتيجة' : 'السؤال التالي'}</button>}
                 </div>

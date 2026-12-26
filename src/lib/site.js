@@ -2,6 +2,28 @@ import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
 
+/* مقاس الشكل الحقيقي من الهيدر بتاع ملف WebP. الصفحة كانت بتحجز ١٢٠٠×٦٧٥
+   لكل صورة، وده مش مقاس أغلبهم، فالصورة بتزيح المحتوى لما تحمل. */
+const DIM_CACHE = new Map();
+export const figureDims = (imgPath) => {
+  if (!imgPath) return null;
+  if (DIM_CACHE.has(imgPath)) return DIM_CACHE.get(imgPath);
+  let dims = null;
+  try {
+    const rel = String(imgPath).replace(/^\//, '');
+    const file = path.join(process.cwd(), 'public', rel);
+    const b = readFileSync(file);
+    if (b.length > 30 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = b.toString('ascii', 12, 16);
+      if (chunk === 'VP8 ') dims = { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      else if (chunk === 'VP8L') { const bits = b.readUInt32LE(21); dims = { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 }; }
+      else if (chunk === 'VP8X') dims = { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+    }
+  } catch (e) { dims = null; }
+  DIM_CACHE.set(imgPath, dims);
+  return dims;
+};
+
 export const SITE_NAME = 'حلّها';
 export const SITE_URL = (import.meta.env && import.meta.env.SITE) || 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
 export const absUrl = (path) => new URL(path, SITE_URL).href;

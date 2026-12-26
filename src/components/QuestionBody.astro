@@ -1,5 +1,5 @@
 ---
-import { ar, figureExists } from '../data/index.js';
+import { ar, figureExists, figureDims } from '../data/index.js';
 import { sourceLine } from '../data/paper-meta.js';
 import PageBar from './PageBar.astro';
 import ResultRow from './ResultRow.astro';
@@ -33,6 +33,7 @@ const pairedAnswers = (() => {
 })();
 const asksFigure = /الشكل|يوضح|الأشكال|شكل/.test(String(q.text || ''));
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
+const dims = img ? figureDims(img) : null;
 const alt = q.imgAlt || q.image_alt || `شكل سؤال ${ar(q.qno)}`;
 const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${paper ? paper.label : ''})\n${shareUrl}`;
 ---
@@ -45,7 +46,7 @@ const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${pap
 
 {img ? (
   <figure class="fig">
-    <img src={img} alt={alt} loading="lazy" decoding="async" width="1200" height="675" style="max-height:60vh;object-fit:contain" />
+    <img src={img} alt={alt} loading="lazy" decoding="async" width={dims ? dims.w : 1200} height={dims ? dims.h : 675} style="max-height:60vh;object-fit:contain" />
   </figure>
 ) : (q.figNote || asksFigure) ? (
   <p class="fig-note">السؤال ده بيتكلم عن شكل، ومفيش شكل متاح ليه هنا.</p>
@@ -90,7 +91,7 @@ const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${pap
 {related.length > 0 && (
   <>
     <div class="sect"><b>أسئلة تانية في نفس الباب</b><span class="sm"><a href={chapterHref}>كل الباب</a></span></div>
-    {related.map((r) => <ResultRow href={r.href} title={r.text} meta={`سؤال ${ar(r.qno)} · ${r.paper}`} />)}
+    {related.map((r) => <ResultRow href={r.href} title={(r.text || "").split("\n")[0].slice(0, 90) + ((r.text || "").length > 90 ? "…" : "")} meta={`سؤال ${ar(r.qno)} · ${r.paper}`} />)}
   </>
 )}
 <div class="bar">
