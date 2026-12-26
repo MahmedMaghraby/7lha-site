@@ -10,6 +10,9 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   const total = questions.length;
   const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
+  // إعداد العرض: سؤال واحد في الشاشة (الافتراضي) أو الأسئلة تحت بعض. الإعداد
+  // للجهاز، ومش بيغيّر أي حاجة في الحفظ: الإجابة بتتحفظ زي ما هي في الحالتين.
+  const [layout, setLayout] = useState('one');
 
   useEffect(() => {
     try {
@@ -18,9 +21,17 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') setState({ pos: parsed.pos || 0, a: parsed.a || {}, rev: parsed.rev || {}, ts: parsed.ts || {}, fin: !!parsed.fin });
       }
+      const lay = localStorage.getItem('halha:layout');
+      if (lay === 'stacked' || lay === 'one') setLayout(lay);
     } catch (e) {}
     setReady(true);
   }, [storageKey]);
+
+  const chooseLayout = (next) => {
+    setLayout(next);
+    try { localStorage.setItem('halha:layout', next); } catch (e) {}
+    if (next === 'one') window.scrollTo(0, 0);
+  };
 
   const persist = (next) => {
     const stamped = { ...next, t: Date.now() };
@@ -49,7 +60,10 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
 
   const next = (i) => {
     if (i === total - 1) persist({ ...state, fin: true });
-    else { persist({ ...state, pos: i + 1 }); window.scrollTo(0, 0); }
+    else if (layout === 'stacked') {
+      const el = document.querySelector(`section.pq[data-id="${questions[i + 1].id}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else { persist({ ...state, pos: i + 1 }); window.scrollTo(0, 0); }
   };
 
   const restart = () => {
@@ -61,7 +75,14 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
 
   return (
     <div className="prac" data-ready={ready ? '1' : '0'}>
-      <div className="pbar"><span id="pcount">{state.fin ? 'خلصت الباب' : `سؤال ${ar(idx + 1)} من ${ar(total)}`}</span><span id="pscore">{ar(score)} صح</span></div>
+      <div className="pbar">
+        <span id="pcount">{state.fin ? 'خلصت الباب' : `سؤال ${ar(idx + 1)} من ${ar(total)}`}</span>
+        <span id="pscore">{ar(score)} صح</span>
+        <span className="layouttoggle" role="group" aria-label="طريقة العرض">
+          <button type="button" className={layout === 'one' ? 'on' : ''} onClick={() => chooseLayout('one')}>سؤال واحد</button>
+          <button type="button" className={layout === 'stacked' ? 'on' : ''} onClick={() => chooseLayout('stacked')}>تحت بعض</button>
+        </span>
+      </div>
       <div className="track"><i style={{ width: Math.round((done / total) * 100) + '%' }} /></div>
 
       {!state.fin && (
@@ -72,7 +93,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
             const mcq = q.choices && q.choices.length > 0;
             const right = picked !== null && String(picked) === String(q.answer);
             return (
-              <section className="pq" data-id={q.id} hidden={i !== idx} key={q.id}>
+              <section className="pq" data-id={q.id} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
                 <div className="qmeta">سؤال {ar(q.qno)} · {q.paperLabel} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</div>
                 <h2 className="qtext">{q.text}</h2>
                 {q.img && (
