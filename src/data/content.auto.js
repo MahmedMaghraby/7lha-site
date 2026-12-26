@@ -18,6 +18,14 @@ import SNAPSHOT from './supabase/index.js';
 const FILES = import.meta.glob('./questions/*.json', { eager: true, import: 'default' });
 
 const LETTERS = ['أ', 'ب', 'ج', 'د'];
+// The banks mix Arabic letters (أ ب ج د) with Latin ones (A-D, a-d) and the odd
+// numeric index. All of them mean the same four options.
+const CHOICE_INDEX = { 'أ': 0, 'ا': 0, 'ب': 1, 'ج': 2, 'د': 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+const choiceIndex = (v) => {
+  const s = String(v ?? '').trim();
+  if (s in CHOICE_INDEX) return CHOICE_INDEX[s];
+  return -1;
+};
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const toAr = (v) => String(v).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
 
@@ -181,7 +189,7 @@ export function buildAuto() {
       const choices = type === 'mcq'
         ? ['choice_a', 'choice_b', 'choice_c', 'choice_d'].map((k) => String(r[k] ?? '').trim())
         : null;
-      const answer = type === 'mcq' ? LETTERS.indexOf(String(r.correct_choice ?? '').trim()) : null;
+      const answer = type === 'mcq' ? choiceIndex(r.correct_choice) : null;
       if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
 
       const chapterIsNumber = typeof r.chapter === 'number' || /^\d+$/.test(String(r.chapter || '').trim());
@@ -324,7 +332,7 @@ export function buildFromSnapshot(snap) {
     const choices = type === 'mcq'
       ? ['choice_a', 'choice_b', 'choice_c', 'choice_d'].map((k) => String(q[k] ?? '').trim())
       : null;
-    const answer = type === 'mcq' ? LETTERS.indexOf(String(q.correct_choice ?? '').trim()) : null;
+    const answer = type === 'mcq' ? choiceIndex(q.correct_choice) : null;
     if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
     const chName = String(q.chapter_name || '').trim();
     const ch = chapterIdBy[`${sid}|${chName}`] || firstChapter[sid] || 1;
