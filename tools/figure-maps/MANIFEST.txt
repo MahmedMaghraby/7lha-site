@@ -1,0 +1,19 @@
+# The figure agent's mapping CSVs, exactly as delivered.
+# Each one is the authority for which questions in its paper have a drawing.
+# When a map is regenerated it is replaced here in the same commit as the
+# figures it describes; a map older than its figures holds rows that have
+# pictures and nothing says so.
+figures_biology-mapping-47401068.csv
+figures_biology2025-mapping-363b3998.csv
+figures_chem_model10-mapping-cbe499c1.csv
+figures_chem_model5-mapping-376f6ca7.csv
+figures_chem_model6-mapping-6b0ebcbc.csv
+figures_chem_model7-mapping-4dea279f.csv
+figures_chem_model8-mapping-983544d0.csv
+figures_chem_model9-mapping-247e13f9.csv
+figures_chemistry-mapping-a8e9a49e-e12fee82.csv
+figures_physics-mapping-c86c05a5-e5c31bdd.csv
+figures_physics_model6-mapping-296d0e2c.csv
+figures_physics_model7-mapping-721d03c4.csv
+figures_physics_model9-mapping-f3b1938d.csv
+figures_statistics-mapping-7194c8b3.csv

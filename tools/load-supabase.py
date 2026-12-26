@@ -161,7 +161,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--banks', default='/workspace/banks')
     ap.add_argument('--out', default='/workspace/load-out')
-    ap.add_argument('--maps', default='/workspace/maps', help='folder with the figure agents mapping CSVs')
+    # The maps live in the repo, not on someone's disk: a crop on a disk is not
+    # a crop, and a map on a disk is not a map. They are the authority for which
+    # questions have a drawing, so they are versioned with the figures they
+    # describe and replaced in the same commit when the figure agent re-cuts.
+    default_maps = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figure-maps')
+    ap.add_argument('--maps', default=default_maps, help='folder with the figure agents mapping CSVs')
     ap.add_argument('--post', action='store_true')
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
@@ -189,8 +194,31 @@ def main():
     # The figure agent's mapping files are the authority for "this paper has a
     # drawing for this question". A row that refers to a figure and is not in
     # here never had one, so it publishes as figure-less instead of being held.
+    # A partial set of maps is worse than none: it passes every check and
+    # silently resolves half the figures, so the set is checked against the
+    # manifest before anything is read. An empty folder used to mean "no
+    # drawings known" and quietly held forty-three rows.
+    map_files = sorted(glob.glob(os.path.join(args.maps, '*.csv')))
+    if not map_files:
+        sys.exit(f'no figure maps in {args.maps}: the maps decide which questions have a drawing, '
+                 'and without them rows get held that have pictures. Restore the folder.')
+    manifest_path = os.path.join(args.maps, 'MANIFEST.txt')
+    if not os.path.exists(manifest_path):
+        sys.exit(f'no MANIFEST.txt in {args.maps}: without the list of maps the folder belongs with, '
+                 'a half-delivered set would pass as complete and resolve half the figures.')
+    wanted = [l.strip() for l in open(manifest_path, encoding='utf-8').read().splitlines()
+              if l.strip() and not l.strip().startswith('#')]
+    have = {os.path.basename(p) for p in map_files}
+    absent = [w for w in wanted if w not in have]
+    if absent:
+        sys.exit(f'{len(absent)} figure maps named in MANIFEST.txt are not in {args.maps}: '
+                 f'{absent}. A partial set rebinds rows to the wrong figure, so nothing is loaded.')
+    extra = sorted(have - set(wanted))
+    if extra:
+        print('figure maps not in MANIFEST.txt (added since it was written?):', extra)
+    print(f'figure maps: {len(map_files)} files from {args.maps}')
     has_figure = set()
-    for csv_path in glob.glob(os.path.join(args.maps, '*.csv')):
+    for csv_path in map_files:
         with open(csv_path, encoding='utf-8') as fh:
             for line in fh.read().splitlines()[1:]:
                 first = line.split(',')[0].strip()
