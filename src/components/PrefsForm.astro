@@ -66,8 +66,12 @@ form.addEventListener('submit', async (e) => {
   if (currentUser()) {
     msg.textContent = 'بنحفظ…';
     const subjects = [...form.querySelectorAll('input[name=subject]:checked')].map((i) => i.value);
-    await saveProfile({ year: f.year.value, track });
-    await saveSubjects(subjects);
+    const prof = await saveProfile({ year: f.year.value, track });
+    const subs = await saveSubjects(subjects);
+    if (!prof.ok || (subjects.length && !subs.ok)) {
+      msg.textContent = 'اتحفظ بعض الحاجات بس. جرّب «تمام» تاني بعد شوية.';
+      return;
+    }
   }
   location.href = form.dataset.after || '/';
 });

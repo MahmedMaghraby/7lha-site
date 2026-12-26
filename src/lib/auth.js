@@ -94,17 +94,31 @@ export const saveSubjects = async (subjectIds) => {
   const user = currentUser();
   if (!token || !user || !subjectIds || !subjectIds.length) return { ok: false };
   const rows = subjectIds.map((sid) => ({ user_id: user.id, subject_id: sid }));
-  const res = await fetch(`${URL_BASE}/rest/v1/user_subjects`, {
-    method: 'POST',
-    headers: {
-      apikey: KEY,
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      Prefer: 'resolution=ignore-duplicates,return=minimal',
-    },
-    body: JSON.stringify(rows),
-  });
-  return { ok: res.ok };
+  const send = async (body) => {
+    const res = await fetch(`${URL_BASE}/rest/v1/user_subjects`, {
+      method: 'POST',
+      headers: {
+        apikey: KEY,
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=ignore-duplicates,return=minimal',
+      },
+      body: JSON.stringify(body),
+    });
+    return { ok: res.ok, error: res.ok ? null : await res.text() };
+  };
+  // دفعة واحدة الأول؛ لو رفضت، صف صف — عشان مادة واحدة غلط ما تمنعش الباقي،
+  // ونعرف سبب الرفض بدل ما نبلعه.
+  const all = await send(rows);
+  if (all.ok) return { ok: true, saved: rows.length };
+  let saved = 0;
+  let lastError = all.error;
+  for (const row of rows) {
+    const one = await send([row]);
+    if (one.ok) saved += 1;
+    else lastError = one.error;
+  }
+  return { ok: saved > 0, saved, error: lastError };
 };
 
 // نقل إجابات الجهاز لحساب الطالب، مرة واحدة عند أول تسجيل.
