@@ -21,7 +21,7 @@ const shareUrl = absUrl(questionUrl(q));
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Quiz',
-  name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name} ${gradeShort(q.subject)}`,
+  name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name}${gradeShort(q.subject) ? ' ' + gradeShort(q.subject) : ''}`,
   inLanguage: 'ar',
   educationalLevel: 'الثانوية العامة',
   about: { '@type': 'Thing', name: s.name },

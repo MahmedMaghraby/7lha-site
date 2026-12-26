@@ -21,7 +21,7 @@ const chips = [
 ];
 ---
 <Base
-  title={`أسئلة ${info.name} ${gradeLabel(sid)} — ${ar(qs.length)} سؤالًا بالحل`}
+  title={`أسئلة ${info.name}${gradeLabel(sid) ? ' ' + gradeLabel(sid) : ''} — ${ar(qs.length)} سؤالًا بالحل`}
   description={subjectDescription(sid)}
   path={subjectUrl(sid)}
   crumbs={[{ href: '/', label: 'المواد' }, { label: info.name }]}

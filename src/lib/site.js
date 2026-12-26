@@ -64,13 +64,18 @@ export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
 // (كتاب الوزارة بيقول 2nd Year)، والباقي تالتة. العنوان اللي جاي من المحتوى
 // فيه «الصف الثالث الثانوي» مكتوب جواه، فبنستبدله هنا بدل ما نعدّل ملف مولّد.
 const SECOND_YEAR = new Set(['programming-ai', 'programming-ai_en']);
-export const gradeLabel = (sid) => (SECOND_YEAR.has(sid) ? 'الصف الثاني الثانوي' : 'الصف الثالث الثانوي');
-export const gradeShort = (sid) => (SECOND_YEAR.has(sid) ? '٢ث' : '٣ث');
+// البكالوريا مسار مش صف: الطالب بيختار بكالوريا ولا ثانوية عامة من الأول، فمفيش
+// صف يتحط على مادتها. بنرجع سلسلة فاضية، والصفحات بتحذف المسافة لوحدها.
+const NO_GRADE = new Set(['physics_bac2_en', 'physics_bac2_ar']);
+const isBac = (sid) => NO_GRADE.has(sid) || /(^|_)bac(2|calaureate)?(_|$)/.test(String(sid || ''));
+export const gradeLabel = (sid) => (isBac(sid) ? '' : SECOND_YEAR.has(sid) ? 'الصف الثاني الثانوي' : 'الصف الثالث الثانوي');
+export const gradeShort = (sid) => (isBac(sid) ? '' : SECOND_YEAR.has(sid) ? '٢ث' : '٣ث');
 export const subjectInfo = (sid) => {
   const info = SUBJECT_INFO[sid];
   if (!info) return info;
   const grade = gradeLabel(sid);
-  return { ...info, title: String(info.title || '').replace(/الصف الثالث الثانوي/, grade), grade };
+  const title = String(info.title || '').replace(/\s*—\s*الصف الثالث الثانوي\s*$/, grade ? ` — ${grade}` : '');
+  return { ...info, title, grade };
 };
 export const subjectName = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].name : (CATALOG.find((s) => s.id === sid) || {}).name || '');
 export const chaptersOf = (sid) => CHAPTERS[sid] || [];

@@ -15,6 +15,7 @@ const c = chapters.find((x) => x.id === chId);
 const list = chapterQuestions(sid, c.id);
 const i = chapters.findIndex((x) => x.id === c.id);
 const nextCh = chapters.slice(i + 1).find((x) => chapterQuestions(sid, x.id).length > 0);
+const anyMcq = list.some((q) => q.type !== 'essay' && (q.choices || []).filter((c) => c !== null && String(c).trim() !== '').length > 0);
 const questions = list.map((q) => ({
   id: q.id, qno: q.qno, text: q.text, type: q.type,
   choices: q.choices || null,
@@ -25,7 +26,7 @@ const questions = list.map((q) => ({
 }));
 ---
 <Base
-  title={`تدريب ${c.name} — ${info.name} ${gradeShort(sid)}`}
+  title={`تدريب ${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''}`}
   description={`تدريب على أسئلة ${c.name} من نماذج الوزارة، سؤال ورا سؤال مع الحل خطوة بخطوة. ${ar(list.length)} أسئلة.`}
   path={practiceUrl(sid, c)}
   noindex
@@ -33,7 +34,7 @@ const questions = list.map((q) => ({
 >
 <div class="prac" id="prac">
 <div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {ar(c.id)}</div><h1>{c.name}</h1>
-<p class="sub">{ar(list.length)} أسئلة من النماذج الاسترشادية. اختار إجابتك، وبعدها افتح الحل. تقدمك بيتحفظ على جهازك.</p></div>
+<p class="sub">{ar(list.length)} أسئلة من النماذج الاسترشادية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
 <PracticeApp
   client:load
   questions={questions}
