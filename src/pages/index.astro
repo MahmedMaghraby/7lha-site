@@ -1,5 +1,27 @@
 ---
 import Home from '../layouts/Home.astro';
+import { TRACKS } from '../lib/tracks.js';
+import { allSubjects, subjectUrl, subjectInfo, ar } from '../data/index.js';
+
+const subs = allSubjects();
+const byId = Object.fromEntries(subs.map((s) => [s.id, s]));
+// المواد مقسومة على مسارات الموقع نفسه (src/lib/tracks.js)، مش على الشعبة:
+// لغات وبكالوريا مسارين لوحدهم، ولو خلطناهم مع «علمي» بيطلع «Biology» جنب
+// «الأحياء» في نفس القايمة والطالب مش عارف يختار إيه.
+const trackIds = (id) => (TRACKS.find((t) => t.id === id) || { subjects: [] }).subjects;
+const groupOf = (label, ids) => ({
+  label,
+  rows: [...new Set(ids)].map((id) => byId[id]).filter(Boolean),
+});
+const GROUPS = [
+  groupOf('ثانوية عامة · علمي', [...trackIds('sci-bio'), ...trackIds('sci-math')]),
+  groupOf('ثانوية عامة · أدبي', trackIds('arts')),
+  groupOf('ثانوية عامة · لغات', trackIds('sci-en')),
+  groupOf('بكالوريا', trackIds('bac')),
+].filter((g) => g.rows.length);
+const questions = subs.reduce((n, s) => n + s.count, 0);
+const chapters = subs.reduce((n, s) => n + s.chapterCount, 0);
+const papers = subs.reduce((n, s) => n + (subjectInfo(s.id).papers || []).length, 0);
 ---
 <Home
   title="حلّها — أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة"
@@ -8,21 +30,100 @@ import Home from '../layouts/Home.astro';
 >
 <div class="h-main">
   <section class="h-hero">
-    <h1 class="h-h1">حلمك يستاهل تذاكر صح.</h1>
-    <p class="h-lede">أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة — من غير تسجيل.</p>
-    <div class="h-acts">
-      <a class="h-cta" href="/مسارات/">ثانوية عامة</a>
-      <a class="h-cta ghost" href="/المواد/?t=bac" data-track="bac">بكالوريا</a>
+    <div class="h-hero-in">
+      <h1 class="h-h1">حلمك يستاهل تذاكر صح.</h1>
+      <p class="h-lede">أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة — من غير تسجيل.</p>
+      <div class="h-acts">
+        <a class="h-cta" href="/مسارات/">ثانوية عامة</a>
+        <a class="h-cta ghost" href="/المواد/?t=bac" data-track="bac">بكالوريا</a>
+      </div>
     </div>
+  </section>
+</div>
+
+<div class="pg-frame hm">
+  <section class="hm-sec reveal">
+    <h2 class="hm-h2">إزاي بيشتغل</h2>
+    <ol class="hm-steps">
+      <li class="hm-step"><span class="hm-n">١</span><div><b>اختار مسارك</b><span>المسار بيحدد المواد اللي تشوفها، وتقدر تغيّره في أي وقت.</span></div></li>
+      <li class="hm-step"><span class="hm-n">٢</span><div><b>اختار المادة والباب</b><span>أبواب كتاب الوزارة، وتحت كل باب دروسه وأسئلته.</span></div></li>
+      <li class="hm-step"><span class="hm-n">٣</span><div><b>جاوب، وشوف الشرح لو حبيت</b><span>الصح بينوّر في مكانه، والشرح بيتفتح بعد ما تجاوب.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="hm-sec reveal">
+    <h2 class="hm-h2">المواد</h2>
+    <p class="hm-sub">كل مادة بأبوابها وأسئلتها. اختار مادة وابدأ من غير ما تعمل حساب.</p>
+
+    {GROUPS.map((g) => (
+      <>
+        <p class="hm-grp">{g.label}</p>
+        <div class="h-list">
+          {g.rows.map((s, i) => (
+            <a class="h-row" href={subjectUrl(s.id)}>
+              <span class="h-m" style="min-width:22px">{ar(i + 1)}</span>
+              <span class="h-t">{s.name}</span>
+              <span class="h-m">{ar(s.count)} سؤال</span>
+              <svg class="h-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+            </a>
+          ))}
+        </div>
+      </>
+    ))}
+  </section>
+
+  <section class="hm-sec reveal">
+    <h2 class="hm-h2">الموقع بالأرقام</h2>
+    <p class="hm-sub">محسوبة من المحتوى اللي على الموقع دلوقتي، مش أرقام على الورق.</p>
+    <div class="hm-nums">
+      <div class="hm-num"><b data-n={ar(questions).length}>{ar(questions)}</b><span>سؤال محلول بشرح</span></div>
+      <div class="hm-num"><b data-n={ar(papers).length}>{ar(papers)}</b><span>نموذج وورقة</span></div>
+      <div class="hm-num"><b data-n={ar(chapters).length}>{ar(chapters)}</b><span>باب من كتاب الوزارة</span></div>
+      <div class="hm-num"><b data-n={ar(subs.length).length}>{ar(subs.length)}</b><span>مادة</span></div>
+    </div>
+  </section>
+
+  <section class="hm-sec reveal">
+    <h2 class="hm-h2">امتحن نفسك</h2>
+    <div class="hm-exam">
+      <p>الورقة الكاملة زي الامتحان: أسئلة الورقة كلها ورا بعض، والإجابة الصح بتظهر لما تجاوب. مناسب قبل الامتحان لما تكون خلصت الباب.</p>
+      <p>ولو لسه بتذاكر، ابدأ من الباب وشوف أسئلته درس درس.</p>
+      <div class="h-acts" style="margin-top:4px">
+        <a class="h-cta" href="/مسارات/">افتح ورقة كاملة</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hm-cta reveal">
+    <a class="h-cta" href="/تجربة/">جرّب ٥ أسئلة</a>
+    <p>خمس دقايق، من غير تسجيل — ولو عايز تكمّل، سجّل بعدها.</p>
   </section>
 </div>
 </Home>
 <script is:inline>
 (function () {
   var b = document.querySelector('[data-track="bac"]');
-  if (!b) return;
-  b.addEventListener('click', function () {
+  if (b) b.addEventListener('click', function () {
     try { localStorage.setItem('halha:track2', JSON.stringify({ id: 'bac' })); } catch (e) {}
   });
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!items.length) return;
+  // ظهور عند النزول: بنتحقق من موضع كل قسم مع كل scroll. أرخص وأضمن من
+  // IntersectionObserver مع السحب السريع، ومفيش قسم بيفضل مخفي.
+  var tick = false;
+  function check() {
+    tick = false;
+    var h = window.innerHeight;
+    for (var i = items.length - 1; i >= 0; i--) {
+      if (items[i].getBoundingClientRect().top < h * 0.92) {
+        items[i].classList.add('in');
+        items.splice(i, 1);
+      }
+    }
+  }
+  function onScroll() { if (!tick) { tick = true; requestAnimationFrame(check); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  check();
 })();
 </script>

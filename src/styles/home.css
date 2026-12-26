@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* الهيدر: رفيع، لوجو يمين، مبدّل الثيم و«دخول» شمال */
 .h-bar{position:sticky;inset-block-start:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-.h-bar-in{width:min(var(--w),calc(100% - 2 * var(--g)));margin-inline:auto;height:60px;display:flex;align-items:center;gap:2px}
+.h-bar-in{width:min(1180px,calc(100% - 2 * var(--g)));margin-inline:auto;height:60px;display:flex;align-items:center;gap:2px}
 .h-brand{font-size:17px;font-weight:600;line-height:1;display:inline-flex;align-items:baseline;gap:4px;min-height:44px;align-items:center}
 .h-brand span{font-size:13px;font-weight:400;color:var(--faint)}
 .h-grow{flex:1}
@@ -43,7 +43,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :root[data-theme="night"] .h-theme .i-moon{display:block}
 :root[data-theme="night"] .h-theme .i-sun{display:none}
 
-.h-main{width:min(var(--w),calc(100% - 2 * var(--g)));margin-inline:auto}
+/* إطار واحد للصفحة: البار والهيرو والأقسام والفوتر على ١١٨٠، والنص اللي جوه
+   (الهيرو والفوتر) بيفضل على عمود ٦٠٠ عشان شكله مايتغيّرش. */
+.h-main{width:min(1180px,calc(100% - 2 * var(--g)));margin-inline:auto}
+.h-hero-in{width:min(var(--w),100%);margin-inline:auto}
 
 /* الهيرو: عنوان سيريف كبير + سطر + CTA واحد */
 .h-hero{padding-block:clamp(40px,8vw,88px) clamp(32px,6vw,64px);border-bottom:1px solid var(--line)}
@@ -81,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* الفوتر: سطر واحد */
 .h-foot{border-top:1px solid var(--line);margin-top:clamp(24px,5vw,56px)}
-.h-foot-in{width:min(var(--w),calc(100% - 2 * var(--g)));margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-block:12px 26px;color:var(--muted);font-size:13px}
+.h-foot-in{width:min(1180px,calc(100% - 2 * var(--g)));margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-block:12px 26px;color:var(--muted);font-size:13px}
 .h-foot-in a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .h-foot-in .sp{flex:1}
 
@@ -127,3 +130,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .h-link{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-size:14px;color:var(--muted);text-decoration:none}
 .h-link:hover{color:var(--ink)}
+
+
+/* ── أقسام الرئيسية: نفس مقياس الصفحات، فواصل ١px، وأرقام كبيرة ── */
+.hm{padding-block:0 clamp(40px,7vw,80px)}
+.hm-sec{padding-block:clamp(36px,6vw,64px);border-block-start:1px solid var(--line)}
+.hm-h2{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.25;margin:0 0 6px}
+.hm-sub{color:var(--muted);font-size:15.5px;margin:0 0 22px;max-width:56ch}
+.hm-steps{list-style:none;margin:0;padding:0}
+.hm-step{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-block-end:1px solid var(--line)}
+.hm-step:last-child{border-block-end:0}
+.hm-n{flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r-pill);font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.hm-step b{display:block;font-weight:600;font-size:16px}
+.hm-step span{display:block;color:var(--muted);font-size:15px;line-height:1.7}
+.hm-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-block-start:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.hm-num{padding:22px 18px;border-block-end:1px solid var(--line);border-inline-end:1px solid var(--line)}
+.hm-num b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.2rem);line-height:1.1;color:var(--accent)}
+/* مقاس بصري واحد للأربعة: الرقم اللي فيه أرقام أقل بياخد مقاس أصغر شوية،
+   لأن «٨٥» بنفس المقاس بتتقرا أتخن من «٢٩٥٩». */
+.hm-num b[data-n="2"]{font-size:clamp(1.58rem,3.15vw,2.02rem)}
+.hm-num b[data-n="3"]{font-size:clamp(1.64rem,3.28vw,2.12rem)}
+.hm-num span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.hm-grp{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--muted);margin:26px 0 8px}
+.hm-exam{border:1px solid var(--line);border-radius:var(--r-3);padding:clamp(20px,3vw,34px);display:grid;gap:14px;max-width:640px}
+.hm-exam p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.hm-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:clamp(36px,6vw,64px);border-block-start:1px solid var(--line)}
+.hm-cta p{margin:0;color:var(--muted);font-size:15px}
+
+/* ظهور هادي مع النزول */
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .42s var(--ease-1),transform .42s var(--ease-1)}
+  .reveal.in{opacity:1;transform:none}
+}
