@@ -1,0 +1,15 @@
+# HTML must never be served from the edge cache.
+#
+# Every page is written as <route>/index.html and served at <route>/, so these
+# two rules cover the home page and every other page. Assets keep their default
+# caching: their filenames carry a content hash, so a new build changes the URL
+# and nothing stale can be reached.
+#
+# Without this, a deploy finished and the edge kept handing out the previous
+# HTML: the site looked like it had not shipped at all, which is exactly what
+# happened on 26 Dec 2026 with the redesign.
+/
+  Cache-Control: no-store
+
+/*/
+  Cache-Control: no-store
