@@ -2,6 +2,7 @@
 import Quiet from '../../../../layouts/Quiet.astro';
 import { maybeSample } from '../../../../lib/preview.js';
 import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, unitWord, subjectPath, figureExists, figureDims } from '../../../../data/index.js';
+import { splitSteps } from '../../../../data/content.auto.js';
 
 export function getStaticPaths() {
   return maybeSample(allQuestions().filter((q) => q.paper)).map((q) => {
@@ -19,13 +20,27 @@ const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const isEssay = q.type === 'essay';
 const choices = isEssay ? [] : (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
+// الشرح يتبع لغة المادة، مش لغة الواجهة: مادة سلاجها بينتهي بـ _en بتعرض
+// solutionEn وhintEn. الصفحة دي كانت بتقرا solution_ar وhint_ar على طول،
+// فطالب الفيزياء إنجليزي كان يفتح السؤال يلاقي الشرح عربي — ودي أهم صفحة في الموقع.
+const isEn = /_en$/.test(String(q.subject || ''));
+const solEn = isEn ? String(q.solutionEn || '').trim() : '';
+const solArBlocks = (q.steps && q.steps.length) ? q.steps : (q.final ? [q.final] : []);
+const solEnBlocks = solEn ? splitSteps(solEn) : [];
+const solBlocks = solEnBlocks.length ? solEnBlocks : solArBlocks;
+// مفيش شرح إنجليزي للسؤال ده؟ نعرض العربي ومعاه سطر بيقول كده، زي مسار التدريب.
+const solFallback = isEn && !solEnBlocks.length && solArBlocks.length > 0;
+const hintTxt = isEn ? String(q.hintEn || '').trim() : String(q.hint || '').trim();
+// مادة إنجليزي من غير تلميح إنجليزي: الزرار يتخفي بدل ما يفتح عربي.
+const showHint = isEn ? !!hintTxt : true;
+const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذجية') : (isEn ? 'Explanation' : 'الشرح');
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const dims = img ? figureDims(img) : null;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Quiz',
   name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name}`,
-  inLanguage: 'ar',
+  inLanguage: /_en$/.test(String(q.subject || '')) ? 'en' : 'ar',
   educationalLevel: 'الثانوية العامة',
   about: { '@type': 'Thing', name: s.name },
   hasPart: {
@@ -42,9 +57,11 @@ const jsonld = {
 <p class="q-crumb">{ch ? <a href={chapterUrl(q.subject, ch)}>{ch.name}</a> : <a href={subjectUrl(q.subject)}>{s.name}</a>}</p>
 <span class="q-count">سؤال {ar(nb.index)} من {ar(nb.total)}</span>
 <div class="q-actions">
+  {showHint && (
   <button type="button" class="q-act" id="hintBtn" aria-expanded="false" aria-label="تلميح" title="تلميح">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
   </button>
+  )}
   <button type="button" class="q-act" id="saveBtn" aria-pressed="false" aria-label="احفظ السؤال" title="احفظ">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
   </button>
@@ -79,16 +96,17 @@ const jsonld = {
   </div>
 )}
 
-<p class="q-hint" id="hintBox" hidden>{q.hint || 'مفيش تلميح للسؤال ده.'}</p>
+{showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
 <div class="q-report" id="reportBox" hidden>
   <button type="button" data-reason="السؤال ناقص">السؤال ناقص</button>
   <button type="button" data-reason="الإجابة غلط">الإجابة غلط</button>
   <button type="button" data-reason="غلطة مطبعية">غلطة مطبعية</button>
 </div>
-{(q.steps && q.steps.length > 0) || q.final || isEssay ? (
+{(solBlocks.length > 0 || isEssay) ? (
   <details class="q-sol" id="sol" hidden>
-    <summary>{isEssay ? 'الإجابة النموذجية' : 'الشرح'}</summary>
-    {q.steps && q.steps.length > 0 ? q.steps.map((st) => <p class="q-p">{clean(st)}</p>) : <p class="q-p">{clean(q.final || '')}</p>}
+    <summary>{solTitle}</summary>
+    {solBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
+    {solFallback && <p class="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
   </details>
 ) : null}
 </article>
