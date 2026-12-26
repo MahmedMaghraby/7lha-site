@@ -6,14 +6,6 @@
   --accent:#37B79C;--accent-d:#2A9A82;--accent-x:#1F7A67;
   color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E1412;--bg2:#141B19;
-    --ink:#E9EDEB;--ink2:#A7B3AF;--line:#26302D;--line2:#39443F;--fill:#1A2320;
-    --accent:#37B79C;--accent-d:#2A9A82;--accent-x:#1F7A67;
-    color-scheme:dark;
-  }
-}
 body{background:var(--bg)}
 .hd-site{background:var(--bg)}
 .field,.chip,.resume,.opt,.card,.searchblock .field,.btn-sm,.btn.ghost2,.btn.ghost,.navdrop{background:var(--bg)}

@@ -38,8 +38,9 @@ const jsonld = {
 ---
 <Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)}>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+<div class="q-meta">
 <p class="q-crumb">{ch ? <a href={chapterUrl(q.subject, ch)}>{ch.name}</a> : <a href={subjectUrl(q.subject)}>{s.name}</a>}</p>
-<article>
+<span class="q-count">سؤال {ar(nb.index)} من {ar(nb.total)}</span>
 <div class="q-actions">
   <button type="button" class="q-act" id="hintBtn" aria-expanded="false" aria-label="تلميح" title="تلميح">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
@@ -51,6 +52,9 @@ const jsonld = {
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
   </button>
 </div>
+</div>
+<article>
+
 <h1 class="q-qt">{clean(q.text)}</h1>
 {img && (
   <figure class="q-fig">
@@ -74,6 +78,7 @@ const jsonld = {
     <textarea class="q-ta" id="essay" placeholder="اكتب إجابتك هنا، وبعدها قارنها بالإجابة النموذجية"></textarea>
   </div>
 )}
+
 <p class="q-hint" id="hintBox" hidden>{q.hint || 'مفيش تلميح للسؤال ده.'}</p>
 <div class="q-report" id="reportBox" hidden>
   <button type="button" data-reason="السؤال ناقص">السؤال ناقص</button>
@@ -91,7 +96,6 @@ const jsonld = {
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>السابق</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>أسئلة {ch ? ch.name : s.name}</a>}
   {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>التالي</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>خلصت {ch ? ch.name : s.name}</a>}
 </div>
-<p class="q-sub q-center" style="margin-top:16px">سؤال {ar(nb.index)} من {ar(nb.total)}</p>
 </Quiet>
 <script is:inline set:html={`(function(){
 var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};
@@ -115,10 +119,10 @@ var es=document.getElementById('essay');
 if(es){es.addEventListener('input',function(){var sd=document.getElementById('sol');if(sd&&es.value.trim().length>3)sd.hidden=false;});}
 var hb=document.getElementById('hintBtn'),hx=document.getElementById('hintBox');
 if(hb&&hx)hb.addEventListener('click',function(){var open=hx.hidden;hx.hidden=!open;hb.setAttribute('aria-expanded',open?'true':'false');});
-var sb=document.getElementById('saveBtn'),st=document.getElementById('saveTxt');
+var sb=document.getElementById('saveBtn');
 if(sb){
   var BM='halha:bm',list=[];try{list=JSON.parse(localStorage.getItem(BM)||'[]');}catch(e){}
-  var paint=function(){var on=list.indexOf(qid)!==-1;sb.setAttribute('aria-pressed',on?'true':'false');if(st)st.textContent=on?'محفوظ':'احفظ';};
+  var paint=function(){var on=list.indexOf(qid)!==-1;sb.setAttribute('aria-pressed',on?'true':'false');};
   paint();
   sb.addEventListener('click',function(){
     list=list.indexOf(qid)===-1?list.concat([qid]):list.filter(function(x){return x!==qid;});
@@ -126,16 +130,16 @@ if(sb){
     paint();
   });
 }
-var rb=document.getElementById('reportBtn'),rx=document.getElementById('reportBox'),rt=document.getElementById('reportTxt');
+var rb=document.getElementById('reportBtn'),rx=document.getElementById('reportBox'),rt=document.getElementById('reportBtn');
 if(rb&&rx){
   rb.addEventListener('click',function(){var open=rx.hidden;rx.hidden=!open;rb.setAttribute('aria-expanded',open?'true':'false');});
   rx.addEventListener('click',function(e){
     var b=e.target.closest('button[data-reason]');if(!b)return;
     rx.hidden=true;
-    if(rt)rt.textContent='بنبعت…';
+    
     var p = window.__report ? window.__report(qid, b.getAttribute('data-reason')) : null;
-    Promise.resolve(p).then(function(ok){ if(rt) rt.textContent = ok ? 'تم' : 'مقدرناش، جرّب تاني'; })
-      .catch(function(){ if(rt) rt.textContent = 'مقدرناش، جرّب تاني'; });
+    Promise.resolve(p).then(function(ok){ if(rt){ rt.setAttribute('aria-label', ok ? 'تم التبليغ' : 'مقدرناش، جرّب تاني'); rt.setAttribute('aria-pressed', ok ? 'true' : 'false'); } })
+      .catch(function(){ if(rt){ rt.setAttribute('aria-pressed','false'); rt.setAttribute('aria-label','مقدرناش، جرّب تاني'); } });
   });
 }
 })();`}></script>

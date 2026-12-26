@@ -1,18 +1,28 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Home from '../../layouts/Home.astro';
 ---
-<Base title="دخول — حلّها" description="ادخل على حسابك عشان تكمّل من حيث وقفت." path="/دخول/" noindex crumbs={[{ href: '/', label: 'المواد' }, { label: 'دخول' }]}>
-<div class="hd"><div class="kicker">حساب</div><h1>ادخل على حسابك</h1>
-<p class="sub">عشان تكمّل من حيث وقفت، على أي جهاز.</p></div>
+<Home title="دخول — حلّها" description="ادخل على حسابك عشان تكمّل من حيث وقفت." path="/دخول/" noindex>
+<div class="h-main">
+  <section class="lg">
+    <p class="lg-tag">حسابك</p>
+    <h1 class="lg-h1">ادخل تكمّل من حيث وقفت.</h1>
+    <p class="lg-lede">الحل والتصفح شغالين من غير حساب. الحساب بيحفظ تقدمك وبيخليك تكمّل من أي جهاز.</p>
 
-<form class="authform" id="signin">
-  <label>الإيميل <input name="email" type="email" autocomplete="email" required /></label>
-  <label>الباسورد <input name="password" type="password" autocomplete="current-password" required /></label>
-  <div class="arow"><button class="btn" type="submit">ادخل</button><span class="amsg" id="msg" aria-live="polite"></span></div>
-  <p class="sm">لسه معندكش حساب؟ <a href="/تسجيل/">اعمل حساب</a></p>
-  <p class="sm"><a href="/إعدادات/">الإعدادات</a></p>
-</form>
+    <form class="lg-form" id="signin">
+      <label class="lg-f">الإيميل
+        <input name="email" type="email" autocomplete="email" required />
+      </label>
+      <label class="lg-f">الباسورد
+        <input name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <button class="h-cta" type="submit">ادخل</button>
+      <p class="lg-msg" id="msg" aria-live="polite"></p>
+    </form>
 
+    <p class="lg-alt">لسه معندكش حساب؟ <a href="/تسجيل/">اعمل حساب</a></p>
+  </section>
+</div>
+</Home>
 <script>
 import { signIn, claimLocalAttempts } from '../../lib/auth.js';
 const form = document.getElementById('signin');
@@ -30,15 +40,20 @@ form.addEventListener('submit', async (e) => {
     return;
   }
   await claimLocalAttempts();
-  location.href = '/';
+  location.href = '/لوحتي/';
 });
 </script>
-
 <style>
-.authform{display:flex;flex-direction:column;gap:12px;max-width:420px;margin-top:16px}
-.authform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
-.authform input{font-family:inherit;font-size:16px;padding:10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-.arow{display:flex;align-items:center;gap:12px}
-.amsg{font-size:14px;color:var(--ink2)}
+.lg{padding-block:clamp(36px,7vw,80px) clamp(40px,8vw,80px);max-width:440px}
+.lg-tag{display:inline-block;margin:0 0 16px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;color:var(--accent);font-size:12.5px;font-weight:600;line-height:1.5}
+.lg-h1{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.3;margin:0}
+.lg-lede{margin:14px 0 0;color:var(--muted);font-size:15.5px;line-height:1.8}
+.lg-form{display:flex;flex-direction:column;gap:16px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.lg-f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.lg-f input{font-family:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.lg-f input:focus-visible{border-color:var(--accent);outline:none}
+.lg-form .h-cta{margin-top:6px;width:100%}
+.lg-msg{margin:0;font-size:14px;color:var(--muted);min-height:20px}
+.lg-alt{margin:22px 0 0;font-size:14.5px;color:var(--muted)}
+.lg-alt a{color:var(--text);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 </style>
-</Base>

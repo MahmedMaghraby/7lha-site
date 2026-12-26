@@ -32,7 +32,9 @@ button{font-family:inherit;color:inherit}
 .q-main{max-width:640px;margin:0 auto;padding:0 16px 64px}
 .q-h1{font-size:22px;line-height:1.4;font-weight:600;margin:28px 0 6px}
 .q-sub{font-size:14px;color:var(--ink2);margin:0 0 4px}
-.q-crumb{font-size:13px;color:var(--ink2);margin-top:20px}
+.q-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;min-height:44px}
+.q-crumb{font-size:13px;color:var(--ink2);margin:0}
+.q-count{font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-crumb a{color:var(--ink2)}
 .q-note{font-size:13px;color:var(--ink2);margin-top:20px}
 .q-center{text-align:center}
@@ -114,7 +116,7 @@ button{font-family:inherit;color:inherit}
 .q-opts.is-locked .q-opt{pointer-events:none}
 
 /* تلميح / احفظ / بلغ: أيقونات صغيرة بلا إطار، في صف فوق السؤال */
-.q-actions{display:flex;justify-content:flex-end;gap:2px;margin:14px 0 -6px}
+.q-actions{display:flex;gap:2px;margin-inline-start:auto}
 .q-act{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink3);cursor:pointer}
 .q-act:hover{color:var(--ink);background:var(--fill)}
 .q-act svg{width:21px;height:21px;flex:0 0 21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

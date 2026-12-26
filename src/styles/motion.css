@@ -1,0 +1,98 @@
+/* الحركة: تحسّها ومتشوفهاش. ١٤٠–٢٥٠ms، ease-out، وعنصر واحد في المرة.
+   كل حاجة بتتلغي لو النظام طالب تقليل الحركة. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* الأزرار: ضغطة خفيفة بدل ما تنط */
+  .h-cta,
+  .q-btn,
+  .q-act,
+  .q-opt,
+  .h-row,
+  .q-row,
+  .t-opt,
+  .lg-form .h-cta,
+  .btn {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out,
+      color 140ms ease-out, transform 140ms ease-out;
+  }
+  .h-cta:active,
+  .q-btn:active,
+  .q-act:active,
+  .t-opt:active,
+  .lg-form .h-cta:active,
+  .btn:active {
+    transform: scale(0.985);
+    transition-duration: 90ms;
+  }
+
+  /* الصفوف: خلفية بتدخل بهدوء، والسهم بيتحرك ٢px */
+  .h-row,
+  .q-row {
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .h-row .h-chev,
+  .q-row .q-chev {
+    transition: transform 150ms ease-out, stroke 150ms ease-out;
+  }
+  .h-row:hover .h-chev,
+  .q-row:hover .q-chev {
+    transform: translateX(-2px);
+  }
+
+  /* الاختيار: التعبئة تبان بسلاسة، والحرف يكبر شوية */
+  .q-opt .q-l,
+  .t-opt .t-l {
+    transition: background-color 200ms ease-out, color 200ms ease-out,
+      border-color 200ms ease-out, transform 200ms ease-out;
+  }
+  .q-opt.is-right .q-l,
+  .q-opt.is-wrong .q-l,
+  .t-opt.is-right .t-l,
+  .t-opt.is-wrong .t-l {
+    transform: scale(1.08);
+  }
+  .q-opt.is-right,
+  .q-opt.is-wrong,
+  .t-opt.is-right,
+  .t-opt.is-wrong {
+    animation: fade-in 200ms ease-out both;
+  }
+
+  /* الشرح: بيفتح بـfade وسطر بيدخل، مش قفزة */
+  .q-sol[open] > .q-p,
+  .q-sol[open] > summary + .q-p,
+  .t-p {
+    animation: fade-in 250ms ease-out both;
+  }
+  .q-hint,
+  .q-report,
+  .t-sol {
+    animation: fade-in 200ms ease-out both;
+  }
+
+  /* تبديل الصفحة: fade خفيف جدًا، مفيش slide */
+  body {
+    animation: page-in 160ms ease-out both;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes page-in {
+  from { opacity: 0.001; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
