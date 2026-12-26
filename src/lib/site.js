@@ -151,8 +151,10 @@ export const subjectList = () => {
       nameEn: info.nameEn || '',
       // اللغة أهم من الشعبة على الكارت: الطالب اللي عايز الفيزياء عربي مش
       // هيفرق معاه إنها علمي، بس هيفرق جدًا إنه يفتح الإنجليزي بالغلط.
-      lang: info.nameEn ? 'en' : 'ar',
-      langLabel: info.nameEn ? 'English' : 'عربي',
+      // اللغة من الـid مش من nameEn: الحقل ده مش معبّى لكل المواد في البناء،
+      // فـStatistics كانت بتطلع «عربي».
+      lang: /_en$/.test(sid) ? 'en' : 'ar',
+      langLabel: /_en$/.test(sid) ? 'English' : 'عربي',
       stream: info.stream === 'arts' ? 'arts' : 'science',
       tracks: tracksOf(sid),
       unitName: unitWord(sid),
