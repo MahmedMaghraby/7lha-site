@@ -76,11 +76,14 @@ export const sourceLine = (pid) => {
 };
 
 // Shown only when the paper is not from the ministry's own host.
+// Shown once, at the top of the paper page only - never under a question.
+// Worded by what the paper is, not by what we could not prove: mirror and unknown
+// read the same to a student because from where he sits they are the same thing.
 const NOTES = {
-  mirror: 'نسخة متداولة، مش من موقع الوزارة',
-  practice: 'نموذج تدريبي، مش ورقة وزارة',
-  ministry_named: 'نسخة إنجليزية متداولة، مش متحقق منها من موقع الوزارة',
-  unknown: 'مصدر الورقة مش متحقق منه',
+  mirror: 'نسخة متداولة من الورقة',
+  practice: 'نموذج تدريبي',
+  ministry_named: 'نسخة متداولة من الورقة',
+  unknown: 'نسخة متداولة من الورقة',
   ministry_pdf: '',
 };
 export const sourceNote = (pid) => {
