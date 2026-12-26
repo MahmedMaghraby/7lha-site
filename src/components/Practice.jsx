@@ -126,6 +126,19 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   return (
     <div className="q-prac" data-ready={ready ? '1' : '0'}>
       <div className="q-bar"><span>سؤال {ar(pos + 1)} من {ar(total)}</span><span>{ar(score)} صح</span></div>
+      <div className="q-actions">
+        {!hideHint && (
+        <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} aria-label="تلميح" title="تلميح">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
+        </button>
+        )}
+        <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved} aria-label="احفظ السؤال" title="احفظ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
+        </button>
+        <button type="button" className="q-act" onClick={() => setReportOpen(!reportOpen)} aria-expanded={reportOpen} aria-label={reported ? 'تم التبليغ' : 'بلّغ عن مشكلة'} aria-pressed={reported ? 'true' : 'false'} title="بلّغ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
+        </button>
+      </div>
       <h2 className="q-qt">{clean(q.text)}</h2>
       {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
 
@@ -156,22 +169,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </div>
       )}
 
-      <div className="q-actions">
-        {!hideHint && (
-        <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
-          تلميح
-        </button>
-        )}
-        <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
-          {isSaved ? 'محفوظ' : 'احفظ'}
-        </button>
-        <button type="button" className="q-act" onClick={() => setReportOpen(!reportOpen)} aria-expanded={reportOpen}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
-          {reported || 'بلّغ'}
-        </button>
-      </div>
       {hintOpen && <p className="q-hint">{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
       {hintOpen && hintFallback && <p className="q-note">التلميح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
       {reportOpen && (

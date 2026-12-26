@@ -113,12 +113,13 @@ button{font-family:inherit;color:inherit}
 .q-mark.bad{stroke:var(--bad)}
 .q-opts.is-locked .q-opt{pointer-events:none}
 
-/* تلميح / احفظ / بلغ */
-.q-actions{display:flex;gap:8px;margin-top:18px}
-.q-act{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;color:var(--ink2);cursor:pointer}
-.q-act:hover{border-color:var(--ink3);color:var(--ink)}
-.q-act svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.q-act[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+/* تلميح / احفظ / بلغ: أيقونات صغيرة بلا إطار، في صف فوق السؤال */
+.q-actions{display:flex;justify-content:flex-end;gap:2px;margin:14px 0 -6px}
+.q-act{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink3);cursor:pointer}
+.q-act:hover{color:var(--ink);background:var(--fill)}
+.q-act svg{width:21px;height:21px;flex:0 0 21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.q-act[aria-pressed=true]{color:var(--accent)}
+.q-act[aria-pressed=true] svg{fill:currentColor;fill-opacity:.14}
 .q-report{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .q-report button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 

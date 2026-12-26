@@ -40,6 +40,17 @@ const jsonld = {
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 <p class="q-crumb">{ch ? <a href={chapterUrl(q.subject, ch)}>{ch.name}</a> : <a href={subjectUrl(q.subject)}>{s.name}</a>}</p>
 <article>
+<div class="q-actions">
+  <button type="button" class="q-act" id="hintBtn" aria-expanded="false" aria-label="تلميح" title="تلميح">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
+  </button>
+  <button type="button" class="q-act" id="saveBtn" aria-pressed="false" aria-label="احفظ السؤال" title="احفظ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
+  </button>
+  <button type="button" class="q-act" id="reportBtn" aria-expanded="false" aria-label="بلّغ عن مشكلة" title="بلّغ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
+  </button>
+</div>
 <h1 class="q-qt">{clean(q.text)}</h1>
 {img && (
   <figure class="q-fig">
@@ -63,20 +74,6 @@ const jsonld = {
     <textarea class="q-ta" id="essay" placeholder="اكتب إجابتك هنا، وبعدها قارنها بالإجابة النموذجية"></textarea>
   </div>
 )}
-<div class="q-actions">
-  <button type="button" class="q-act" id="hintBtn" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
-    تلميح
-  </button>
-  <button type="button" class="q-act" id="saveBtn" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
-    <span id="saveTxt">احفظ</span>
-  </button>
-  <button type="button" class="q-act" id="reportBtn" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
-    <span id="reportTxt">بلّغ</span>
-  </button>
-</div>
 <p class="q-hint" id="hintBox" hidden>{q.hint || 'مفيش تلميح للسؤال ده.'}</p>
 <div class="q-report" id="reportBox" hidden>
   <button type="button" data-reason="السؤال ناقص">السؤال ناقص</button>
