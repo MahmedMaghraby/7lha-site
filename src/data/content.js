@@ -1,4 +1,5 @@
 import { AUTO } from './content.auto.js';
+import { stripEnglishGloss } from '../lib/arabic.js';
 // Content source: ministry model papers, extracted by the content build.
 // physics: 8 chapters / 20 questions from the first 2025-26 guidance model.
 // history: 8 chapters / 19 questions from the two 2025-26 guidance models.
@@ -167,7 +168,22 @@ for (const [sid, info] of Object.entries(AUTO.SUBJECT_INFO)) {
     : info;
 }
 
-export const QUESTIONS = [...QUESTIONS_MANUAL, ...autoQuestions];
+// مسار العربي عربي بالكامل: الأقواس الإنجليزية اللي هي ترجمة لكلمة عربية بتتشال
+// هنا وقت التحميل (مش في الداتابيز). مسار اللغات (_en) زي ما هو، والرموز
+// والصيغ والوحدات بتفضل — القاعدة في src/lib/arabic.js.
+const arabicOnly = (q) => {
+  if (String(q.subject || '').endsWith('_en')) return q;
+  return {
+    ...q,
+    text: stripEnglishGloss(q.text),
+    choices: (q.choices || []).map((c) => stripEnglishGloss(c)),
+    steps: (q.steps || []).map((s) => stripEnglishGloss(s)),
+    hint: stripEnglishGloss(q.hint),
+    final: stripEnglishGloss(q.final),
+  };
+};
+
+export const QUESTIONS = [...QUESTIONS_MANUAL, ...autoQuestions].map(arabicOnly);
 // Held questions stay in the data and out of the site.
 export const HELD = AUTO.HELD || { bySubject: {}, byPaper: {} };
 
