@@ -1,22 +1,35 @@
-import { existsSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
 import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
 
 /* الصورة بتتحط في الصفحة بس لو الملف موجود فعلاً في public/figures.
-   صف بيشاور على صورة مش موجودة بيتعامل كسؤال من غير شكل، مش كصورة مكسورة. */
-const PUBLIC_DIR = new URL('../../public/', import.meta.url).pathname;
+   بنقرا أسماء الملفات من جذر المشروع (process.cwd) مش من مسار الموديول،
+   لأن البناء على السيرفر بيلفّ الموديول في مكان تاني. */
+let FIG_SET = null;
+const figureSet = () => {
+  if (FIG_SET) return FIG_SET;
+  FIG_SET = new Set();
+  const bases = [
+    path.join(process.cwd(), 'public', 'figures'),
+    path.join(process.cwd(), 'figures'),
+    path.join(process.cwd(), 'dist', 'figures'),
+  ];
+  for (const base of bases) {
+    try {
+      for (const f of readdirSync(base)) FIG_SET.add(f);
+    } catch (e) {}
+  }
+  return FIG_SET;
+};
 export const figureExists = (img) => {
   if (!img) return false;
+  const name = String(img).split('?')[0].split('/').pop();
   try {
-    const rel = String(img).replace(/^\//, '').split('?')[0];
-    return existsSync(decodeURIComponent(PUBLIC_DIR + rel));
+    return figureSet().has(decodeURIComponent(name));
   } catch (e) {
     return false;
   }
 };
-
-export const SITE_NAME = 'حلّها';
-export const SITE_URL = (import.meta.env && import.meta.env.SITE) || 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
-export const absUrl = (path) => new URL(path, SITE_URL).href;
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
