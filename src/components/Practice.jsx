@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
@@ -24,8 +24,11 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [answers, setAnswers] = useState({});
   const [saved, setSaved] = useState([]);
   const [hintOpen, setHintOpen] = useState(false);
-  const [reportOpen, setReportOpen] = useState(false);
   const [reported, setReported] = useState('');
+  const [reason, setReason] = useState('');
+  const [note, setNote] = useState('');
+  const [thanks, setThanks] = useState(false);
+  const dlgRef = useRef(null);
   const [ready, setReady] = useState(false);
   // لغة الشرح تتبع لغة المادة نفسها: مادة إنجليزي (slug ينتهي بـ _en) بتعرض
   // solution_en، ومادة عربي بتعرض solution_ar. تفضيل الطالب (halha:explain)
@@ -96,7 +99,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, i, String(i) === String(q.answer));
   };
 
-  const go = (p) => { setPos(p); setHintOpen(false); setReportOpen(false); setReported(''); window.scrollTo(0, 0); };
+  const go = (p) => { setPos(p); setHintOpen(false); setReported(''); window.scrollTo(0, 0); };
 
   if (!total) return <p className="q-sub">مفيش أسئلة هنا لسه.</p>;
 
@@ -120,10 +123,19 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     writeBM(next);
   };
 
-  const report = (reason) => {
-    setReportOpen(false);
+  const openReport = () => {
+    setReason('');
+    setNote('');
+    setThanks(false);
+    if (dlgRef.current && dlgRef.current.showModal) dlgRef.current.showModal();
+  };
+  const closeReport = () => { if (dlgRef.current) dlgRef.current.close(); };
+  const sendReport = () => {
+    if (!reason) return;
+    if (statsEnabled()) postReport(q.id, reason, note).catch(() => {});
     setReported('تم');
-    if (statsEnabled()) postReport(q.id, reason, '').catch(() => {});
+    setThanks(true);
+    setTimeout(() => { closeReport(); }, 1400);
   };
 
   return (
@@ -138,7 +150,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved} aria-label="احفظ السؤال" title="احفظ">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
         </button>
-        <button type="button" className="q-act" onClick={() => setReportOpen(!reportOpen)} aria-expanded={reportOpen} aria-label={reported ? 'تم التبليغ' : 'بلّغ عن مشكلة'} aria-pressed={reported ? 'true' : 'false'} title="بلّغ">
+        <button type="button" className="q-act" onClick={openReport} aria-haspopup="dialog" aria-label={reported ? 'تم التبليغ' : 'بلّغ عن مشكلة'} aria-pressed={reported ? 'true' : 'false'} title="بلّغ">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
         </button>
       </div>
@@ -174,12 +186,23 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
 
       {hintOpen && <p className="q-hint">{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
       {hintOpen && hintFallback && <p className="q-note">التلميح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
-      {reportOpen && (
-        <div className="q-report">
-          {REASONS.map((r) => (<button key={r} type="button" onClick={() => report(r)}>{r}</button>))}
+      <dialog className="q-modal" ref={dlgRef} aria-labelledby="reportTitle" onClick={(e) => { if (e.target === dlgRef.current) closeReport(); }}>
+        <div className="q-card">
+          <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
+          <p className="q-card-sub">اختار نوع المشكلة، وتقدر تكتب تفاصيل لو تحب.</p>
+          <div className="q-reasons">
+            {REASONS.map((r) => (
+              <button key={r} type="button" data-reason={r} aria-pressed={reason === r} onClick={() => setReason(r)}>{r}</button>
+            ))}
+          </div>
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية" />
+          <div className="q-card-actions">
+            <button type="button" className="q-btn ghost sm" onClick={closeReport}>إلغاء</button>
+            <button type="button" className="q-btn sm" onClick={sendReport}>إرسال</button>
+          </div>
+          {thanks && <p className="q-thanks">شكرًا — وصلنا تبليغك.</p>}
         </div>
-      )}
-
+      </dialog>
       {(solTxt || hintTxt) && has && (
         <details className="q-sol">
           <summary>الشرح</summary>

@@ -102,11 +102,23 @@ const jsonld = {
 )}
 
 {showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
-<div class="q-report" id="reportBox" hidden>
-  <button type="button" data-reason="السؤال ناقص">السؤال ناقص</button>
-  <button type="button" data-reason="الإجابة غلط">الإجابة غلط</button>
-  <button type="button" data-reason="غلطة مطبعية">غلطة مطبعية</button>
-</div>
+<dialog class="q-modal" id="reportDlg" aria-labelledby="reportTitle">
+  <div class="q-card">
+    <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
+    <p class="q-card-sub">اختار نوع المشكلة، وتقدر تكتب تفاصيل لو تحب.</p>
+    <div class="q-reasons" id="reportReasons">
+      <button type="button" data-reason="السؤال ناقص" aria-pressed="false">السؤال ناقص</button>
+      <button type="button" data-reason="الإجابة غلط" aria-pressed="false">الإجابة غلط</button>
+      <button type="button" data-reason="غلطة مطبعية" aria-pressed="false">غلطة مطبعية</button>
+    </div>
+    <textarea id="reportDetails" placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية"></textarea>
+    <div class="q-card-actions">
+      <button type="button" class="q-btn ghost sm" id="reportCancel">إلغاء</button>
+      <button type="button" class="q-btn sm" id="reportSend">إرسال</button>
+    </div>
+    <p class="q-thanks" id="reportThanks" hidden>شكرًا — وصلنا تبليغك.</p>
+  </div>
+</dialog>
 {(solBlocks.length > 0 || isEssay) ? (
   <details class="q-sol" id="sol" hidden>
     <summary id="solTitle">{solTitle}</summary>
@@ -179,21 +191,36 @@ if(sb){
     paint();
   });
 }
-var rb=document.getElementById('reportBtn'),rx=document.getElementById('reportBox'),rt=document.getElementById('reportBtn');
-if(rb&&rx){
-  rb.addEventListener('click',function(){var open=rx.hidden;rx.hidden=!open;rb.setAttribute('aria-expanded',open?'true':'false');});
-  rx.addEventListener('click',function(e){
+var rb=document.getElementById('reportBtn'),dlg=document.getElementById('reportDlg');
+if(rb&&dlg&&dlg.showModal){
+  var reasons=document.getElementById('reportReasons');
+  var details=document.getElementById('reportDetails');
+  var thanks=document.getElementById('reportThanks');
+  var picked='';
+  reasons.addEventListener('click',function(e){
     var b=e.target.closest('button[data-reason]');if(!b)return;
-    rx.hidden=true;
-    
-    var p = window.__report ? window.__report(qid, b.getAttribute('data-reason')) : null;
-    Promise.resolve(p).then(function(ok){ if(rt){ rt.setAttribute('aria-label', ok ? 'تم التبليغ' : 'مقدرناش، جرّب تاني'); rt.setAttribute('aria-pressed', ok ? 'true' : 'false'); } })
-      .catch(function(){ if(rt){ rt.setAttribute('aria-pressed','false'); rt.setAttribute('aria-label','مقدرناش، جرّب تاني'); } });
+    picked=b.getAttribute('data-reason');
+    [].slice.call(reasons.children).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  });
+  rb.addEventListener('click',function(){
+    picked='';thanks.hidden=true;details.value='';
+    [].slice.call(reasons.children).forEach(function(x){x.setAttribute('aria-pressed','false');});
+    dlg.showModal();
+  });
+  document.getElementById('reportCancel').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  document.getElementById('reportSend').addEventListener('click',function(){
+    if(!picked){reasons.children[0].focus();return;}
+    var p=window.__report?window.__report(qid,picked,details.value.trim()):null;
+    Promise.resolve(p).then(function(ok){
+      if(ok){thanks.hidden=false;setTimeout(function(){dlg.close();},1400);}
+      else{thanks.textContent='مقدرناش نبعته دلوقتي. جرّب تاني.';thanks.style.color='var(--bad)';thanks.hidden=false;}
+    }).catch(function(){thanks.textContent='مقدرناش نبعته دلوقتي. جرّب تاني.';thanks.style.color='var(--bad)';thanks.hidden=false;});
   });
 }
 })();`}></script>
 <script>
 import { postReport } from '../../../../lib/stats.js';
 // بيرجّع النتيجة: الزرار مبيقولش «تم» غير لما السيرفر يقبل.
-window.__report = (id, reason) => Promise.resolve().then(() => postReport(id, reason, '')).catch(() => false);
+window.__report = (id, reason, note = '') => Promise.resolve().then(() => postReport(id, reason, note)).catch(() => false);
 </script>

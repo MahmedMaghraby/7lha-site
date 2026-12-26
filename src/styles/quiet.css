@@ -160,3 +160,24 @@ button{font-family:inherit;color:inherit}
 .q-row-sm .q-t{font-size:15px}
 .q-acc[data-done="1"]>summary .q-m{color:var(--accent)}
 .q-row[data-done="1"] .q-m{color:var(--accent)}
+
+/* بلّغ: بوباب كارد في النص. <dialog> أصلية = فوكس محبوس وEscape وقفل تمرير مجانًا. */
+.q-modal{border:0;padding:0;margin:auto;background:transparent;max-width:min(440px,calc(100% - 32px));width:100%;color:var(--ink)}
+.q-modal::backdrop{background:rgba(10,14,13,.42);backdrop-filter:blur(1px)}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 18px 44px rgba(10,20,18,.18)}
+.q-modal[open]{animation:q-pop 200ms ease-out both}
+.q-modal[open]::backdrop{animation:q-fade 200ms ease-out both}
+@keyframes q-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes q-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.q-modal[open],.q-modal[open]::backdrop{animation:none}}
+.q-card h2{font-size:17px;font-weight:600;margin:0}
+.q-card-sub{font-size:14px;color:var(--ink2);margin:6px 0 16px}
+.q-reasons{display:flex;flex-direction:column;gap:8px}
+.q-reasons button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.q-reasons button:hover{border-color:var(--ink3)}
+.q-reasons button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.q-modal textarea{width:100%;margin-top:12px;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.6;resize:vertical}
+.q-card-actions{display:flex;gap:8px;margin-top:16px}
+.q-card-actions .q-btn{flex:1}
+.q-thanks{font-size:15px;color:var(--accent);margin:12px 0 0;font-weight:600}
+body:has(.q-modal[open]){overflow:hidden}
