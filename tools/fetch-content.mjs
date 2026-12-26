@@ -365,7 +365,13 @@ const main = async () => {
   }
   console.log(`[content] figure maps: ${mapCount} maps naming ${mapNamed.size} files — ${pending.length} pending (still to be cut), ${neverCount} never, ${cutButAbsent.length} cut but absent`);
   if (pending.length) console.log(`[content] figure maps PENDING: ${pending.join(', ')}`);
-  if (cutButAbsent.length) console.log(`[content] figure maps BROKEN — marked cut but no file: ${cutButAbsent.join(', ')}`);
+  if (cutButAbsent.length) {
+    // A map claiming a file is cut when it is not is a promise the repo cannot
+    // keep. That is not a number to report and live with: the build stops.
+    const err = new Error(`the figure maps mark ${cutButAbsent.length} figures as cut but no such file is on disk: ${cutButAbsent.join(', ')}`);
+    err.fatal = true;
+    throw err;
+  }
 
   const dropped = [];
   const broken = [];
