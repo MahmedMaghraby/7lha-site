@@ -46,13 +46,51 @@ const { after = '/' } = Astro.props;
     <label class="inline muted"><input type="radio" name="explain" value="en" disabled /> إنجليزي بس — لسه مش متاح</label>
   </fieldset>
 
-  <div class="prow"><button class="btn" type="submit">تمام</button><span class="amsg" id="pmsg" aria-live="polite"></span></div>
+  <div class="prow"><button class="btn" type="submit" id="psave" disabled>تمام</button><span class="amsg" id="pmsg" aria-live="polite"></span></div>
 </form>
 
 <script>
-import { currentUser, saveProfile, saveSubjects } from '../lib/auth.js';
+import { currentUser, saveProfile, saveSubjects, removeSubjects, loadProfile, loadSubjects } from '../lib/auth.js';
 const form = document.getElementById('prefs');
 const msg = document.getElementById('pmsg');
+const save = document.getElementById('psave');
+// الزرار مقفول في HTML وبيتفتح هنا: من غير JS مفيش submit خالص، أحسن من
+// submit بيعدّي ويقول «اتحفظ» وهو محفظش.
+if (save) save.disabled = false;
+
+const setRadio = (name, value) => {
+  if (!value) return;
+  const el = form.querySelector(`input[name=${name}][value="${value}"]`);
+  if (el) el.checked = true;
+};
+const checkedSubjects = () => [...form.querySelectorAll('input[name=subject]:checked')].map((i) => i.value);
+const allSubjects = () => [...form.querySelectorAll('input[name=subject]')].map((i) => i.value);
+
+// الصفحة بتقرا الأول. اللي اتحفظ هو اللي بيتعرض، مش القيم الافتراضية.
+if (currentUser()) {
+  (async () => {
+    const [prof, saved] = await Promise.all([loadProfile(), loadSubjects()]);
+    if (prof) {
+      setRadio('year', prof.year);
+      setRadio('track', prof.track);
+    }
+    if (saved && saved.length) {
+      // لو الطالب مختار مواد، دي اختياره: نشيل الافتراضي ونحط اللي اتحفظ.
+      form.querySelectorAll('input[name=subject]').forEach((i) => { i.checked = false; });
+      saved.forEach((slug) => {
+        const el = form.querySelector(`input[name=subject][value="${slug}"]`);
+        if (el) el.checked = true;
+      });
+    }
+    try {
+      const layout = localStorage.getItem('halha:layout');
+      const mode = localStorage.getItem('halha:mode');
+      if (layout) setRadio('layout', layout);
+      if (mode) setRadio('mode', mode);
+    } catch (err) {}
+  })();
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = form.elements;
@@ -65,15 +103,18 @@ form.addEventListener('submit', async (e) => {
   } catch (err) {}
   if (currentUser()) {
     msg.textContent = 'بنحفظ…';
-    const subjects = [...form.querySelectorAll('input[name=subject]:checked')].map((i) => i.value);
+    const before = await loadSubjects();
+    const subjects = checkedSubjects();
     const prof = await saveProfile({ year: f.year.value, track });
     const subs = await saveSubjects(subjects);
-    if (!prof.ok || (subjects.length && !subs.ok)) {
-      // السبب الحقيقي على الشاشة، مش «فشل»: لو المادة مش معروفة في القاعدة
-      // أو الـpolicy رفضت، الطالب (وأنا) لازم نشوف أنهي حاجة.
+    // اللي كان محفوظ ومش مختار دلوقتي بيتشال، وإلا القاعدة بتفضل فيها مواد
+    // الطالب شالها بنفسه.
+    const dropped = (before || []).filter((s) => !subjects.includes(s));
+    const del = dropped.length ? await removeSubjects(dropped) : { ok: true, removed: 0 };
+    if (!prof.ok || (subjects.length && !subs.ok) || !del.ok) {
       const why = subs.unknown && subs.unknown.length
         ? 'مواد مش معروفة: ' + subs.unknown.join('، ')
-        : String(subs.error || prof.error || '').slice(0, 120);
+        : String(subs.error || del.error || prof.error || '').slice(0, 120);
       msg.textContent = 'المواد ما اتحفظتش' + (why ? ' — ' + why : '');
       return;
     }

@@ -142,6 +142,65 @@ export const saveSubjects = async (slugs) => {
   return { ok: saved > 0, saved, error: lastError, unknown };
 };
 
+// القراءة. الصفحة اللي بتكتب بس هي صفحة بتكذب: من غير الدوال دي الفورم بيعرض
+// القيم الافتراضية، والطالب اللي رجع يعدّل حاجة واحدة بيكتب فوق اختياره القديم.
+export const loadProfile = async () => {
+  const token = accessToken();
+  const user = currentUser();
+  if (!token || !user) return null;
+  try {
+    const res = await fetch(`${URL_BASE}/rest/v1/profiles?id=eq.${user.id}&select=name,phone,year,track`, {
+      headers: { apikey: KEY, Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.length ? rows[0] : null;
+  } catch (e) {
+    return null;
+  }
+};
+
+// المواد المحفوظة، بترجع سلاجات (زي الفورم) مش uuid.
+export const loadSubjects = async () => {
+  const token = accessToken();
+  const user = currentUser();
+  if (!token || !user) return null;
+  try {
+    const res = await fetch(`${URL_BASE}/rest/v1/user_subjects?user_id=eq.${user.id}&select=subject_id`, {
+      headers: { apikey: KEY, Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return null;
+    const map = await loadSubjectIds();
+    if (!map) return null;
+    const byId = new Map([...map.entries()].map(([slug, id]) => [id, slug]));
+    return rows.map((r) => byId.get(r.subject_id)).filter(Boolean);
+  } catch (e) {
+    return null;
+  }
+};
+
+// الحذف: أي مادة شالها الطالب لازم تخرج من القاعدة، وإلا الصفحة بتكدب تاني.
+export const removeSubjects = async (slugs) => {
+  const token = accessToken();
+  const user = currentUser();
+  if (!token || !user || !slugs || !slugs.length) return { ok: true, removed: 0 };
+  const map = await loadSubjectIds();
+  if (!map) return { ok: false, error: 'subjects_unavailable' };
+  const ids = slugs.map((s) => map.get(s)).filter(Boolean);
+  if (!ids.length) return { ok: true, removed: 0 };
+  try {
+    const res = await fetch(`${URL_BASE}/rest/v1/user_subjects?user_id=eq.${user.id}&subject_id=in.(${ids.join(',')})`, {
+      method: 'DELETE',
+      headers: { apikey: KEY, Authorization: `Bearer ${token}`, Prefer: 'return=minimal' },
+    });
+    return { ok: res.ok, removed: ids.length, error: res.ok ? null : await res.text() };
+  } catch (e) {
+    return { ok: false, error: String(e) };
+  }
+};
+
 // نقل إجابات الجهاز لحساب الطالب، مرة واحدة عند أول تسجيل.
 export const claimLocalAttempts = async () => {
   const token = accessToken();
