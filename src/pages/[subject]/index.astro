@@ -11,7 +11,12 @@ const chapters = chaptersOf(sid);
 const papers = papersOf(sid);
 const qs = questionsOf(sid);
 // الدروس: العمود لسه مش موجود في الداتا، فبيطلع فاضي وبعدين الشابتر بيفتح أسئلته على طول.
-const lessonsOf = (list) => [...new Set(list.map((q) => q.lesson).filter(Boolean))];
+const lessonsOf = (list) => [...new Set(list.map((q) => q.lesson).filter(Boolean))]
+  .sort((a, b) => {
+    const pa = String(a.number ?? a).split('-').map((x) => parseInt(x, 10) || 0);
+    const pb = String(b.number ?? b).split('-').map((x) => parseInt(x, 10) || 0);
+    return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0);
+  });
 ---
 <Quiet
   title={`${info.name} — حلّها`}

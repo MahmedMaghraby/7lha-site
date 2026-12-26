@@ -28,6 +28,12 @@ const lessonGroups = [];
     if (!byKey.has(k)) { byKey.set(k, { key: k, title: it.lesson.title || '', count: 0 }); lessonGroups.push(byKey.get(k)); }
     byKey.get(k).count += 1;
   }
+  // ترتيب الدروس برقمها (١-١، ١-٢، ١-٣ …) مش بترتيب وصول الأسئلة
+  lessonGroups.sort((a, b) => {
+    const pa = String(a.key).split('-').map((x) => parseInt(x, 10) || 0);
+    const pb = String(b.key).split('-').map((x) => parseInt(x, 10) || 0);
+    return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0) || String(a.key).localeCompare(String(b.key));
+  });
 }
 const i = chapters.findIndex((x) => x.id === c.id);
 const prev = chapters[i - 1];
