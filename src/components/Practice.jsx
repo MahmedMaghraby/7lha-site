@@ -3,7 +3,8 @@ import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
-const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+const AR_LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+const EN_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 // «·» بين أرقام عربية بيتقري «٠» في بعض الخطوط، فالفاصل بقى شرطة.
 const clean = (t) => String(t == null ? '' : t).replace(/\s*—\s*/g, ' — ');
 const BM = 'halha:bm';
@@ -32,6 +33,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   // بنمشي على لغة المادة. قبل كده كان الافتراضي «إنجليزي» لكل المواد، فطالب
   // علمي علوم كان يفتح فيزيا عربي ويقرأ الشرح إنجليزي.
   const subjectLang = lang === 'en' ? 'en' : 'ar';
+  // حرف الاختيار بيتبع لغة السؤال، مش لغة الواجهة ولا لغة الشرح.
+  const LETTERS = subjectLang === 'en' ? EN_LETTERS : AR_LETTERS;
   const [explain, setExplain] = useState(subjectLang);
   useEffect(() => {
     let pref = '';

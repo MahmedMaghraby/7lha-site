@@ -3,7 +3,6 @@ import Home from '../../layouts/Home.astro';
 import { trialQuestions } from '../../lib/trial.js';
 
 const picks = trialQuestions();
-const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 ---
 <Home title="جرّب خمس أسئلة — حلّها" description="خمس أسئلة من نماذج الوزارة، من غير تسجيل. جاوب وشوف الشرح بعد كل سؤال." path="/تجربة/">
 <div class="h-main t-wrap">
@@ -32,12 +31,13 @@ const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
   </section>
 </div>
 </Home>
-<script is:inline set:html={`window.__Q=${JSON.stringify(picks)};window.__L=${JSON.stringify(letters)};`}></script>
+<script is:inline set:html={`window.__Q=${JSON.stringify(picks)};`}></script>
 <script>
 import { mathHtml } from '../../lib/bidi.js';
 (function () {
   var Q = window.__Q || [];
-  var L = window.__L || [];
+  var ARL = ['أ','ب','ج','د','هـ'], ENL = ['A','B','C','D','E'];
+  var L = ARL;
   var AR = '٠١٢٣٤٥٦٧٨٩';
   var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); };
   var pos = 0, score = 0, answered = false;
@@ -61,7 +61,7 @@ import { mathHtml } from '../../lib/bidi.js';
       b.className = 't-opt';
       b.setAttribute('data-i', String(i));
       b.setAttribute('dir', q.lang === 'en' ? 'ltr' : 'rtl');
-      var l = document.createElement('span'); l.className = 't-l'; l.textContent = L[i] || (i + 1);
+      var l = document.createElement('span'); l.className = 't-l'; l.textContent = (q.lang === 'en' ? ENL : ARL)[i] || (i + 1);
       var t = document.createElement('span'); t.className = 't-c'; t.innerHTML = mathHtml(c);
       b.appendChild(l); b.appendChild(t);
       b.addEventListener('click', function () { pick(i); });
