@@ -206,17 +206,43 @@ def main():
     if not os.path.exists(manifest_path):
         sys.exit(f'no MANIFEST.txt in {args.maps}: without the list of maps the folder belongs with, '
                  'a half-delivered set would pass as complete and resolve half the figures.')
-    wanted = [l.strip() for l in open(manifest_path, encoding='utf-8').read().splitlines()
-              if l.strip() and not l.strip().startswith('#')]
+    # The manifest is the figure agent's, not ours: sha256, row count, filename.
+    # Names alone cannot catch two maps exchanged, which keeps every count right
+    # and silently rebinds two questions to the wrong pictures. So a file that
+    # does not hash to what the manifest says stops the load, and so does a file
+    # in the folder the manifest does not name.
+    wanted = []
+    for line in open(manifest_path, encoding='utf-8'):
+        s = line.strip()
+        if not s or s.startswith('#'):
+            continue
+        parts = s.split()
+        if len(parts) < 3:
+            sys.exit(f'MANIFEST.txt line is not "<sha256> <rows> <filename>": {s!r}')
+        wanted.append({'sha256': parts[0].lower(), 'rows': int(parts[1]), 'name': parts[2]})
+    if not wanted:
+        sys.exit(f'MANIFEST.txt in {args.maps} names no maps')
     have = {os.path.basename(p) for p in map_files}
-    absent = [w for w in wanted if w not in have]
+    absent = [w['name'] for w in wanted if w['name'] not in have]
     if absent:
         sys.exit(f'{len(absent)} figure maps named in MANIFEST.txt are not in {args.maps}: '
                  f'{absent}. A partial set rebinds rows to the wrong figure, so nothing is loaded.')
-    extra = sorted(have - set(wanted))
-    if extra:
-        print('figure maps not in MANIFEST.txt (added since it was written?):', extra)
-    print(f'figure maps: {len(map_files)} files from {args.maps}')
+    unnamed = sorted(have - {w['name'] for w in wanted})
+    if unnamed:
+        sys.exit(f'{len(unnamed)} files in {args.maps} are not named by MANIFEST.txt: {unnamed}. '
+                 'An unnamed map is either a stale generation or a new one the manifest has not caught up with.')
+    import hashlib
+    for w in wanted:
+        path = os.path.join(args.maps, w['name'])
+        digest = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+        if digest != w['sha256']:
+            sys.exit(f'{w["name"]} does not match MANIFEST.txt (sha256 {digest[:12]} on disk, '
+                     f'{w["sha256"][:12]} in the manifest). Regenerating the manifest from this copy would '
+                     'only record whatever it now holds: the map has to come from the figure agent again.')
+        rows = len([l for l in open(path, encoding='utf-8').read().splitlines()[1:] if l.strip()])
+        if rows != w['rows']:
+            sys.exit(f'{w["name"]} has {rows} rows but MANIFEST.txt says {w["rows"]}')
+    print(f'figure maps: {len(wanted)} files, all matching MANIFEST.txt, from {args.maps}')
     has_figure = set()
     for csv_path in map_files:
         with open(csv_path, encoding='utf-8') as fh:
