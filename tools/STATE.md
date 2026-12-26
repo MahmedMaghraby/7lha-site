@@ -55,3 +55,17 @@ were (1..23, 33..42, 45, 46). `external_id` was left untouched, so the moved row
 `biology_en_model1-*` keys. Chapters were assigned by topic: الجيولوجيا الطبيعية 4, المعادن 6,
 الصخور 8, التراكيب الجيولوجية 3.
 Geology after the move: 109 rows, 5 chapters (14/35/27/32/1), 2 held.
+
+## 2026-12-26 — most "held for a missing figure" rows are not figure problems
+The 214 figure-blocked rows were an early estimate. Read live: the whole site had 60 flagged rows, and
+only 17 of them mention a figure at all. Of those 17, seven could be answered from the text alone and
+five were unflagged after checking the choices and the key:
+`geology_2023-12` (in geology «الشكل» means the geological formation, not a drawing),
+`statistics_en_model2-1` (hypothetical scatter plot), `chem_model2_2026-38` (cell emfs are in the stem),
+`chem_model3_2026-9` (the three tests are described in words), `geology_2024-4` (both sections described).
+Two more turned out to hide a paper defect rather than a figure: `chem_model1_2026-45` (the stem chain
+says C + H2SO4 -> A while the solution builds A from D, and final_answer never names A) and
+`chem_model9_2026-33` (stem says iron(III) salts, key needs iron(II) oxalate and FeO). Both stay held
+with the real reason written into flag_reason.
+Lesson: a held row's flag_reason is a claim to check, not a fact. Unflagging one is cheap only after
+reading its choices, key and solution.
