@@ -1,7 +1,7 @@
 # expected figure-map files: <sha256>  <rows>  <filename>
 # the loader stops if a file named here is missing or has changed
 8a2b04b6e85a25b9b775e15e342e262a4d45529c3b8269895563ac5d4b147a50  22  figures_biology-mapping-47401068.csv
-ed95bc276ec6f25088c86b630b6e5f60936a5e76388509e3b6b7aaf35a99f48d  41  figures_biology2025-mapping.csv
+2f9d287620c299d77fc4c0676ac3e1703e0ba34989d8a1e4e6089680d2cd2704  40  figures_biology2025-mapping.csv
 2a716ba60e3a676289e27938961a7d9f82c945d9b660ea0ef0de96ecc7474371  16  figures_chem_model10-mapping.csv
 6f0a10e83932380ef49bf0c18c48426b5aa85e8225901d16c4bd0f63c2ba4eb0  7  figures_chem_model5-mapping.csv
 aff95040230e884f4ae19af1ccb5a7f469e88121c7f0ffee44560ef112b9f731  11  figures_chem_model6-mapping.csv

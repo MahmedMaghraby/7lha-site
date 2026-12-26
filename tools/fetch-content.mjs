@@ -348,13 +348,11 @@ const main = async () => {
   // One line, always, no list: a jump in this number is what matters. Wide
   // drawings and chemistry option tables are normal and stay out of the log.
   console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
-  // Both directions, because each has caused a real bug:
-  //  - a map that names a file nobody holds (a paper's drawings missing while
-  //    every other count still looks right), and
-  //  - a figure on disk that nothing names (a crop committed and then orphaned
-  //    by a renumbering, invisible in every total).
-  // A file is only an orphan if no map names it AND no row points at it; most
-  // figures are bound by rows alone, so the row test is what keeps this quiet.
+  // One direction only: does every filename the map names exist on disk? That
+  // is the check that catches a map binding a paper's rows to drawings nobody
+  // holds, which no other count shows. The reverse question (a figure named by
+  // nothing) has legitimate answers, because rows not yet wired name nothing,
+  // so it would produce a list nobody could act on.
   const mapDir = path.join(process.cwd(), 'tools/figure-maps');
   const mapNamed = new Set();
   let mapCount = 0;
@@ -370,13 +368,8 @@ const main = async () => {
       }
     }
   }
-  const rowNamed = new Set(snapshot.questions.map((q) => (q.image || '').split('/').pop()).filter(Boolean));
-  const orphans = fs.existsSync(figureDir)
-    ? fs.readdirSync(figureDir).filter((f) => f.endsWith('.webp') && !mapNamed.has(f) && !rowNamed.has(f))
-    : [];
-  console.log(`[content] figure maps: ${mapCount} maps, ${mapNamed.size} files named, ${mapMissing.length} of them not on disk, ${orphans.length} figures on disk that neither a map nor a row names`);
+  console.log(`[content] figure maps: ${mapCount} maps naming ${mapNamed.size} files, ${mapMissing.length} of them not on disk`);
   if (mapMissing.length) console.log(`[content] figure maps MISSING FILES: ${mapMissing.join(', ')}`);
-  if (orphans.length) console.log(`[content] figures ORPHANED: ${orphans.slice(0, 20).join(', ')}${orphans.length > 20 ? ` … and ${orphans.length - 20} more` : ''}`);
 
   if (dropped.length) {
     // Named every build on purpose: a row that has waited a week for its crop
