@@ -1,12 +1,8 @@
 ---
 import Home from '../../layouts/Home.astro';
 import { TRACKS } from '../../lib/tracks.js';
+import { ar } from '../../data/index.js';
 
-const ICONS = {
-  'sci-bio': '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 12h.01"></path>',
-  'sci-math': '<rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 12h3M8 16h3M14 12h2M14 16h2"></path>',
-  'arts': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v14H6.5A2.5 2.5 0 0 0 4 19.5z"></path><path d="M4 19.5V5.5"></path><path d="M8 7h7"></path>',
-};
 // كل المسارات الخمسة، من الداتا نفسها — مش مكتوبين بالإيد هنا.
 const list = TRACKS;
 ---
@@ -23,9 +19,8 @@ const list = TRACKS;
     <div class="h-list" style="margin-top:26px">
       {list.map((t, i) => (
         <a class="h-row" href={`/المواد/?t=${t.id}`} data-track={t.id}>
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[t.id] || ''}></svg>
-          <span class="h-t"><span class="h-n">{i + 1}</span> {t.label}</span>
-          <span class="h-m">{t.subjects.length} مواد</span>
+          <span class="h-t"><span class="h-n">{ar(i + 1)}</span> {t.label}</span>
+          <span class="h-m">{ar(t.subjects.length)} مواد</span>
           <svg class="h-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
         </a>
       ))}

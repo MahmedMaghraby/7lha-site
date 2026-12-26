@@ -124,3 +124,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pg-acc>summary::after{content:"";width:8px;height:8px;margin-inline-start:auto;border-inline-start:1.6px solid var(--faint);border-block-start:1.6px solid var(--faint);transform:rotate(45deg);transition:transform .18s var(--ease-1)}
 .pg-acc[open]>summary::after{transform:rotate(225deg)}
 .pg-acc .pg-a{padding:0 0 18px;color:var(--muted);font-size:16px;line-height:1.75;max-width:62ch}
+
+.h-link{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-size:14px;color:var(--muted);text-decoration:none}
+.h-link:hover{color:var(--ink)}
