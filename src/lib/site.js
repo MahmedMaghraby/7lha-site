@@ -1,7 +1,21 @@
+import { existsSync } from 'node:fs';
 import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
 
+/* الصورة بتتحط في الصفحة بس لو الملف موجود فعلاً في public/figures.
+   صف بيشاور على صورة مش موجودة بيتعامل كسؤال من غير شكل، مش كصورة مكسورة. */
+const PUBLIC_DIR = new URL('../../public/', import.meta.url).pathname;
+export const figureExists = (img) => {
+  if (!img) return false;
+  try {
+    const rel = String(img).replace(/^\//, '').split('?')[0];
+    return existsSync(decodeURIComponent(PUBLIC_DIR + rel));
+  } catch (e) {
+    return false;
+  }
+};
+
 export const SITE_NAME = 'حلّها';
-export const SITE_URL = (import.meta.env && import.meta.env.SITE) || 'https://questions-3s.pages.dev';
+export const SITE_URL = (import.meta.env && import.meta.env.SITE) || 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
 export const absUrl = (path) => new URL(path, SITE_URL).href;
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';

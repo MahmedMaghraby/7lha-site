@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PracticeApp from '../../../components/PracticeApp.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, unitWord, subjectPath, slug } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, unitWord, subjectPath, slug, figureExists } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id)
@@ -19,7 +19,7 @@ const questions = list.map((q) => ({
   id: q.id, qno: q.qno, text: q.text, type: q.type,
   choices: q.choices || null,
   answer: typeof q.answer === 'number' ? q.answer : null,
-  steps: q.steps, final: q.final, hint: q.hint || '', img: q.img || null, imgAlt: q.imgAlt || '',
+  steps: q.steps, final: q.final, hint: q.hint || '', img: figureExists(q.img) ? q.img : null, imgAlt: q.imgAlt || '',
   paperLabel: q.paper ? paperOf(q.paper).label : '',
   href: questionUrl(q),
 }));

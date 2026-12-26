@@ -1,5 +1,5 @@
 ---
-import { ar } from '../data/index.js';
+import { ar, figureExists } from '../data/index.js';
 import PageBar from './PageBar.astro';
 import ResultRow from './ResultRow.astro';
 import CrowdStats from './CrowdStats.jsx';
@@ -9,7 +9,7 @@ const letters = ['أ', 'ب', 'ج', 'د'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const choices = (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
 const asksFigure = /الشكل|يوضح|الأشكال|شكل/.test(String(q.text || ''));
-const img = q.img || q.image || '';
+const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const alt = q.imgAlt || q.image_alt || `شكل سؤال ${ar(q.qno)}`;
 const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${paper ? paper.label : ''})\n${shareUrl}`;
 ---
