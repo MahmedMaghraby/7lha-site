@@ -78,6 +78,30 @@ const snapshotCount = () => {
   }
 };
 
+// Dimensions from a WebP header, without a decoder: VP8, VP8L and VP8X all
+// carry the canvas size near the front of the file.
+const webpSize = (file) => {
+  try {
+    const b = fs.readFileSync(file);
+    if (b.length < 30 || b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+    const chunk = b.toString('ascii', 12, 16);
+    if (chunk === 'VP8 ') {
+      const off = 26;
+      return { w: b.readUInt16LE(off) & 0x3fff, h: b.readUInt16LE(off + 2) & 0x3fff };
+    }
+    if (chunk === 'VP8L') {
+      const bits = b.readUInt32LE(21);
+      return { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+    }
+    if (chunk === 'VP8X') {
+      return { w: (b.readUIntLE(24, 3)) + 1, h: (b.readUIntLE(27, 3)) + 1 };
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+};
+
 const main = async () => {
   if (!URL_BASE || !KEY) {
     console.log('[content] no Supabase env vars, keeping the local question files');
@@ -230,7 +254,17 @@ const main = async () => {
   const figuresOnDisk = fs.existsSync(path.join(process.cwd(), 'public/figures'))
     ? fs.readdirSync(path.join(process.cwd(), 'public/figures')).length
     : 0;
+  const figureDir = path.join(process.cwd(), 'public/figures');
+  const shortShapes = fs.existsSync(figureDir)
+    ? fs.readdirSync(figureDir).filter((f) => f.endsWith('.webp')).filter((f) => {
+        const d = webpSize(path.join(figureDir, f));
+        return d && d.h < 80;
+      })
+    : [];
   console.log(`[content] figures: ${figuresOnDisk} files on disk, ${figureRows.length} published rows carry one, ${missingFigures.length} missing (${baseline.length} in the baseline)`);
+  // One line, always, no list: a jump in this number is what matters. Wide
+  // drawings and chemistry option tables are normal and stay out of the log.
+  console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
   if (stale.length) console.log(`[content] figures: these baseline lines now resolve — delete them: ${stale.join(', ')}`);
   if (baseline.length > MAX_BASELINE) {
     const err = new Error(`the figure baseline has ${baseline.length} lines but only ${MAX_BASELINE} are allowed. A new miss must be fixed, not silenced.`);
