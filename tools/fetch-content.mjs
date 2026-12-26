@@ -348,27 +348,35 @@ const main = async () => {
   // One line, always, no list: a jump in this number is what matters. Wide
   // drawings and chemistry option tables are normal and stay out of the log.
   console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
-  // The maps name the figure files they bind. A map that names a file the repo
-  // does not hold is a whole paper's drawings missing while every other count
-  // still looks right, so it is printed on every build. It is not fatal: the
-  // files may simply not have been sent yet, and the rows above already say
-  // which questions are waiting.
+  // Both directions, because each has caused a real bug:
+  //  - a map that names a file nobody holds (a paper's drawings missing while
+  //    every other count still looks right), and
+  //  - a figure on disk that nothing names (a crop committed and then orphaned
+  //    by a renumbering, invisible in every total).
+  // A file is only an orphan if no map names it AND no row points at it; most
+  // figures are bound by rows alone, so the row test is what keeps this quiet.
   const mapDir = path.join(process.cwd(), 'tools/figure-maps');
-  let mapFiles = 0;
+  const mapNamed = new Set();
+  let mapCount = 0;
   const mapMissing = [];
   if (fs.existsSync(mapDir)) {
     for (const f of fs.readdirSync(mapDir).filter((f) => f.endsWith('.csv'))) {
-      mapFiles += 1;
-      const lines = fs.readFileSync(path.join(mapDir, f), 'utf8').split('\n');
-      for (const line of lines.slice(1)) {
+      mapCount += 1;
+      for (const line of fs.readFileSync(path.join(mapDir, f), 'utf8').split('\n').slice(1)) {
         const name = (line.split(',')[1] || '').trim();
         if (!name) continue;
+        mapNamed.add(name);
         if (!fs.existsSync(path.join(figureDir, name))) mapMissing.push(`${name} (${f})`);
       }
     }
   }
-  console.log(`[content] figure maps: ${mapFiles} maps, ${mapMissing.length} of the files they name are not on disk`);
+  const rowNamed = new Set(snapshot.questions.map((q) => (q.image || '').split('/').pop()).filter(Boolean));
+  const orphans = fs.existsSync(figureDir)
+    ? fs.readdirSync(figureDir).filter((f) => f.endsWith('.webp') && !mapNamed.has(f) && !rowNamed.has(f))
+    : [];
+  console.log(`[content] figure maps: ${mapCount} maps, ${mapNamed.size} files named, ${mapMissing.length} of them not on disk, ${orphans.length} figures on disk that neither a map nor a row names`);
   if (mapMissing.length) console.log(`[content] figure maps MISSING FILES: ${mapMissing.join(', ')}`);
+  if (orphans.length) console.log(`[content] figures ORPHANED: ${orphans.slice(0, 20).join(', ')}${orphans.length > 20 ? ` … and ${orphans.length - 20} more` : ''}`);
 
   if (dropped.length) {
     // Named every build on purpose: a row that has waited a week for its crop
