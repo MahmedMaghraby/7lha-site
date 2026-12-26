@@ -21,6 +21,18 @@ const nums = list.map((q) => Number(q.qno) || 0);
 const maxNo = nums.length ? Math.max(...nums) : 0;
 const onHand = list.length + held;
 const missing = maxNo > onHand ? maxNo - onHand : 0;
+// Two papers, four pages: the English biology models are the same two papers as
+// the Arabic ones, proved question by question, and a reader who lands on one
+// and cannot see the other has half the site. Hard-coded on purpose: a pairing
+// table built for two papers is a place for the next wrong pairing to hide.
+const PAIR = {
+  biology_en_model1: { sid: 'biology', pid: 'bio_model1_2026' },
+  biology_en_model2: { sid: 'biology', pid: 'bio_model2_2026' },
+  bio_model1_2026: { sid: 'biology_en', pid: 'biology_en_model1' },
+  bio_model2_2026: { sid: 'biology_en', pid: 'biology_en_model2' },
+};
+const pair = PAIR[pid];
+const pairIsEnglish = Boolean(pair) && String(pair.sid) === 'biology';
 const srcLine = sourceLine(pid);
 const srcNote = sourceNote(pid);
 ---
@@ -32,6 +44,9 @@ const srcNote = sourceNote(pid);
 >
 <div class="hd"><div class="kicker">{srcLine || `ورقة كاملة${p.year ? ` · ${p.year}` : ''}`}</div><h1>{p.label} — {info.name}</h1>
 {p.marks_source === 'ministry' && <p class="q-orig">الإجابات المنشورة هنا هي إجابات الوزارة الرسمية.</p>}
+{pair && (pairIsEnglish
+  ? <p class="q-orig">هذه الورقة هي النسخة الإنجليزية من <a href={paperUrl(pair.sid, pair.pid)}>{paperOf(pair.pid).label}</a></p>
+  : <p class="q-orig">هذه الورقة لها <a href={paperUrl(pair.sid, pair.pid)}>نسخة إنجليزية</a></p>)}
 <p class="sub">{ar(list.length)} سؤالًا{held > 0 && <> ({ar(held)} معلّق للمراجعة)</>}، {ar(used.length)} {used.length === 1 ? 'باب' : 'أبواب'}. {p.url && <a href={p.url} target="_blank" rel="noopener">الورقة الأصلية (PDF)</a>}</p>
 {missing > 0 && <p class="q-orig">{ar(onHand)} سؤالًا من الورقة دي، والباقي لسه مش عندنا</p>}
 {srcNote && <p class="q-orig">{srcNote}</p>}</div>
