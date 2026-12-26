@@ -185,9 +185,7 @@ const main = async () => {
       unit_plural: s.unit_plural || 'أبواب',
       sort_order: s.sort_order ?? 0,
     })),
-    // A paper with no published question is not a paper the student can open:
-    // three empty biology papers were sitting in the lists as dead links.
-    papers: papers.filter((p) => questions.some((q) => q.paper_id === p.id)).map((p) => {
+    papers: papers.map((p) => {
       const s = subjById.get(p.subject_id);
       return {
         slug: p.slug,
@@ -251,6 +249,15 @@ const main = async () => {
   short('questions', snapshot.questions.length, dbQuestions, 5);
   short('papers', snapshot.papers.length, dbPapers, 2);
   short('chapters', snapshot.chapters.length, dbChapters, 2);
+
+  // A paper with no published question is not a paper the student can open:
+  // three empty biology papers were sitting in the lists as dead links. This
+  // runs AFTER the short() guards on purpose — filtering first made the paper
+  // count disagree with the database and the guard refused to publish at all.
+  const papersWithQuestions = new Set(
+    questions.map((q) => (paperById.get(q.paper_id) || {}).slug).filter(Boolean),
+  );
+  snapshot.papers = snapshot.papers.filter((p) => papersWithQuestions.has(p.slug));
   const prevCount = snapshotCount();
   if (prevCount > snapshot.questions.length) {
     // A short read keeps the last good snapshot. A table that genuinely lost
