@@ -15,12 +15,12 @@ const get = async (table, query = 'select=*') => {
   const out = [];
   const page = 1000; // PostgREST caps a response at 1000 rows
   for (let from = 0; ; from += page) {
-    const res = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${query}`, {
+    // limit/offset, not Range: PostgREST here ignores the Range header and
+    // returns the first page again, which silently truncates the bank.
+    const res = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${query}&limit=${page}&offset=${from}`, {
       headers: {
         apikey: KEY,
         Authorization: `Bearer ${KEY}`,
-        Range: `${from}-${from + page - 1}`,
-        'Range-Unit': 'items',
       },
     });
     if (!res.ok) throw new Error(`${table}: ${res.status} ${await res.text()}`);
