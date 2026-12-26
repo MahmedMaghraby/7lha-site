@@ -1,33 +1,85 @@
 ---
 import { ar } from '../data/index.js';
 import PageBar from './PageBar.astro';
-import SolutionSteps from './SolutionSteps.astro';
-import AnswerBar from './AnswerBar.astro';
 import ResultRow from './ResultRow.astro';
+import CrowdStats from './CrowdStats.jsx';
 
-const { q, chapter, paper, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
+const { q, chapter, paper, year = '', pos, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
 const letters = ['أ', 'ب', 'ج', 'د'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
+const choices = (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
+const asksFigure = /الشكل|يوضح|الأشكال|شكل/.test(String(q.text || ''));
+const img = q.img || q.image || '';
+const alt = q.imgAlt || q.image_alt || `شكل سؤال ${ar(q.qno)}`;
+const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${paper ? paper.label : ''})\n${shareUrl}`;
 ---
 <div class="q-head"><h1 class="q-text">{q.text}</h1>
-<p class="q-meta">{chapter.name} · {paper.label} · <b>٢٠٢٦</b> · سؤال {ar(q.qno)} من {ar(total)}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
+<p class="q-meta">{chapter ? chapter.name + ' · ' : ''}{paper ? paper.label : ''}{year && paper && String(paper.label).indexOf(year) === -1 ? ' · ' + year : ''} · <b>سؤال {ar(pos)} من {ar(total)}</b>{String(q.qno) !== String(pos) ? ` · رقمه في الورقة ${ar(q.qno)}` : ''}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
 <PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
 {shareUrl && (
-  <p class="share"><a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(`سؤال ${ar(q.qno)} — ${chapter.name} (${paper.label})\n${shareUrl}`)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a></p>
+  <p class="share"><a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a></p>
 )}
-{q.fig && <div class="fig"><b>الشكل</b><Fragment set:html={q.fig} /></div>}
-{q.choices && q.choices.length > 0 && (
-  <div class="opts">{q.choices.map((c, i) => (<div class="opt"><span class="l">{letters[i]}</span><span>{clean(c)}</span></div>))}</div>
+
+{img ? (
+  <figure class="fig">
+    <img src={img} alt={alt} loading="lazy" decoding="async" width="1200" height="675" style="max-height:60vh;object-fit:contain" />
+  </figure>
+) : (q.figNote || asksFigure) ? (
+  <p class="fig-note">السؤال ده بيتكلم عن شكل، ومفيش شكل متاح ليه هنا.</p>
+) : null}
+
+{choices.length > 0 ? (
+  <div class="opts" id="qopts" role="group" aria-label="الاختيارات">
+    {choices.map((c, i) => (<button class="opt" type="button" data-i={i} data-ok={String(i) === String(q.answer) ? '1' : '0'}><span class="l">{letters[i]}</span><span class="tx">{clean(c)}</span><span class="mk" aria-hidden="true"></span></button>))}
+  </div>
+) : (
+  <p class="note">{q.type === 'essay' ? 'سؤال مقالي: اكتب إجابتك على ورقة قبل ما تفتح الحل.' : ''}</p>
 )}
-<SolutionSteps steps={q.steps.map(clean)} open />
-<AnswerBar text={clean(q.final)} />
+<p class="tryhint" id="tryhint">اختار إجابتك الأول، وبعدها افتح الحل.</p>
+
+<details class="solwrap" id="sol">
+  <summary>شوف الحل والإجابة</summary>
+  <div class="verdict" id="verdict" hidden></div>
+  {q.hint && <div class="hintbox"><b>تلميح</b><p>{q.hint}</p></div>}
+  {q.steps.length > 0 && (
+    <div class="sol">
+      <div class="h"><b>{q.steps.length > 1 ? 'الحل خطوة بخطوة' : 'الحل'}</b>{q.steps.length > 1 && <span class="sm">{ar(q.steps.length)} خطوات</span>}</div>
+      {q.steps.map((st, i) => (q.steps.length > 1 ? <div class="step"><h3>الخطوة {ar(i + 1)}</h3><p>{clean(st)}</p></div> : <p class="stepone">{clean(st)}</p>))}
+    </div>
+  )}
+  {q.final && <div class="ans"><b>الإجابة</b><span>{clean(q.final)}</span></div>}
+</details>
+<CrowdStats client:visible qid={q.id} />
+
 {related.length > 0 && (
   <>
     <div class="sect"><b>أسئلة تانية في نفس الباب</b><span class="sm"><a href={chapterHref}>كل الباب</a></span></div>
-    {related.map((r) => <ResultRow href={r.href} title={r.text} meta={`سؤال <b>${ar(r.qno)}</b> · ${r.paper} · ٢٠٢٦`} />)}
+    {related.map((r) => <ResultRow href={r.href} title={r.text} meta={`سؤال ${ar(r.qno)} · ${r.paper}`} />)}
   </>
 )}
 <div class="bar">
 {prev ? <a class="btn ghost2" href={prevHref}>السؤال السابق</a> : <span class="btn ghost2" aria-disabled="true" style="opacity:.55">السؤال السابق</span>}
 {next ? <a class="btn" href={nextHref}>السؤال التالي</a> : <a class="btn" href={chapterHref}>كل أسئلة الباب</a>}
 </div>
+<script is:inline set:html={`(function(){
+var qid='${q.id}',subj='${q.subject}',key='solved:'+subj;
+var opts=document.getElementById('qopts'),hint=document.getElementById('tryhint'),sol=document.getElementById('sol'),verdict=document.getElementById('verdict');
+var picked=null;
+function markSolved(){try{var d=JSON.parse(localStorage.getItem(key)||'[]');if(d.indexOf(qid)===-1){d.push(qid);localStorage.setItem(key,JSON.stringify(d))}}catch(e){}}
+if(opts){
+  opts.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    [].slice.call(opts.querySelectorAll('.opt')).forEach(function(x){x.classList.remove('picked','right','wrong')});
+    picked=b.getAttribute('data-i');
+    var ok=b.getAttribute('data-ok')==='1';
+    b.classList.add('picked',ok?'right':'wrong');
+    if(hint)hint.textContent=ok?'إجابة صح. افتح الحل تشوف السبب.':'إجابة مش صح. افتح الحل تشوف الخطوات.';
+    if(verdict){verdict.hidden=false;verdict.className='verdict '+(ok?'good':'bad');verdict.textContent=ok?'إجابتك صح':'إجابتك مش صح، شوف الخطوات'}
+  });
+}
+if(sol){
+  sol.addEventListener('toggle',function(){
+    if(sol.open){markSolved();if(hint)hint.textContent=''}
+  });
+}
+})();`}></script>

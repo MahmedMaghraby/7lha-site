@@ -2,12 +2,11 @@
 import Base from '../../../layouts/Base.astro';
 import PageBar from '../../../components/PageBar.astro';
 import ChapterRow from '../../../components/ChapterRow.astro';
-import ResultRow from '../../../components/ResultRow.astro';
-import { allSubjects, subjectInfo, papersOf, paperOf, paperYear, paperQuestions, chapterById, ar, subjectUrl, chapterUrl, paperUrl, questionUrl, paperDescription, slug } from '../../../data/index.js';
+import { allSubjects, subjectInfo, papersOf, paperOf, paperYear, paperQuestions, chapterById, ar, subjectUrl, chapterUrl, paperUrl, questionUrl, paperDescription, subjectPath } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => papersOf(s.id).map((pid) => ({
-    params: { subject: s.name, paper: slug(paperOf(pid).label) },
+    params: { subject: subjectPath(s.id), paper: paperOf(pid).id },
     props: { sid: s.id, pid },
   })));
 }
@@ -23,11 +22,16 @@ const used = [...new Set(list.map((q) => q.ch))];
   path={paperUrl(sid, pid)}
   crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { label: p.label }]}
 >
-<div class="hd"><div class="kicker">ورقة رسمية · ٢٠٢٥ / ٢٠٢٦</div><h1>{p.label} — {info.name}</h1>
-<p class="sub">{ar(list.length)} سؤالًا، {ar(used.length)} أبواب. <a href={p.url} target="_blank" rel="noopener">الورقة الأصلية (PDF)</a></p></div>
+<div class="hd"><div class="kicker">ورقة كاملة{p.year ? ` · ${p.year}` : ''}</div><h1>{p.label} — {info.name}</h1>
+<p class="sub">{ar(list.length)} سؤالًا، {ar(used.length)} {used.length === 1 ? 'باب' : 'أبواب'}. {p.url && <a href={p.url} target="_blank" rel="noopener">الورقة الأصلية (PDF)</a>}</p></div>
 <PageBar items={[{ href: subjectUrl(sid), label: 'رجوع لصفحة ' + info.name, ghost: true }, ...(list.length ? [{ href: questionUrl(list[0]), label: 'افتح أول سؤال في الورقة' }] : [])]} />
 <div class="sect"><b>الأبواب في الورقة</b><span class="sm">{ar(used.length)}</span></div>
-{used.map((id) => { const c = chapterById(sid, id); const n = list.filter((q) => q.ch === id).length; return (<ChapterRow n={ar(id)} name={c.name} meta={`${ar(n)} في الورقة`} href={chapterUrl(sid, c)} />); })}
-<div class="sect"><b>الأسئلة</b><span class="sm">مرقمة كالورقة</span></div>
-{list.map((q) => (<ResultRow href={questionUrl(q)} title={q.text} meta={`سؤال <b>${ar(q.qno)}</b> · ${chapterById(sid, q.ch).name} · ${paperYear(q.paper)} · ${q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}`} />))}
+{used.map((id) => { const c = chapterById(sid, id); if (!c) return null; const n = list.filter((q) => q.ch === id).length; return (<ChapterRow n={ar(id)} name={c.name} meta={`${ar(n)} في الورقة`} href={chapterUrl(sid, c)} />); })}
+<div class="sect"><b>الأسئلة</b><span class="sm">مرقمة ١ إلى {ar(list.length)} زي الورقة</span></div>
+{list.map((q, i) => (
+  <a class="res" href={questionUrl(q)}>
+    <span class="qt">{q.text}</span>
+    <span class="rm">سؤال <b>{ar(i + 1)}</b> من {ar(list.length)} · {chapterById(sid, q.ch) ? chapterById(sid, q.ch).name : ''} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}{String(q.qno) !== String(i + 1) ? ` · رقمه في الورقة ${ar(q.qno)}` : ''}</span>
+  </a>
+))}
 </Base>

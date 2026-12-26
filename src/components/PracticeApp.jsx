@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
+import { postAttempt, statsEnabled } from '../lib/stats.js';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 const letters = ['أ', 'ب', 'ج', 'د'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 
-export default function PracticeApp({ questions, storageKey, chapterHref }) {
+export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null }) {
   const total = questions.length;
   const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
@@ -33,6 +34,10 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
 
   const reveal = (i) => {
     const q = questions[i];
+    if (statsEnabled() && q.type === 'mcq') {
+      const picked = state.a[q.id];
+      postAttempt(q.id, picked, picked !== undefined && String(picked) === String(q.answer));
+    }
     persist({ ...state, rev: { ...state.rev, [q.id]: true }, ts: { ...(state.ts || {}), [q.id]: Date.now() } });
   };
 
@@ -70,7 +75,12 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
               <section className="pq" data-id={q.id} hidden={i !== idx} key={q.id}>
                 <div className="qmeta">سؤال {ar(q.qno)} · {q.paperLabel} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</div>
                 <h2 className="qtext">{q.text}</h2>
-                {q.fig && <div className="fig" dangerouslySetInnerHTML={{ __html: q.fig }} />}
+                {q.img && (
+                  <figure className="fig">
+                    <img src={q.img} alt={q.imgAlt || `شكل سؤال ${ar(q.qno)}`} loading="lazy" decoding="async" style={{ maxHeight: '60vh', objectFit: 'contain', width: '100%', height: 'auto' }} />
+                  </figure>
+                )}
+                {!q.img && /الشكل|يوضح|الأشكال/.test(q.text) && <p className="fig-note">السؤال ده بيتكلم عن شكل، ومفيش شكل متاح ليه هنا.</p>}
                 {mcq ? (
                   <div className="opts" role="group" aria-label="الاختيارات">
                     {q.choices.map((c, ci) => {
@@ -91,6 +101,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
                 )}
                 {open && (
                   <div className="sol">
+                    {q.hint && <div className="hintbox"><b>تلميح</b><p>{q.hint}</p></div>}
                     <p className={'verdict' + (right ? ' good' : picked === null ? '' : ' bad')}>
                       {q.answer === undefined || q.answer === null ? 'سؤال مقالي: قارن إجابتك بالخطوات' : picked === null ? 'الإجابة الصح: ' + letters[q.answer] : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات'}
                     </p>
@@ -101,6 +112,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
                 )}
                 <div className="pbtns">
                   {!open && <button className="btn" type="button" disabled={mcq && picked === null} onClick={() => reveal(i)}>شوف الحل والإجابة</button>}
+                  {!open && mcq && picked === null && <p className="tryhint">اختار إجابة الأول عشان تفتح الحل.</p>}
                   {open && <button className="btn" type="button" onClick={() => next(i)}>{i === total - 1 ? 'شوف النتيجة' : 'السؤال التالي'}</button>}
                 </div>
               </section>
@@ -115,7 +127,12 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
           <p className="big"><b>{ar(score)}</b> صح من <span>{ar(done || total)}</span></p>
           <p className="sm">{done < total ? `النتيجة على أسئلة الاختيار من متعدد. في الباب ${ar(total)} أسئلة، ${ar(total - done)} منها مقالي مش داخلين في النتيجة.` : score === total ? 'كله صح. الباب ده خلص.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>
           {done < total && <p className="sm">{score === done ? 'كل اللي حليته صح.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>}
-          <div className="pbtns"><button className="btn" type="button" onClick={restart}>ابدأ من جديد</button><a className="btn ghost2" href={chapterHref}>رجوع للباب</a><a className="btn ghost2" href="/أخطائي/">أخطائي</a></div>
+          <div className="pbtns">
+            {nextChapter ? <a className="btn" href={nextChapter.href}>الباب اللي بعده — {nextChapter.name}</a> : <a className="btn" href={chapterHref}>رجوع للباب</a>}
+            <button className="btn ghost2" type="button" onClick={restart}>ابدأ من جديد</button>
+            <a className="btn ghost2" href={chapterHref}>رجوع للباب</a>
+            <a className="btn ghost2" href="/أخطائي/">أخطائي</a>
+          </div>
           {wrong.length > 0 && (
             <>
               <div className="sect"><b>الأسئلة اللي غلطت فيها</b><span className="sm">كل واحد بيفتح صفحته</span></div>

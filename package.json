@@ -5,8 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node tools/fetch-content.mjs && astro build",
+    "preview": "astro preview",
+    "build:local": "astro build",
+    "content:pull": "node tools/fetch-content.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",

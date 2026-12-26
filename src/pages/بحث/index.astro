@@ -1,24 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SearchApp from '../../components/SearchApp.jsx';
-import { allSubjects, chaptersOf, papersOf, paperOf, allQuestions, questionUrl, chapterById } from '../../data/index.js';
+import { allSubjects, chaptersOf, papersOf, paperOf, paperYear } from '../../data/index.js';
 
-const subjects = allSubjects().filter((s) => s.ready).map((s) => ({ id: s.id, name: s.name }));
-const seen = new Set();
-const papers = allSubjects().filter((s) => s.ready).flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label: paperOf(pid).label }))).filter((p) => (seen.has(p.label) ? false : (seen.add(p.label), true)));
-const chapters = allSubjects().filter((s) => s.ready).flatMap((s) => chaptersOf(s.id).map((c) => ({ id: c.id, sid: s.id, name: c.name, url: chapterById(s.id, c.id) ? `/بحث/?s=${s.id}&ch=${c.id}` : '/بحث/' })));
-const all = allQuestions().map((q) => ({ u: questionUrl(q), t: q.text, c: chapterById(q.subject, q.ch).name, p: paperOf(q.paper).label }));
+const subs = allSubjects();
+const subjects = subs.map((s) => ({ id: s.id, name: s.name }));
+const chapters = subs.flatMap((s) => chaptersOf(s.id).map((c) => ({ id: c.id, sid: s.id, name: c.name })));
+const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label: paperOf(pid).label, s: s.name })));
 ---
 <Base
-  title="بحث في نص الأسئلة — حلّها ٣ث"
-  description="ابحث في نص أسئلة نماذج الوزارة للصف الثالث الثانوي، وفلتر بالباب والورقة."
+  title="بحث في أسئلة النماذج الاسترشادية — حلّها ٣ث"
+  description="ابحث في نص أسئلة النماذج الاسترشادية للصف الثالث الثانوي، وفلتر بالمادة والباب والورقة."
   path="/بحث/"
   noindex
   searchIcon={false}
   crumbs={[{ href: '/', label: 'المواد' }, { label: 'بحث' }]}
 >
 <div class="hd"><div class="kicker">بحث</div><h1>ابحث في نص الأسئلة</h1>
-<p class="sub">الكلمة بتتدور جوه نص السؤال نفسه، مش في عنوان الباب.</p></div>
-<SearchApp client:load subjects={subjects} papers={papers} chapters={chapters} />
-<noscript><p class="sm" style="margin-top:16px">البحث محتاج جافاسكريبت. دي كل الأسئلة المحمّلة:</p>{all.map((q) => (<a class="res" href={q.u}><span class="qt">{q.t}</span><span class="rm">{q.c} · {q.p} · ٢٠٢٦</span></a>))}</noscript>
+<p class="sub">بيدور في نص السؤال، وفي عنوان الباب والورقة كمان. اكتب كلمة أو جملة.</p></div>
+<SearchApp client:load subjects={subjects} chapters={chapters} papers={papers} />
 </Base>

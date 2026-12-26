@@ -1,23 +1,26 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PracticeApp from '../../../components/PracticeApp.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, slug } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, unitWord, subjectPath, slug } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id)
     .filter((c) => chapterQuestions(s.id, c.id).length > 0)
-    .map((c) => ({ params: { subject: s.name, chapter: slug(c.name) }, props: { sid: s.id, chId: c.id } })));
+    .map((c) => ({ params: { subject: subjectPath(s.id), chapter: c.slug || slug(c.name) }, props: { sid: s.id, chId: c.id } })));
 }
 const { sid, chId } = Astro.props;
 const info = subjectInfo(sid);
-const c = chaptersOf(sid).find((x) => x.id === chId);
+const chapters = chaptersOf(sid);
+const c = chapters.find((x) => x.id === chId);
 const list = chapterQuestions(sid, c.id);
+const i = chapters.findIndex((x) => x.id === c.id);
+const nextCh = chapters.slice(i + 1).find((x) => chapterQuestions(sid, x.id).length > 0);
 const questions = list.map((q) => ({
   id: q.id, qno: q.qno, text: q.text, type: q.type,
   choices: q.choices || null,
   answer: typeof q.answer === 'number' ? q.answer : null,
-  steps: q.steps, final: q.final, fig: q.fig || null,
-  paperLabel: paperOf(q.paper).label,
+  steps: q.steps, final: q.final, hint: q.hint || '', img: q.img || null, imgAlt: q.imgAlt || '',
+  paperLabel: q.paper ? paperOf(q.paper).label : '',
   href: questionUrl(q),
 }));
 ---
@@ -26,11 +29,17 @@ const questions = list.map((q) => ({
   description={`تدريب على أسئلة ${c.name} من نماذج الوزارة، سؤال ورا سؤال مع الحل خطوة بخطوة. ${ar(list.length)} أسئلة.`}
   path={practiceUrl(sid, c)}
   noindex
-  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: chapterUrl(sid, c), label: 'الباب ' + ar(c.id) }, { label: 'تدريب' }]}
+  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: chapterUrl(sid, c), label: unitWord(sid) + ' ' + ar(c.id) }, { label: 'تدريب' }]}
 >
 <div class="prac" id="prac">
-<div class="hd"><div class="kicker">تدريب · {c.unit || 'الباب ' + ar(c.id)}</div><h1>{c.name}</h1>
+<div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {ar(c.id)}</div><h1>{c.name}</h1>
 <p class="sub">{ar(list.length)} أسئلة من النماذج الاسترشادية. اختار إجابتك، وبعدها افتح الحل. تقدمك بيتحفظ على جهازك.</p></div>
-<PracticeApp client:load questions={questions} storageKey={`halha:pr:${sid}:${c.id}`} chapterHref={chapterUrl(sid, c)} />
+<PracticeApp
+  client:load
+  questions={questions}
+  storageKey={`halha:pr:${sid}:${c.id}`}
+  chapterHref={chapterUrl(sid, c)}
+  nextChapter={nextCh ? { href: practiceUrl(sid, nextCh), name: nextCh.name } : null}
+/>
 </div>
 </Base>

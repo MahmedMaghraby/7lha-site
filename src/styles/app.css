@@ -1,0 +1,110 @@
+/* ---------- الوضع الليلي ---------- */
+:root{--bg:#fff;--bg2:#FAFBFA;color-scheme:light}
+:root[data-theme="dark"]{
+  --bg:#0E1412;--bg2:#141B19;
+  --ink:#E9EDEB;--ink2:#A7B3AF;--line:#26302D;--line2:#39443F;--fill:#1A2320;
+  --accent:#37B79C;--accent-d:#2A9A82;--accent-x:#1F7A67;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1412;--bg2:#141B19;
+    --ink:#E9EDEB;--ink2:#A7B3AF;--line:#26302D;--line2:#39443F;--fill:#1A2320;
+    --accent:#37B79C;--accent-d:#2A9A82;--accent-x:#1F7A67;
+    color-scheme:dark;
+  }
+}
+body{background:var(--bg)}
+.hd-site{background:var(--bg)}
+.field,.chip,.resume,.opt,.card,.searchblock .field,.btn-sm,.btn.ghost2,.btn.ghost,.navdrop{background:var(--bg)}
+.field input,.field select{color:var(--ink)}
+.row:hover{background:var(--bg2)}
+.sbtn{color:#fff}
+
+/* ---------- الهيدر ---------- */
+.mainnav{gap:8px}
+.mainnav a{font-size:15px;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px}
+.navmenu{position:relative}
+.navbtn{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.navbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navbtn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.navdrop{position:absolute;top:calc(100% + 6px);right:0;z-index:40;min-width:240px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px}
+.navdrop a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;min-height:auto}
+.navdrop a:hover{background:var(--fill)}
+.navdrop a b{font-size:16px}
+.navdrop a span{font-size:13px;color:var(--ink2)}
+.themebtn{background:var(--bg);cursor:pointer}
+.themebtn svg{width:18px;height:18px}
+
+/* ---------- بوابة الشعبة ---------- */
+.gate{margin-top:24px;border:1px solid var(--line2);border-radius:14px;padding:20px}
+.gate-q{font-size:18px;font-weight:600;margin-bottom:12px}
+.gate-row{display:flex;gap:8px;flex-wrap:wrap}
+.gate-row button{flex:1 1 140px;min-height:52px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.gate-row button:hover{border-color:var(--accent);color:var(--accent)}
+.gate-row button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.gate-sub{margin-top:10px;font-size:14px;color:var(--ink2)}
+.gate-change{font-size:14px;color:var(--ink2);text-decoration:underline;background:none;border:0;cursor:pointer;padding:6px 0;font-family:inherit}
+
+/* ---------- كروت المواد ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.card .ct{font-size:17px;font-weight:600}
+.card .cm{font-size:14px;color:var(--ink2)}
+.card.soon{opacity:.7}
+.card .tag{align-self:flex-start}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-sm.ghost{background:var(--bg);color:var(--ink);border-color:var(--line2)}
+
+/* ---------- كمّل من حيث وقفت ---------- */
+.resumecard{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--bg);text-decoration:none}
+.resumecard b{font-size:16px}
+.resumecard span{display:block;font-size:14px;color:var(--ink2)}
+
+/* ---------- الشكل ---------- */
+.fig{margin-top:16px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);text-align:center}
+.fig b{display:block;font-size:14px;color:var(--ink2);margin-bottom:8px}
+.fig img,.fig svg{max-width:100%;height:auto}
+.fig-note{margin-top:16px;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;font-size:14px;color:var(--ink2)}
+
+/* ---------- الحل المطوي ---------- */
+details.solwrap{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+details.solwrap>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-size:17px;font-weight:600}
+details.solwrap>summary::-webkit-details-marker{display:none}
+details.solwrap>summary:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.tryhint{font-size:14px;color:var(--ink2);margin-top:8px}
+.opt.picked{border-color:var(--accent)}
+.opt.right{border-color:var(--accent);background:var(--fill)}
+.opt.wrong{border-color:#C0392B}
+
+/* ---------- حالة فاضية ---------- */
+.emptybox{margin-top:16px;padding:20px;border:1px dashed var(--line2);border-radius:12px;text-align:center}
+.emptybox p{font-size:16px}
+.emptybox .sm{margin-top:6px}
+
+/* ---------- صفحات الحل ---------- */
+.hub{display:grid;gap:12px;margin-top:20px}
+.hub a{display:block;padding:20px;border:1px solid var(--line2);border-radius:14px;text-decoration:none}
+.hub a:hover{border-color:var(--accent)}
+.hub b{display:block;font-size:20px}
+.hub span{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.yearblock{margin-top:24px}
+.yearblock .yhead{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.yearblock .yhead b{font-size:18px}
+
+/* ---------- صفحات قانونية ---------- */
+.legal{margin-top:16px}
+.legal h2{font-size:18px;margin-top:24px}
+.legal p,.legal li{font-size:16px;line-height:1.8;color:var(--ink);margin-top:8px}
+.legal ul{padding-inline-start:20px}
+
+/* ---------- أرقام الطلبة ---------- */
+.crowd{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.crowdhead{display:flex;justify-content:space-between;align-items:baseline}
+.crowdline{margin-top:6px;font-size:15px}
+.crowdbars{margin-top:10px;display:grid;gap:6px}
+.crowdbar{display:grid;grid-template-columns:20px 1fr 44px;gap:8px;align-items:center;font-size:14px}
+.crowdbar .t{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.crowdbar .t i{display:block;height:8px;background:var(--accent)}
+.crowdbar .p{text-align:left;color:var(--ink2)}
