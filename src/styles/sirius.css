@@ -199,7 +199,7 @@ html.sx .sx-target p{margin:10px 0 0;max-width:636px;font-size:13.6px;line-heigh
 
 /* ── الزر العائم: اسألني ── */
 html.sx .sx-ask{
-  position:fixed;inset-block-end:24px;inset-inline-end:24px;z-index:45;
+  position:fixed;inset-block-end:16px;inset-inline-start:16px;z-index:90;
   width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(160deg,#d8ab52,#a97f2c 70%);color:#fffefa;text-decoration:none;
   font-size:11px;font-weight:700;line-height:1.1;text-align:center;
@@ -208,7 +208,12 @@ html.sx .sx-ask{
 }
 html.sx .sx-ask:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 24px 40px -18px rgba(120,86,26,.8),inset 0 1px 0 rgba(255,255,255,.6)}
 html.sx .sx-ask b{display:block;font-size:15px;line-height:1}
-@media (max-width:760px){html.sx .sx-ask{width:56px;height:56px;inset-block-end:16px;inset-inline-end:12px;font-size:10px}}
+/* مساحة تحت الصفحة بقيمة الزر + ١٦px عشان ما يغطّي الفوتر ولا آخر كارت */
+html.sx .h-foot{padding-block-end:calc(64px + 24px)}
+@media (max-width:760px){
+  html.sx .sx-ask{width:56px;height:56px;inset-block-end:16px;inset-inline-start:16px;font-size:10px}
+  html.sx .h-foot{padding-block-end:calc(56px + 24px)}
+}
 
 /* ── الوضع الليلي: نفس التوكنز، دافية مش سودا صريحة، والذهبي يفضل ذهبي ── */
 html.sx[data-theme="night"]{

@@ -1,0 +1,128 @@
+/* ── صفحة الدخول: عمودين على الديسكتوب، عمود واحد على الموبايل ──
+   الشمال (آخر عمود في RTL): عنوان Amiri + فقرة + كبسولة.
+   اليمين (أول عمود): كارت الفورم ٤٢٠. */
+
+html.sx .sx-auth{
+  display:grid;grid-template-columns:420px minmax(0,1fr);
+  gap:clamp(28px,5vw,84px);align-items:center;
+  width:min(1080px,calc(100% - 2 * var(--g)));margin-inline:auto;
+  padding-block:clamp(36px,6vw,76px) clamp(44px,7vw,88px);
+  min-height:calc(100vh - 250px);
+}
+
+/* ── الكارت ── */
+html.sx .sx-auth-card{
+  min-width:0;position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;padding:24px 24px 22px;
+  box-shadow:0 30px 60px -40px rgba(52,44,30,.5),inset 0 1px 0 rgba(255,255,255,.7);
+}
+html.sx .sx-auth-mark{
+  position:absolute;top:-30px;inset-inline-start:50%;transform:translateX(50%);
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:30px;font-weight:700;line-height:1;
+  color:var(--gold);background:var(--surface);
+  border:1px solid rgba(201,155,61,.35);
+  box-shadow:0 14px 28px -18px rgba(120,86,26,.6),inset 0 1px 0 rgba(255,255,255,.8);
+  pointer-events:none;
+}
+html.sx .sx-auth-card .sx-seg{margin-top:14px}
+
+/* ── الشريط المقسّم ── */
+html.sx .sx-seg{
+  display:flex;gap:4px;height:54px;padding:4px;
+  background:#f0ece2;border-radius:999px;
+}
+html.sx .sx-seg a{
+  flex:1;display:grid;place-items:center;border-radius:999px;
+  font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;
+  transition:background .18s var(--ease-1),color .18s var(--ease-1);
+}
+html.sx .sx-seg a:hover{color:var(--text)}
+html.sx .sx-seg a.is-on{
+  background:#fffefa;color:var(--text);
+  box-shadow:0 1px 2px rgba(60,50,34,.1),0 6px 14px -8px rgba(60,50,34,.22);
+}
+
+/* ── الفورم ── */
+html.sx .sx-auth-form{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+html.sx .sx-auth-form label{display:flex;flex-direction:column;gap:7px;font-size:12.5px;font-weight:600;color:var(--warm);letter-spacing:.2px}
+html.sx .sx-auth-form input{
+  font-family:inherit;font-size:16px;min-height:52px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:10px;
+  background:#fffefa;color:var(--text);
+  transition:border-color .16s var(--ease-1),box-shadow .16s var(--ease-1);
+}
+html.sx .sx-auth-form input::placeholder{color:#b6ab98}
+html.sx .sx-auth-form input:focus{outline:none;border-color:rgba(201,155,61,.7);box-shadow:0 0 0 3px rgba(201,155,61,.14)}
+html.sx .sx-auth-btn{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:54px;margin-top:6px;padding:0 56px 0 20px;
+  font-family:inherit;font-size:15.5px;font-weight:600;
+  color:#fffefa;background:#1c1c1c;border:0;border-radius:10px;cursor:pointer;
+  transition:transform .16s var(--ease-1),background .16s var(--ease-1),opacity .16s;
+}
+html.sx .sx-auth-btn:hover{background:#2a2a2a;transform:translateY(-1px)}
+html.sx .sx-auth-btn:disabled{opacity:.6;cursor:progress;transform:none}
+html.sx .sx-auth-btn .sx-auth-ic{
+  position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.12);
+}
+html.sx .sx-auth-btn .sx-auth-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.sx .sx-auth-msg{margin:0;min-height:20px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+html.sx .sx-auth-msg.is-err{color:#a8422f}
+
+/* ── عمود الكلام ── */
+html.sx .sx-auth-txt{max-width:520px;min-width:0}
+html.sx .sx-auth-tag{
+  display:inline-block;margin:0 0 18px;padding:5px 12px;border-radius:999px;
+  background:rgba(255,253,246,.7);border:1px solid rgba(201,155,61,.28);
+  color:var(--gold-text);font-size:12px;font-weight:600;letter-spacing:.4px;
+}
+html.sx .sx-auth-h1{
+  margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.6rem,5.6vw,4.1rem);line-height:1.16;letter-spacing:-.5px;color:var(--ink);
+}
+html.sx .sx-auth-h1 em{font-style:italic;font-weight:400;color:var(--gold-text)}
+html.sx .sx-auth-lede{margin:20px 0 0;max-width:44ch;font-size:15.5px;line-height:1.85;color:var(--muted)}
+html.sx .sx-auth-try{
+  display:inline-flex;align-items:center;gap:14px;margin-top:28px;
+  padding:10px 22px 10px 10px;border-radius:999px;text-decoration:none;
+  background:rgba(255,253,246,.72);border:1px solid rgba(201,155,61,.3);
+  color:var(--text);
+  transition:transform .18s var(--ease-1),border-color .18s var(--ease-1),box-shadow .18s var(--ease-1);
+}
+html.sx .sx-auth-try:hover{transform:translateY(-2px);border-color:rgba(201,155,61,.55);box-shadow:0 18px 30px -24px rgba(60,50,34,.5)}
+html.sx .sx-auth-try-ic{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:linear-gradient(160deg,#d8ab52,#a97f2c 70%);color:#fffefa;
+}
+html.sx .sx-auth-try-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html.sx .sx-auth-try b{display:block;font-size:14px;font-weight:700;line-height:1.4}
+html.sx .sx-auth-try span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+html.sx .sx-auth-rule{width:190px;height:1px;margin-top:34px;background:rgba(60,50,34,.32)}
+
+@media (max-width:860px){
+  html.sx .sx-auth{grid-template-columns:minmax(0,1fr);gap:46px;padding-block:28px 56px}
+  html.sx .sx-auth-txt{order:-1;max-width:none}
+  html.sx .sx-auth-card{max-width:440px;margin:8px auto 0;width:100%;min-width:0}
+  html.sx .sx-auth-h1{font-size:clamp(2.1rem,8vw,2.7rem)}
+  html.sx .sx-auth-lede{margin-top:14px}
+  html.sx .sx-auth-try{margin-top:22px;width:100%}
+  html.sx .sx-auth-rule{display:none}
+}
+
+/* ── الوضع الليلي ── */
+html.sx[data-theme="night"] .sx-auth-card{background:var(--surface);border-color:rgba(255,240,214,.12);box-shadow:0 30px 60px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+html.sx[data-theme="night"] .sx-auth-mark{background:#241d14;border-color:rgba(226,189,118,.3);box-shadow:0 14px 28px -18px rgba(0,0,0,.8)}
+html.sx[data-theme="night"] .sx-seg{background:rgba(255,255,255,.05)}
+html.sx[data-theme="night"] .sx-seg a.is-on{background:rgba(255,255,255,.12);color:#f3eee3;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+html.sx[data-theme="night"] .sx-auth-form input{background:rgba(255,255,255,.04);border-color:rgba(255,240,214,.14);color:#f3eee3}
+html.sx[data-theme="night"] .sx-auth-form input::placeholder{color:#8d8474}
+html.sx[data-theme="night"] .sx-auth-btn{background:#f3eee3;color:#1c1c1c}
+html.sx[data-theme="night"] .sx-auth-btn:hover{background:#fff}
+html.sx[data-theme="night"] .sx-auth-btn .sx-auth-ic{background:rgba(0,0,0,.08)}
+html.sx[data-theme="night"] .sx-auth-tag,
+html.sx[data-theme="night"] .sx-auth-try{background:rgba(255,255,255,.05);border-color:rgba(226,189,118,.24)}
+html.sx[data-theme="night"] .sx-auth-rule{background:rgba(255,240,214,.2)}
+html.sx[data-theme="night"] .sx-auth-msg.is-err{color:#e8937e}

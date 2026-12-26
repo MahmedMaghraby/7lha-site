@@ -1,19 +1,50 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Home from '../../layouts/Home.astro';
+import '../../styles/auth.css';
 ---
-<Base title="إنشاء حساب — حلّها" description="سجّل عشان نحفظ تقدمك وتكمّل من حيث وقفت. الحل والتصفح شغالين من غير حساب." path="/تسجيل/" noindex crumbs={[{ href: '/', label: 'المواد' }, { label: 'إنشاء حساب' }]}>
-<div class="hd"><div class="kicker">حساب</div><h1>سجّل عشان نحفظ تقدمك</h1>
-<p class="sub">الحل والتصفح شغالين من غير حساب. الحساب بس عشان تكمّل من حيث وقفت على أي جهاز.</p></div>
+<Home sirius title="إنشاء حساب — حلّها" description="سجّل عشان نحفظ تقدمك وتكمّل من حيث وقفت. الحل والتصفح شغالين من غير حساب." path="/تسجيل/" noindex>
+<div class="sx-auth">
 
-<form class="authform" id="signup">
-  <label>الاسم <input name="name" autocomplete="name" required /></label>
-  <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
-  <label>الإيميل <input name="email" type="email" autocomplete="email" required /></label>
-  <label>الباسورد <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
-  <div class="arow"><button class="btn" type="submit">اعمل الحساب</button><span class="amsg" id="msg" aria-live="polite"></span></div>
-  <p class="sm">عندك حساب؟ <a href="/دخول/">ادخل من هنا</a></p>
-</form>
+  <section class="sx-auth-card">
+    <span class="sx-auth-mark" aria-hidden="true">٣</span>
 
+    <nav class="sx-seg" aria-label="دخول أو حساب جديد">
+      <a href="/دخول/">دخول</a>
+      <a class="is-on" href="/تسجيل/" aria-current="page">حساب جديد</a>
+    </nav>
+
+    <form class="sx-auth-form" id="signup">
+      <label>الاسم <input name="name" autocomplete="name" required /></label>
+      <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
+      <label>الإيميل <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+      <label>الباسورد <input name="password" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل" minlength="8" required /></label>
+      <button class="sx-auth-btn" type="submit">
+        اعمل الحساب
+        <span class="sx-auth-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
+      </button>
+      <p class="sx-auth-msg" id="msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="sx-auth-txt">
+    <p class="sx-auth-tag">حسابك</p>
+    <h1 class="sx-auth-h1">امشي <em>طريقك.</em></h1>
+    <p class="sx-auth-lede">
+      الحل والتصفح شغالين من غير حساب. الحساب بس عشان نحفظ تقدمك،
+      ونعرف نرجّعك لنفس السؤال اللي وقفت عنده، على أي جهاز.
+    </p>
+    <a class="sx-auth-try" href="/المواد/">
+      <span class="sx-auth-try-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
+      <span>
+        <b>جرّب الموقع الأول</b>
+        <span>اختار مادة وحلّ سؤال، من غير ما تسجّل</span>
+      </span>
+    </a>
+    <div class="sx-auth-rule" aria-hidden="true"></div>
+  </section>
+
+</div>
+</Home>
 <script>
 import { signUp, saveProfile, claimLocalAttempts } from '../../lib/auth.js';
 const form = document.getElementById('signup');
@@ -49,12 +80,3 @@ form.addEventListener('submit', async (e) => {
   setTimeout(() => { location.href = '/تفضيلات/'; }, 1200);
 });
 </script>
-
-<style>
-.authform{display:flex;flex-direction:column;gap:12px;max-width:420px;margin-top:16px}
-.authform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
-.authform input{font-family:inherit;font-size:16px;padding:10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-.arow{display:flex;align-items:center;gap:12px}
-.amsg{font-size:14px;color:var(--ink2)}
-</style>
-</Base>

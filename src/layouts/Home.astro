@@ -5,6 +5,8 @@ import '../styles/theme.css';
 import { SITE_URL } from '../data/index.js';
 
 const { title, description = '', path = '/', sirius = false } = Astro.props;
+// هوية سيريس لازم تتحمّل مع أي صفحة بتستخدمها، مش على الرئيسية بس
+if (sirius) await import('../styles/sirius.css');
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
 ---
