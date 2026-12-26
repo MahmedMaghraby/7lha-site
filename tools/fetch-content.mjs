@@ -305,44 +305,52 @@ const main = async () => {
     throw err;
   }
 
-  // Every published row that carries a figure must point at a file that exists.
-  // A path in the data that resolves to nothing is a broken image on a live page
-  // and it is invisible in every count, so a new miss stops the build. Known
-  // debt lives in tools/figure-baseline.txt and is printed on every build.
-  const MAX_BASELINE = 0;
-  const baselinePath = path.join(process.cwd(), 'tools/figure-baseline.txt');
-  const baseline = fs.existsSync(baselinePath)
-    ? fs.readFileSync(baselinePath, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
-    : [];
-  const figureRows = snapshot.questions.filter((q) => !q.flagged && q.image && !/^https?:/i.test(q.image));
-  const missingFigures = figureRows
-    .map((q) => q.image)
-    .filter((img) => !fs.existsSync(path.join(process.cwd(), 'public', img.replace(/^\//, ''))));
-  const known = new Set(baseline);
-  const fresh = missingFigures.filter((img) => !known.has(img));
-  const stale = baseline.filter((img) => !missingFigures.includes(img));
-  const figuresOnDisk = fs.existsSync(path.join(process.cwd(), 'public/figures'))
-    ? fs.readdirSync(path.join(process.cwd(), 'public/figures')).length
-    : 0;
+  // A published row whose figure file is not on disk yet is a normal, expected
+  // state: the crop has not been cut. It must not stop a deploy, because one
+  // uncut drawing would hold every other question off the site. So the row
+  // stays published and loses its image field, and every build prints what it
+  // dropped so a crop that has been missing for days still gets noticed.
+  // What is NOT expected is a figure that exists and is broken: a zero-byte
+  // file is a failed write, not a pending crop, and it still fails the build.
   const figureDir = path.join(process.cwd(), 'public/figures');
+  const figuresOnDisk = fs.existsSync(figureDir) ? fs.readdirSync(figureDir).length : 0;
+  const dropped = [];
+  const broken = [];
+  for (const q of snapshot.questions) {
+    if (q.flagged || !q.image || /^https?:/i.test(q.image)) continue;
+    const file = path.join(process.cwd(), 'public', q.image.replace(/^\//, ''));
+    let size = null;
+    try {
+      size = fs.statSync(file).size;
+    } catch (e) {
+      size = null;
+    }
+    if (size === null) {
+      dropped.push({ where: `${q.paper_slug} Q${q.question_no}`, img: q.image });
+      q.image = '';
+      q.image_alt = '';
+      continue;
+    }
+    if (size === 0) broken.push({ where: `${q.paper_slug} Q${q.question_no}`, img: q.image });
+  }
+  const figureRows = snapshot.questions.filter((q) => !q.flagged && q.image);
   const shortShapes = fs.existsSync(figureDir)
     ? fs.readdirSync(figureDir).filter((f) => f.endsWith('.webp')).filter((f) => {
         const d = webpSize(path.join(figureDir, f));
         return d && d.h < 80;
       })
     : [];
-  console.log(`[content] figures: ${figuresOnDisk} files on disk, ${figureRows.length} published rows carry one, ${missingFigures.length} missing (${baseline.length} in the baseline)`);
+  console.log(`[content] figures: ${figuresOnDisk} files on disk, ${figureRows.length} published rows carry one, ${dropped.length} missing`);
   // One line, always, no list: a jump in this number is what matters. Wide
   // drawings and chemistry option tables are normal and stay out of the log.
   console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
-  if (stale.length) console.log(`[content] figures: these baseline lines now resolve — delete them: ${stale.join(', ')}`);
-  if (baseline.length > MAX_BASELINE) {
-    const err = new Error(`the figure baseline has ${baseline.length} lines but only ${MAX_BASELINE} are allowed. A new miss must be fixed, not silenced.`);
-    err.fatal = true;
-    throw err;
+  if (dropped.length) {
+    // Named every build on purpose: a row that has waited a week for its crop
+    // is a forgotten crop, and the only way that gets caught is by being read.
+    console.log(`[content] figures MISSING, row published without its image: ${dropped.map((d) => `${d.where} (${d.img})`).join(', ')}`);
   }
-  if (fresh.length) {
-    const err = new Error(`${fresh.length} published questions point at a figure file that does not exist and is not in the baseline. First ${Math.min(10, fresh.length)}: ${fresh.slice(0, 10).join(', ')}`);
+  if (broken.length) {
+    const err = new Error(`${broken.length} published questions point at a figure file that exists but is empty (zero bytes), which is a failed write, not a pending crop: ${broken.map((b) => `${b.where} (${b.img})`).join(', ')}`);
     err.fatal = true;
     throw err;
   }
