@@ -7,25 +7,27 @@ const ICONS = {
   'sci-math': '<rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 12h3M8 16h3M14 12h2M14 16h2"></path>',
   'arts': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v14H6.5A2.5 2.5 0 0 0 4 19.5z"></path><path d="M4 19.5V5.5"></path><path d="M8 7h7"></path>',
 };
-const list = TRACKS.filter((t) => ['sci-bio', 'sci-math', 'arts'].includes(t.id));
+// كل المسارات الخمسة، من الداتا نفسها — مش مكتوبين بالإيد هنا.
+const list = TRACKS;
 ---
+<style>.h-n{display:inline-block;min-width:1.4em;color:var(--faint);font-variant-numeric:tabular-nums}</style>
 <Home
   title="اختار مسارك — حلّها"
-  description="اختار مسارك في الثانوية العامة: علمي علوم، علمي رياضة، أو أدبي. وبعدها بتشوف موادك بس."
+  description="اختار مسارك: علمي علوم، علمي رياضة، علمي لغات، أدبي، أو بكالوريا. المواد بتتغيّر حسب مسارك وتقدر تغيّره في أي وقت."
   path="/مسارات/"
 >
 <div class="h-main">
   <section class="h-sec" style="padding-block-start:clamp(32px,7vw,72px)">
     <h1 class="h-h2" style="font-size:clamp(1.5rem,4.4vw,2.2rem);margin-bottom:6px">اختار مسارك</h1>
-    <p class="h-lede" style="margin-top:0">مرة واحدة، وبعدها بتشوف موادك بس. تقدر تغيّره في أي وقت.</p>
+    <p class="h-lede" style="margin-top:0">المواد بتتغيّر حسب مسارك. تقدر تغيّره في أي وقت.</p>
     <div class="h-list" style="margin-top:26px">
-      {list.map((t) => (
-        <button class="h-row" type="button" data-track={t.id}>
+      {list.map((t, i) => (
+        <a class="h-row" href={`/المواد/?t=${t.id}`} data-track={t.id}>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[t.id] || ''}></svg>
-          <span class="h-t">{t.label}</span>
+          <span class="h-t"><span class="h-n">{i + 1}</span> {t.label}</span>
           <span class="h-m">{t.subjects.length} مواد</span>
           <svg class="h-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-        </button>
+        </a>
       ))}
     </div>
     <p class="h-note"><a href="/">رجوع</a></p>
@@ -33,13 +35,14 @@ const list = TRACKS.filter((t) => ['sci-bio', 'sci-math', 'arts'].includes(t.id)
 </div>
 </Home>
 <script is:inline>
+// الصفوف لينكات حقيقية، فالتنقّل شغال من غير JavaScript. السكريبت ده بس
+// بيكتب المسار في المتصفح قبل ما يمشي، عشان /المواد/ يفتح على المسار الصح
+// من غير ما يعتمد على ?t= في الرابط.
 (function () {
-  var list = document.getElementById('tracks') || document.body;
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-track]');
-    if (!b) return;
-    try { localStorage.setItem('halha:track2', JSON.stringify({ id: b.getAttribute('data-track') })); } catch (err) {}
-    location.href = '/المواد/';
+    var a = e.target.closest('a[data-track]');
+    if (!a) return;
+    try { localStorage.setItem('halha:track2', JSON.stringify({ id: a.getAttribute('data-track') })); } catch (err) {}
   });
 })();
 </script>
