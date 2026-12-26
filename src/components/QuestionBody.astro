@@ -5,13 +5,16 @@ import SolutionSteps from './SolutionSteps.astro';
 import AnswerBar from './AnswerBar.astro';
 import ResultRow from './ResultRow.astro';
 
-const { q, chapter, paper, total, prev, next, related = [], chapterHref, prevHref, nextHref } = Astro.props;
+const { q, chapter, paper, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
 const letters = ['أ', 'ب', 'ج', 'د'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 ---
 <div class="q-head"><h1 class="q-text">{q.text}</h1>
 <p class="q-meta">{chapter.name} · {paper.label} · <b>٢٠٢٦</b> · سؤال {ar(q.qno)} من {ar(total)}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
 <PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
+{shareUrl && (
+  <p class="share"><a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(`سؤال ${ar(q.qno)} — ${chapter.name} (${paper.label})\n${shareUrl}`)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a></p>
+)}
 {q.fig && <div class="fig"><b>الشكل</b><Fragment set:html={q.fig} /></div>}
 {q.choices && q.choices.length > 0 && (
   <div class="opts">{q.choices.map((c, i) => (<div class="opt"><span class="l">{letters[i]}</span><span>{clean(c)}</span></div>))}</div>

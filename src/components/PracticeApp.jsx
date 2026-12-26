@@ -7,7 +7,7 @@ const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 
 export default function PracticeApp({ questions, storageKey, chapterHref }) {
   const total = questions.length;
-  const [state, setState] = useState({ pos: 0, a: {}, rev: {}, fin: false });
+  const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -15,15 +15,16 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') setState({ pos: parsed.pos || 0, a: parsed.a || {}, rev: parsed.rev || {}, fin: !!parsed.fin });
+        if (parsed && typeof parsed === 'object') setState({ pos: parsed.pos || 0, a: parsed.a || {}, rev: parsed.rev || {}, ts: parsed.ts || {}, fin: !!parsed.fin });
       }
     } catch (e) {}
     setReady(true);
   }, [storageKey]);
 
   const persist = (next) => {
-    setState(next);
-    try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch (e) {}
+    const stamped = { ...next, t: Date.now() };
+    setState(stamped);
+    try { localStorage.setItem(storageKey, JSON.stringify(stamped)); } catch (e) {}
   };
 
   const score = questions.filter((q) => q.answer !== undefined && q.answer !== null && state.a[q.id] !== undefined && String(state.a[q.id]) === String(q.answer)).length;
@@ -32,7 +33,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
 
   const reveal = (i) => {
     const q = questions[i];
-    persist({ ...state, rev: { ...state.rev, [q.id]: true } });
+    persist({ ...state, rev: { ...state.rev, [q.id]: true }, ts: { ...(state.ts || {}), [q.id]: Date.now() } });
   };
 
   const pick = (i, c) => {
@@ -114,7 +115,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref }) {
           <p className="big"><b>{ar(score)}</b> صح من <span>{ar(done || total)}</span></p>
           <p className="sm">{done < total ? `النتيجة على أسئلة الاختيار من متعدد. في الباب ${ar(total)} أسئلة، ${ar(total - done)} منها مقالي مش داخلين في النتيجة.` : score === total ? 'كله صح. الباب ده خلص.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>
           {done < total && <p className="sm">{score === done ? 'كل اللي حليته صح.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>}
-          <div className="pbtns"><button className="btn" type="button" onClick={restart}>ابدأ من جديد</button><a className="btn ghost2" href={chapterHref}>رجوع للباب</a></div>
+          <div className="pbtns"><button className="btn" type="button" onClick={restart}>ابدأ من جديد</button><a className="btn ghost2" href={chapterHref}>رجوع للباب</a><a className="btn ghost2" href="/أخطائي/">أخطائي</a></div>
           {wrong.length > 0 && (
             <>
               <div className="sect"><b>الأسئلة اللي غلطت فيها</b><span className="sm">كل واحد بيفتح صفحته</span></div>

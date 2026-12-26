@@ -12,6 +12,8 @@ const unitWord = (s) => (s.stream === 'arts' ? 'فصول' : 'أبواب');
 const plural = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? few : many);
 const pracFirst = (sid) => chaptersOf(sid).filter((c) => chapterQuestions(sid, c.id).length)[0];
 const pracHref = practiceUrl(ready[0].id, pracFirst(ready[0].id));
+const pracMap = {};
+for (const s of subs) for (const c of chaptersOf(s.id)) if (chapterQuestions(s.id, c.id).length) pracMap[`${s.id}:${c.id}`] = practiceUrl(s.id, c);
 ---
 <Base
   wide
@@ -25,7 +27,7 @@ const pracHref = practiceUrl(ready[0].id, pracFirst(ready[0].id));
 <h1>أسئلة الوزارة، محلولة خطوة بخطوة.</h1>
 <p class="lede">اختار المادة والباب، اقرا السؤال وحاول، وبعدها شوف الحل خطوة بخطوة مع سبب كل اختيار. مفيش حساب ومفيش تسجيل.</p>
 <SearchBox />
-<div class="ctarow"><a class="btn-lg" href="/الفيزياء/">ابدأ من الفيزياء</a><a class="quiet" href="/التاريخ/">أو ابدأ بالتاريخ</a></div>
+<div class="ctarow"><a class="btn-lg" href="/الفيزياء/">ابدأ من الفيزياء</a><a class="resume" id="resume" href="#" hidden>كمّل من حيث وقفت</a><a class="quiet" href="/التاريخ/">أو ابدأ بالتاريخ</a></div>
 </section>
 
 <div class="steps">
@@ -48,4 +50,27 @@ const pracHref = practiceUrl(ready[0].id, pracFirst(ready[0].id));
 <div class="soon">{soon.map((s) => <span class="tag">{s.name} · قريباً</span>)}</div>
 
 <div class="source">الأسئلة من النماذج الاسترشادية لوزارة التربية والتعليم المصرية. الحلول والشرح من إعدادنا.</div>
+
+<script is:inline set:html={`window.__PRAC=${JSON.stringify(pracMap)};`}></script>
+<script is:inline set:html={`(function(){
+var PRAC=window.__PRAC||{};var best=null;
+try{
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    if(!k||k.indexOf('halha:pr:')!==0)continue;
+    var st=null;try{st=JSON.parse(localStorage.getItem(k)||'null')}catch(e){continue}
+    if(!st||st.fin)continue;
+    var done=st.a?Object.keys(st.a).length:0;
+    if(!done)continue;
+    var t=st.t||0;
+    if(!best||t>best.t)best={t:t,key:k.slice(9)};
+  }
+}catch(e){}
+if(!best)return;
+var url=PRAC[best.key];if(!url)return;
+var a=document.getElementById('resume');
+if(!a)return;
+a.href=url;
+a.hidden=false;
+})();`}></script>
 </Base>
