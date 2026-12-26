@@ -319,6 +319,8 @@ export function buildFromSnapshot(snap) {
       full: `${clean} — ${meta.name || p.subject_slug} — ${yearOf(p.year)}`,
       url: p.url || '',
       kind: p.kind || 'model',
+      marks_source: p.marks_source || 'unknown',
+      mark_scheme: p.mark_scheme || '',
     };
     (order[p.subject_slug] = order[p.subject_slug] || []).push(p.slug);
   }

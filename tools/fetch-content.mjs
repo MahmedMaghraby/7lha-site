@@ -177,6 +177,10 @@ const main = async () => {
         year: p.year ? String(p.year) : '',
         kind: p.kind || 'model',
         url: p.url || '',
+        // Where a paper's answers come from. Only 'ministry' is ever shown to a
+        // reader; every other value renders as silence, which is the design.
+        marks_source: p.marks_source || 'unknown',
+        mark_scheme: p.mark_scheme || '',
       };
     }),
     chapters: chaptersSorted.map((c) => {
