@@ -49,9 +49,12 @@ const years = yearsIn(list).filter(Boolean);
     <ChapterMastery qids={list.map((q) => q.id)} />
     <div id="qrows">
     {list.map((q, qi) => (
-      <a class="res" data-year={paperYear(q.paper)} href={questionUrl(q)}>
-        <span class="qt">{q.text}</span>
-        <span class="rm">سؤال <b>{ar(qi + 1)}</b> · {q.paper ? paperCleanLabel(q.paper) : ''} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</span>
+      <a class="res qrow" data-year={paperYear(q.paper)} href={questionUrl(q)}>
+        <span class="qn">{ar(qi + 1)}</span>
+        <span class="qc">
+          <span class="qt">{q.text}</span>
+          <span class="rm">{q.paper ? paperCleanLabel(q.paper) : ''} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</span>
+        </span>
       </a>
     ))}
     </div>
