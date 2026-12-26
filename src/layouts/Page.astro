@@ -1,0 +1,18 @@
+---
+import Home from './Home.astro';
+
+// قالب الصفحات الثابتة: تاج صغير + h1 سيريف + خط ١px + أقسام بعناوين.
+// نفس هيكل سيريس الجانبي، بهوية حلّها.
+const { title, description = '', path = '/', tag = '', heading, lede = '' } = Astro.props;
+---
+<Home title={title} description={description} path={path}>
+  <div class="pg-frame">
+    <article class="pg">
+      {tag && <p class="pg-tag">{tag}</p>}
+      <h1 class="pg-h1">{heading}</h1>
+      {lede && <p class="pg-lede">{lede}</p>}
+      <div class="pg-rule"></div>
+      <slot />
+    </article>
+  </div>
+</Home>

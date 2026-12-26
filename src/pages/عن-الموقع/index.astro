@@ -1,0 +1,58 @@
+---
+import Page from '../../layouts/Page.astro';
+import { allSubjects, allQuestions, ar } from '../../data/index.js';
+
+const subjects = allSubjects().length;
+const questions = allQuestions().length;
+const chapters = allSubjects().reduce((n, s) => n + s.chapterCount, 0);
+---
+<Page
+  title="عن الموقع — حلّها"
+  description="حلّها: أسئلة النماذج الاسترشادية لثالثة ثانوي، مرتبة على أبواب كتاب الوزارة ودروسها، وكل سؤال بشرح خطوة بخطوة."
+  path="/عن-الموقع/"
+  tag="عن الموقع"
+  heading="أسئلة الوزارة، مرتّبة على كتابك، ومحلولة."
+  lede="حلّها موقع للطالب المصري في ثالثة ثانوي: تفتح المادة، تلاقي أبواب كتاب الوزارة، وتحت كل باب أسئلته — تختار إجابتك، والصح بينوّر في مكانه، والشرح موجود لو حبيت تفتحه."
+>
+  <section class="pg-sec">
+    <h2 class="pg-h2">إيه اللي هنا</h2>
+    <div class="pg-body">
+      <p>{ar(subjects)} مادة، {ar(chapters)} باب، و{ar(questions)} سؤال من النماذج الاسترشادية. كل سؤال بإجابة صحيحة موضّحة، وشرح خطوة بخطوة مكتوب من الإجابة النموذجية.</p>
+    </div>
+  </section>
+
+  <section class="pg-sec">
+    <h2 class="pg-h2">إزاي بتنظّم</h2>
+    <div class="pg-body">
+      <p>مادة ← باب من كتاب الوزارة ← درس ← سؤال. الأحياء فيها دروس بأسمائها وأرقام صفحاتها من الكتاب الرسمي، والباقي بيتضاف بنفس الطريقة.</p>
+    </div>
+  </section>
+
+  <section class="pg-sec">
+    <h2 class="pg-h2">الحساب</h2>
+    <div class="pg-body">
+      <p>الحل والتصفح شغالين من غير حساب. الحساب لحاجة واحدة: إن تقدمك يتحفظ وترجع تكمّل من حيث وقفت.</p>
+    </div>
+  </section>
+
+  <section class="pg-sec">
+    <h2 class="pg-h2">الأسئلة الناقصة</h2>
+    <div class="pg-body">
+      <p>بعض الأسئلة محجوبة لأن الورقة الأصلية المطبوعة فيها حروف ناقصة في مكانها. بنقول السبب في صفحة الورقة، وبنرجّع السؤال أول ما تيجي نسخة نضيفة. مفيش سؤال بيتشال من غير سبب مكتوب.</p>
+    </div>
+  </section>
+
+  <section class="pg-sec">
+    <h2 class="pg-h2">للمدرسين</h2>
+    <div class="pg-body">
+      <p>نفس الترتيب اللي في كتاب الوزارة، والشرح مفتوح من غير حساب — تقدر تفتح أي سؤال في الفصل وتقرأه معاهم.</p>
+    </div>
+  </section>
+
+  <section class="pg-sec">
+    <h2 class="pg-h2">حاجة مش مظبوطة؟</h2>
+    <div class="pg-body">
+      <p>لو لقيت سؤال ناقص أو إجابة غلط، فيه زرار «بلّغ» في كل صفحة سؤال. <a href="/تواصل/">كل طرق التواصل هنا</a>.</p>
+    </div>
+  </section>
+</Page>
