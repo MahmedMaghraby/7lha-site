@@ -20,3 +20,6 @@ Rules that came out of real failures. Each one is here because something broke w
 - **Grade belongs to the subject, not the site.** Programming is second year; baccalaureate is a
   track and carries no grade at all.
 - **A 200 on an image is not the image on the page.** Open the page and look at it.
+- **A DB write is not on the site until a build runs after it.** The build reads content once, at
+  its start; rows inserted while it was running land in the next build, not that one. Write, then
+  rebuild, then read the page.
