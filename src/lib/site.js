@@ -2,6 +2,10 @@ import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
 
+export const SITE_NAME = 'حلّها';
+export const SITE_URL = (import.meta.env && import.meta.env.SITE) || 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
+export const absUrl = (path) => new URL(path, SITE_URL).href;
+
 /* الصورة بتتحط في الصفحة بس لو الملف موجود فعلاً في public/figures.
    بنقرا أسماء الملفات من جذر المشروع (process.cwd) مش من مسار الموديول،
    لأن البناء على السيرفر بيلفّ الموديول في مكان تاني. */
