@@ -306,3 +306,9 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 
 /* شريط التسليم في وضع الامتحان: بيقول جاوبت كام، ومش بيبعت حاجة لوحده. */
 .exambar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
+
+/* لينك الإعدادات مش في الهيدر على الشاشات الضيقة: خمس لينكات نصية + أيقونتين
+   مش بتعدّي ٣٩٠ بكسل، والقايمة كانت بتتقص. بيوصل له من صفحة الدخول. */
+@media (max-width: 520px){
+  .hd-site a[href="/إعدادات/"]{display:none}
+}
