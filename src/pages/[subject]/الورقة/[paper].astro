@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PageBar from '../../../components/PageBar.astro';
 import ChapterRow from '../../../components/ChapterRow.astro';
 import { sourceLine, sourceNote } from '../../../data/paper-meta.js';
-import { allSubjects, subjectInfo, papersOf, paperOf, paperYear, paperQuestions, heldCountOfPaper, chapterById, ar, subjectUrl, chapterUrl, paperUrl, questionUrl, paperDescription, subjectPath } from '../../../data/index.js';
+import { allSubjects, subjectInfo, papersOf, paperOf, paperYear, paperCleanLabel, paperExamYear, paperAcademicYear, paperQuestions, heldCountOfPaper, chapterById, ar, subjectUrl, chapterUrl, paperUrl, questionUrl, paperDescription, subjectPath } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => papersOf(s.id).map((pid) => ({
@@ -40,9 +40,9 @@ const srcNote = sourceNote(pid);
   title={`${p.full} — ${ar(list.length)} سؤالًا بالحل`}
   description={paperDescription(pid)}
   path={paperUrl(sid, pid)}
-  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { label: p.label }]}
+  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { label: paperCleanLabel(pid) }]}
 >
-<div class="hd"><div class="kicker">{srcLine || `ورقة كاملة${p.year ? ` · ${p.year}` : ''}`}</div><h1>{p.label} — {info.name}</h1>
+<div class="hd"><div class="kicker">{paperAcademicYear(pid) ? `السنة الدراسية ${paperAcademicYear(pid)}${paperExamYear(pid) ? ` · امتحان ${paperExamYear(pid)}` : ''}` : (srcLine || 'ورقة كاملة')}</div><h1>{paperCleanLabel(pid)} — {info.name}</h1>
 {p.marks_source === 'ministry' && <p class="q-orig">الإجابات المنشورة هنا هي إجابات الوزارة الرسمية.</p>}
 {pair && (pairIsEnglish
   ? <p class="q-orig">هذه الورقة هي النسخة الإنجليزية من <a href={paperUrl(pair.sid, pair.pid)}>{paperOf(pair.pid).label}</a></p>

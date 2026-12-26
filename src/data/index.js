@@ -20,6 +20,43 @@ export const chapterBySlug = (sid, s) => chaptersOf(sid).find((c) => S.slug(c.na
 export const papersOf = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].papers.filter((pid) => paperQuestions(pid).length) : []);
 export const paperOf = (pid) => S.paperOf(pid);
 export const paperYear = (pid) => (PAPERS[pid] && PAPERS[pid].year) || '٢٠٢٦';
+
+// ── السنة الدراسية وسنة الامتحان ───────────────────────────────────────────
+// الحقل year في القاعدة رقم، والأسماء الخام مش متسقة (بعضها بأرقام لاتينية،
+// وواحد فيه اسم ملف). فالعرض مابيعتمدش على الاسم الخام: بيبني السنة الدراسية
+// كـ«YYYY/YYYY» بأرقام عربية، وسنة الامتحان لوحدها، وينضّف الاسم من اسم الملف
+// ومن الأقواس اللي جواه. الاتنين بيتطبعوا في مكانين مختلفين عشان ميتلخبطوش.
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const toArabicDigits = (v) => String(v == null ? '' : v)
+  .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
+  .replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
+const yearNumber = (pid) => {
+  const raw = String((PAPERS[pid] && PAPERS[pid].year) || '')
+    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
+    .replace(/[^0-9]/g, '');
+  return raw ? parseInt(raw, 10) : null;
+};
+export const paperExamYear = (pid) => {
+  const y = yearNumber(pid);
+  return y ? toArabicDigits(y) : '';
+};
+export const paperAcademicYear = (pid) => {
+  const y = yearNumber(pid);
+  return y ? `${toArabicDigits(y - 1)}/${toArabicDigits(y)}` : '';
+};
+// الاسم اللي بيتعرض للطالب: من غير اسم ملف، ومن غير قوس جواه كلمة ملف/pdf،
+// وبأرقام عربية. الاسم الخام بيفضل زي ما هو في القاعدة والفهرس.
+export const paperCleanLabel = (pid) => {
+  const raw = String((PAPERS[pid] && PAPERS[pid].label) || '');
+  const cleaned = raw
+    .replace(/[A-Za-z0-9_.-]+\.pdf/gi, '')
+    .replace(/\([^)]*(?:ملف|pdf|PDF)[^)]*\)/g, '')
+    .replace(/\s*[—–-]\s*$/, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([—–-])/g, ' $1')
+    .trim();
+  return toArabicDigits(cleaned || raw);
+};
 export const paperKind = (pid) => (PAPERS[pid] && PAPERS[pid].kind) || 'model';
 export const questionYear = (q) => paperYear(q.paper);
 export const yearsIn = (list) => [...new Set(list.map(questionYear))];

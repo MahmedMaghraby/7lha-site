@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import PageBar from '../../../components/PageBar.astro';
 import PaperChips from '../../../components/PaperChips.astro';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, paperYear, yearsIn, questionUrl, practiceUrl, chapterDescription, unitWord, subjectPath, slug } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, paperYear, paperCleanLabel, yearsIn, questionUrl, practiceUrl, chapterDescription, unitWord, subjectPath, slug } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id).map((c) => ({
@@ -49,7 +49,7 @@ const years = yearsIn(list).filter(Boolean);
     {list.map((q, qi) => (
       <a class="res" data-year={paperYear(q.paper)} href={questionUrl(q)}>
         <span class="qt">{q.text}</span>
-        <span class="rm">سؤال <b>{ar(qi + 1)}</b> · {q.paper ? paperOf(q.paper).label : ''} · {paperYear(q.paper) || 'بدون سنة'} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</span>
+        <span class="rm">سؤال <b>{ar(qi + 1)}</b> · {q.paper ? paperCleanLabel(q.paper) : ''} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</span>
       </a>
     ))}
     </div>
