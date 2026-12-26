@@ -81,6 +81,7 @@ const jsonld = {
 {img && (
   <figure class="q-fig">
     <img src={img} alt={q.image_alt || `شكل سؤال ${ar(q.qno)}`} loading="lazy" decoding="async" width={dims ? dims.w : undefined} height={dims ? dims.h : undefined} />
+    <button type="button" class="q-zoomhint" id="figZoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"></path></svg>دوس على الصورة تكبّرها</button>
   </figure>
 )}
 {choices.length > 0 && (
@@ -134,6 +135,49 @@ const jsonld = {
   </details>
 ) : null}
 </article>
+{img && (
+  <div class="q-lb" id="figLb" hidden role="dialog" aria-modal="true" aria-label="الصورة كاملة">
+    <button type="button" class="q-lb-x" id="figLbX" aria-label="اقفل الصورة">×</button>
+    <img class="q-lb-img" id="figLbImg" alt="" />
+  </div>
+)}
+<script is:inline>
+(function(){
+  var fig=document.querySelector('.q-fig img');
+  var lb=document.getElementById('figLb');
+  if(!fig||!lb)return;
+  var lbImg=document.getElementById('figLbImg');
+  var hint=document.getElementById('figZoom');
+  var x=document.getElementById('figLbX');
+  var lastFocus=null;
+  function open(){
+    lastFocus=document.activeElement;
+    lbImg.src=fig.currentSrc||fig.src;
+    lbImg.alt=fig.alt||'';
+    lbImg.classList.remove('is-full');
+    lb.hidden=false;
+    lb.scrollTop=0;lb.scrollLeft=0;
+    document.documentElement.style.overflow='hidden';
+    x.focus();
+  }
+  function close(){
+    lb.hidden=true;
+    lbImg.classList.remove('is-full');
+    document.documentElement.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  fig.setAttribute('tabindex','0');
+  fig.setAttribute('role','button');
+  fig.setAttribute('aria-label','اعرض الصورة كاملة');
+  fig.addEventListener('click',open);
+  fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  if(hint)hint.addEventListener('click',open);
+  x.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  lbImg.addEventListener('click',function(e){e.stopPropagation();lbImg.classList.toggle('is-full');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+})();
+</script>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>السابق</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>أسئلة {ch ? ch.name : s.name}</a>}
   {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>التالي</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>خلصت {ch ? ch.name : s.name}</a>}
