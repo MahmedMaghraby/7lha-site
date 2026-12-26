@@ -382,6 +382,12 @@ const main = async () => {
     throw err;
   }
 
+  // The pair the whole afternoon kept needing: how many image paths in the table
+  // resolve to a file, and how many do not. One number rising while the other
+  // falls is a figure that arrived; both flat is a figure that did not.
+  const allImageRows = snapshot.questions.filter((q) => q.image);
+  const resolveMissing = allImageRows.filter((q) => !fs.existsSync(path.join(process.cwd(), 'public', q.image.replace(/^\//, ''))));
+  console.log(`[content] image paths in the table: ${allImageRows.length - resolveMissing.length} resolve to a file, ${resolveMissing.length} do not (published and held together)`);
   const dropped = [];
   const broken = [];
   let neverRows = 0;
@@ -418,12 +424,6 @@ const main = async () => {
       })
     : [];
   console.log(`[content] figures: ${figuresOnDisk} files on disk, ${figureRows.length} published rows carry one, ${dropped.length} missing`);
-  // The pair the whole afternoon kept needing: how many image paths in the table
-  // resolve to a file, and how many do not. One number rising while the other
-  // falls is a figure that arrived; both flat is a figure that did not.
-  const allImageRows = snapshot.questions.filter((q) => q.image);
-  const resolveMissing = allImageRows.filter((q) => !fs.existsSync(path.join(process.cwd(), 'public', q.image.replace(/^\//, ''))));
-  console.log(`[content] image paths in the table: ${allImageRows.length - resolveMissing.length} resolve to a file, ${resolveMissing.length} do not (published and held together)`);
   // One line, always, no list: a jump in this number is what matters. Wide
   // drawings and chemistry option tables are normal and stay out of the log.
   console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
