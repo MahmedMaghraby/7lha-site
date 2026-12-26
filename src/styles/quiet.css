@@ -21,8 +21,8 @@ button{font-family:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* الهيدر: البراند ولينك واحد */
-.q-hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.q-hd-in{max-width:640px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px}
+.q-hd{position:sticky;inset-block-start:10px;top:10px;z-index:20;background:transparent;border:0;margin-block-start:10px;padding-inline:16px}
+.q-hd-in{max-width:640px;margin:0 auto;padding-inline:14px;height:60px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:16px;background:var(--bg,#fff);box-shadow:0 1px 0 rgba(20,32,29,.02)}
 .q-brand{font-size:17px;font-weight:600}
 .q-brand span{color:var(--ink3);font-weight:400}
 .q-grow{flex:1}

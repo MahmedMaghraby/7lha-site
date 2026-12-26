@@ -26,7 +26,18 @@ const map = Object.fromEntries(TRACKS.map((t) => [t.id, { label: t.label, subjec
   var KEY = 'halha:track2';
   var map = window.__S || {};
   var id = null;
-  try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); id = v && v.id ? v.id : null; } catch (e) {}
+  // ?t= هو اللي الرئيسية بتبعته. كان بيتجاهله تماماً، فلينك /المواد/?t=bac
+  // كان بيرجع للرئيسية. بنكتبه في المتصفح الأول وبعدين نستخدمه.
+  var fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('t') || ''; } catch (e) {}
+  if (fromUrl && map[fromUrl]) {
+    id = fromUrl;
+    try { localStorage.setItem(KEY, JSON.stringify({ id: id })); } catch (e) {}
+  }
+  if (!id) {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); id = v && v.id ? v.id : null; } catch (e) {}
+  }
+  // مفيش مسار لا في الرابط ولا في المتصفح: الرئيسية هي اللي بتختار.
   if (!id || !map[id]) { location.replace('/'); return; }
   var keep = map[id];
   document.getElementById('tname').textContent = keep.label;
