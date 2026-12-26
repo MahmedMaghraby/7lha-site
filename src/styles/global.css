@@ -94,9 +94,6 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .q-text{font-size:22px;line-height:1.5;font-weight:600}
 .q-meta{font-size:14px;line-height:1.6;color:var(--ink2);margin-top:8px}
 .q-meta b{color:var(--accent)}
-/* where the paper came from, shown only when it is not the ministry's own paper */
-.q-orig{font-size:12.5px;line-height:1.6;color:var(--ink2);opacity:.85;margin-top:2px}
-.q-orig::before{content:"◦ ";opacity:.7}
 .fig{font-size:14px;line-height:1.6;color:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px}
 .fig b{color:var(--ink);display:block;margin-bottom:4px}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
