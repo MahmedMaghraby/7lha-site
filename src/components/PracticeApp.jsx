@@ -3,7 +3,7 @@ import { postAttempt, statsEnabled } from '../lib/stats.js';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
-const letters = ['أ', 'ب', 'ج', 'د'];
+const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 
 export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null }) {

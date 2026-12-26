@@ -265,7 +265,7 @@ export const neighbours = (q) => {
 export const relatedInChapter = (q, limit = 4) =>
   chapterQuestions(q.subject, q.ch).filter((x) => x.id !== q.id).slice(0, limit);
 
-export const answerLetter = (q) => ['أ', 'ب', 'ج', 'د'][q.answer] || '';
+export const answerLetter = (q) => ['أ', 'ب', 'ج', 'د', 'هـ'][q.answer] || '';
 
 /* الورقة: نوعها وسنتها */
 export const paperKind = (pid) => (paperOf(pid) && paperOf(pid).kind) || 'model';

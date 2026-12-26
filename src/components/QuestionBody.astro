@@ -7,7 +7,7 @@ import CrowdStats from './CrowdStats.jsx';
 import ReportBox from './ReportBox.astro';
 
 const { q, chapter, paper, year = '', pos, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
-const letters = ['أ', 'ب', 'ج', 'د'];
+const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const srcLine = sourceLine(q.paper);
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const isEssay = q.type === 'essay';

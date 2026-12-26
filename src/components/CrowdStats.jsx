@@ -33,7 +33,7 @@ export default function CrowdStats({ qid }) {
             const pct = row ? Math.round((row.n / total) * 100) : 0;
             return (
               <div className="crowdbar" key={c}>
-                <span className="l">{['أ', 'ب', 'ج', 'د'][i]}</span>
+                <span className="l">{['أ', 'ب', 'ج', 'د', 'هـ'][i]}</span>
                 <span className="t"><i style={{ width: `${pct}%` }} /></span>
                 <span className="p">{ar(pct)}٪</span>
               </div>
