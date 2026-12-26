@@ -416,6 +416,18 @@ const main = async () => {
     }
     if (size === 0) broken.push({ where: `${q.paper_slug} Q${q.question_no}`, img: q.image });
   }
+  // WebP only. A PNG of the same drawing is ten times the bytes for the same
+  // pixels, and a student on a weak phone pays it on every visit. Refuse, do
+  // not convert: a conversion made during a build lives only in that build, and
+  // the row would then point at a .webp the repo does not have.
+  const nonWebp = fs.existsSync(figureDir)
+    ? fs.readdirSync(figureDir).filter((f) => /\.(png|jpe?g|gif|tiff?|bmp)$/i.test(f))
+    : [];
+  if (nonWebp.length) {
+    const err = new Error(`${nonWebp.length} figure file(s) are not WebP: ${nonWebp.slice(0, 10).join(', ')}${nonWebp.length > 10 ? ` (+${nonWebp.length - 10} more)` : ''}. Convert with tools/shrink-figures.mjs (it takes any format) or re-export, then commit the .webp.`);
+    err.fatal = true;
+    throw err;
+  }
   const figureRows = snapshot.questions.filter((q) => !q.flagged && q.image);
   const shortShapes = fs.existsSync(figureDir)
     ? fs.readdirSync(figureDir).filter((f) => f.endsWith('.webp')).filter((f) => {
@@ -427,6 +439,20 @@ const main = async () => {
   // One line, always, no list: a jump in this number is what matters. Wide
   // drawings and chemistry option tables are normal and stay out of the log.
   console.log(`[content] figures: ${shortShapes.length} files are under 80px tall — worth a look, not a failure`);
+  // Weight, not just existence: a student on a weak phone pays for every byte,
+  // and a 266K drawing of a page is the difference between a fast page and a
+  // slow one. 150K is the budget; nothing fails, the line names what is over.
+  const BUDGET = 150 * 1024;
+  const heavy = figureRows
+    .map((q) => {
+      const file = path.join(process.cwd(), 'public', q.image.replace(/^\//, ''));
+      let size = 0;
+      try { size = fs.statSync(file).size; } catch (e) { size = 0; }
+      return { where: `${q.paper_slug} Q${q.question_no}`, img: q.image, size };
+    })
+    .filter((h) => h.size > BUDGET)
+    .sort((a, b) => b.size - a.size);
+  console.log(`[content] figures: ${heavy.length} of ${figureRows.length} published figures are over ${Math.round(BUDGET / 1024)}K${heavy.length ? ' — ' + heavy.slice(0, 12).map((h) => `${h.where} ${Math.round(h.size / 1024)}K`).join(', ') + (heavy.length > 12 ? ` (+${heavy.length - 12} more)` : '') : ''}`);
   if (dropped.length) {
     // Named every build on purpose: a row that has waited a week for its crop
     // is a forgotten crop, and the only way that gets caught is by being read.

@@ -43,13 +43,14 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
   const [ch, setCh] = useState(params.get('ch') || 'all');
   const [pid, setPid] = useState(params.get('p') || 'all');
   const [items, setItems] = useState([]);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let live = true;
     fetch('/search-index.json')
       .then((r) => r.json())
-      .then((d) => { if (live) setItems(d); })
-      .catch(() => {});
+      .then((d) => { if (live) { setItems(d); setReady(true); } })
+      .catch(() => { if (live) setReady(true); });
     return () => { live = false; };
   }, []);
 
@@ -120,8 +121,8 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
       </div>
 
       <div className="sect">
-        <b>{tms.length ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b>
-        <span className="sm">{tms.length ? (tms.length > 1 ? 'بيدور على الكلمات كلها مع بعض' : 'بيدور في نص السؤال وعنوان الباب والورقة') : 'كل الأسئلة المحمّلة'}</span>
+        <b>{!ready ? 'بيحمّل…' : tms.length ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b>
+        <span className="sm">{!ready ? 'بيجيب فهرس الأسئلة' : tms.length ? (tms.length > 1 ? 'بيدور على الكلمات كلها مع بعض' : 'بيدور في نص السؤال وعنوان الباب والورقة') : 'كل الأسئلة المحمّلة'}</span>
       </div>
 
       <div id="results">
@@ -135,7 +136,7 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
 
       {list.length > shown.length && <p className="sm" style={{ marginTop: 12 }}>بنعرض أول {ar(shown.length)} نتيجة من {ar(list.length)}. ضيّق البحث بالباب أو الورقة.</p>}
 
-      {list.length === 0 && (
+      {ready && list.length === 0 && (
         <div className="emptybox">
           <p>مفيش نتائج لـ «{q}».</p>
           <p className="sm">جرّب كلمة واحدة من نص السؤال، أو اختار المادة من فوق واتصفح الأبواب.</p>

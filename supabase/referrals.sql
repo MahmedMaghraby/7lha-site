@@ -87,7 +87,7 @@ select coalesce(c.code, t.code)                as code,
   from attributed t
   left join public.referral_codes c on lower(c.code) = t.code
  where t.code is not null
- group by coalesce(c.code, t.code), c.label, c.active
+ group by coalesce(c.code, t.code), c.label, c.active, (c.code is null)
  order by count(distinct t.user_key) desc;
 
 -- 4b. Codes used that we never issued, on their own, so a typo shows up.

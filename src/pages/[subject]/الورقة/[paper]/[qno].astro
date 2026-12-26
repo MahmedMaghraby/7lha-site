@@ -30,7 +30,6 @@ const jsonld = {
     '@type': 'Question',
     eduQuestionType: q.type === 'essay' ? 'Essay' : 'Multiple choice',
     text: q.text,
-    acceptedAnswer: { '@type': 'Answer', text: q.final },
     ...(q.choices && q.choices.length ? { suggestedAnswer: q.choices.filter(Boolean).map((c) => ({ '@type': 'Answer', text: c })) } : {}),
   },
 };

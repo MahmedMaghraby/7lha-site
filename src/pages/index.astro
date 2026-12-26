@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import SearchBox from '../components/SearchBox.astro';
 import StepCard from '../components/StepCard.astro';
 import { subjectList, chaptersOf, questionsOf, chapterQuestions, ar, subjectUrl, practiceUrl } from '../data/index.js';
 
@@ -24,7 +23,6 @@ const sampleQ = anyQ ? questionsOf(anyQ.id)[0] : null;
 <div class="kicker">الثانوية العامة · النماذج الاسترشادية ٢٠٢٦</div>
 <h1>أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة.</h1>
 <p class="lede">اختار شعبتك، وبعدها المادة والباب، اقرا السؤال وحاول، وبعدها افتح الحل خطوة بخطوة مع سبب كل اختيار. مفيش حساب ومفيش تسجيل.</p>
-<SearchBox />
 <div class="ctarow"><a class="btn-lg" href="/حل/شابتر/">ابدأ حل</a><a class="btn ghost2" href="/حل/امتحان/">امتحان كامل</a></div>
 </section>
 
