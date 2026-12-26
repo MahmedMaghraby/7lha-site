@@ -1,11 +1,13 @@
 ---
 import { ar, figureExists } from '../data/index.js';
+import { sourceLine } from '../data/paper-meta.js';
 import PageBar from './PageBar.astro';
 import ResultRow from './ResultRow.astro';
 import CrowdStats from './CrowdStats.jsx';
 
 const { q, chapter, paper, year = '', pos, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
 const letters = ['أ', 'ب', 'ج', 'د'];
+const srcLine = sourceLine(q.paper);
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const choices = (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
 const asksFigure = /الشكل|يوضح|الأشكال|شكل/.test(String(q.text || ''));
@@ -14,7 +16,7 @@ const alt = q.imgAlt || q.image_alt || `شكل سؤال ${ar(q.qno)}`;
 const shareText = `سؤال ${ar(pos)} — ${chapter ? chapter.name : ''} (${paper ? paper.label : ''})\n${shareUrl}`;
 ---
 <div class="q-head"><h1 class="q-text">{q.text}</h1>
-<p class="q-meta">{chapter ? chapter.name + ' · ' : ''}{paper ? paper.label : ''}{year && paper && String(paper.label).indexOf(year) === -1 ? ' · ' + year : ''} · <b>سؤال {ar(pos)} من {ar(total)}</b>{String(q.qno) !== String(pos) ? ` · رقمه في الورقة ${ar(q.qno)}` : ''}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
+<p class="q-meta">{chapter ? chapter.name + ' · ' : ''}{srcLine || (paper ? paper.label : '')}{!srcLine && year && paper && String(paper.label).indexOf(year) === -1 ? ' · ' + year : ''} · <b>سؤال {ar(pos)} من {ar(total)}</b>{String(q.qno) !== String(pos) ? ` · رقمه في الورقة ${ar(q.qno)}` : ''}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
 <PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
 {shareUrl && (
   <p class="share"><a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a></p>
