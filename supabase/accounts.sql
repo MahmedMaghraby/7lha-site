@@ -62,6 +62,15 @@ create index if not exists attempts_user_id_idx on public.attempts (user_id);
 drop policy if exists "attempts: own rows read" on public.attempts;
 create policy "attempts: own rows read" on public.attempts for select using (auth.uid() is not null and auth.uid() = user_id);
 
+-- 3b. الصلاحيات. RLS بتقرر أي صف، والـgrant بيقرر أصلاً هل الدور يقدر
+-- يلمس الجدول. من غير السطور دي، الجداول الجديدة بترجع 42501 «permission
+-- denied» للمستخدم المسجل حتى لو الـpolicy بتاعته صح — وده اللي حصل فعلاً
+-- في أول تجربة تسجيل.
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, delete on public.user_subjects to authenticated;
+grant select on public.attempts to authenticated;
+grant insert on public.attempts to anon, authenticated;
+
 -- 4. نقل إجابات الجهاز لحساب الطالب، مرة واحدة
 create or replace function public.claim_attempts(local_key text)
 returns integer
