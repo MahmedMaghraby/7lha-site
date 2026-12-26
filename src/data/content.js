@@ -1,5 +1,6 @@
 import { AUTO } from './content.auto.js';
 import { stripEnglishGloss } from '../lib/arabic.js';
+import { arabizeTerms } from '../lib/terms.js';
 // Content source: ministry model papers, extracted by the content build.
 // physics: 8 chapters / 20 questions from the first 2025-26 guidance model.
 // history: 8 chapters / 19 questions from the two 2025-26 guidance models.
@@ -171,15 +172,20 @@ for (const [sid, info] of Object.entries(AUTO.SUBJECT_INFO)) {
 // مسار العربي عربي بالكامل: الأقواس الإنجليزية اللي هي ترجمة لكلمة عربية بتتشال
 // هنا وقت التحميل (مش في الداتابيز). مسار اللغات (_en) زي ما هو، والرموز
 // والصيغ والوحدات بتفضل — القاعدة في src/lib/arabic.js.
+// الأحياء كمان بتتعرب مصطلحاتها من قاموس الكتاب (src/lib/terms.js): الشرح
+// العربي مكانش يبقى عربي بالكامل وهو فيه مصطلح إنجليزي جوّه الجملة.
 const arabicOnly = (q) => {
   if (String(q.subject || '').endsWith('_en')) return q;
+  const ar = q.subject === 'biology'
+    ? (t) => arabizeTerms(stripEnglishGloss(t))
+    : stripEnglishGloss;
   return {
     ...q,
-    text: stripEnglishGloss(q.text),
-    choices: (q.choices || []).map((c) => stripEnglishGloss(c)),
-    steps: (q.steps || []).map((s) => stripEnglishGloss(s)),
-    hint: stripEnglishGloss(q.hint),
-    final: stripEnglishGloss(q.final),
+    text: ar(q.text),
+    choices: (q.choices || []).map((c) => ar(c)),
+    steps: (q.steps || []).map((s) => ar(s)),
+    hint: ar(q.hint),
+    final: ar(q.final),
   };
 };
 
