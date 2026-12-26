@@ -88,6 +88,25 @@ export const saveProfile = async (profile) => {
   return { ok: res.ok, error: res.ok ? null : await res.text() };
 };
 
+// المواد اللي الطالب اختارها: صف لكل مادة.
+export const saveSubjects = async (subjectIds) => {
+  const token = accessToken();
+  const user = currentUser();
+  if (!token || !user || !subjectIds || !subjectIds.length) return { ok: false };
+  const rows = subjectIds.map((sid) => ({ user_id: user.id, subject_id: sid }));
+  const res = await fetch(`${URL_BASE}/rest/v1/user_subjects`, {
+    method: 'POST',
+    headers: {
+      apikey: KEY,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=ignore-duplicates,return=minimal',
+    },
+    body: JSON.stringify(rows),
+  });
+  return { ok: res.ok };
+};
+
 // نقل إجابات الجهاز لحساب الطالب، مرة واحدة عند أول تسجيل.
 export const claimLocalAttempts = async () => {
   const token = accessToken();

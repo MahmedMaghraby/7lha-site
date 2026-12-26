@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allSubjects } from '../../data/index.js';
+// كل اختيار هنا له قيمة افتراضية محددة سلفاً، و«تمام» بيعدّي من غير ما الطالب
+// يلمس حاجة: صفحة إجبارية على طالب لسه مسجل هي أسرع طريق لإنه يقفل.
+const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLabel, stream: s.stream }));
+const tracks = [
+  ['science-bio', 'علمي علوم'],
+  ['science-math', 'علمي رياضة'],
+  ['arts', 'أدبي'],
+];
+---
+<Base title="تفضيلاتك — حلّها" description="اختار شعبتك وموادك وطريقة العرض. كله له قيمة افتراضية، وتقدر تغيّره بعدين." path="/تفضيلات/" noindex crumbs={[{ href: '/', label: 'المواد' }, { label: 'تفضيلاتك' }]}>
+<div class="hd"><div class="kicker">خطوة أخيرة</div><h1>ظبّط تجربتك</h1>
+<p class="sub">كل حاجة هنا ليها اختيار جاهز. عدّل اللي تحبه واضغط «تمام» — وتقدر تغيّرها في أي وقت من الإعدادات.</p></div>
+
+<form class="prefs" id="prefs">
+  <fieldset>
+    <legend>السنة</legend>
+    <label class="inline"><input type="radio" name="year" value="2026" checked /> ٢٠٢٥/٢٠٢٦</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>الشعبة</legend>
+    {tracks.map(([v, l]) => (<label class="inline"><input type="radio" name="track" value={v} checked={v === 'science-bio'} /> {l}</label>))}
+  </fieldset>
+
+  <fieldset>
+    <legend>المواد</legend>
+    <div class="subgrid">
+      {subs.map((s) => (<label class="inline"><input type="checkbox" name="subject" value={s.id} checked={s.stream === 'science'} /> {s.name} — {s.lang}</label>))}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>عرض الأسئلة</legend>
+    <label class="inline"><input type="radio" name="layout" value="one" checked /> سؤال واحد في الشاشة</label>
+    <label class="inline"><input type="radio" name="layout" value="stacked" /> تحت بعض في صفحة واحدة</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>الوضع الافتراضي</legend>
+    <label class="inline"><input type="radio" name="mode" value="training" checked /> تدريب — بيتصحح فوراً</label>
+    <label class="inline"><input type="radio" name="mode" value="exam" /> امتحان — بيتسلّم في الآخر</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>الشرح</legend>
+    <label class="inline"><input type="radio" name="explain" value="ar" checked /> عربي بمصطلحات إنجليزي</label>
+    <label class="inline muted"><input type="radio" name="explain" value="en" disabled /> إنجليزي بس — لسه مش متاح</label>
+  </fieldset>
+
+  <div class="prow"><button class="btn" type="submit">تمام</button><span class="amsg" id="pmsg" aria-live="polite"></span></div>
+</form>
+
+<script>
+import { currentUser, saveProfile, saveSubjects } from '../../lib/auth.js';
+const form = document.getElementById('prefs');
+const msg = document.getElementById('pmsg');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = form.elements;
+  const track = (f.track.value || 'science-bio');
+  const layout = f.layout.value || 'one';
+  const mode = f.mode.value || 'training';
+  try {
+    localStorage.setItem('halha:layout', layout);
+    localStorage.setItem('halha:mode', mode);
+  } catch (err) {}
+  if (currentUser()) {
+    msg.textContent = 'بنحفظ…';
+    const subjects = [...form.querySelectorAll('input[name=subject]:checked')].map((i) => i.value);
+    await saveProfile({ year: f.year.value, track });
+    await saveSubjects(subjects);
+  }
+  location.href = '/';
+});
+</script>
+
+<style>
+.prefs{display:flex;flex-direction:column;gap:18px;max-width:560px;margin-top:16px}
+.prefs fieldset{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.prefs legend{font-size:14px;color:var(--ink2);padding:0 6px}
+.prefs .inline{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.prefs .muted{opacity:.6}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}
+.prow{display:flex;align-items:center;gap:12px}
+.amsg{font-size:14px;color:var(--ink2)}
+</style>
+</Base>
