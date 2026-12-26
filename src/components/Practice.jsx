@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
+import { loadProfile } from '../lib/auth.js';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
@@ -42,7 +43,18 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   useEffect(() => {
     let pref = '';
     try { pref = localStorage.getItem('halha:explain') || ''; } catch (e) {}
-    setExplain(pref === 'ar' || pref === 'en' ? pref : subjectLang);
+    if (pref === 'ar' || pref === 'en') { setExplain(pref); return; }
+    setExplain(subjectLang);
+    // تفضيل الطالب محفوظ في حسابه ومش على الجهاز ده: من غير القراءة دي كان
+    // السويتش بيبان في الإعدادات وبيسيب أثره على الجهاز اللي اتحفظ عليه بس.
+    let alive = true;
+    loadProfile().then((prof) => {
+      const p = prof && (prof.explain_lang || '');
+      if (!alive || (p !== 'ar' && p !== 'en')) return;
+      try { localStorage.setItem('halha:explain', p); } catch (e) {}
+      setExplain(p);
+    }).catch(() => {});
+    return () => { alive = false; };
   }, [subjectLang]);
 
   const questions = useMemo(() => {
