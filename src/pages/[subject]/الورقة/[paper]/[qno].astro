@@ -1,11 +1,10 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import QuestionBody from '../../../../components/QuestionBody.astro';
-import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, papersOf, neighbours, relatedInChapter, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, absUrl, paperYear, unitWord, subjectPath, gradeShort } from '../../../../data/index.js';
+import Quiet from '../../../../layouts/Quiet.astro';
+import { maybeSample } from '../../../../lib/preview.js';
+import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, unitWord, subjectPath, figureExists, figureDims } from '../../../../data/index.js';
 
 export function getStaticPaths() {
-  return allQuestions().filter((q) => q.paper).map((q) => {
-    const s = subjectInfo(q.subject);
+  return maybeSample(allQuestions().filter((q) => q.paper)).map((q) => {
     const p = paperOf(q.paper);
     return { params: { subject: subjectPath(q.subject), paper: p.id, qno: String(q.qno) }, props: { qid: q.id } };
   });
@@ -16,44 +15,129 @@ const s = subjectInfo(q.subject);
 const ch = chapterById(q.subject, q.ch);
 const p = paperOf(q.paper);
 const nb = neighbours(q);
-const related = relatedInChapter(q, 3).map((r) => ({ ...r, href: questionUrl(r), paper: paperOf(r.paper) ? paperOf(r.paper).label : '' }));
-const shareUrl = absUrl(questionUrl(q));
+const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
+const isEssay = q.type === 'essay';
+const choices = isEssay ? [] : (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
+const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
+const dims = img ? figureDims(img) : null;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Quiz',
-  name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name}${gradeShort(q.subject) ? ' ' + gradeShort(q.subject) : ''}`,
+  name: `سؤال ${ar(q.qno)} — ${ch ? ch.name : s.name} — ${s.name}`,
   inLanguage: 'ar',
   educationalLevel: 'الثانوية العامة',
   about: { '@type': 'Thing', name: s.name },
-  isPartOf: { '@type': 'CreativeWork', name: p.full, url: absUrl(paperUrl(q.subject, q.paper)) },
   hasPart: {
     '@type': 'Question',
-    eduQuestionType: q.type === 'essay' ? 'Essay' : 'Multiple choice',
+    eduQuestionType: isEssay ? 'Essay' : 'Multiple choice',
     text: q.text,
-    ...(q.choices && q.choices.length ? { suggestedAnswer: q.choices.filter(Boolean).map((c) => ({ '@type': 'Answer', text: c })) } : {}),
+    ...(choices.length ? { suggestedAnswer: choices.map((c) => ({ '@type': 'Answer', text: c })) } : {}),
   },
 };
 ---
-<Base
-  title={questionTitle(q)}
-  description={questionDescription(q)}
-  path={questionUrl(q)}
-  jsonld={jsonld}
-  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(q.subject), label: s.name }, ...(ch ? [{ href: chapterUrl(q.subject, ch), label: ch.name }] : []), { label: 'سؤال ' + ar(nb.index) }]}
->
-<QuestionBody
-  q={q}
-  chapter={ch}
-  paper={p}
-  year={paperYear(q.paper)}
-  pos={nb.index}
-  total={nb.total}
-  prev={nb.prev}
-  next={nb.next}
-  prevHref={nb.prev ? questionUrl(nb.prev) : undefined}
-  nextHref={nb.next ? questionUrl(nb.next) : undefined}
-  chapterHref={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}
-  shareUrl={shareUrl}
-  related={related}
-/>
-</Base>
+<Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)}>
+<script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+<p class="q-crumb">{ch ? <a href={chapterUrl(q.subject, ch)}>{ch.name}</a> : <a href={subjectUrl(q.subject)}>{s.name}</a>}</p>
+<article>
+<h1 class="q-qt">{clean(q.text)}</h1>
+{img && (
+  <figure class="q-fig">
+    <img src={img} alt={q.image_alt || `شكل سؤال ${ar(q.qno)}`} loading="lazy" decoding="async" width={dims ? dims.w : undefined} height={dims ? dims.h : undefined} />
+  </figure>
+)}
+{choices.length > 0 && (
+  <div class="q-opts" id="opts" role="group" aria-label="الاختيارات">
+    {choices.map((c, i) => (
+      <button class="q-opt" type="button" data-i={i} data-ok={String(i) === String(q.answer) ? '1' : '0'}>
+        <span class="q-l">{letters[i]}</span>
+        <span class="q-c">{clean(c)}</span>
+        <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 12.5l5 5L20 6.5"></path></svg>
+        <svg class="q-mark bad" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    ))}
+  </div>
+)}
+{isEssay && (
+  <div style="margin-top:20px">
+    <textarea class="q-ta" id="essay" placeholder="اكتب إجابتك هنا، وبعدها قارنها بالإجابة النموذجية"></textarea>
+  </div>
+)}
+<div class="q-actions">
+  <button type="button" class="q-act" id="hintBtn" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
+    تلميح
+  </button>
+  <button type="button" class="q-act" id="saveBtn" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
+    <span id="saveTxt">احفظ</span>
+  </button>
+  <button type="button" class="q-act" id="reportBtn" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
+    <span id="reportTxt">بلّغ</span>
+  </button>
+</div>
+<p class="q-hint" id="hintBox" hidden>{q.hint || 'مفيش تلميح للسؤال ده.'}</p>
+<div class="q-report" id="reportBox" hidden>
+  <button type="button" data-reason="السؤال ناقص">السؤال ناقص</button>
+  <button type="button" data-reason="الإجابة غلط">الإجابة غلط</button>
+  <button type="button" data-reason="غلطة مطبعية">غلطة مطبعية</button>
+</div>
+{(q.steps && q.steps.length > 0) || q.final || isEssay ? (
+  <details class="q-sol" id="sol">
+    <summary>{isEssay ? 'الإجابة النموذجية' : 'الشرح'}</summary>
+    {q.steps && q.steps.length > 0 ? q.steps.map((st) => <p class="q-p">{clean(st)}</p>) : <p class="q-p">{clean(q.final || '')}</p>}
+  </details>
+) : null}
+</article>
+<div class="q-nav">
+  {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>السابق</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>أسئلة {ch ? ch.name : s.name}</a>}
+  {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>التالي</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>خلصت {ch ? ch.name : s.name}</a>}
+</div>
+<p class="q-sub q-center" style="margin-top:16px">سؤال {ar(nb.index)} من {ar(nb.total)}</p>
+</Quiet>
+<script is:inline set:html={`(function(){
+var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};
+var opts=document.getElementById('opts');
+if(opts){
+  opts.addEventListener('click',function(e){
+    var b=e.target.closest('.q-opt');if(!b||opts.getAttribute('data-done')==='1')return;
+    opts.setAttribute('data-done','1');
+    opts.classList.add('is-locked');
+    [].slice.call(opts.querySelectorAll('.q-opt')).forEach(function(x){
+      x.disabled=true;
+      var right=x.getAttribute('data-ok')==='1';
+      if(right){x.classList.add('is-right');var m=x.querySelector('.q-mark.ok');if(m)m.hidden=false;}
+      else if(x===b){x.classList.add('is-wrong');var w=x.querySelector('.q-mark.bad');if(w)w.hidden=false;}
+    });
+    try{var k='solved:'+subj,d=JSON.parse(localStorage.getItem(k)||'[]');if(d.indexOf(qid)===-1){d.push(qid);localStorage.setItem(k,JSON.stringify(d));}}catch(err){}
+  });
+}
+var hb=document.getElementById('hintBtn'),hx=document.getElementById('hintBox');
+if(hb&&hx)hb.addEventListener('click',function(){var open=hx.hidden;hx.hidden=!open;hb.setAttribute('aria-expanded',open?'true':'false');});
+var sb=document.getElementById('saveBtn'),st=document.getElementById('saveTxt');
+if(sb){
+  var BM='halha:bm',list=[];try{list=JSON.parse(localStorage.getItem(BM)||'[]');}catch(e){}
+  var paint=function(){var on=list.indexOf(qid)!==-1;sb.setAttribute('aria-pressed',on?'true':'false');if(st)st.textContent=on?'محفوظ':'احفظ';};
+  paint();
+  sb.addEventListener('click',function(){
+    list=list.indexOf(qid)===-1?list.concat([qid]):list.filter(function(x){return x!==qid;});
+    try{localStorage.setItem(BM,JSON.stringify(list));}catch(e){}
+    paint();
+  });
+}
+var rb=document.getElementById('reportBtn'),rx=document.getElementById('reportBox'),rt=document.getElementById('reportTxt');
+if(rb&&rx){
+  rb.addEventListener('click',function(){var open=rx.hidden;rx.hidden=!open;rb.setAttribute('aria-expanded',open?'true':'false');});
+  rx.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-reason]');if(!b)return;
+    rx.hidden=true;
+    if(rt)rt.textContent='تم';
+    if(window.__report)window.__report(qid,b.getAttribute('data-reason'));
+  });
+}
+})();`}></script>
+<script>
+import { postReport } from '../../../../lib/stats.js';
+window.__report = (id, reason) => { try { postReport(id, reason, '').catch(() => {}); } catch (e) {} };
+</script>

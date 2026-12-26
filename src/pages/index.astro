@@ -1,128 +1,44 @@
 ---
-import Base from '../layouts/Base.astro';
-import StepCard from '../components/StepCard.astro';
-import { subjectList, chaptersOf, questionsOf, chapterQuestions, ar, subjectUrl, practiceUrl } from '../data/index.js';
-
-const subs = subjectList();
-const ready = subs.filter((s) => s.ready);
-const first = ready[0];
-const firstCh = first ? chaptersOf(first.id).filter((c) => chapterQuestions(first.id, c.id).length)[0] : null;
-const pracHref = first && firstCh ? practiceUrl(first.id, firstCh) : '/حل/شابتر/';
-const pracMap = {};
-for (const s of ready) for (const c of chaptersOf(s.id)) pracMap[`${s.id}:${c.id}`] = { u: practiceUrl(s.id, c), n: c.name, s: s.name };
-const anyQ = ready[0];
-const sampleQ = anyQ ? questionsOf(anyQ.id)[0] : null;
+import Quiet from '../layouts/Quiet.astro';
+import { TRACKS } from '../lib/tracks.js';
 ---
-<Base
-  wide
-  title="حلّها — أسئلة النماذج الاسترشادية ٣ث بالحل خطوة بخطوة"
-  description="أسئلة النماذج الاسترشادية للصف الثالث الثانوي، مقسمة على أبواب كتاب الوزارة، مع بحث في نص السؤال وحل خطوة بخطوة. اختار شعبتك: علمي علوم، علمي رياضة، أو أدبي."
+<Quiet
+  title="حلّها — اختار مسارك"
+  description="أسئلة النماذج الاسترشادية للصف الثالث الثانوي، محلولة خطوة بخطوة."
   path="/"
 >
-<section class="hero">
-<div class="kicker">الثانوية العامة · النماذج الاسترشادية ٢٠٢٦</div>
-<h1>أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة.</h1>
-<p class="lede">اختار شعبتك، وبعدها المادة والباب، اقرا السؤال وحاول، وبعدها افتح الحل خطوة بخطوة مع سبب كل اختيار. ابدأ من غير حساب. سجّل لما تحب نحفظ تقدمك.</p>
-<div class="ctarow"><a class="btn-lg" href="/حل/شابتر/">ابدأ حل</a><a class="btn ghost2" href="/حل/امتحان/">امتحان كامل</a></div>
-</section>
-
-<a class="resumecard" id="resumeCard" href="/" hidden><span><b id="resumeTitle">كمّل من حيث وقفت</b><span id="resumeSub"></span></span><span class="btn-sm">كمّل</span></a>
-
-<section class="gate" id="gate" hidden>
-  <p class="gate-q">إنت في أي شعبة؟</p>
-  <div class="gate-row" id="gateBranch">
-    <button type="button" data-branch="science">علمي</button>
-    <button type="button" data-branch="arts">أدبي</button>
-  </div>
-  <div class="gate-row" id="gateTrack" hidden>
-    <button type="button" data-track="bio">علوم</button>
-    <button type="button" data-track="math">رياضة</button>
-  </div>
-  <p class="gate-sub">عشان نعرضلك مواد شعبتك بس. تقدر تغيّرها في أي وقت من تحت.</p>
-</section>
-
-<div class="sect"><b>المواد</b><span class="sm" id="trackLabel"></span></div>
-<div class="cards" id="subjects">
-{ready.map((s) => (
-  <div class="card" data-tracks={s.tracks.join(' ')}>
-    <span class="ct">{s.name} — {s.langLabel}</span>
-    <span class="cm">{ar(s.chapterCount)} {s.unitPlural} · {ar(s.count)} سؤالًا</span>
-    <a class="btn-sm" href={subjectUrl(s.id)}>افتح {s.name}</a>
-  </div>
+<h1 class="q-h1">اختار مسارك</h1>
+<p class="q-sub">مرة واحدة، وبعدها بتشوف موادك بس.</p>
+<div class="q-list" id="tracks">
+{TRACKS.map((t) => (
+  <button class="q-row" type="button" data-track={t.id}>
+    <span class="q-t">{t.label}</span>
+    <span class="q-m">{t.lang}</span>
+    <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+  </button>
 ))}
 </div>
-<button class="gate-change" id="changeTrack" type="button" hidden>غيّر شعبتك</button>
-
-<div class="steps">
-  <StepCard n="١" title="اختار المادة والباب" text="كل مادة مقسمة على أبواب كتاب الوزارة، والأسئلة مرقمة زي الورقة." href="/حل/شابتر/" label="افتح الشابترات" />
-  <StepCard n="٢" title="حل سؤال ورا سؤال" text="اختار إجابتك الأول، وبعدها افتح الحل. سؤال واحد في الصفحة، ومن غير إعلان فوقه." href={pracHref} label="ابدأ التدريب" />
-  <StepCard n="٣" title="شوف الحل خطوة بخطوة" text="الحل كامل والإجابة في شريط لوحدها في الآخر." href={sampleQ ? subjectUrl(sampleQ.subject) : '/حل/امتحان/'} label="شوف سؤال محلول" />
-</div>
-
-<div class="source">الأسئلة من النماذج الاسترشادية لوزارة التربية والتعليم المصرية. الحلول والشرح من إعدادنا.</div>
-
-<script is:inline set:html={`window.__PRAC=${JSON.stringify(pracMap)};`}></script>
+<p class="q-note" id="cur" hidden></p>
+</Quiet>
+<script is:inline set:html={`window.__T=${JSON.stringify(TRACKS.map((t) => ({ id: t.id, label: t.label })))};`}></script>
 <script is:inline>
-(function(){
-  var KEY='halha:track';
-  var gate=document.getElementById('gate');
-  var branchRow=document.getElementById('gateBranch');
-  var trackRow=document.getElementById('gateTrack');
-  var cards=[].slice.call(document.querySelectorAll('#subjects .card'));
-  var label=document.getElementById('trackLabel');
-  var change=document.getElementById('changeTrack');
-  var NAMES={arts:'أدبي','science-bio':'علمي علوم','science-math':'علمي رياضة'};
-  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
-  function apply(){
-    var t=read();
-    if(!t||!t.branch){gate.hidden=false;trackRow.hidden=true;cards.forEach(function(c){c.hidden=true});if(label)label.textContent='اختار شعبتك الأول';if(change)change.hidden=true;return}
-    if(t.branch==='science'&&!t.track){gate.hidden=false;trackRow.hidden=false;cards.forEach(function(c){c.hidden=true});if(label)label.textContent='علمي — علوم ولا رياضة؟';if(change)change.hidden=true;return}
-    var key=t.branch==='arts'?'arts':'science-'+t.track;
-    gate.hidden=true;
-    cards.forEach(function(c){c.hidden=(c.getAttribute('data-tracks')||'').split(' ').indexOf(key)===-1});
-    if(label)label.textContent=NAMES[key]||'';
-    if(change)change.hidden=false;
+(function () {
+  var KEY = 'halha:track2';
+  var list = window.__T || [];
+  var cur = document.getElementById('cur');
+  function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.id ? v.id : null; } catch (e) { return null; } }
+  function name(id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label; return ''; }
+  function paint() {
+    var id = read();
+    if (id && name(id)) { cur.hidden = false; cur.textContent = 'مسارك دلوقتي: ' + name(id) + ' — اختار تاني لو عايز تغيّره.'; }
+    else { cur.hidden = true; }
   }
-  branchRow&&branchRow.addEventListener('click',function(e){
-    var b=e.target.closest('button[data-branch]');if(!b)return;
-    var br=b.getAttribute('data-branch');
-    save(br==='arts'?{branch:'arts'}:{branch:'science',track:null});
-    apply();
+  document.getElementById('tracks').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-track]');
+    if (!b) return;
+    try { localStorage.setItem(KEY, JSON.stringify({ id: b.getAttribute('data-track') })); } catch (err) {}
+    location.href = '/المواد/';
   });
-  trackRow&&trackRow.addEventListener('click',function(e){
-    var b=e.target.closest('button[data-track]');if(!b)return;
-    save({branch:'science',track:b.getAttribute('data-track')});
-    apply();
-  });
-  change&&change.addEventListener('click',function(){save(null);apply()});
-  apply();
-
-  /* كمّل من حيث وقفت */
-  var PRAC=window.__PRAC||{},best=null;
-  try{
-    for(var i=0;i<localStorage.length;i++){
-      var k=localStorage.key(i);
-      if(!k||k.indexOf('halha:pr:')!==0)continue;
-      var st=null;try{st=JSON.parse(localStorage.getItem(k)||'null')}catch(e){continue}
-      if(!st||st.fin)continue;
-      var done=st.a?Object.keys(st.a).length:0;
-      if(!done)continue;
-      var t=st.t||0;
-      if(!best||t>best.t)best={t:t,key:k.slice(9)};
-    }
-  }catch(e){}
-  if(best&&PRAC[best.key]){
-    var card=document.getElementById('resumeCard');
-    var info=PRAC[best.key];
-    var st=null;try{st=JSON.parse(localStorage.getItem('halha:pr:'+best.key)||'null')}catch(e){}
-    var n=st&&st.a?Object.keys(st.a).length:0;
-    var AR='٠١٢٣٤٥٦٧٨٩';
-    document.getElementById('resumeTitle').textContent='كمّل من حيث وقفت — '+info.n;
-    document.getElementById('resumeSub').textContent=info.s+' · حللت '+String(n).replace(/[0-9]/g,function(c){return AR[+c]})+' سؤال';
-    card.href=info.u;
-    card.hidden=false;
-  }
+  paint();
 })();
 </script>
-</Base>

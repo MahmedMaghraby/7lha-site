@@ -1,0 +1,40 @@
+---
+import '../styles/quiet.css';
+import { SITE_URL } from '../data/index.js';
+
+const { title, description = '', path = '/', noindex = false } = Astro.props;
+const site = Astro.site ?? new URL(SITE_URL);
+const canonical = new URL(path, site).href;
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="حلّها" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/plex-ar-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="alternate" type="application/xml" href="/sitemap.xml" />
+</head>
+<body>
+<a class="q-skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="q-hd"><div class="q-hd-in">
+  <a class="q-brand" href="/">حلّها <span>٣ث</span></a>
+  <span class="q-grow"></span>
+  <a class="q-link" href="/دخول/">دخول</a>
+</div></header>
+<main class="q-main" id="main"><slot /></main>
+<style>.q-skip{position:absolute;top:0;inset-inline-start:0;transform:translateY(-150%);background:#fff;padding:8px 16px;border:1px solid var(--line);border-radius:10px;z-index:50}.q-skip:focus{transform:none}</style>
+</body>
+</html>

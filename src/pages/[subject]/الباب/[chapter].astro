@@ -1,9 +1,8 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageBar from '../../../components/PageBar.astro';
-import ChapterMastery from '../../../components/ChapterMastery.astro';
-import PaperChips from '../../../components/PaperChips.astro';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, paperYear, paperCleanLabel, yearsIn, questionUrl, practiceUrl, chapterDescription, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
+import Quiet from '../../../layouts/Quiet.astro';
+import Practice from '../../../components/Practice.jsx';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
+import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id).map((c) => ({
@@ -16,61 +15,23 @@ const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const c = chapters.find((x) => x.id === chId);
 const list = chapterQuestions(sid, c.id);
+const items = list.map(qForClient);
 const i = chapters.findIndex((x) => x.id === c.id);
 const prev = chapters[i - 1];
 const next = chapters[i + 1];
-const chips = [
-  ...[...new Set(list.map((q) => q.paper))].filter(Boolean).map((pid) => ({ href: paperUrl(sid, pid), label: paperOf(pid).label })),
-];
-const years = yearsIn(list).filter(Boolean);
 ---
-<Base
-  title={`أسئلة ${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''} (${ar(list.length)})`}
-  description={chapterDescription(sid, c)}
+<Quiet
+  title={`${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''} (${ar(list.length)} سؤالًا محلولًا)`}
+  description={`أسئلة ${c.name} في ${info.name}: ${ar(list.length)} سؤالًا من نماذج الوزارة، مع الحل خطوة بخطوة.`}
   path={chapterUrl(sid, c)}
-  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { label: c.name }]}
 >
-<div class="hd"><div class="kicker">{unitWord(sid)} {ar(c.id)}</div><h1>{c.name}</h1>
-<p class="sub">{list.length ? `${ar(list.length)} سؤالًا من النماذج الاسترشادية، مع الحل خطوة بخطوة` : 'لسه مفيش أسئلة في ' + unitWord(sid) + ' ده'}</p></div>
-<PageBar items={[{ href: subjectUrl(sid), label: 'رجوع لصفحة ' + info.name, ghost: true }, ...(list.length ? [{ href: practiceUrl(sid, c), label: 'ابدأ التدريب' }] : [])]} />
-{list.length > 0 && (
-  <div class="prog"><div class="l"><span>في التدريب: حللت <b id="pdone">٠</b> من {ar(list.length)}</span><span id="pnote">لسه ما بدأتش</span></div><div class="track"><i id="pbar" style="width:0"></i></div></div>
-)}
-{list.length > 0 ? (
-  <>
-    {chips.length > 0 && <PaperChips label="الورقة" items={chips} />}
-    {years.length > 0 && (
-      <div class="chips" id="yearChips"><span class="lbl">السنة</span>
-        <a class="chip on" href={`?year=all`} data-year="all">كل السنوات</a>
-        {years.map((y) => (<a class="chip" href={`?year=${y}`} data-year={y}>{y}</a>))}
-      </div>
-    )}
-    <div class="sect"><b>الأسئلة</b><span class="sm" id="qcount">{ar(list.length)} سؤالًا</span></div>
-    <ChapterMastery qids={list.map((q) => q.id)} />
-    <div id="qrows">
-    {list.map((q, qi) => (
-      <a class="res qrow" data-year={paperYear(q.paper)} href={questionUrl(q)}>
-        <span class="qn">{ar(qi + 1)}</span>
-        <span class="qc">
-          <span class="qt">{q.text}</span>
-          <span class="rm">{q.paper ? paperCleanLabel(q.paper) : ''} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</span>
-        </span>
-      </a>
-    ))}
-    </div>
-  </>
-) : (
-  <div class="emptybox">
-    <p>مفيش أسئلة في {unitWord(sid)} ده لسه.</p>
-    <p class="sm">الأسئلة بتتضاف على دفعات من نماذج الوزارة. جرّب {unitWord(sid)} تاني، أو شوف باقي {unitWord(sid, true)}.</p>
-    <p style="margin-top:16px"><a class="btn-sm" href={subjectUrl(sid)}>كل {unitWord(sid, true)}</a></p>
-  </div>
-)}
-<script is:inline set:html={`(function(){try{var d=JSON.parse(localStorage.getItem('halha:pr:${sid}:${c.id}')||'null');var n=d&&d.a?Object.keys(d.a).length:0;n=Math.min(n,${list.length});var f=function(x){return String(x).replace(/[0-9]/g,function(ch){return '٠١٢٣٤٥٦٧٨٩'[+ch]})};var el=document.getElementById('pdone');if(el){el.textContent=f(n);document.getElementById('pbar').style.width=(n/${list.length || 1}*100)+'%';if(n)document.getElementById('pnote').textContent=n>=${list.length}?'خلصت ${unitWord(sid)}':'كمّل من حيث وقفت';}}catch(e){}})();`}></script>
-<script is:inline set:html={`(function(){var chips=[].slice.call(document.querySelectorAll('#yearChips .chip'));var rows=[].slice.call(document.querySelectorAll('#qrows .res'));var count=document.getElementById('qcount');if(!chips.length)return;var base=count?count.textContent:'';var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})};var q=new URLSearchParams(location.search);var cur=q.get('year')||'all';function apply(y,keep){var n=0;rows.forEach(function(r){var on=(y==='all'||r.getAttribute('data-year')===y);r.hidden=!on;if(on)n++});chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-year')===y)});if(count)count.textContent=y==='all'?base:ar(n)+' سؤالًا';if(!keep){var u=new URLSearchParams(location.search);if(y==='all')u.delete('year');else u.set('year',y);var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}}chips.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();apply(c.getAttribute('data-year'))})});if(cur!=='all')apply(cur,true);})();`}></script>
-<nav class="pager" aria-label="الأبواب">
-{prev ? <a class="back" href={chapterUrl(sid, prev)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>{unitWord(sid)} السابق</a> : <span></span>}
-{next ? <a class="back" href={chapterUrl(sid, next)}>{unitWord(sid)} التالي<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a> : <span></span>}
-</nav>
-<style is:global>.pager{display:flex;justify-content:space-between;margin:24px 0 8px;padding-top:16px;border-top:1px solid var(--line)}</style>
-</Base>
+<p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a> · {unitWord(sid)} {ar(c.id)}</p>
+<h1 class="q-h1">{c.name}</h1>
+{list.length > 0
+  ? <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} backHref={subjectUrl(sid)} backLabel={info.name} />
+  : <p class="q-sub" style="margin-top:24px">مفيش أسئلة في {unitWord(sid)} ده لسه.</p>}
+<div class="q-nav">
+  {prev ? <a class="q-btn ghost" href={chapterUrl(sid, prev)}>{unitWord(sid)} السابق</a> : <span></span>}
+  {next ? <a class="q-btn ghost" href={chapterUrl(sid, next)}>{unitWord(sid)} التالي</a> : <span></span>}
+</div>
+</Quiet>

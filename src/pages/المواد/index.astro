@@ -1,0 +1,37 @@
+---
+import Quiet from '../../layouts/Quiet.astro';
+import { allSubjects, subjectUrl, ar } from '../../data/index.js';
+import { TRACKS } from '../../lib/tracks.js';
+
+const subs = allSubjects();
+const map = Object.fromEntries(TRACKS.map((t) => [t.id, { label: t.label, subjects: t.subjects }]));
+---
+<Quiet title="موادك — حلّها" description="مواد مسارك، مقسمة على أبواب كتاب الوزارة." path="/المواد/">
+<p class="q-crumb"><a href="/">المسار</a></p>
+<h1 class="q-h1" id="tname">موادك</h1>
+<div class="q-list" id="subs">
+{subs.map((s) => (
+  <a class="q-row" href={subjectUrl(s.id)} data-s={s.id}>
+    <span class="q-t">{s.name}</span>
+    <span class="q-m">{ar(s.chapterCount)} {s.unitPlural} · {ar(s.count)} سؤالًا</span>
+    <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+  </a>
+))}
+</div>
+<p class="q-note"><a href="/">غيّر المسار</a></p>
+</Quiet>
+<script is:inline set:html={`window.__S=${JSON.stringify(map)};`}></script>
+<script is:inline>
+(function () {
+  var KEY = 'halha:track2';
+  var map = window.__S || {};
+  var id = null;
+  try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); id = v && v.id ? v.id : null; } catch (e) {}
+  if (!id || !map[id]) { location.replace('/'); return; }
+  var keep = map[id];
+  document.getElementById('tname').textContent = keep.label;
+  [].slice.call(document.querySelectorAll('#subs .q-row')).forEach(function (r) {
+    r.hidden = keep.subjects.indexOf(r.getAttribute('data-s')) === -1;
+  });
+})();
+</script>

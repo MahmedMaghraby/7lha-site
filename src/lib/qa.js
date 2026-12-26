@@ -1,0 +1,21 @@
+// السؤال بالشكل اللي المكوّن التفاعلي بياخده. الحقول المولّدة في content.auto.js
+// فيها اللي الصفحة محتاجاه وبس — مفيش تمرير لصف كامل.
+import { figureExists } from './site.js';
+
+export const qForClient = (q) => {
+  const img = q.img || q.image || '';
+  const choices = (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
+  return {
+    id: q.id,
+    no: q.qno,
+    type: q.type || 'mcq',
+    text: q.text,
+    choices,
+    answer: q.answer,
+    hint: q.hint || '',
+    solution: (q.steps && q.steps.length ? q.steps.join('\n\n') : '') || q.final || '',
+    image: figureExists(img) ? img : '',
+    imageAlt: q.imgAlt || q.image_alt || '',
+    lesson: q.lesson || null,
+  };
+};

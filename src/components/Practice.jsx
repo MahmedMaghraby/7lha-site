@@ -1,0 +1,171 @@
+import { useEffect, useMemo, useState } from 'react';
+import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
+
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
+const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+const clean = (t) => String(t == null ? '' : t).replace(/\s*—\s*/g, ' · ');
+const BM = 'halha:bm';
+const REASONS = ['السؤال ناقص', 'الإجابة غلط', 'غلطة مطبعية'];
+
+const readBM = () => { try { return JSON.parse(localStorage.getItem(BM) || '[]'); } catch (e) { return []; } };
+const writeBM = (list) => { try { localStorage.setItem(BM, JSON.stringify(list)); } catch (e) {} };
+
+const IconCheck = () => (<svg className="q-mark ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>);
+const IconX = () => (<svg className="q-mark bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>);
+
+// سؤال واحد في الشاشة. الاختيار بيتقفل بعد أول ضغطة، والصح بينوّر هو كمان.
+// مفيش صندوق إجابة تحت: الحالة في الخيار نفسه، والشرح زرار لوحده.
+export default function Practice({ questions: all = [], storageKey = 'x', gate = '', backHref = '/', backLabel = 'رجوع' }) {
+  const [started, setStarted] = useState(!gate);
+  const [pos, setPos] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [saved, setSaved] = useState([]);
+  const [hintOpen, setHintOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reported, setReported] = useState('');
+  const [ready, setReady] = useState(false);
+
+  const questions = useMemo(() => {
+    let pick = [];
+    try { pick = (new URLSearchParams(window.location.search).get('l') || '').split(',').filter(Boolean); } catch (e) {}
+    if (!pick.length) return all;
+    const chosen = all.filter((q) => q.lesson && pick.indexOf(String(q.lesson)) !== -1);
+    return chosen.length ? chosen : all;
+  }, [all]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('halha:p:' + storageKey);
+      if (raw) {
+        const prev = JSON.parse(raw);
+        if (prev && prev.a && typeof prev.a === 'object') {
+          setAnswers(prev.a);
+          setPos(Math.min(Math.max(prev.pos || 0, 0), Math.max(questions.length - 1, 0)));
+        }
+      }
+    } catch (e) {}
+    setSaved(readBM());
+    setReady(true);
+  }, [storageKey, questions.length]);
+
+  const save = (a, p) => {
+    try { localStorage.setItem('halha:p:' + storageKey, JSON.stringify({ a, pos: p, t: Date.now() })); } catch (e) {}
+  };
+
+  const total = questions.length;
+  const q = questions[Math.min(pos, Math.max(total - 1, 0))];
+  const score = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;
+  const answeredCount = questions.filter((x) => answers[x.id] !== undefined).length;
+
+  const pick = (i) => {
+    if (!q || answers[q.id] !== undefined) return;
+    const next = { ...answers, [q.id]: i };
+    setAnswers(next);
+    save(next, pos);
+    if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, i, String(i) === String(q.answer));
+  };
+
+  const go = (p) => { setPos(p); setHintOpen(false); setReportOpen(false); setReported(''); window.scrollTo(0, 0); };
+
+  if (!total) return <p className="q-sub">مفيش أسئلة هنا لسه.</p>;
+
+  if (gate && !started) {
+    return (
+      <div className="q-gate">
+        <button type="button" className="q-btn" onClick={() => { setStarted(true); window.scrollTo(0, 0); }}>{gate}</button>
+      </div>
+    );
+  }
+
+  const picked = answers[q.id];
+  const has = picked !== undefined;
+  const isEssay = q.type === 'essay';
+  const last = pos >= total - 1;
+  const isSaved = saved.indexOf(q.id) !== -1;
+
+  const toggleSave = () => {
+    const next = isSaved ? saved.filter((x) => x !== q.id) : saved.concat([q.id]);
+    setSaved(next);
+    writeBM(next);
+  };
+
+  const report = (reason) => {
+    setReportOpen(false);
+    setReported('تم');
+    if (statsEnabled()) postReport(q.id, reason, '').catch(() => {});
+  };
+
+  return (
+    <div className="q-prac" data-ready={ready ? '1' : '0'}>
+      <div className="q-bar"><span>سؤال {ar(pos + 1)} من {ar(total)}</span><span>{ar(score)} صح</span></div>
+      <h2 className="q-qt">{clean(q.text)}</h2>
+      {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
+
+      {isEssay ? (
+        <div>
+          <textarea
+            className="q-ta"
+            placeholder="اكتب إجابتك هنا"
+            value={has ? String(picked) : ''}
+            onChange={(e) => { const next = { ...answers, [q.id]: e.target.value }; setAnswers(next); save(next, pos); }}
+          />
+        </div>
+      ) : (
+        <div className={'q-opts' + (has ? ' is-locked' : '')} role="group" aria-label="الاختيارات">
+          {q.choices.map((c, i) => {
+            const isPicked = has && String(picked) === String(i);
+            const isRight = has && String(q.answer) === String(i);
+            const cls = 'q-opt' + (isRight ? ' is-right' : '') + (isPicked && !isRight ? ' is-wrong' : '');
+            return (
+              <button key={i} type="button" className={cls} data-ok={String(i) === String(q.answer) ? '1' : '0'} onClick={() => pick(i)} disabled={has} aria-pressed={isPicked}>
+                <span className="q-l">{LETTERS[i]}</span>
+                <span className="q-c">{clean(c)}</span>
+                {isRight && <IconCheck />}
+                {isPicked && !isRight && <IconX />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="q-actions">
+        <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
+          تلميح
+        </button>
+        <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
+          {isSaved ? 'محفوظ' : 'احفظ'}
+        </button>
+        <button type="button" className="q-act" onClick={() => setReportOpen(!reportOpen)} aria-expanded={reportOpen}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
+          {reported || 'بلّغ'}
+        </button>
+      </div>
+      {hintOpen && <p className="q-hint">{q.hint || 'مفيش تلميح للسؤال ده.'}</p>}
+      {reportOpen && (
+        <div className="q-report">
+          {REASONS.map((r) => (<button key={r} type="button" onClick={() => report(r)}>{r}</button>))}
+        </div>
+      )}
+
+      {(q.solution || q.hint) && (
+        <details className="q-sol">
+          <summary>الشرح</summary>
+          {q.solution && <p className="q-p">{clean(q.solution)}</p>}
+        </details>
+      )}
+
+      <div className="q-nav">
+        {pos > 0
+          ? <button type="button" className="q-btn ghost" onClick={() => go(pos - 1)}>السابق</button>
+          : <a className="q-btn ghost" href={backHref}>{backLabel}</a>}
+        {last
+          ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
+          : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
+      </div>
+      {answeredCount === total && <p className="q-sub q-center" style={{ marginTop: '16px' }}>{ar(score)} صح من {ar(total)}</p>}
+    </div>
+  );
+}

@@ -1,9 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageBar from '../../components/PageBar.astro';
-import PaperChips from '../../components/PaperChips.astro';
-import ChapterRow from '../../components/ChapterRow.astro';
-import { allSubjects, subjectInfo, chaptersOf, questionsOf, chapterQuestions, paperQuestions, heldCountOf, ar, subjectUrl, chapterUrl, paperUrl, paperOf, practiceUrl, subjectDescription, unitWord, subjectPath, gradeLabel } from '../../data/index.js';
+import Quiet from '../../layouts/Quiet.astro';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
@@ -11,26 +8,120 @@ export function getStaticPaths() {
 const { sid } = Astro.props;
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
+const papers = papersOf(sid);
 const qs = questionsOf(sid);
-const held = heldCountOf(sid);
-const countLabel = (n) => (n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : ar(n) + ' أسئلة');
-const firstCh = chapters.filter((c) => chapterQuestions(sid, c.id).length)[0] || chapters[0];
-const chips = [
-  ...info.papers.filter((pid) => paperQuestions(pid).length).map((pid) => ({ href: paperUrl(sid, pid), label: paperOf(pid).label })),
-  ...(info.bookUrl ? [{ href: info.bookUrl, label: 'كتاب الوزارة', external: true }] : []),
-];
+// الدروس: العمود لسه مش موجود في الداتا، فبيطلع فاضي وبعدين الشابتر بيفتح أسئلته على طول.
+const lessonsOf = (list) => [...new Set(list.map((q) => q.lesson).filter(Boolean))];
 ---
-<Base
-  title={`أسئلة ${info.name}${gradeLabel(sid) ? ' ' + gradeLabel(sid) : ''} — ${ar(qs.length)} سؤالًا بالحل`}
-  description={subjectDescription(sid)}
+<Quiet
+  title={`${info.name} — حلّها`}
+  description={`أسئلة ${info.name} مقسمة على ${unitWord(sid, true)} كتاب الوزارة، ${ar(qs.length)} سؤالًا محلولًا.`}
   path={subjectUrl(sid)}
-  crumbs={[{ href: '/', label: 'المواد' }, { label: info.name }]}
 >
-<div class="hd"><div class="kicker">{info.title}</div><h1>{info.name}</h1>
-<p class="sub">{ar(chapters.length)} {unitWord(sid, true)} · {ar(qs.length)} سؤالًا من النماذج الاسترشادية{held > 0 && <> · {ar(held)} معلّق للمراجعة</>}</p></div>
-<PageBar items={[{ href: '/حل/شابتر/', label: 'رجوع لكل المواد', ghost: true }, { href: chapterUrl(sid, firstCh), label: 'افتح ' + unitWord(sid) + ' ١' }]} />
-{chips.length > 0 && <PaperChips label="الورقة" items={chips} />}
-<div class="prog"><div class="l"><span>حللت <b id="solved">٠</b> من {ar(qs.length)} سؤالًا</span><span id="pct">٠٪</span></div><div class="track"><i id="track" style="width:0"></i></div></div>
-{chapters.map((c) => { const n = qs.filter((q) => q.ch === c.id).length; return (<ChapterRow n={ar(c.id)} name={c.name} meta={n ? countLabel(n) : 'لسه مفيش أسئلة'} href={chapterUrl(sid, c)} />); })}
-<script is:inline set:html={`(function(){try{var d=JSON.parse(localStorage.getItem('solved:${sid}')||'[]');var n=Math.min(d.length,${qs.length});var p=${qs.length}?Math.round(n/${qs.length}*100):0;var f=function(x){return String(x).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})};document.getElementById('solved').textContent=f(n);document.getElementById('pct').textContent=f(p)+'٪';document.getElementById('track').style.width=p+'%'}catch(e){}})();`}></script>
-</Base>
+<p class="q-crumb"><a href="/المواد/">موادك</a></p>
+<h1 class="q-h1">{info.name}</h1>
+<p class="q-sub">{ar(chapters.length)} {unitWord(sid, true)} · {ar(qs.length)} سؤالًا</p>
+
+<div class="q-seg" role="tablist" aria-label="طريقة الحل">
+  <button type="button" role="tab" aria-selected="true" data-panel="ch">شباتر</button>
+  <button type="button" role="tab" aria-selected="false" data-panel="ex">امتحان كامل</button>
+</div>
+
+<section class="q-panel" id="panel-ch" role="tabpanel">
+  <div id="chapters">
+{chapters.map((c) => {
+  const list = chapterQuestions(sid, c.id);
+  const lessons = lessonsOf(list);
+  return (
+    <div class="q-acc" data-acc>
+      <button class="q-row" type="button" aria-expanded="false">
+        <span class="q-n">{ar(c.id)}</span>
+        <span class="q-t">{c.name}</span>
+        <span class="q-m">{ar(list.length)}</span>
+        <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+      </button>
+      <div class="q-acc-body" hidden>
+        {list.length === 0 ? (
+          <p class="q-sub">مفيش أسئلة في {unitWord(sid)} ده لسه.</p>
+        ) : (
+          <>
+            {lessons.length > 0 ? lessons.map((l) => (
+              <label class="q-lesson">
+                <input type="checkbox" checked value={l} data-lesson />
+                <span>{l}</span>
+                <span class="q-m">{ar(list.filter((q) => q.lesson === l).length)}</span>
+              </label>
+            )) : (
+              <label class="q-lesson">
+                <input type="checkbox" checked value="" data-lesson />
+                <span>كل الأسئلة</span>
+                <span class="q-m">{ar(list.length)}</span>
+              </label>
+            )}
+            <a class="q-btn" data-start href={chapterUrl(sid, c)}>ابدأ</a>
+          </>
+        )}
+      </div>
+    </div>
+  );
+})}
+  </div>
+</section>
+
+<section class="q-panel" id="panel-ex" role="tabpanel" hidden>
+  <div class="q-list">
+{papers.map((pid) => (
+  <a class="q-row" href={paperUrl(sid, pid)}>
+    <span class="q-t">{paperCleanLabel(pid)}</span>
+    <span class="q-m">{ar(paperQuestions(pid).length)}</span>
+    <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+  </a>
+))}
+  </div>
+</section>
+</Quiet>
+<script is:inline>
+(function () {
+  var seg = document.querySelector('.q-seg');
+  if (seg) {
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-panel]');
+      if (!b) return;
+      [].slice.call(seg.querySelectorAll('button')).forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.getElementById('panel-ch').hidden = b.getAttribute('data-panel') !== 'ch';
+      document.getElementById('panel-ex').hidden = b.getAttribute('data-panel') !== 'ex';
+    });
+  }
+  var accs = [].slice.call(document.querySelectorAll('[data-acc]'));
+  accs.forEach(function (acc) {
+    var head = acc.querySelector('button.q-row');
+    var body = acc.querySelector('.q-acc-body');
+    head.addEventListener('click', function () {
+      var open = body.hidden;
+      accs.forEach(function (o) {
+        if (o === acc) return;
+        o.querySelector('.q-acc-body').hidden = true;
+        o.querySelector('button.q-row').setAttribute('aria-expanded', 'false');
+        o.removeAttribute('data-open');
+      });
+      body.hidden = !open;
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) acc.setAttribute('data-open', '1'); else acc.removeAttribute('data-open');
+    });
+    var start = acc.querySelector('[data-start]');
+    if (start) {
+      var base = start.getAttribute('href');
+      var sync = function () {
+        var boxes = [].slice.call(acc.querySelectorAll('[data-lesson]'));
+        var picked = boxes.filter(function (b) { return b.checked && b.value; }).map(function (b) { return b.value; });
+        var anyPlain = boxes.some(function (b) { return b.checked && !b.value; });
+        var href = base;
+        if (!anyPlain && picked.length) href = base + '?l=' + encodeURIComponent(picked.join(','));
+        start.setAttribute('href', href);
+      };
+      acc.addEventListener('change', sync);
+      sync();
+    }
+  });
+})();
+</script>
