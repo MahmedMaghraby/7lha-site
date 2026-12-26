@@ -51,7 +51,7 @@ const next = chapters[i + 1];
   </div>
 )}
 {list.length > 0
-  ? <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} backHref={subjectUrl(sid)} backLabel={info.name} />
+  ? <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} lang={/_en$/.test(sid) ? 'en' : 'ar'} backHref={subjectUrl(sid)} backLabel={info.name} />
   : <p class="q-sub" style="margin-top:24px">مفيش أسئلة في {unitWord(sid)} ده لسه.</p>}
 <div class="q-nav">
   {prev ? <a class="q-btn ghost" href={chapterUrl(sid, prev)}>{unitWord(sid)} السابق</a> : <span></span>}

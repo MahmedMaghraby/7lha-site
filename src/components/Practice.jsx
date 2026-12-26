@@ -17,7 +17,7 @@ const IconX = () => (<svg className="q-mark bad" viewBox="0 0 24 24" aria-hidden
 
 // سؤال واحد في الشاشة. الاختيار بيتقفل بعد أول ضغطة، والصح بينوّر هو كمان.
 // مفيش صندوق إجابة تحت: الحالة في الخيار نفسه، والشرح زرار لوحده.
-export default function Practice({ questions: all = [], storageKey = 'x', gate = '', backHref = '/', backLabel = 'رجوع' }) {
+export default function Practice({ questions: all = [], storageKey = 'x', gate = '', backHref = '/', backLabel = 'رجوع', lang = 'ar' }) {
   const [started, setStarted] = useState(!gate);
   const [pos, setPos] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -26,11 +26,18 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [reportOpen, setReportOpen] = useState(false);
   const [reported, setReported] = useState('');
   const [ready, setReady] = useState(false);
-  // لغة الشرح: إنجليزي افتراضي، وعربي لو الطالب اختاره في الإعدادات.
-  const [explain, setExplain] = useState('en');
+  // لغة الشرح تتبع لغة المادة نفسها: مادة إنجليزي (slug ينتهي بـ _en) بتعرض
+  // solution_en، ومادة عربي بتعرض solution_ar. تفضيل الطالب (halha:explain)
+  // بقى override اختياري بس: لو الطالب اختار لغة بنفسه نحترمها، ولو مختارش
+  // بنمشي على لغة المادة. قبل كده كان الافتراضي «إنجليزي» لكل المواد، فطالب
+  // علمي علوم كان يفتح فيزيا عربي ويقرأ الشرح إنجليزي.
+  const subjectLang = lang === 'en' ? 'en' : 'ar';
+  const [explain, setExplain] = useState(subjectLang);
   useEffect(() => {
-    try { setExplain(localStorage.getItem('halha:explain') === 'ar' ? 'ar' : 'en'); } catch (e) {}
-  }, []);
+    let pref = '';
+    try { pref = localStorage.getItem('halha:explain') || ''; } catch (e) {}
+    setExplain(pref === 'ar' || pref === 'en' ? pref : subjectLang);
+  }, [subjectLang]);
 
   const questions = useMemo(() => {
     let pick = [];
@@ -71,7 +78,10 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const solTxt = wantEn ? (solEn || (q && q.solution) || '') : ((q && q.solution) || '');
   const hintTxt = wantEn ? (hintEn || (q && q.hint) || '') : ((q && q.hint) || '');
   const solFallback = wantEn && !solEn && !!(q && q.solution);
-  const hintFallback = wantEn && !hintEn && !!(q && q.hint);
+  // مادة إنجليزي ومفيش تلميح إنجليزي للسؤال: الزرار بيتخفي بدل ما يفتح تلميح
+  // عربي مع اعتذار. الشرح لسه بيظهر بالعربي مع الملاحظة لو الإنجليزي ناقص.
+  const hideHint = wantEn && !hintEn;
+  const hintFallback = wantEn && !hintEn && !!(q && q.hint) && !hideHint;
   const score = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;
   const answeredCount = questions.filter((x) => answers[x.id] !== undefined).length;
 
@@ -147,10 +157,12 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       )}
 
       <div className="q-actions">
+        {!hideHint && (
         <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
           تلميح
         </button>
+        )}
         <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
           {isSaved ? 'محفوظ' : 'احفظ'}

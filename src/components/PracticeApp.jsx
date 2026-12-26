@@ -6,7 +6,7 @@ const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 
-export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null }) {
+export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null, lang = 'ar' }) {
   const total = questions.length;
   const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
@@ -166,7 +166,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                 )}
                 {open && (
                   <div className="sol">
-                    {q.hint && <div className="hintbox"><b>تلميح</b><p>{q.hint}</p></div>}
+                    {q.hint && lang !== 'en' && <div className="hintbox"><b>تلميح</b><p>{q.hint}</p></div>}
                     <p className={'verdict' + (right ? ' good' : picked === null ? '' : ' bad')}>
                       {q.answer === undefined || q.answer === null ? 'سؤال مقالي: قارن إجابتك بالخطوات' : picked === null ? 'الإجابة الصح: ' + letters[q.answer] : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات'}
                     </p>

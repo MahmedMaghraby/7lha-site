@@ -27,5 +27,5 @@ const HELD_WHY = 'الورقة الأصلية المطبوعة فيها حروف
 <h1 class="q-h1">{label}</h1>
 <p class="q-sub">{ar(list.length)} سؤالًا{held > 0 ? ` · ${ar(held)} سؤال مش متاح` : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
 {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
-<Practice client:load questions={items} storageKey={pid} gate="ابدأ التدريب" backHref={subjectUrl(sid)} backLabel={info.name} />
+<Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate="ابدأ التدريب" backHref={subjectUrl(sid)} backLabel={info.name} />
 </Quiet>

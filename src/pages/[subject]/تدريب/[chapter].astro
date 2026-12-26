@@ -39,6 +39,7 @@ const questions = list.map((q) => ({
   client:load
   questions={questions}
   storageKey={`halha:pr:${sid}:${c.id}`}
+  lang={/_en$/.test(sid) ? 'en' : 'ar'}
   chapterHref={chapterUrl(sid, c)}
   nextChapter={nextCh ? { href: practiceUrl(sid, nextCh), name: nextCh.name } : null}
 />
