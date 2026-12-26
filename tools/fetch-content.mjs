@@ -7,8 +7,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const URL_BASE = process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '';
-const KEY = process.env.SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || '';
+// The anon key is public by design — it already ships in the browser bundle
+// (src/lib/supabase-public.js) — so the build reads it from there when the
+// environment has none. That is what makes the Cloudflare build fetch the
+// database on its own: without it the snapshot was only ever refreshed by hand,
+// and every content correction since the last manual refresh stayed invisible to
+// students while the site kept serving the old answer.
+const PUBLIC = await import('../src/lib/supabase-public.js').catch(() => null);
+const URL_BASE = process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || (PUBLIC && PUBLIC.SUPABASE_URL) || '';
+const KEY = process.env.SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || (PUBLIC && PUBLIC.SUPABASE_ANON_KEY) || '';
 const OUT = path.join(process.cwd(), 'src/data/supabase/index.js');
 
 // The physics paper merge is DONE IN THE DATABASE (26 Dec 2026): the six
