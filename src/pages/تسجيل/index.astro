@@ -36,7 +36,14 @@ form.addEventListener('submit', async (e) => {
     btn.disabled = false;
     return;
   }
-  await saveProfile({ name: f.name.value.trim(), phone: f.phone.value.trim() });
+  const prof = await saveProfile({ name: f.name.value.trim(), phone: f.phone.value.trim() });
+  if (!prof.ok) {
+    // الحساب اتعمل بس البروفايل ما اتكتبش: القاعدة لسه مش جاهزة. نقول الحقيقة
+    // بدل ما نقول «تمام» ونخلي الطالب يفتح الموقع ويلاقي صفر.
+    say('الحساب اتعمل بس حفظ بياناتك لسه مش متاح. جرّب تاني بعد شوية.');
+    btn.disabled = false;
+    return;
+  }
   const moved = await claimLocalAttempts();
   say(moved > 0 ? `تمام. نقلنا ${moved} إجابة من الجهاز لحسابك.` : 'تمام، حسابك جاهز.');
   setTimeout(() => { location.href = '/'; }, 1200);
