@@ -55,7 +55,15 @@ export const paperCleanLabel = (pid) => {
     .replace(/\s{2,}/g, ' ')
     .replace(/\s+([—–-])/g, ' $1')
     .trim();
-  return toArabicDigits(cleaned || raw);
+  // الاسم الخام بيحمل اسم المادة جوّه أحيانًا («نموذج تدريبي (1) — الفيزياء —
+  // ٢٠٢٥/٢٠٢٦»)، والعنوان بيضيفه بعد كده، فيطلع الاسم مرتين. نشيل الجزء
+  // اللي هو اسم المادة بس، ونسيب باقي الاسم زي ما هو.
+  const subj = PAPERS[pid] && PAPERS[pid].subject ? SUBJECT_INFO[PAPERS[pid].subject] : null;
+  const subjName = subj ? String(subj.name || '').trim() : '';
+  const parts = cleaned.split(/\s+[—–]\s+/).map((x) => x.trim()).filter(Boolean);
+  const kept = subjName ? parts.filter((x) => x !== subjName && x !== (PAPERS[pid] || {}).subject) : parts;
+  const rejoined = (kept.length ? kept : parts).join(' — ');
+  return toArabicDigits(rejoined || raw);
 };
 export const paperKind = (pid) => (PAPERS[pid] && PAPERS[pid].kind) || 'model';
 export const questionYear = (q) => paperYear(q.paper);
