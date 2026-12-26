@@ -1,0 +1,6 @@
+# Published questions whose figure file is known to be missing.
+# One image path per line, exactly as the row stores it.
+# The build fails on any missing path that is NOT listed here, so a new drop
+# stops the deploy. It also fails if this file grows past MAX_BASELINE in
+# tools/fetch-content.mjs, so a miss cannot be silenced by adding a line.
+# When a listed file turns up, the build prints it: delete the line.
