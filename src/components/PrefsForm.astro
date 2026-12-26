@@ -69,7 +69,12 @@ form.addEventListener('submit', async (e) => {
     const prof = await saveProfile({ year: f.year.value, track });
     const subs = await saveSubjects(subjects);
     if (!prof.ok || (subjects.length && !subs.ok)) {
-      msg.textContent = 'اتحفظ بعض الحاجات بس. جرّب «تمام» تاني بعد شوية.';
+      // السبب الحقيقي على الشاشة، مش «فشل»: لو المادة مش معروفة في القاعدة
+      // أو الـpolicy رفضت، الطالب (وأنا) لازم نشوف أنهي حاجة.
+      const why = subs.unknown && subs.unknown.length
+        ? 'مواد مش معروفة: ' + subs.unknown.join('، ')
+        : String(subs.error || prof.error || '').slice(0, 120);
+      msg.textContent = 'المواد ما اتحفظتش' + (why ? ' — ' + why : '');
       return;
     }
   }

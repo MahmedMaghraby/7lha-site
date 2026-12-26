@@ -88,11 +88,32 @@ export const saveProfile = async (profile) => {
   return { ok: res.ok, error: res.ok ? null : await res.text() };
 };
 
+// المواد في الموقع معرّفة بالسلاج (physics)، والقاعدة معرّفاها بـuuid.
+// من غير الترجمة دي PostgREST بيرفض الكتابة بـ22P02 (invalid input syntax
+// for type uuid: "physics")، والطالب بيخلص التسجيل ومواده مش محفوظة.
+let subjectMap = null;
+const loadSubjectIds = async () => {
+  if (subjectMap) return subjectMap;
+  try {
+    const res = await fetch(`${URL_BASE}/rest/v1/subjects?select=id,slug`, {
+      headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
+    });
+    const rows = await res.json();
+    if (Array.isArray(rows)) subjectMap = new Map(rows.map((r) => [r.slug, r.id]));
+  } catch (e) {}
+  return subjectMap;
+};
+
 // المواد اللي الطالب اختارها: صف لكل مادة.
-export const saveSubjects = async (subjectIds) => {
+export const saveSubjects = async (slugs) => {
   const token = accessToken();
   const user = currentUser();
-  if (!token || !user || !subjectIds || !subjectIds.length) return { ok: false };
+  if (!token || !user || !slugs || !slugs.length) return { ok: false };
+  const map = await loadSubjectIds();
+  if (!map || !map.size) return { ok: false, error: 'subjects_unavailable' };
+  const unknown = slugs.filter((s) => !map.has(s));
+  const subjectIds = slugs.filter((s) => map.has(s)).map((s) => map.get(s));
+  if (!subjectIds.length) return { ok: false, error: 'unknown_subjects:' + unknown.join(','), unknown };
   const rows = subjectIds.map((sid) => ({ user_id: user.id, subject_id: sid }));
   const send = async (body) => {
     const res = await fetch(`${URL_BASE}/rest/v1/user_subjects`, {
@@ -110,7 +131,7 @@ export const saveSubjects = async (subjectIds) => {
   // دفعة واحدة الأول؛ لو رفضت، صف صف — عشان مادة واحدة غلط ما تمنعش الباقي،
   // ونعرف سبب الرفض بدل ما نبلعه.
   const all = await send(rows);
-  if (all.ok) return { ok: true, saved: rows.length };
+  if (all.ok) return { ok: true, saved: rows.length, unknown };
   let saved = 0;
   let lastError = all.error;
   for (const row of rows) {
@@ -118,7 +139,7 @@ export const saveSubjects = async (subjectIds) => {
     if (one.ok) saved += 1;
     else lastError = one.error;
   }
-  return { ok: saved > 0, saved, error: lastError };
+  return { ok: saved > 0, saved, error: lastError, unknown };
 };
 
 // نقل إجابات الجهاز لحساب الطالب، مرة واحدة عند أول تسجيل.
