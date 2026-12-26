@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PracticeApp from '../../../components/PracticeApp.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, unitWord, subjectPath, slug, figureExists } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, unitWord, subjectPath, slug, figureExists, gradeShort } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id)

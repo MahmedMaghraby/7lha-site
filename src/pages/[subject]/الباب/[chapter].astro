@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PageBar from '../../../components/PageBar.astro';
 import ChapterMastery from '../../../components/ChapterMastery.astro';
 import PaperChips from '../../../components/PaperChips.astro';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, paperYear, paperCleanLabel, yearsIn, questionUrl, practiceUrl, chapterDescription, unitWord, subjectPath, slug } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, paperYear, paperCleanLabel, yearsIn, questionUrl, practiceUrl, chapterDescription, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id).map((c) => ({
