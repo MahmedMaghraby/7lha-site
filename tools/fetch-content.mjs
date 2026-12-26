@@ -253,6 +253,32 @@ const main = async () => {
     }
   }
 
+  // A chapter page with nothing in it is a visible defect and usually means the
+  // read caught the table mid-write. Stop the deploy instead of shipping it.
+  const publishedByChapter = new Map();
+  for (const q of snapshot.questions) {
+    if (q.flagged) continue;
+    const key = `${q.subject_slug}|${q.chapter_number}`;
+    publishedByChapter.set(key, (publishedByChapter.get(key) || 0) + 1);
+  }
+  const publishedBySubject = new Map();
+  for (const q of snapshot.questions) if (!q.flagged) publishedBySubject.set(q.subject_slug, (publishedBySubject.get(q.subject_slug) || 0) + 1);
+  const emptyChapters = snapshot.chapters.filter((c) => (publishedBySubject.get(c.subject_slug) || 0) > 0 && !publishedByChapter.get(`${c.subject_slug}|${c.number}`));
+  if (emptyChapters.length) {
+    const err = new Error(`${emptyChapters.length} chapter pages would be empty (a subject that has published questions has a chapter with none): ${emptyChapters.slice(0, 10).map((c) => `${c.subject_slug}/${c.number} ${c.name_ar}`).join(', ')}`);
+    err.fatal = true;
+    throw err;
+  }
+
+  // Reading while another writer is mid-migration produces half-merged pages.
+  // Two reads a moment apart that disagree mean the table is moving: stop.
+  const [q2, c2] = await Promise.all([countRows('questions'), countRows('chapters')]);
+  if ((q2 != null && dbQuestions != null && q2 !== dbQuestions) || (c2 != null && dbChapters != null && c2 !== dbChapters)) {
+    const err = new Error(`the table changed while it was being read (questions ${dbQuestions} then ${q2}, chapters ${dbChapters} then ${c2}). Something is writing: rebuild once it settles.`);
+    err.fatal = true;
+    throw err;
+  }
+
   // Every published row that carries a figure must point at a file that exists.
   // A path in the data that resolves to nothing is a broken image on a live page
   // and it is invisible in every count, so a new miss stops the build. Known
