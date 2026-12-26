@@ -1,0 +1,311 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Admin console. The build carries no content: no numbers, no question text, no
+// names. Everything below is fetched from Supabase by the browser after it has a
+// session, and row-level security is what actually protects the data — this page
+// only decides what to draw. A visitor without the admin session gets the same
+// words the 404 page uses and nothing else.
+const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
+---
+<Base
+  title="لوحة التحكم — حلّها"
+  description="لوحة تحكم المحتوى."
+  path="/admin/"
+  noindex={true}
+  crumbs={[{ href: '/', label: 'المواد' }, { label: 'لوحة التحكم' }]}
+>
+<div id="gone" hidden>
+  <div class="hd">
+    <div class="kicker">حلّها</div>
+    <h1>الصفحة دي مش متاحة</h1>
+    <p class="sub">يمكن اللينك قديم.</p>
+  </div>
+  <p class="sub"><a href="/">كل المواد</a></p>
+</div>
+
+<div id="boot" hidden>
+  <p class="sub">بفتح اللوحة…</p>
+</div>
+
+<div id="login" hidden>
+  <div class="hd">
+    <div class="kicker">حلّها</div>
+    <h1>دخول</h1>
+    <p class="sub" id="loginerr"></p>
+  </div>
+  <form id="lform" class="sect" autocomplete="on">
+    <label>الإيميل <input id="lemail" type="email" name="email" required dir="ltr" /></label>
+    <label>الباسورد <input id="lpass" type="password" name="password" required dir="ltr" /></label>
+    <button type="submit" id="lbtn">دخول</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="hd">
+    <div class="kicker">حلّها</div>
+    <h1>لوحة التحكم</h1>
+    <p class="sub" id="who"></p>
+  </div>
+
+  <div class="sect"><b>الأرقام</b></div>
+  <div id="nums" class="nums"></div>
+
+  <div class="sect"><b>الأسئلة المحجوبة</b><span class="sm" id="heldcount"></span></div>
+  <div id="held"></div>
+
+  <div class="sect"><b>تعديل سؤال</b></div>
+  <form id="find" class="sect">
+    <label>دور بـ external_id أو بنص السؤال
+      <input id="q" type="text" placeholder="chem_model7_2026-1 أو كلمة من السؤال" required />
+    </label>
+    <button type="submit">دوّر</button>
+  </form>
+  <div id="results"></div>
+  <div id="editor" hidden>
+    <div class="sect"><b id="edtitle"></b></div>
+    <form id="eform">
+      <label>نص السؤال <textarea id="f_question_text" rows="4"></textarea></label>
+      <label>أ <input id="f_choice_a" /></label>
+      <label>ب <input id="f_choice_b" /></label>
+      <label>ج <input id="f_choice_c" /></label>
+      <label>د <input id="f_choice_d" /></label>
+      <label>هـ <input id="f_choice_e" /></label>
+      <label>المفتاح <input id="f_correct_choice" /></label>
+      <label>الشرح <textarea id="f_solution_ar" rows="5"></textarea></label>
+      <label>التلميح <textarea id="f_hint_ar" rows="2"></textarea></label>
+      <label class="row"><input id="f_flagged" type="checkbox" /> محجوب</label>
+      <label>سبب الحجب <input id="f_flag_reason" /></label>
+      <button type="submit">حفظ</button>
+    </form>
+    <div id="saved" class="sm"></div>
+  </div>
+
+  <div class="sect"><b>تغيير الباسورد</b></div>
+  <form id="pform" class="sect">
+    <label>باسورد جديد <input id="p1" type="password" dir="ltr" autocomplete="new-password" /></label>
+    <label>تأكيد الباسورد <input id="p2" type="password" dir="ltr" autocomplete="new-password" /></label>
+    <button type="submit">غيّر</button>
+    <div id="pmsg" class="sm"></div>
+  </form>
+</div>
+
+<style>
+  .nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 16px; }
+  .nums div { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; padding: 8px 10px; }
+  .nums b { display: block; font-size: 22px; }
+  table.held { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.held th, table.held td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line, #eee); vertical-align: top; }
+  table.held td.x { font-family: ui-monospace, monospace; direction: ltr; text-align: left; white-space: nowrap; }
+  form label { display: block; margin: 6px 0; }
+  form input[type=text], form input[type=email], form input[type=password], form textarea { width: 100%; padding: 8px; }
+  form label.row { display: flex; gap: 8px; align-items: center; }
+  form label.row input { width: auto; }
+  #editor, #results { margin-bottom: 16px; }
+  .r { display: block; padding: 6px 0; border-bottom: 1px solid var(--line, #eee); }
+</style>
+
+<script>
+  const URLB = 'https://ylsxufyurxyfojgwywbg.supabase.co';
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlsc3h1Znl1cnh5Zm9qZ3d5d2JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMDM5NTksImV4cCI6MjExMzc3OTk1OX0.tPqv3C4A2rwX0SSIDOURtAlfeXHLMFMJFzmIpkilviQ';
+  const ADMIN = 'mahmedmostafa970@gmail.com';
+  const SKEY = 'hlha-admin-session';
+
+  const el = (id) => document.getElementById(id);
+  const show = (id) => { el(id).hidden = false; };
+  const hide = (id) => { el(id).hidden = true; };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let session = null;
+
+  const api = async (path, opts = {}) => {
+    const headers = Object.assign({
+      apikey: KEY,
+      Authorization: 'Bearer ' + (session ? session.access_token : KEY),
+      'Content-Type': 'application/json',
+    }, opts.headers || {});
+    const res = await fetch(URLB + path, Object.assign({}, opts, { headers }));
+    if (!res.ok) throw new Error((await res.text()).slice(0, 200));
+    const txt = await res.text();
+    return txt ? JSON.parse(txt) : null;
+  };
+
+  const count = async (query) => {
+    const res = await fetch(URLB + '/rest/v1/questions?select=id&' + query, {
+      headers: {
+        apikey: KEY,
+        Authorization: 'Bearer ' + session.access_token,
+        Prefer: 'count=exact',
+        Range: '0-0',
+      },
+    });
+    const cr = res.headers.get('content-range') || '*/0';
+    return Number(cr.split('/')[1] || 0);
+  };
+
+  const signIn = async (email, password) => {
+    const res = await fetch(URLB + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    if (!res.ok) throw new Error((await res.text()).slice(0, 200));
+    return res.json();
+  };
+
+  const start = async () => {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { s = null; }
+    if (!s || !s.access_token) return needLogin();
+    session = s;
+    const email = (s.user && s.user.email) || '';
+    if (email.toLowerCase() !== ADMIN) { session = null; localStorage.removeItem(SKEY); return gone(); }
+    show('app');
+    el('who').textContent = email;
+    await Promise.all([numbers(), held()]);
+  };
+
+  const gone = () => { hide('boot'); hide('login'); hide('app'); show('gone'); };
+  const needLogin = () => { hide('boot'); hide('app'); hide('gone'); show('login'); };
+
+  const numbers = async () => {
+    const [total, published, flagged, nokey, badkey, papers, subjects] = await Promise.all([
+      count('id=not.is.null'),
+      count('flagged=eq.false'),
+      count('flagged=eq.true'),
+      count('type=eq.mcq&or=(correct_choice.is.null,correct_choice.eq.)'),
+      count('or=(and(correct_choice.eq.أ,choice_a.is.null),and(correct_choice.eq.ب,choice_b.is.null),and(correct_choice.eq.ج,choice_c.is.null),and(correct_choice.eq.د,choice_d.is.null),and(correct_choice.eq.هـ,choice_e.is.null))'),
+      api('/rest/v1/papers?select=id&limit=1', { headers: { Prefer: 'count=exact', Range: '0-0' } }).then(() => null).catch(() => null),
+      null,
+    ]);
+    const pcount = await fetch(URLB + '/rest/v1/papers?select=id', { headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, Prefer: 'count=exact', Range: '0-0' } }).then((r) => Number((r.headers.get('content-range') || '*/0').split('/')[1]));
+    const scount = await fetch(URLB + '/rest/v1/subjects?select=id', { headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, Prefer: 'count=exact', Range: '0-0' } }).then((r) => Number((r.headers.get('content-range') || '*/0').split('/')[1]));
+    const box = el('nums');
+    const cells = [
+      ['إجمالي الأسئلة', total],
+      ['المنشور', published],
+      ['المحجوب', flagged],
+      ['من غير مفتاح', nokey],
+      ['مفتاحه على خيار فاضي', badkey],
+      ['الأوراق', pcount],
+      ['المواد', scount],
+    ];
+    box.innerHTML = cells.map(([k, v]) => '<div><b>' + Number(v || 0).toLocaleString('ar-EG') + '</b>' + esc(k) + '</div>').join('');
+    void papers; void subjects;
+  };
+
+  const held = async () => {
+    const rows = await api('/rest/v1/questions?select=id,external_id,question_no,flag_reason,subject_id,paper_id&flagged=eq.true&order=subject_id,question_no&limit=1000');
+    const subs = await api('/rest/v1/subjects?select=id,name_ar');
+    const paps = await api('/rest/v1/papers?select=id,name_ar');
+    const smap = {}; subs.forEach((s) => { smap[s.id] = s.name_ar; });
+    const pmap = {}; paps.forEach((p) => { pmap[p.id] = p.name_ar; });
+    el('heldcount').textContent = ' — ' + rows.length + ' سؤال';
+    if (!rows.length) { el('held').textContent = 'مفيش.'; return; }
+    const body = rows.map((r) => '<tr><td class="x">' + esc(r.external_id) + '</td><td>' + esc(smap[r.subject_id] || '—') + '</td><td>' + esc(pmap[r.paper_id] || '—') + '</td><td>' + esc(r.question_no) + '</td><td>' + esc(r.flag_reason || '—') + '</td></tr>').join('');
+    el('held').innerHTML = '<table class="held"><thead><tr><th>external_id</th><th>المادة</th><th>الورقة</th><th>رقم</th><th>السبب</th></tr></thead><tbody>' + body + '</tbody></table>';
+  };
+
+  const FIELDS = ['question_text', 'choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e', 'correct_choice', 'solution_ar', 'hint_ar', 'flag_reason'];
+  let editing = null;
+
+  const openEditor = (row) => {
+    editing = row;
+    el('edtitle').textContent = row.external_id;
+    FIELDS.forEach((f) => { const box = el('f_' + f); if (box) box.value = row[f] == null ? '' : row[f]; });
+    el('f_flagged').checked = !!row.flagged;
+    el('saved').textContent = '';
+    el('editor').hidden = false;
+    el('editor').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const find = async (term) => {
+    const t = term.trim();
+    const isId = /^[A-Za-z0-9_.-]+-\d+$/.test(t);
+    const rows = isId
+      ? await api('/rest/v1/questions?select=*&external_id=eq.' + encodeURIComponent(t))
+      : await api('/rest/v1/questions?select=*&question_text=ilike.' + encodeURIComponent('%' + t + '%') + '&limit=25');
+    const box = el('results');
+    if (!rows.length) { box.textContent = 'مفيش نتيجة.'; el('editor').hidden = true; return; }
+    box.innerHTML = rows.map((r, i) => '<a href="#" class="r" data-i="' + i + '"><span class="x">' + esc(r.external_id) + '</span> — ' + esc(String(r.question_text).slice(0, 90)) + '</a>').join('');
+    box.querySelectorAll('a.r').forEach((a) => {
+      a.addEventListener('click', (e) => { e.preventDefault(); openEditor(rows[Number(a.dataset.i)]); });
+    });
+  };
+
+  const save = async (e) => {
+    e.preventDefault();
+    if (!editing) return;
+    const changes = [];
+    FIELDS.forEach((f) => {
+      const now = el('f_' + f).value;
+      const before = editing[f] == null ? '' : String(editing[f]);
+      if (now !== before) changes.push([f, before, now]);
+    });
+    const fl = el('f_flagged').checked;
+    if (fl !== !!editing.flagged) changes.push(['flagged', String(!!editing.flagged), String(fl)]);
+    if (!changes.length) { el('saved').textContent = 'مفيش تغيير.'; return; }
+    const summary = changes.map(([f, a, b]) => f + ': «' + (a || 'فاضي').slice(0, 40) + '» → «' + (b || 'فاضي').slice(0, 40) + '»').join('\n');
+    if (!confirm('هتتغير ' + changes.length + ' خانة:\n\n' + summary)) return;
+    const patch = {};
+    changes.forEach(([f, , b]) => { patch[f] = f === 'flagged' ? b === 'true' : (b === '' ? null : b); });
+    await api('/rest/v1/questions?id=eq.' + editing.id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(patch) });
+    await api('/rest/v1/question_edits', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify(changes.map(([f, a, b]) => ({
+        question_id: editing.id, external_id: editing.external_id, editor_email: session.user.email,
+        field: f, before_value: a, after_value: b,
+      }))),
+    });
+    changes.forEach(([f, , b]) => { editing[f] = patch[f]; });
+    el('saved').textContent = 'اتحفظ — ' + changes.length + ' خانة، والتعديل اتسجل.';
+  };
+
+  el('lform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    el('loginerr').textContent = '';
+    el('lbtn').disabled = true;
+    try {
+      const s = await signIn(el('lemail').value.trim(), el('lpass').value);
+      const email = (s.user && s.user.email) || '';
+      if (email.toLowerCase() !== ADMIN) { el('loginerr').textContent = 'الإيميل ده مش إيميل الأدمن.'; return; }
+      localStorage.setItem(SKEY, JSON.stringify(s));
+      session = s;
+      hide('login'); show('app');
+      el('who').textContent = email;
+      await Promise.all([numbers(), held()]);
+    } catch (err) {
+      el('loginerr').textContent = 'الدخول فشل: ' + String(err.message || err).slice(0, 160);
+    } finally {
+      el('lbtn').disabled = false;
+    }
+  });
+
+  el('find').addEventListener('submit', async (e) => { e.preventDefault(); try { await find(el('q').value); } catch (err) { el('results').textContent = 'خطأ: ' + err.message; } });
+  el('eform').addEventListener('submit', (e) => { save(e).catch((err) => { el('saved').textContent = 'فشل الحفظ: ' + err.message; }); });
+
+  el('pform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const a = el('p1').value; const b = el('p2').value;
+    el('pmsg').textContent = '';
+    if (a.length < 8) { el('pmsg').textContent = 'الباسورد قصير — ٨ حروف على الأقل.'; return; }
+    if (a !== b) { el('pmsg').textContent = 'التأكيد مش مطابق.'; return; }
+    try {
+      const res = await fetch(URLB + '/auth/v1/user', {
+        method: 'PUT',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: a }),
+      });
+      if (!res.ok) throw new Error((await res.text()).slice(0, 200));
+      el('p1').value = ''; el('p2').value = '';
+      el('pmsg').textContent = 'الباسورد اتغيّر.';
+    } catch (err) {
+      el('pmsg').textContent = 'فشل: ' + String(err.message || err).slice(0, 160);
+    }
+  });
+
+  show('boot');
+  start().catch(() => { gone(); });
+</script>
+</Base>
