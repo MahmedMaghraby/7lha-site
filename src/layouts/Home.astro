@@ -1,0 +1,80 @@
+---
+import '../styles/home.css';
+import { SITE_URL } from '../data/index.js';
+
+const { title, description = '', path = '/' } = Astro.props;
+const site = Astro.site ?? new URL(SITE_URL);
+const canonical = new URL(path, site).href;
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="حلّها" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<meta name="theme-color" content="#f7f5ef" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="preload" href="/fonts/amiri-ar-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="alternate" type="application/xml" href="/sitemap.xml" />
+<script is:inline>
+(function () {
+  try {
+    var t = localStorage.getItem('halha:theme');
+    if (t === 'night' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="h-skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="h-bar">
+  <div class="h-bar-in">
+    <a class="h-brand" href="/">حلّها <span>٣ث</span></a>
+    <span class="h-grow"></span>
+    <button class="h-theme" id="theme" type="button" aria-label="الوضع الليلي" aria-pressed="false">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+    </button>
+    <a class="h-login" href="/دخول/">دخول</a>
+  </div>
+</header>
+<main id="main"><slot /></main>
+<footer class="h-foot">
+  <div class="h-foot-in">
+    <span>حلّها ٣ث — أسئلة النماذج الاسترشادية محلولة خطوة بخطوة.</span>
+    <span class="sp"></span>
+    <a href="/بحث/">بحث</a>
+    <a href="/الخصوصية/">الخصوصية</a>
+    <a href="/الشروط/">الشروط</a>
+  </div>
+</footer>
+<script is:inline>
+(function () {
+  var btn = document.getElementById('theme');
+  var root = document.documentElement;
+  function paint() {
+    var night = root.getAttribute('data-theme') === 'night';
+    btn.setAttribute('aria-pressed', night ? 'true' : 'false');
+    btn.setAttribute('aria-label', night ? 'الوضع النهاري' : 'الوضع الليلي');
+  }
+  btn.addEventListener('click', function () {
+    var night = root.getAttribute('data-theme') === 'night';
+    var next = night ? 'light' : 'night';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('halha:theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

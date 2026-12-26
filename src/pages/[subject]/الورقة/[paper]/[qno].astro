@@ -84,7 +84,7 @@ const jsonld = {
   <button type="button" data-reason="غلطة مطبعية">غلطة مطبعية</button>
 </div>
 {(q.steps && q.steps.length > 0) || q.final || isEssay ? (
-  <details class="q-sol" id="sol">
+  <details class="q-sol" id="sol" hidden>
     <summary>{isEssay ? 'الإجابة النموذجية' : 'الشرح'}</summary>
     {q.steps && q.steps.length > 0 ? q.steps.map((st) => <p class="q-p">{clean(st)}</p>) : <p class="q-p">{clean(q.final || '')}</p>}
   </details>
@@ -110,9 +110,12 @@ if(opts){
       if(right){x.classList.add('is-right');var m=x.querySelector('.q-mark.ok');if(m)m.hidden=false;}
       else if(x===b){x.classList.add('is-wrong');var w=x.querySelector('.q-mark.bad');if(w)w.hidden=false;}
     });
+    var sd=document.getElementById('sol');if(sd)sd.hidden=false;
     try{var k='solved:'+subj,d=JSON.parse(localStorage.getItem(k)||'[]');if(d.indexOf(qid)===-1){d.push(qid);localStorage.setItem(k,JSON.stringify(d));}}catch(err){}
   });
 }
+var es=document.getElementById('essay');
+if(es){es.addEventListener('input',function(){var sd=document.getElementById('sol');if(sd&&es.value.trim().length>3)sd.hidden=false;});}
 var hb=document.getElementById('hintBtn'),hx=document.getElementById('hintBox');
 if(hb&&hx)hb.addEventListener('click',function(){var open=hx.hidden;hx.hidden=!open;hb.setAttribute('aria-expanded',open?'true':'false');});
 var sb=document.getElementById('saveBtn'),st=document.getElementById('saveTxt');

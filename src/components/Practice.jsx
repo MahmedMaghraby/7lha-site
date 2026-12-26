@@ -180,7 +180,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </div>
       )}
 
-      {(solTxt || hintTxt) && (
+      {(solTxt || hintTxt) && has && (
         <details className="q-sol">
           <summary>الشرح</summary>
           {solTxt && <p className="q-p">{clean(solTxt)}</p>}

@@ -1,66 +1,28 @@
 ---
-import Quiet from '../layouts/Quiet.astro';
-import { TRACKS } from '../lib/tracks.js';
+import Home from '../layouts/Home.astro';
 ---
-<Quiet
-  title="حلّها — أسئلة النماذج الاسترشادية لثالثة ثانوي، محلولة خطوة بخطوة"
-  description="أسئلة نماذج الوزارة الاسترشادية لثالثة ثانوي، مرتبة على أبواب كتاب الوزارة ودروسها: اختار إجابتك، الصح بينوّر في مكانه، والشرح خطوة بخطوة. من غير تسجيل."
+<Home
+  title="حلّها — أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة"
+  description="أسئلة نماذج الوزارة الاسترشادية، مرتبة على أبواب كتاب الوزارة: تختار إجابتك، الصح بينوّر في مكانه، والشرح خطوة بخطوة. من غير تسجيل."
   path="/"
 >
-<h1 class="q-h1">أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة.</h1>
-<p class="q-lede">ثالثة ثانوي، كل مادة بأبواب كتاب الوزارة ودروسها. تختار إجابتك، والصح بينوّر في مكانه.</p>
-
-<ol class="q-steps">
-  <li><b>اختار مسارك.</b> المسار بيحدد المواد اللي تشوفها، وتقدر تغيّره في أي وقت.</li>
-  <li><b>اختار المادة</b>، وبعدها الباب — ولا الورقة الكاملة لو عايز امتحان.</li>
-  <li><b>ابدأ الحل.</b> تقدمك بيتحفظ على جهازك من غير تسجيل.</li>
-</ol>
-
-<h2 class="q-h2">اختار مسارك</h2>
-<div class="q-list" id="tracks">
-{TRACKS.map((t) => (
-  <button class="q-row" type="button" data-track={t.id}>
-    <span class="q-t">{t.label}</span>
-    <span class="q-m">{t.lang}</span>
-    <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-  </button>
-))}
+<div class="h-main">
+  <section class="h-hero">
+    <h1 class="h-h1">حلمك يستاهل تذاكر صح.</h1>
+    <p class="h-lede">أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة — من غير تسجيل.</p>
+    <div class="h-acts">
+      <a class="h-cta" href="/مسارات/">ثانوية عامة</a>
+      <a class="h-cta ghost" href="/المواد/?t=bac" data-track="bac">بكالوريا</a>
+    </div>
+  </section>
 </div>
-<p class="q-note" id="cur" hidden></p>
-
-<footer class="q-foot">
-  <p>الأسئلة والشرح مفتوحين من غير تسجيل — للطالب وللمدرس. التسجيل اختياري.</p>
-  <p><a href="/بحث/">دوّر على سؤال</a> · <a href="/الخصوصية/">الخصوصية</a> · <a href="/الشروط/">الشروط</a></p>
-</footer>
-</Quiet>
-<script is:inline set:html={`window.__T=${JSON.stringify(TRACKS.map((t) => ({ id: t.id, label: t.label })))};`}></script>
+</Home>
 <script is:inline>
 (function () {
-  var KEY = 'halha:track2';
-  var list = window.__T || [];
-  var cur = document.getElementById('cur');
-  function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.id ? v.id : null; } catch (e) { return null; } }
-  function name(id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label; return ''; }
-  function paint() {
-    var id = read();
-    if (id && name(id)) {
-      cur.hidden = false;
-      cur.textContent = 'مسارك دلوقتي: ' + name(id) + ' — ';
-      var a = document.createElement('a');
-      a.href = '/لوحتي/';
-      a.textContent = 'افتح لوحتك';
-      a.style.textDecoration = 'underline';
-      a.style.textUnderlineOffset = '3px';
-      cur.appendChild(a);
-    }
-    else { cur.hidden = true; }
-  }
-  document.getElementById('tracks').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-track]');
-    if (!b) return;
-    try { localStorage.setItem(KEY, JSON.stringify({ id: b.getAttribute('data-track') })); } catch (err) {}
-    location.href = '/المواد/';
+  var b = document.querySelector('[data-track="bac"]');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    try { localStorage.setItem('halha:track2', JSON.stringify({ id: 'bac' })); } catch (e) {}
   });
-  paint();
 })();
 </script>
