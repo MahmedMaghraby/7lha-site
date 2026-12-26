@@ -11,7 +11,32 @@ export const subjectInfo = (sid) => SUBJECT_INFO[sid];
 export const subjectName = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].name : (CATALOG.find((s) => s.id === sid) || {}).name || '');
 export const chaptersOf = (sid) => CHAPTERS[sid] || [];
 export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);
-export const paperOf = (pid) => PAPERS[pid];
+const MIRROR_RE = /(مرآة|مراة|aloostaz|archive\.org|wayback|toptalim)/i;
+
+/* عنوان الورقة اللي الطالب بيشوفه: اسم الورقة والسنة والمادة بس.
+   اسم موقع النسخة أو تاريخ السحب يفضل في البيانات ومش بيظهر في الواجهة. */
+export const cleanPaperLabel = (raw) =>
+  String(raw || '')
+    .replace(/\(([^)]*)\)/g, (m, inner) => (MIRROR_RE.test(inner) ? ' ' : m))
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\S*\.(com|org|net|dev|info|me)\b\S*/gi, ' ')
+    .replace(/\s*(مرآة|مراة)\s*/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s*[—–-]\s*$/, '')
+    .trim();
+
+export const paperIsUnofficial = (pid) => {
+  const p = PAPERS[pid] || {};
+  return MIRROR_RE.test(String(p.label || '')) || MIRROR_RE.test(String(p.full || ''));
+};
+
+export const paperOf = (pid) => {
+  const p = PAPERS[pid];
+  if (!p) return p;
+  const label = cleanPaperLabel(p.label) || p.label;
+  const full = cleanPaperLabel(p.full) || p.full;
+  return { ...p, labelRaw: p.label, label, full, unofficial: paperIsUnofficial(pid) };
+};
 export const questionCount = (sid) => questionsOf(sid).length;
 
 /* ---- الشعب ----

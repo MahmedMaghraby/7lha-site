@@ -14,7 +14,7 @@ export const chaptersOf = (sid) => CHAPTERS[sid] || [];
 export const chapterById = (sid, id) => chaptersOf(sid).find((c) => c.id === id);
 export const chapterBySlug = (sid, s) => chaptersOf(sid).find((c) => S.slug(c.name) === s);
 export const papersOf = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].papers : []);
-export const paperOf = (pid) => PAPERS[pid];
+export const paperOf = (pid) => S.paperOf(pid);
 export const paperYear = (pid) => (PAPERS[pid] && PAPERS[pid].year) || '٢٠٢٦';
 export const paperKind = (pid) => (PAPERS[pid] && PAPERS[pid].kind) || 'model';
 export const questionYear = (q) => paperYear(q.paper);
@@ -29,7 +29,7 @@ export const paperTree = (sid) =>
   papersOf(sid).reduce((years, pid) => {
     const y = paperYear(pid);
     const bucket = years.find((x) => x.year === y);
-    const entry = { pid, label: paperOf(pid).label, kind: paperKind(pid), count: paperQuestions(pid).length, url: S.paperUrl(sid, pid) };
+    const entry = { pid, label: paperOf(pid).label, unofficial: S.paperIsUnofficial(pid), kind: paperKind(pid), count: paperQuestions(pid).length, url: S.paperUrl(sid, pid) };
     if (bucket) bucket.papers.push(entry);
     else years.push({ year: y, papers: [entry] });
     return years;

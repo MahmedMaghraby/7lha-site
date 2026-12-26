@@ -15,7 +15,7 @@ const yearOrder = (y) => (y.year ? parseInt(String(y.year).replace(/[٠-٩]/g, (
       <div style="margin-top:8px">
         <div class="sect"><b>{y.year || 'نماذج بدون سنة'}</b><span class="sm">{ar(y.papers.length)} {y.papers.length === 1 ? 'ورقة' : 'أوراق'}</span></div>
         <div class="chips">
-          {y.papers.map((p) => (<a class="chip" href={p.url}>{p.label} · {ar(p.count)} سؤالًا</a>))}
+          {y.papers.map((p) => (<a class="chip" href={p.url}>{p.label} · {ar(p.count)} سؤالًا{p.unofficial ? ' · نسخة غير رسمية' : ''}</a>))}
         </div>
       </div>
     ))}
