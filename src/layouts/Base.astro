@@ -89,6 +89,20 @@ const ogImage = new URL('/og.png', site).href;
   }
 })();
 </script>
-<style>.skip{position:absolute;right:-9999px;top:0;background:var(--bg);color:var(--ink);padding:8px 16px;border:1px solid var(--line2);border-radius:10px;z-index:50}.skip:focus{right:16px;top:8px}</style>
+<div id="pendingBar" class="pendingbar" role="status" hidden>فيه إجابات لسه مش متحفظة على الجهاز — هتترفع لما النت يرجع.</div>
+<script>
+import { flushPendingAttempts, pendingAttemptCount } from '../lib/stats.js';
+(function(){
+  var bar=document.getElementById('pendingBar');
+  var show=function(){ if(!bar) return; var n=pendingAttemptCount(); bar.hidden=n===0; };
+  var run=function(){ flushPendingAttempts().then(show).catch(show); };
+  show();
+  if(navigator.onLine) run();
+  window.addEventListener('online',run);
+  window.addEventListener('load',show);
+})();
+</script>
+<style>.skip{position:absolute;right:-9999px;top:0;background:var(--bg);color:var(--ink);padding:8px 16px;border:1px solid var(--line2);border-radius:10px;z-index:50}.skip:focus{right:16px;top:8px}
+.pendingbar{position:fixed;right:12px;left:12px;bottom:12px;max-width:520px;margin:0 auto;padding:10px 14px;border:1px solid var(--accent);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:40}</style>
 </body>
 </html>

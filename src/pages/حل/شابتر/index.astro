@@ -3,33 +3,52 @@ import Base from '../../../layouts/Base.astro';
 import { subjectsForTrack, subjectUrl, chaptersOf, ar } from '../../../data/index.js';
 const keys = ['science-bio', 'science-math', 'arts'];
 const names = { 'science-bio': 'علمي علوم', 'science-math': 'علمي رياضة', arts: 'أدبي' };
-const groups = keys.map((k) => ({ key: k, name: names[k], list: subjectsForTrack(k).filter((s) => s.ready || s.chapterCount > 0) }));
+const groups = keys.map((k) => ({ key: k, name: names[k], list: subjectsForTrack(k).filter((s) => s.ready) }));
 ---
 <Base title="حل شابتر — اختار المادة والباب | حلّها ٣ث" description="اختار مادتك وشعبتك، وبعدها الباب، وحل أسئلة كل باب سؤال ورا سؤال." path="/حل/شابتر/" crumbs={[{ href: '/', label: 'الرئيسية' }, { href: '/حل/', label: 'حل' }, { label: 'شابتر' }]}>
 <div class="hd"><div class="kicker">شابتر</div><h1>اختار المادة</h1>
-<p class="sub">مواد شعبتك بس. اللي لسه بنجهزها مكتوب عليها قريبًا.</p></div>
+<p class="sub">مواد شعبتك. تقدر تغيّر الشعبة من هنا في أي وقت.</p></div>
+
+<div class="chips" id="trackChips" role="tablist" aria-label="الشعبة">
+  {keys.map((k) => (<button type="button" class="chip" data-track-btn={k} role="tab" aria-selected="false">{names[k]}</button>))}
+</div>
+
 {groups.map((g) => (
-  <section class="yearblock" data-track={g.key}>
-    <div class="yhead"><b>{g.name}</b><span class="sm">{ar(g.list.filter((s) => s.ready).length)} مادة جاهزة</span></div>
+  <section class="yearblock" data-track={g.key} hidden>
+    <div class="yhead"><b>{g.name}</b><span class="sm">{ar(g.list.length)} مادة</span></div>
     <div class="cards">
       {g.list.map((s) => (
-        <div class={'card' + (s.ready ? '' : ' soon')}>
-          <span class="ct">{s.name}</span>
-          <span class="cm">{s.ready ? `${ar(s.chapterCount)} ${s.unitPlural} · ${ar(s.count)} سؤالًا` : 'لسه بنجهزها'}</span>
-          {s.ready ? <a class="btn-sm" href={subjectUrl(s.id)}>افتح {s.name}</a> : <span class="tag">قريبًا</span>}
+        <div class="card">
+          <span class="ct">{s.name} — {s.langLabel}</span>
+          <span class="cm">{ar(s.chapterCount)} {s.unitPlural} · {ar(s.count)} سؤالًا</span>
+          <a class="btn-sm" href={subjectUrl(s.id)}>افتح {s.name}</a>
         </div>
       ))}
     </div>
   </section>
 ))}
+<p class="sub" id="noTrack" hidden>مفيش مواد جاهزة للشعبة دي لحد دلوقتي. <a href="/">شوف كل المواد</a>.</p>
+
 <script is:inline>
 (function(){
-  var t=null;try{t=JSON.parse(localStorage.getItem('halha:track')||'null')}catch(e){}
-  if(!t||!t.branch)return;
-  var key=t.branch==='arts'?'arts':'science-'+(t.track||'bio');
+  var KEY='halha:track';
   var blocks=[].slice.call(document.querySelectorAll('[data-track]'));
-  blocks.forEach(function(b){b.hidden=b.getAttribute('data-track')!==key});
-  if(!blocks.some(function(b){return !b.hidden}))blocks.forEach(function(b){b.hidden=false});
+  var chips=[].slice.call(document.querySelectorAll('[data-track-btn]'));
+  var none=document.getElementById('noTrack');
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+  function keyOf(t){ if(!t||!t.branch) return 'science-bio'; return t.branch==='arts'?'arts':'science-'+(t.track||'bio'); }
+  function show(key){
+    var any=false;
+    blocks.forEach(function(b){var on=b.getAttribute('data-track')===key;b.hidden=!on;if(on)any=true;});
+    chips.forEach(function(c){var on=c.getAttribute('data-track-btn')===key;c.classList.toggle('on',on);c.setAttribute('aria-selected',on?'true':'false');});
+    if(none)none.hidden=any;
+  }
+  function save(key){
+    var t={branch:key==='arts'?'arts':'science',track:key==='science-math'?'math':'bio'};
+    try{localStorage.setItem(KEY,JSON.stringify(t))}catch(e){}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){var k=c.getAttribute('data-track-btn');save(k);show(k);});});
+  show(keyOf(read()));
 })();
 </script>
 </Base>

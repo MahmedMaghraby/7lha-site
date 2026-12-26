@@ -84,10 +84,39 @@ export const userKey = () => {
   }
 };
 
-export const postAttempt = async (externalId, chosen, isCorrect) => {
-  if (!statsEnabled()) return;
-  const id = await uuidFor(externalId);
-  if (!id) return;
+// ── الإجابة اللي مش بتتحفظ ────────────────────────────────────────────────
+// الكتابة كانت بتفشل في صمت: لو RLS رفضت أو النت قطع، الطالب بيشوف رقم ناقص
+// كأنه الحقيقة. فبقى لكل إجابة نتيجة واضحة (true/false)، والفاشلة بتستنى على
+// الجهاز لحد ما النت يرجع. المفتاح external_id مش الـuuid، لأن الـuuid بيتجاب
+// من الشبكة — ولو الشبكة هي المشكلة، مفيش uuid يتخزن.
+export const PENDING_KEY = 'halha:pending-attempts';
+const PENDING_MAX = 500;
+
+const readPending = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PENDING_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) {
+    return [];
+  }
+};
+const writePending = (list) => {
+  try {
+    localStorage.setItem(PENDING_KEY, JSON.stringify(list.slice(-PENDING_MAX)));
+  } catch (e) {}
+};
+
+export const pendingAttemptCount = () => readPending().length;
+
+const queueAttempt = (externalId, chosen, isCorrect) => {
+  const list = readPending();
+  const key = `${externalId}|${chosen}`;
+  if (list.some((x) => `${x.external_id}|${x.chosen}` === key)) return;
+  list.push({ external_id: externalId, chosen, is_correct: !!isCorrect, ts: Date.now() });
+  writePending(list);
+};
+
+const sendAttempt = async (id, chosen, isCorrect) => {
   const payload = { question_id: id, user_key: userKey(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect, referral_code: readRef() };
   try {
     const res = await fetch(`${URL_BASE}/rest/v1/attempts`, {
@@ -100,19 +129,56 @@ export const postAttempt = async (externalId, chosen, isCorrect) => {
       // wrong one.
       body: JSON.stringify(payload),
     });
+    if (res.ok) return true;
     // If the referral_code column is not in the table yet, the insert is rejected
     // for the whole row and the student's answer is lost. So a rejected write is
     // retried without the column: a lost attribution is a missing number, a lost
     // attempt is a broken site.
-    if (!res.ok) {
-      const { referral_code: _drop, ...base } = payload;
-      await fetch(`${URL_BASE}/rest/v1/attempts`, {
-        method: 'POST',
-        headers: headers({ Prefer: 'return=minimal' }),
-        body: JSON.stringify(base),
-      });
+    const { referral_code: _drop, ...base } = payload;
+    const retry = await fetch(`${URL_BASE}/rest/v1/attempts`, {
+      method: 'POST',
+      headers: headers({ Prefer: 'return=minimal' }),
+      body: JSON.stringify(base),
+    });
+    return retry.ok;
+  } catch (e) {
+    return false;
+  }
+};
+
+// true = the answer is in the database. false = it is on this device, waiting.
+export const postAttempt = async (externalId, chosen, isCorrect) => {
+  if (!statsEnabled() || !externalId) return false;
+  const id = await uuidFor(externalId);
+  if (!id) {
+    queueAttempt(externalId, chosen, isCorrect);
+    return false;
+  }
+  const ok = await sendAttempt(id, chosen, isCorrect);
+  if (!ok) queueAttempt(externalId, chosen, isCorrect);
+  return ok;
+};
+
+// Send what is waiting. Called when the page opens and when the browser comes
+// back online, so a student who walked out of wifi does not have to do anything.
+export const flushPendingAttempts = async () => {
+  if (!statsEnabled()) return 0;
+  const list = readPending();
+  if (!list.length) return 0;
+  const kept = [];
+  let sent = 0;
+  for (const item of list) {
+    const id = await uuidFor(item.external_id);
+    if (!id) {
+      kept.push(item);
+      continue;
     }
-  } catch (e) {}
+    const ok = await sendAttempt(id, item.chosen, item.is_correct);
+    if (ok) sent += 1;
+    else kept.push(item);
+  }
+  writePending(kept);
+  return sent;
 };
 
 export const postReport = async (externalId, reason, note) => {

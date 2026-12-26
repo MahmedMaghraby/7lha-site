@@ -22,7 +22,7 @@ const sampleQ = anyQ ? questionsOf(anyQ.id)[0] : null;
 <section class="hero">
 <div class="kicker">الثانوية العامة · النماذج الاسترشادية ٢٠٢٦</div>
 <h1>أسئلة النماذج الاسترشادية، محلولة خطوة بخطوة.</h1>
-<p class="lede">اختار شعبتك، وبعدها المادة والباب، اقرا السؤال وحاول، وبعدها افتح الحل خطوة بخطوة مع سبب كل اختيار. مفيش حساب ومفيش تسجيل.</p>
+<p class="lede">اختار شعبتك، وبعدها المادة والباب، اقرا السؤال وحاول، وبعدها افتح الحل خطوة بخطوة مع سبب كل اختيار. ابدأ من غير حساب. سجّل لما تحب نحفظ تقدمك.</p>
 <div class="ctarow"><a class="btn-lg" href="/حل/شابتر/">ابدأ حل</a><a class="btn ghost2" href="/حل/امتحان/">امتحان كامل</a></div>
 </section>
 
@@ -43,11 +43,11 @@ const sampleQ = anyQ ? questionsOf(anyQ.id)[0] : null;
 
 <div class="sect"><b>المواد</b><span class="sm" id="trackLabel"></span></div>
 <div class="cards" id="subjects">
-{subs.map((s) => (
-  <div class={'card' + (s.ready ? '' : ' soon')} data-tracks={s.tracks.join(' ')}>
-    <span class="ct">{s.name}</span>
-    <span class="cm">{s.ready ? `${ar(s.chapterCount)} ${s.unitPlural} · ${ar(s.count)} سؤالًا` : 'لسه بنجهزها'}</span>
-    {s.ready ? <a class="btn-sm" href={subjectUrl(s.id)}>افتح {s.name}</a> : <span class="tag">قريبًا</span>}
+{ready.map((s) => (
+  <div class="card" data-tracks={s.tracks.join(' ')}>
+    <span class="ct">{s.name} — {s.langLabel}</span>
+    <span class="cm">{ar(s.chapterCount)} {s.unitPlural} · {ar(s.count)} سؤالًا</span>
+    <a class="btn-sm" href={subjectUrl(s.id)}>افتح {s.name}</a>
   </div>
 ))}
 </div>

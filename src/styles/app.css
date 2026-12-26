@@ -60,7 +60,8 @@ body{background:var(--bg)}
 /* ---------- كمّل من حيث وقفت ---------- */
 .resumecard{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--bg);text-decoration:none}
 .resumecard b{font-size:16px}
-.resumecard span{display:block;font-size:14px;color:var(--ink2)}
+.resumecard>span:first-child>span{display:block;font-size:14px;color:var(--ink2)}
+.resumecard .btn-sm{color:#fff;background:var(--accent);font-size:15px;font-weight:600;flex:0 0 auto}
 
 /* ---------- الشكل ---------- */
 .fig{margin-top:16px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);text-align:center}
