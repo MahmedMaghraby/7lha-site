@@ -11,6 +11,21 @@ const URL_BASE = process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || 
 const KEY = process.env.SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || '';
 const OUT = path.join(process.cwd(), 'src/data/supabase/index.js');
 
+// Ministry guidance models 1 and 2 were imported in slices: three papers each,
+// all carrying the same display name, which read as three papers called
+// «النموذج الاسترشادي الأول». They are one paper each. The rows move under one
+// slug, keep their original question numbers, and the slice URLs redirect.
+const PAPER_MERGE = {
+  'physics-batch1': { slug: 'physics_model1_2026', label: 'النموذج الاسترشادي الأول' },
+  'physics-batch2': { slug: 'physics_model1_2026' },
+  'physics-batch3': { slug: 'physics_model1_2026' },
+  'physics-batch4': { slug: 'physics_model2_2026', label: 'النموذج الاسترشادي الثاني' },
+  'physics-batch5': { slug: 'physics_model2_2026' },
+  'physics-batch6': { slug: 'physics_model2_2026' },
+};
+const mergedSlug = (slug) => (PAPER_MERGE[slug] ? PAPER_MERGE[slug].slug : slug);
+
+
 const get = async (table, query = 'select=*') => {
   const out = [];
   const page = 1000; // PostgREST caps a response at 1000 rows
@@ -93,16 +108,25 @@ const main = async () => {
     })),
     papers: papers.map((p) => {
       const s = subjById.get(p.subject_id);
+      const merge = PAPER_MERGE[p.slug];
       return {
-        slug: p.slug,
+        slug: merge ? merge.slug : p.slug,
         subject_slug: s ? s.slug : '',
-        label: p.label || p.slug,
-        name_ar: p.name_ar || '',
+        label: (merge && merge.label) || p.label || p.slug,
+        name_ar: (merge && merge.label) || p.name_ar || '',
         year: p.year ? String(p.year) : '',
         kind: p.kind || 'model',
         url: p.url || '',
+        merged_from: merge ? [p.slug] : [],
       };
-    }),
+    }).reduce((list, p) => {
+      // A slice that lands on a slug already listed folds into it: the first
+      // slice supplies the label and the PDF, the rest only add their rows.
+      const seen = list.find((x) => x.slug === p.slug);
+      if (seen) { seen.merged_from = [...seen.merged_from, ...p.merged_from]; return list; }
+      list.push(p);
+      return list;
+    }, []),
     chapters: chapters.map((c) => {
       const s = subjById.get(c.subject_id);
       return {
@@ -118,7 +142,7 @@ const main = async () => {
       return {
         external_id: q.external_id || q.id,
         subject_slug: s ? s.slug : '',
-        paper_slug: p ? p.slug : '',
+        paper_slug: p ? mergedSlug(p.slug) : '',
         chapter_number: c ? (c.number ?? c.sort_order ?? 0) : 0,
         chapter_name: c ? c.name_ar : '',
         question_no: q.question_no,

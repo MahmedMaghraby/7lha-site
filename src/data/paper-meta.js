@@ -22,6 +22,8 @@ export const PAPER_META = {
   'chemistry_en_model2': { exam_type: 'استرشادي', year: '2026', model_number: 2, round: null, note: 'unknown' },
   'physics_en_model1': { exam_type: 'استرشادي', year: '2026', model_number: 1, round: null, note: 'unknown' },
   'physics_en_model2': { exam_type: 'استرشادي', year: '2026', model_number: 2, round: null, note: 'unknown' },
+  'physics_model1_2026': { exam_type: 'استرشادي', year: '2026', model_number: 1, round: null, note: 'ministry_pdf' },
+  'physics_model2_2026': { exam_type: 'استرشادي', year: '2026', model_number: 2, round: null, note: 'ministry_pdf' },
   'physics-batch1': { exam_type: 'استرشادي', year: '2026', model_number: 1, round: null, note: 'ministry_pdf' },
   'physics-batch2': { exam_type: 'استرشادي', year: '2026', model_number: 1, round: null, note: 'ministry_pdf' },
   'physics-batch3': { exam_type: 'استرشادي', year: '2026', model_number: 1, round: null, note: 'ministry_pdf' },
