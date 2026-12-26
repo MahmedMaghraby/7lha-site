@@ -262,50 +262,60 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     el('saved').textContent = 'اتحفظ — ' + changes.length + ' خانة، والتعديل اتسجل.';
   };
 
-  el('lform').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    el('loginerr').textContent = '';
-    el('lbtn').disabled = true;
+  const init = () => {
     try {
-      const s = await signIn(el('lemail').value.trim(), el('lpass').value);
-      const email = (s.user && s.user.email) || '';
-      if (email.toLowerCase() !== ADMIN) { el('loginerr').textContent = 'الإيميل ده مش إيميل الأدمن.'; return; }
-      localStorage.setItem(SKEY, JSON.stringify(s));
-      session = s;
-      hide('login'); show('app');
-      el('who').textContent = email;
-      await Promise.all([numbers(), held()]);
+    el('lform').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      el('loginerr').textContent = '';
+      el('lbtn').disabled = true;
+      try {
+        const s = await signIn(el('lemail').value.trim(), el('lpass').value);
+        const email = (s.user && s.user.email) || '';
+        if (email.toLowerCase() !== ADMIN) { el('loginerr').textContent = 'الإيميل ده مش إيميل الأدمن.'; return; }
+        localStorage.setItem(SKEY, JSON.stringify(s));
+        session = s;
+        hide('login'); show('app');
+        el('who').textContent = email;
+        await Promise.all([numbers(), held()]);
+      } catch (err) {
+        el('loginerr').textContent = 'الدخول فشل: ' + String(err.message || err).slice(0, 160);
+      } finally {
+        el('lbtn').disabled = false;
+      }
+    });
+
+    el('find').addEventListener('submit', async (e) => { e.preventDefault(); try { await find(el('q').value); } catch (err) { el('results').textContent = 'خطأ: ' + err.message; } });
+    el('eform').addEventListener('submit', (e) => { save(e).catch((err) => { el('saved').textContent = 'فشل الحفظ: ' + err.message; }); });
+
+    el('pform').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const a = el('p1').value; const b = el('p2').value;
+      el('pmsg').textContent = '';
+      if (a.length < 8) { el('pmsg').textContent = 'الباسورد قصير — ٨ حروف على الأقل.'; return; }
+      if (a !== b) { el('pmsg').textContent = 'التأكيد مش مطابق.'; return; }
+      try {
+        const res = await fetch(URLB + '/auth/v1/user', {
+          method: 'PUT',
+          headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: a }),
+        });
+        if (!res.ok) throw new Error((await res.text()).slice(0, 200));
+        el('p1').value = ''; el('p2').value = '';
+        el('pmsg').textContent = 'الباسورد اتغيّر.';
+      } catch (err) {
+        el('pmsg').textContent = 'فشل: ' + String(err.message || err).slice(0, 160);
+      }
+    });
+
+    show('boot');
+    start().catch(() => { gone(); });
     } catch (err) {
-      el('loginerr').textContent = 'الدخول فشل: ' + String(err.message || err).slice(0, 160);
-    } finally {
-      el('lbtn').disabled = false;
+      console.error('admin init failed', err);
+      gone();
     }
-  });
+  };
 
-  el('find').addEventListener('submit', async (e) => { e.preventDefault(); try { await find(el('q').value); } catch (err) { el('results').textContent = 'خطأ: ' + err.message; } });
-  el('eform').addEventListener('submit', (e) => { save(e).catch((err) => { el('saved').textContent = 'فشل الحفظ: ' + err.message; }); });
-
-  el('pform').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const a = el('p1').value; const b = el('p2').value;
-    el('pmsg').textContent = '';
-    if (a.length < 8) { el('pmsg').textContent = 'الباسورد قصير — ٨ حروف على الأقل.'; return; }
-    if (a !== b) { el('pmsg').textContent = 'التأكيد مش مطابق.'; return; }
-    try {
-      const res = await fetch(URLB + '/auth/v1/user', {
-        method: 'PUT',
-        headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: a }),
-      });
-      if (!res.ok) throw new Error((await res.text()).slice(0, 200));
-      el('p1').value = ''; el('p2').value = '';
-      el('pmsg').textContent = 'الباسورد اتغيّر.';
-    } catch (err) {
-      el('pmsg').textContent = 'فشل: ' + String(err.message || err).slice(0, 160);
-    }
-  });
-
-  show('boot');
-  start().catch(() => { gone(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 </script>
 </Base>
