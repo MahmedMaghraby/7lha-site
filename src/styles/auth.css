@@ -103,9 +103,9 @@ html.sx .sx-auth-try span{display:block;font-size:12.5px;color:var(--muted);line
 html.sx .sx-auth-rule{width:190px;height:1px;margin-top:34px;background:rgba(60,50,34,.32)}
 
 @media (max-width:860px){
-  html.sx .sx-auth{grid-template-columns:minmax(0,1fr);gap:46px;padding-block:28px 56px}
+  html.sx .sx-auth{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:24px 56px}
   html.sx .sx-auth-txt{order:-1;max-width:none}
-  html.sx .sx-auth-card{max-width:440px;margin:8px auto 0;width:100%;min-width:0}
+  html.sx .sx-auth-card{max-width:440px;margin:14px auto 0;width:100%;min-width:0}
   html.sx .sx-auth-h1{font-size:clamp(2.1rem,8vw,2.7rem)}
   html.sx .sx-auth-lede{margin-top:14px}
   html.sx .sx-auth-try{margin-top:22px;width:100%}

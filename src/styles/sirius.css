@@ -28,9 +28,9 @@ html.sx .h-bar{position:sticky;inset-block-start:17px;z-index:40;background:tran
 html.sx .h-bar-in{
   width:min(var(--frame),calc(100% - 2 * var(--g)));height:72px;padding:10px 16px;gap:18px;
   border:1px solid rgba(69,63,53,.11);border-radius:22px;
-  background:rgba(248,246,240,.4);
-  -webkit-backdrop-filter:blur(24px) saturate(1.85) brightness(1.06);
-  backdrop-filter:blur(24px) saturate(1.85) brightness(1.06);
+  background:rgba(247,245,239,.88);
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);
+  backdrop-filter:blur(24px) saturate(1.4);
   box-shadow:0 12px 32px -14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.14);
 }
 html.sx .h-brand{font-family:var(--serif);font-weight:700;font-size:21.6px;line-height:1;color:var(--ink);gap:6px}
@@ -64,7 +64,7 @@ html.sx .h-foot-in a:not(.h-foot-brand):hover{color:var(--gold-text)}
 }
 
 /* ── إطار الصفحة ── */
-html.sx .sx-page{width:min(var(--frame),calc(100% - 2 * var(--g)));margin-inline:auto;padding-block-end:8px}
+html.sx .sx-page{width:min(var(--frame),calc(100% - 2 * var(--g)));margin-inline:auto;padding-block:30px 8px}
 
 /* ── كتلة الترحيب ── */
 html.sx .sx-hello{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:15px;padding:24px 8px 0;margin-block-start:3px}
@@ -225,7 +225,7 @@ html.sx[data-theme="night"] body{
   background:radial-gradient(circle at top left,rgba(210,170,92,.10),transparent 34rem),
              linear-gradient(135deg,#14110c,#1a150f);
 }
-html.sx[data-theme="night"] .h-bar-in{background:rgba(30,25,18,.55);border-color:rgba(255,240,214,.12);box-shadow:0 12px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+html.sx[data-theme="night"] .h-bar-in{background:rgba(26,21,15,.86);border-color:rgba(255,240,214,.12);box-shadow:0 12px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
 html.sx[data-theme="night"] .h-nav{background:rgba(255,255,255,.06);border-color:rgba(255,240,214,.10)}
 html.sx[data-theme="night"] .h-link[aria-current="page"]{background:rgba(255,255,255,.1);color:#f3eee3}
 html.sx[data-theme="night"] .h-login{background:rgba(255,255,255,.06);border-color:rgba(255,240,214,.14)}
