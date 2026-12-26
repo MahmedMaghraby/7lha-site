@@ -242,7 +242,21 @@ const main = async () => {
   // line, and they double-serve rows that are already in the table. The build
   // stops if that array ever holds a question again.
   const contentSrc = fs.readFileSync(path.join(process.cwd(), 'src/data/content.js'), 'utf8');
-  const manualAt = contentSrc.indexOf('QUESTIONS_MANUAL');
+  for (const arrayName of ['QUESTIONS_MANUAL', 'CHAPTERS_MANUAL']) {
+    const at = contentSrc.indexOf(arrayName);
+    if (at === -1) continue;
+    const openAt = contentSrc.indexOf('[', contentSrc.indexOf('=', at));
+    const braceAt = contentSrc.indexOf('{', contentSrc.indexOf('=', at));
+    const nextBracket = contentSrc.slice(openAt + 1).trimStart()[0];
+    const nextBrace = contentSrc.slice(braceAt + 1).trimStart()[0];
+    const hasEntries = openAt !== -1 && (nextBracket === '{' || nextBrace === '"');
+    if (hasEntries) {
+      const err = new Error(`src/data/content.js still holds hand-written ${arrayName}. Content belongs in the database: import the rows and empty it.`);
+      err.fatal = true;
+      throw err;
+    }
+  }
+  const manualAt = -1;
   if (manualAt !== -1) {
     const openAt = contentSrc.indexOf('[', manualAt);
     const nextChar = contentSrc.slice(openAt + 1).trimStart()[0];
