@@ -7,6 +7,9 @@ import CrowdStats from './CrowdStats.jsx';
 
 const { q, chapter, paper, year = '', pos, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
 const letters = ['أ', 'ب', 'ج', 'د'];
+// flag_reason is ours and must never reach a student: it records how we settled a
+// question, not what the student needs. Nothing here reads it, on a held row or a
+// published one, and nothing should start to.
 const srcLine = sourceLine(q.paper);
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const isEssay = q.type === 'essay';
