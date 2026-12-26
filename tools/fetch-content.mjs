@@ -183,7 +183,9 @@ const main = async () => {
       unit_plural: s.unit_plural || 'أبواب',
       sort_order: s.sort_order ?? 0,
     })),
-    papers: papers.map((p) => {
+    // A paper with no published question is not a paper the student can open:
+    // three empty biology papers were sitting in the lists as dead links.
+    papers: papers.filter((p) => questions.some((q) => q.paper_id === p.id)).map((p) => {
       const s = subjById.get(p.subject_id);
       return {
         slug: p.slug,
@@ -195,7 +197,9 @@ const main = async () => {
         url: p.url || '',
         // Where a paper's answers come from. Only 'ministry' is ever shown to a
         // reader; every other value renders as silence, which is the design.
-        marks_source: p.marks_source || 'unknown',
+        // What the database says, never a value we invent: writing 'unknown'
+        // here made the grades agent fix the column after every build.
+        marks_source: p.marks_source || '',
         mark_scheme: p.mark_scheme || '',
       };
     }),
