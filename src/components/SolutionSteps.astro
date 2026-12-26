@@ -1,8 +1,11 @@
 ---
 import { ar } from '../data/index.js';
 const { steps = [], open = false } = Astro.props;
+const single = steps.length === 1;
 ---
 <div class="sol" hidden={!open}>
-{open && <div class="h"><b>الحل خطوة بخطوة</b><span class="sm">{ar(steps.length)} خطوات</span></div>}
-{steps.map((st, i) => <div class="step"><h3>الخطوة {ar(i + 1)}</h3><p>{st}</p></div>)}
+{open && <div class="h"><b>{single ? 'الشرح' : 'الحل خطوة بخطوة'}</b>{!single && <span class="sm">{ar(steps.length)} خطوات</span>}</div>}
+{single
+  ? <p class="soltext">{steps[0]}</p>
+  : steps.map((st, i) => <div class="step"><h3>الخطوة {ar(i + 1)}</h3><p>{st}</p></div>)}
 </div>

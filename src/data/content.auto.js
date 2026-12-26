@@ -1,0 +1,406 @@
+// Subjects built from the question files.
+//
+// Every JSON file in ./questions/ is one paper, or one bank of past-paper
+// questions when its rows carry more than one paper name. Drop a new file in
+// that folder, rebuild, and its questions show up under their subject — no
+// other file needs editing.
+//
+// Row fields: subject, chapter, paper, question_no, type, question_text,
+// choice_a..d, correct_choice, solution_ar, hint_ar, final_answer, flagged,
+// flag_reason.
+//
+// Rows with flagged = true / "1" are left out of the site: the collector
+// marked them as uncertain, and a study site must not teach a doubtful answer.
+// Fix a row and clear its flag to bring it back.
+
+import SNAPSHOT from './supabase/index.js';
+
+const FILES = import.meta.glob('./questions/*.json', { eager: true, import: 'default' });
+
+const ANSWER_LETTERS = {
+  'أ': 0, 'ا': 0, 'a': 0, 'A': 0, '1': 0, '١': 0,
+  'ب': 1, 'b': 1, 'B': 1, '2': 1, '٢': 1,
+  'ج': 2, 'c': 2, 'C': 2, '3': 2, '٣': 2,
+  'د': 3, 'd': 3, 'D': 3, '4': 3, '٤': 3,
+  'هـ': 4, 'ه': 4, 'e': 4, 'E': 4, '5': 4, '٥': 4,
+};
+export const answerIndex = (v) => {
+  const t = String(v ?? '').trim();
+  if (t in ANSWER_LETTERS) return ANSWER_LETTERS[t];
+  return -1;
+};
+
+const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const toAr = (v) => String(v).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
+
+// The content pass writes either the Arabic name or the id itself. Both work.
+const SUBJECTS_BY_NAME = {
+  'الأحياء': 'biology',
+  'الكيمياء': 'chemistry',
+  'الفيزياء': 'physics',
+  'التاريخ': 'history',
+  'الرياضيات': 'math',
+  'الإحصاء': 'statistics',
+  'الجيولوجيا': 'geology',
+  biology: 'biology', chemistry: 'chemistry', physics: 'physics', history: 'history',
+  math: 'math', statistics: 'statistics', geology: 'geology',
+  biology_en: 'biology_en', chemistry_en: 'chemistry_en', physics_en: 'physics_en', math_en: 'math_en',
+};
+
+const SUBJECT_META = {
+  biology_en: {
+    name: 'Biology (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    title: 'Biology — 3rd secondary (English medium)', bookTitle: 'Ministry book — Biology', bookUrl: '',
+  },
+  chemistry_en: {
+    name: 'Chemistry (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    title: 'Chemistry — 3rd secondary (English medium)', bookTitle: 'Ministry book — Chemistry', bookUrl: '',
+  },
+  physics_en: {
+    name: 'Physics (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    title: 'Physics — 3rd secondary (English medium)', bookTitle: 'Ministry book — Physics', bookUrl: '',
+  },
+  math_en: {
+    name: 'Math (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    title: 'Math — 3rd secondary (English medium)', bookTitle: 'Ministry book — Math', bookUrl: '',
+  },
+  geology: {
+    name: 'الجيولوجيا', stream: 'science', unitName: 'باب', unitPlural: 'أبواب',
+    title: 'الجيولوجيا — الصف الثالث الثانوي (علمي)', bookTitle: 'كتاب الوزارة — الجيولوجيا', bookUrl: '',
+  },
+  statistics: {
+    name: 'الإحصاء', stream: 'arts', unitName: 'باب', unitPlural: 'أبواب',
+    title: 'الإحصاء — الصف الثالث الثانوي (أدبي)', bookTitle: 'كتاب الوزارة — الإحصاء', bookUrl: '',
+  },
+  math: {
+    name: 'الرياضيات البحتة', stream: 'science', unitName: 'باب', unitPlural: 'أبواب',
+    title: 'الرياضيات — الصف الثالث الثانوي (علمي)', bookTitle: 'كتاب الوزارة — الرياضيات', bookUrl: '',
+  },
+  biology: {
+    name: 'الأحياء',
+    stream: 'science',
+    unitName: 'فصل',
+    unitPlural: 'فصول',
+    title: 'الأحياء — الصف الثالث الثانوي (علمي)',
+    bookTitle: 'كتاب الوزارة — الأحياء للصف الثالث الثانوي',
+    bookUrl: '',
+  },
+  chemistry: {
+    name: 'الكيمياء',
+    stream: 'science',
+    unitName: 'باب',
+    unitPlural: 'أبواب',
+    title: 'الكيمياء — الصف الثالث الثانوي (علمي)',
+    bookTitle: 'كتاب الوزارة — الكيمياء للصف الثالث الثانوي',
+    bookUrl: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf',
+  },
+};
+
+// Official paper PDFs, checked page by page against the extracted questions.
+const PAPER_PDF = {
+  history_all-1: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_1.pdf',
+  history_all-4: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_2.pdf',
+  physics-batch1: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf',
+  physics-batch2: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf',
+  physics-batch3: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf',
+  physics-batch4: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf',
+  physics-batch5: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf',
+  physics-batch6: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf',
+  bio_model1_2026: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_1.pdf',
+  bio_model2_2026: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_2.pdf',
+  chem_model1_2026: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_1.pdf',
+  chem_model2_2026: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_2.pdf',
+};
+
+const ORDINAL_WORDS = {
+  'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثانى': 2, 'الثالث': 3, 'الرابع': 4,
+  'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10,
+};
+const ORDINAL_SHORT = {
+  1: 'أول', 2: 'ثانٍ', 3: 'ثالث', 4: 'رابع', 5: 'خامس',
+  6: 'سادس', 7: 'سابع', 8: 'ثامن', 9: 'تاسع', 10: 'عاشر',
+};
+const ordinalWord = (text) => {
+  for (const word of Object.keys(ORDINAL_WORDS)) if (String(text).includes(word)) return word;
+  return '';
+};
+const ordinalOf = (text) => ORDINAL_WORDS[ordinalWord(text)] || null;
+const yearOf = (text, fallback) => {
+  const m = String(text).match(/(20\d\d)/);
+  return toAr(m ? m[1] : fallback);
+};
+// A question that says "الشكل المقابل" but carries no image needs a pointer to
+// the original paper.
+const FIGURE = /الشكل|المقابل|الرسم|قطاع|منظر|المخطط/;
+
+const fileBase = (path) => path.replace(/^.*\//, '').replace(/\.json$/, '');
+
+// A solution is stored as one text field. Where the collector numbered its
+// parts, those parts are the steps; otherwise the whole text is one step.
+export const splitSteps = (text) => {
+  const raw = String(text || '').trim();
+  if (!raw) return [];
+  const parts = raw
+    .split(/\n+/)
+    .map((line) => line.replace(/^\s*[٠-٩0-9]{1,2}\s*[).\-–]\s*/, '').trim())
+    .filter(Boolean);
+  return parts.length ? parts : [raw];
+};
+
+const sortKey = (ord, isBank) => (isBank ? 90 : ord || 50);
+
+// A paper's own name is what a student should read. Anything about the mirror it
+// came from, or the capture date, stays in `provenance` and shows as one badge.
+export const badgeOf = (label) => {
+  const t = String(label || '');
+  const mirror = t.match(/مرآة\s*([a-z0-9.-]+\.[a-z]{2,})/i);
+  if (mirror) return `مرآة ${mirror[1]}`;
+  if (/إعادة نشر/.test(t)) return 'نسخة إعادة نشر';
+  if (/غير موثّق|غير رسمي/.test(t)) return 'نسخة غير رسمية';
+  return '';
+};
+
+export function buildAuto() {
+  const papers = {};
+  const subjectInfo = {};
+  const chapters = {};
+  const questions = [];
+  const order = {}; // sid -> [{ pid, key }]
+  const chapterIds = {}; // sid -> Map(label -> { id, name })
+  const usedIds = {}; // sid -> Set(id)
+
+  for (const [path, rows] of Object.entries(FILES)) {
+    if (!Array.isArray(rows) || rows.length === 0) continue;
+    const pid = fileBase(path);
+    const sid = SUBJECTS_BY_NAME[String(rows[0].subject).trim()];
+    if (!sid) continue;
+    const meta = SUBJECT_META[sid];
+    if (!meta) continue;
+
+    const labels = [...new Set(rows.map((r) => String(r.paper || '').trim()))].filter(Boolean);
+    const isBank = labels.length > 1;
+    const raw = labels[0] || '';
+    const slugLabel = /^[a-z0-9._-]+$/i.test(raw); // bio-en-1 style
+    const explicit = String(rows[0].paper_label || '').trim();
+    const year = yearOf(isBank ? pid : raw, isBank ? '٢٠٢٥' : '٢٠٢٦');
+    const word = isBank || slugLabel ? '' : ordinalWord(raw);
+    const ord = isBank || slugLabel ? null : ordinalOf(raw);
+
+    papers[pid] = {
+      id: pid,
+      year,
+      subject: sid,
+      provenance: raw,
+      badge: badgeOf(raw),
+      label: explicit || (isBank ? `بنك ${year}` : slugLabel ? raw : `استرشادي ${ORDINAL_SHORT[ord] || word} ${year}`.trim()),
+      short: explicit || (isBank ? `${meta.name} — بنك ${year}` : slugLabel ? `${meta.name} — ${raw}` : `${meta.name} — استرشادي ${ORDINAL_SHORT[ord] || word}`),
+      full: isBank
+        ? `بنك أسئلة ${year} — دور أول وثانٍ ونماذج تجريبية`
+        : slugLabel ? `${meta.name} — ${raw}` : `النموذج الاسترشادي ${word} — ${meta.name} — ${year}`,
+      url: PAPER_PDF[pid] || '',
+      kind: isBank ? 'bank' : 'model',
+    };
+    (order[sid] = order[sid] || []).push({ pid, key: sortKey(ord, isBank) });
+
+    if (!chapterIds[sid]) { chapterIds[sid] = new Map(); usedIds[sid] = new Set(); }
+    const map = chapterIds[sid];
+    const used = usedIds[sid];
+
+    for (const r of rows) {
+      const flag = String(r.flagged ?? '').trim().toLowerCase();
+      if (flag === '1' || flag === 'true') continue;
+
+      const type = String(r.type || '').trim() === 'essay' ? 'essay' : 'mcq';
+      const rawChoices = ['choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e']
+        .map((k) => String(r[k] ?? '').trim());
+      while (rawChoices.length && !rawChoices[rawChoices.length - 1]) rawChoices.pop();
+      const choices = type === 'mcq' ? rawChoices : null;
+      const answer = type === 'mcq' ? answerIndex(r.correct_choice) : null;
+      if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
+
+      const chapterIsNumber = typeof r.chapter === 'number' || /^\d+$/.test(String(r.chapter || '').trim());
+      const rawChapter = chapterIsNumber
+        ? `#${String(r.chapter).trim()}`
+        : String(r.chapter || '').trim();
+      if (!map.has(rawChapter)) {
+        const n = chapterIsNumber ? Number(String(r.chapter).trim()) : ordinalOf(rawChapter);
+        let id = n || map.size + 1;
+        while (used.has(id)) id += 1;
+        used.add(id);
+        const given = String(r.chapter_label || '').trim();
+        const name = given || (chapterIsNumber
+          ? `${meta.unitName} ${id}`
+          : rawChapter.includes(':') ? rawChapter.split(':').slice(1).join(':').trim() : rawChapter);
+        map.set(rawChapter, { id, name });
+      }
+      const ch = map.get(rawChapter).id;
+
+      const qid = `${pid}-${r.question_no}`;
+      const image = String(r.image || '').trim();
+
+      questions.push({
+        id: qid,
+        subject: sid,
+        lang: 'ar',
+        ch,
+        paper: pid,
+        qno: Number(r.question_no),
+        type,
+        text: String(r.question_text || '').trim(),
+        choices,
+        answer,
+        steps: splitSteps(r.solution_ar),
+        final: String(r.final_answer || '').trim(),
+        hint: String(r.hint_ar || '').trim(),
+        keyTerms: Array.isArray(r.key_terms)
+          ? r.key_terms.map((x) => String(x).trim()).filter(Boolean)
+          : String(r.key_terms || '').split(/[،,؛;]/).map((x) => x.trim()).filter(Boolean),
+        source: isBank ? String(r.paper || '').trim() : '',
+        // A figure, when the content pass cropped one. Path is under public/.
+        img: image ? (image.startsWith('/') ? image : `/${image}`) : '',
+        imgAlt: String(r.image_alt || '').trim() || `شكل سؤال ${r.question_no} — ${String(r.chapter || '').trim()}`,
+        figNote: FIGURE.test(String(r.question_text || '')) && !image,
+      });
+    }
+  }
+
+  for (const sid of Object.keys(order)) {
+    order[sid].sort((a, b) => a.key - b.key || a.pid.localeCompare(b.pid));
+    const pids = order[sid].map((o) => o.pid);
+    const meta = SUBJECT_META[sid];
+    subjectInfo[sid] = {
+      id: sid,
+      name: meta.name,
+      stream: meta.stream,
+      unitName: meta.unitName,
+      unitPlural: meta.unitPlural,
+      title: meta.title,
+      bookTitle: meta.bookTitle,
+      bookUrl: meta.bookUrl,
+      papers: pids,
+    };
+    chapters[sid] = [...chapterIds[sid].values()].sort((a, b) => a.id - b.id);
+  }
+
+  const rank = {};
+  for (const sid of Object.keys(order)) order[sid].forEach((o, i) => { rank[o.pid] = i; });
+  questions.sort((a, b) => (rank[a.paper] - rank[b.paper]) || (a.qno - b.qno));
+
+  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions };
+}
+
+
+// The same content, built from the Supabase snapshot that tools/fetch-content.mjs
+// writes at build time. Slugs and ids are already resolved there.
+export function buildFromSnapshot(snap) {
+  const papers = {};
+  const subjectInfo = {};
+  const chapters = {};
+  const questions = [];
+  const order = {};
+  const yearOf = (y) => toAr(String(y || '').replace(/[^0-9]/g, '') || '٢٠٢٦');
+
+  for (const p of snap.papers || []) {
+    if (!p.subject_slug) continue;
+    const meta = SUBJECT_META[p.subject_slug] || {};
+    const clean = String(p.name_ar || p.label || p.slug).trim();
+    const provenance = String(p.label || '').trim();
+    papers[p.slug] = {
+      id: p.slug,
+      year: yearOf(p.year),
+      subject: p.subject_slug,
+      label: clean,
+      provenance,
+      badge: badgeOf(provenance),
+      short: `${meta.name || p.subject_slug} — ${clean}`,
+      full: `${clean} — ${meta.name || p.subject_slug} — ${yearOf(p.year)}`,
+      url: p.url || '',
+      kind: p.kind || 'model',
+    };
+    (order[p.subject_slug] = order[p.subject_slug] || []).push(p.slug);
+  }
+
+  const bySubject = {};
+  for (const c of snap.chapters || []) (bySubject[c.subject_slug] = bySubject[c.subject_slug] || []).push(c);
+
+  const chapterIdBy = {};
+  const firstChapter = {};
+  for (const s of snap.subjects || []) {
+    const sid = s.slug;
+    const pids = order[sid] || [];
+    if (!pids.length) continue;
+    const meta = SUBJECT_META[sid] || {};
+    subjectInfo[sid] = {
+      id: sid,
+      name: s.name_ar || meta.name || sid,
+      stream: s.stream || meta.stream || 'science',
+      unitName: s.unit_name || meta.unitName || 'باب',
+      unitPlural: s.unit_plural || meta.unitPlural || 'أبواب',
+      title: `${s.name_ar || meta.name || sid} — الصف الثالث الثانوي`,
+      bookTitle: meta.bookTitle || '',
+      bookUrl: meta.bookUrl || '',
+      papers: pids,
+    };
+    const list = (bySubject[sid] || []).slice().sort((a, b) => (a.number || 0) - (b.number || 0));
+    const used = new Set();
+    chapters[sid] = list.map((c) => {
+      let id = Number(c.number) || 0;
+      if (!id || used.has(id)) { id = 1; while (used.has(id)) id += 1; }
+      used.add(id);
+      const name = String(c.name_ar || '').trim() || `${subjectInfo[sid].unitName} ${id}`;
+      chapterIdBy[`${sid}|${name}`] = id;
+      return { id, name };
+    });
+    if (chapters[sid].length) firstChapter[sid] = chapters[sid][0].id;
+  }
+
+  for (const q of snap.questions || []) {
+    const sid = q.subject_slug;
+    if (!sid || !papers[q.paper_slug]) continue;
+    const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
+    const choices = type === 'mcq'
+      ? (() => {
+          const c = ['choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e'].map((k) => String(q[k] ?? '').trim());
+          while (c.length && !c[c.length - 1]) c.pop();
+          return c;
+        })()
+      : null;
+    const answer = type === 'mcq' ? answerIndex(q.correct_choice) : null;
+    if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
+    const chName = String(q.chapter_name || '').trim();
+    const ch = chapterIdBy[`${sid}|${chName}`] || firstChapter[sid] || 1;
+    const img = String(q.image || '').trim();
+    const text = String(q.question_text || '').trim();
+    questions.push({
+      id: q.external_id,
+      subject: sid,
+      lang: 'ar',
+      ch,
+      paper: q.paper_slug,
+      qno: Number(q.question_no),
+      type,
+      text,
+      choices,
+      answer,
+      steps: splitSteps(q.solution_ar),
+      final: String(q.final_answer || '').trim(),
+      hint: String(q.hint_ar || '').trim(),
+      keyTerms: Array.isArray(q.key_terms) ? q.key_terms : [],
+      source: '',
+      img: img ? (img.startsWith('/') ? img : `/${img}`) : '',
+      imgAlt: String(q.image_alt || '').trim() || `شكل سؤال ${q.question_no}`,
+      figNote: FIGURE.test(text) && !img,
+    });
+  }
+
+  const rank = {};
+  for (const sid of Object.keys(order)) order[sid].forEach((pid, i) => { rank[pid] = i; });
+  questions.sort((a, b) => (rank[a.paper] ?? 0) - (rank[b.paper] ?? 0) || a.qno - b.qno);
+
+  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions };
+}
+
+export const AUTO = SNAPSHOT && Array.isArray(SNAPSHOT.questions) && SNAPSHOT.questions.length
+  ? buildFromSnapshot(SNAPSHOT)
+  : buildAuto();

@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QuizApp from '../../../components/QuizApp.jsx';
+import { allSubjects, subjectInfo, papersOf, paperOf, paperQuestions, paperUrl, subjectUrl, forQuiz, ar, slug } from '../../../data/index.js';
+
+export function getStaticPaths() {
+  return allSubjects().flatMap((s) => papersOf(s.id)
+    .filter((pid) => paperQuestions(pid).length > 0)
+    .map((pid) => ({ params: { subject: s.name, paper: slug(paperOf(pid).label) }, props: { sid: s.id, pid } })));
+}
+const { sid, pid } = Astro.props;
+const info = subjectInfo(sid);
+const p = paperOf(pid);
+const list = paperQuestions(pid);
+const minutes = Math.max(20, Math.round(list.length * 1.3));
+---
+<Base
+  title={`امتحان ${p.label} — ${info.name} ٣ث`}
+  description={`امتحن ${p.label} في ${info.name} زي الامتحان: ${ar(list.length)} سؤالًا في ${ar(minutes)} دقيقة، والنتيجة والشرح في الآخر.`}
+  path={`${paperUrl(sid, pid)}امتحان/`}
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: paperUrl(sid, pid), label: p.label }, { label: 'امتحان' }]}
+>
+<div class="hd"><div class="kicker">امتحان · {p.year}</div><h1>{p.label} — {info.name}</h1>{p.badge && <span class="prov">{p.badge}</span>}
+<p class="sub">{ar(list.length)} سؤالًا في {ar(minutes)} دقيقة. مفيش تصحيح قبل ما تسلّم، وفي الآخر النتيجة وكل غلطة بشرحها.</p></div>
+<QuizApp client:load mode="exam" questions={list.map(forQuiz)} timerMinutes={minutes} backHref={paperUrl(sid, pid)} backLabel={`رجوع لـ${p.label}`} />
+</Base>

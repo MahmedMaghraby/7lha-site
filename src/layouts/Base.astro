@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SubjectSwitch from '../components/SubjectSwitch.astro';
 
 const {
   title,
@@ -45,6 +46,7 @@ const canonical = new URL(encodeURI(path), site).href;
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <Header searchIcon={searchIcon} />
+{path !== '/' && <SubjectSwitch path={path} />}
 {crumbs && <Breadcrumbs items={crumbs} />}
 <main id="main" class={wide ? 'wrap wrap-wide' : 'wrap'}>
 <slot />

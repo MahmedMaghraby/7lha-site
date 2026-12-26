@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allSubjects, chaptersOf, chapterQuestions, questionUrl, practiceUrl, paperOf, paperYear, ar } from '../../data/index.js';
+
+const subs = allSubjects();
+const groups = subs
+  .map((s) => ({
+    s,
+    chapters: chaptersOf(s.id)
+      .map((c) => ({ c, qs: chapterQuestions(s.id, c.id) }))
+      .filter((g) => g.qs.length > 0),
+  }))
+  .filter((g) => g.chapters.length > 0);
+
+const answers = {};
+const pracMap = {};
+for (const g of groups) {
+  for (const ch of g.chapters) {
+    pracMap[`${g.s.id}:${ch.c.id}`] = practiceUrl(g.s.id, ch.c);
+    for (const q of ch.qs) answers[q.id] = typeof q.answer === 'number' ? q.answer : null;
+  }
+}
+const first = groups[0];
+const firstPrac = first ? practiceUrl(first.s.id, first.chapters[0].c) : '/';
+const totalQ = Object.keys(answers).length;
+---
+<Base
+  title="أخطائي — حلّها ٣ث"
+  description="كل الأسئلة اللي غلطت فيها في التدريب، مجموعة في صفحة واحدة عشان تراجعها قبل الامتحان."
+  path="/أخطائي/"
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { label: 'أخطائي' }]}
+>
+<div class="hd"><div class="kicker">مراجعة</div><h1>أخطائي</h1>
+<p class="sub">الأسئلة اللي غلطت فيها في التدريب، مجموعة عشان تراجعها قبل الامتحان. بتتحفظ على جهازك.</p></div>
+
+<div class="sect"><b>الأسئلة</b><span class="sm" id="mcount">٠ سؤالًا</span></div>
+<button class="btn-sm ghost" type="button" id="mclear" hidden>امسح القائمة</button>
+
+<div class="empty" id="mempty" hidden>
+  <p>مفيش أسئلة محفوظة لسه.</p>
+  <p class="sm">لما تحل تدريب وتغلط في سؤال، هيتجمع هنا لوحده.</p>
+  <p style="margin-top:16px"><a class="btn-sm" href={firstPrac}>ابدأ التدريب</a></p>
+</div>
+
+<div id="mlist">
+{groups.map((g) => (
+  <div class="mgroup" hidden>
+    <div class="unit"><b>{g.s.name}</b><span data-gcount>—</span></div>
+    {g.chapters.map((ch) => (
+      <div class="mchap" hidden>
+        <div class="sect"><b>{ch.c.name}</b><span class="sm"><a href={practiceUrl(g.s.id, ch.c)}>افتح التدريب</a></span></div>
+        {ch.qs.map((q) => (
+          <a class="res mrow" data-qid={q.id} hidden href={questionUrl(q)}>
+            <span class="qt">{q.text}</span>
+            <span class="rm">سؤال <b>{ar(q.qno)}</b> · {paperOf(q.paper).label} · {paperYear(q.paper)}</span>
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+))}
+</div>
+
+<script is:inline set:html={`window.__QANS=${JSON.stringify(answers)};window.__PRAC=${JSON.stringify(pracMap)};`}></script>
+<script is:inline set:html={`(function(){
+var AR='٠١٢٣٤٥٦٧٨٩';var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return AR[+c]})};
+var ANS=window.__QANS||{};
+var clearedAt=0;try{clearedAt=+(localStorage.getItem('halha:clearedAt')||0)}catch(e){}
+var wrong={};
+var keys=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('halha:pr:')===0)keys.push(k)}}catch(e){}
+keys.forEach(function(k){
+  var st=null;try{st=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+  if(!st||!st.a)return;
+  var ts=st.ts||{};
+  Object.keys(st.a).forEach(function(id){
+    var got=st.a[id];
+    if(got===undefined||got===null||got===-1)return;
+    var ans=ANS[id];
+    if(ans===undefined||ans===null)return;
+    if(String(got)===String(ans))return;
+    if(ts[id]&&ts[id]<=clearedAt)return;
+    wrong[id]=1;
+  });
+});
+var rows=[].slice.call(document.querySelectorAll('.mrow'));
+var n=0;
+rows.forEach(function(r){var on=!!wrong[r.getAttribute('data-qid')];r.hidden=!on;if(on)n++});
+[].slice.call(document.querySelectorAll('.mchap')).forEach(function(c){c.hidden=![].slice.call(c.querySelectorAll('.mrow')).some(function(r){return !r.hidden})});
+[].slice.call(document.querySelectorAll('.mgroup')).forEach(function(g){
+  var vis=[].slice.call(g.querySelectorAll('.mrow')).filter(function(r){return !r.hidden}).length;
+  g.hidden=vis===0;
+  var gc=g.querySelector('[data-gcount]');
+  if(gc)gc.textContent=ar(vis)+' سؤالًا غلطت فيها';
+});
+var count=document.getElementById('mcount');if(count)count.textContent=ar(n)+' سؤالًا';
+var empty=document.getElementById('mempty');if(empty)empty.hidden=n>0;
+var clear=document.getElementById('mclear');
+if(clear){
+  clear.hidden=n===0;
+  clear.addEventListener('click',function(){
+    try{localStorage.setItem('halha:clearedAt',String(Date.now()))}catch(e){}
+    rows.forEach(function(r){r.hidden=true});
+    [].slice.call(document.querySelectorAll('.mchap,.mgroup')).forEach(function(c){c.hidden=true});
+    if(count)count.textContent='٠ سؤالًا';
+    if(empty)empty.hidden=false;
+    clear.hidden=true;
+  });
+}
+})();`}></script>
+</Base>

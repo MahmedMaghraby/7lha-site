@@ -56,12 +56,12 @@ export const questionDescription = (q) => {
 
 export const subjectDescription = (sid) => {
   const info = subjectInfo(sid);
-  return `أسئلة ${info.name} للصف الثالث الثانوي مقسمة على ${ar(chaptersOf(sid).length)} أبواب من كتاب الوزارة، ${ar(questionCount(sid))} سؤالًا من النماذج الاسترشادية، بحث في نص السؤال وحل خطوة بخطوة لكل سؤال.`;
+  return `أسئلة ${info.name} للصف الثالث الثانوي مقسمة على ${ar(chaptersOf(sid).length)} أبواب من كتاب الوزارة، ${ar(questionCount(sid))} سؤالًا من نماذج الوزارة، بحث في نص السؤال وشرح لكل إجابة.`;
 };
 
 export const chapterDescription = (sid, ch) => {
   const n = questionsOf(sid).filter((q) => q.ch === ch.id).length;
-  return `كل أسئلة ${ch.name} في ${subjectName(sid)} ٣ث: ${ar(n)} سؤالًا من نماذج الوزارة، مع الباب والورقة والسنة والحل خطوة بخطوة.`;
+  return `كل أسئلة ${ch.name} في ${subjectName(sid)} ٣ث: ${ar(n)} سؤالًا من نماذج الوزارة، مع الباب والورقة والسنة والشرح.`;
 };
 
 export const paperDescription = (pid) => {

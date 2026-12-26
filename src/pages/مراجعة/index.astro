@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allSubjects, chaptersOf, chapterQuestions, chapterUrl, questionUrl, practiceUrl, paperOf, ar } from '../../data/index.js';
+
+const groups = allSubjects()
+  .map((s) => ({
+    s,
+    chapters: chaptersOf(s.id)
+      .map((c) => ({ c, qs: chapterQuestions(s.id, c.id) }))
+      .filter((g) => g.qs.length > 0),
+  }))
+  .filter((g) => g.chapters.length > 0);
+---
+<Base
+  title="مراجعة — حلّها ٣ث"
+  description="الأسئلة اللي غلطت فيها ورجعت لك بعد أسبوع، عشان تثبت في دماغك قبل الامتحان."
+  path="/مراجعة/"
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { label: 'مراجعة' }]}
+>
+<div class="hd"><div class="kicker">مراجعة متباعدة</div><h1>المراجعة النهاردة</h1>
+<p class="sub">كل سؤال غلطت فيه بيرجع لك بعد أسبوع. اللي جاهز النهاردة هنا، واللي لسه هيظهر في ميعاده.</p></div>
+
+<div class="sect"><b>مستحق النهاردة</b><span class="sm" id="rcount">—</span></div>
+
+<div class="empty" id="rempty" hidden>
+  <p>مفيش حاجة مستحقة النهاردة.</p>
+  <p class="sm">أي سؤال تغلط فيه هيرجع لك بعد أسبوع، ولو لسه ما بدأتش، ابدأ التدريب.</p>
+  <p style="margin-top:16px"><a class="btn-sm" href="/">اختار مادة</a></p>
+</div>
+
+<div id="rlist">
+{groups.map((g) => (
+  <div class="mgroup" hidden>
+    <div class="unit"><b>{g.s.name}</b><span data-gcount>—</span></div>
+    {g.chapters.map((ch) => (
+      <div class="mchap" data-prac={practiceUrl(g.s.id, ch.c) + '?due=1'} hidden>
+        <div class="sect"><b>{ch.c.name}</b><span class="sm" data-ccount></span></div>
+        <a class="btn-sm rgo" href={practiceUrl(g.s.id, ch.c) + '?due=1'}>راجع أسئلة الباب دي</a>
+        {ch.qs.map((q) => (
+          <a class="res mrow" data-qid={q.id} hidden href={questionUrl(q)}>
+            <span class="qt">{q.text}</span>
+            <span class="rm">سؤال <b>{ar(q.qno)}</b> · {paperOf(q.paper).label}</span>
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+))}
+</div>
+
+<div class="sect"><b>هيرجع بعدين</b><span class="sm" id="scount">—</span></div>
+<p class="sm" id="ssoon">—</p>
+
+<script is:inline set:html={`(function(){
+var AR='٠١٢٣٤٥٦٧٨٩';var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return AR[+c]})};
+var all={};try{all=JSON.parse(localStorage.getItem('halha:srs')||'{}')||{}}catch(e){}
+var now=Date.now();var due={};var soon=0;
+Object.keys(all).forEach(function(id){var d=(all[id]&&all[id].due)||0;if(d<=now)due[id]=1;else soon++});
+var rows=[].slice.call(document.querySelectorAll('.mrow'));var n=0;
+rows.forEach(function(r){var on=!!due[r.getAttribute('data-qid')];r.hidden=!on;if(on)n++});
+[].slice.call(document.querySelectorAll('.mchap')).forEach(function(c){
+  var vis=[].slice.call(c.querySelectorAll('.mrow')).filter(function(r){return !r.hidden}).length;
+  c.hidden=vis===0;
+  var cc=c.querySelector('[data-ccount]');if(cc)cc.textContent=ar(vis)+' سؤال';
+  var go=c.querySelector('.rgo');if(go)go.textContent='راجع '+ar(vis)+' سؤال من الباب دي';
+});
+[].slice.call(document.querySelectorAll('.mgroup')).forEach(function(g){
+  var vis=[].slice.call(g.querySelectorAll('.mrow')).filter(function(r){return !r.hidden}).length;
+  g.hidden=vis===0;
+  var gc=g.querySelector('[data-gcount]');if(gc)gc.textContent=ar(vis)+' سؤال مستحق';
+});
+var c1=document.getElementById('rcount');if(c1)c1.textContent=ar(n)+' سؤال';
+var c2=document.getElementById('scount');if(c2)c2.textContent=ar(soon)+' سؤال';
+var e=document.getElementById('rempty');if(e)e.hidden=n>0;
+var s=document.getElementById('ssoon');
+if(s)s.textContent=soon?('في '+ar(soon)+' سؤال هيرجع لك بعد كام يوم.'):'مفيش أسئلة مستنية.';
+})();`}></script>
+</Base>

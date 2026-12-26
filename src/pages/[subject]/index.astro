@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageBar from '../../components/PageBar.astro';
 import PaperChips from '../../components/PaperChips.astro';
 import ChapterRow from '../../components/ChapterRow.astro';
-import { allSubjects, subjectInfo, chaptersOf, questionsOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, practiceUrl, subjectDescription } from '../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, questionsOf, chapterQuestions, ar, subjectUrl, chapterUrl, paperUrl, paperOf, paperYear, practiceUrl, subjectDescription } from '../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: s.name }, props: { sid: s.id } }));
@@ -18,8 +18,18 @@ const rowsFor = (list) => list.map((c) => ({ c, n: qs.filter((q) => q.ch === c.i
 const firstCh = chapters.filter((c) => chapterQuestions(sid, c.id).length)[0] || chapters[0];
 const chips = [
   ...info.papers.map((pid) => ({ href: paperUrl(sid, pid), label: paperOf(pid).label })),
-  { href: info.bookUrl, label: 'كتاب الوزارة', external: true },
+  ...(info.bookUrl ? [{ href: info.bookUrl, label: 'كتاب الوزارة', external: true }] : []),
 ];
+const years = [...new Set(qs.map((q) => paperYear(q.paper)))];
+// A subject with many printed headings (history has 177) is grouped under its
+// papers instead of one flat list of chips.
+const grouped = chapters.length > 12;
+const groups = grouped
+  ? info.papers.map((pid) => ({
+      p: paperOf(pid),
+      rows: rowsFor(chapters.filter((c) => qs.some((q) => q.paper === pid && q.ch === c.id))),
+    })).filter((g) => g.rows.length)
+  : [];
 ---
 <Base
   title={`أسئلة ${info.name} للصف الثالث الثانوي — ${ar(qs.length)} سؤالًا بالحل`}
@@ -28,15 +38,21 @@ const chips = [
   crumbs={[{ href: '/', label: 'المواد' }, { label: info.name }]}
 >
 <div class="hd"><div class="kicker">{info.title}</div><h1>{info.name}</h1>
-<p class="sub">{ar(chapters.length)} أبواب · {ar(qs.length)} سؤالًا من النماذج الاسترشادية ٢٠٢٦</p></div>
+<p class="sub">{ar(chapters.length)} {info.unitPlural} · {ar(qs.length)} سؤالًا من نماذج الوزارة {years.join(' و')}</p></div>
 <PageBar items={[{ href: '/', label: 'رجوع لكل المواد', ghost: true }, { href: practiceUrl(sid, firstCh), label: 'ابدأ التدريب' }]} />
 <PaperChips label="الورقة" items={chips} />
 <div class="prog"><div class="l"><span>حللت <b id="solved">٠</b> من {ar(qs.length)} سؤالًا</span><span id="pct">٠٪</span></div><div class="track"><i id="track" style="width:0"></i></div></div>
 {units.length
   ? units.map((u) => (<>
       <div class="unit"><b>{u.split(':')[0]}</b><span>{(u.split(':')[1] || '').trim()}</span></div>
-      {rowsFor(chapters.filter((c) => c.unit === u)).map(({ c, n }) => (<ChapterRow n={ar(c.id)} name={c.name} meta={countLabel(n)} href={chapterUrl(sid, c)} />))}
+      {rowsFor(chapters.filter((c) => c.unit === u)).map(({ c, n }) => (<ChapterRow n={ar(c.id)} name={c.name} meta={countLabel(n)} href={chapterUrl(sid, c)} pk={`halha:pr:${sid}:${c.id}`} total={n} />))}
     </>))
-  : rowsFor(chapters).map(({ c, n }) => (<ChapterRow n={ar(c.id)} name={c.name} meta={countLabel(n)} href={chapterUrl(sid, c)} />))}
+  : grouped
+    ? groups.map((g) => (<>
+        <div class="unit"><b>{g.p.label}</b><span>{countLabel(g.rows.reduce((t, r) => t + r.n, 0))}</span></div>
+        {g.rows.map(({ c, n }) => (<ChapterRow n={ar(c.id)} name={c.name} meta={countLabel(n)} href={chapterUrl(sid, c)} pk={`halha:pr:${sid}:${c.id}`} total={n} />))}
+      </>))
+    : rowsFor(chapters).map(({ c, n }) => (<ChapterRow n={ar(c.id)} name={c.name} meta={countLabel(n)} href={chapterUrl(sid, c)} pk={`halha:pr:${sid}:${c.id}`} total={n} />))}
 <script is:inline set:html={`(function(){try{var d=JSON.parse(localStorage.getItem('solved:${sid}')||'[]');var n=Math.min(d.length,${qs.length});var p=${qs.length}?Math.round(n/${qs.length}*100):0;var f=function(x){return String(x).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})};document.getElementById('solved').textContent=f(n);document.getElementById('pct').textContent=f(p)+'٪';document.getElementById('track').style.width=p+'%'}catch(e){}})();`}></script>
+<script is:inline set:html={`(function(){var AR='٠١٢٣٤٥٦٧٨٩';var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return AR[+c]})};[].slice.call(document.querySelectorAll('[data-pk]')).forEach(function(el){var k=el.getAttribute('data-pk');var total=+el.getAttribute('data-total')||0;var st=null;try{st=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}var n=st&&st.a?Object.keys(st.a).length:0;if(!total)return;n=Math.min(n,total);var bar=el.querySelector('i');var lab=el.querySelector('.pklab');if(bar)bar.style.width=(n/total*100)+'%';if(lab)lab.textContent=n?(n>=total?'خلصته':ar(n)+' من '+ar(total)):'';});})();`}></script>
 </Base>

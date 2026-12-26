@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QuizApp from '../../../components/QuizApp.jsx';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, slug } from '../../../data/index.js';
+
+export function getStaticPaths() {
+  return allSubjects().flatMap((s) => chaptersOf(s.id)
+    .filter((c) => chapterQuestions(s.id, c.id).length > 0)
+    .map((c) => ({ params: { subject: s.name, chapter: slug(c.name) }, props: { sid: s.id, chId: c.id } })));
+}
+const { sid, chId } = Astro.props;
+const info = subjectInfo(sid);
+const c = chaptersOf(sid).find((x) => x.id === chId);
+const list = chapterQuestions(sid, c.id);
+const questions = list.map((q) => ({
+  id: q.id, qno: q.qno, text: q.text, type: q.type,
+  choices: q.choices || null,
+  answer: typeof q.answer === 'number' ? q.answer : null,
+  steps: q.steps, final: q.final, fig: q.fig || null,
+  hint: q.hint || '', source: q.source || '', figNote: !!q.figNote,
+  img: q.img || '', imgAlt: q.imgAlt || '',
+  paperUrl: paperOf(q.paper).url || '',
+  paperLabel: paperOf(q.paper).label,
+  href: questionUrl(q),
+}));
+---
+<Base
+  title={`تدريب ${c.name} — ${info.name} ٣ث`}
+  description={`تدريب على أسئلة ${c.name} من نماذج الوزارة، سؤال ورا سؤال مع الحل خطوة بخطوة. ${ar(list.length)} أسئلة.`}
+  path={practiceUrl(sid, c)}
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: chapterUrl(sid, c), label: 'الباب ' + ar(c.id) }, { label: 'تدريب' }]}
+>
+<div class="prac" id="prac">
+<div class="hd"><div class="kicker">تدريب · {c.unit || 'الباب ' + ar(c.id)}</div><h1>{c.name}</h1>
+<p class="sub">{ar(list.length)} أسئلة من نماذج الوزارة. اختار إجابتك، وبعدها افتح الحل. تقدمك بيتحفظ على جهازك.</p></div>
+<QuizApp client:load mode="practice" questions={questions} storageKey={`halha:pr:${sid}:${c.id}`} backHref={chapterUrl(sid, c)} backLabel="رجوع للباب" />
+</div>
+</Base>

@@ -3,35 +3,49 @@ import Base from '../layouts/Base.astro';
 import SearchBox from '../components/SearchBox.astro';
 import StepCard from '../components/StepCard.astro';
 import SubjectCard from '../components/SubjectCard.astro';
-import { allSubjects, subjectList, chaptersOf, questionsOf, chapterQuestions, ar, subjectUrl, practiceUrl } from '../data/index.js';
+import { EXAM_DATE, EXAM_LABEL } from '../data/exam.js';
+import { allSubjects, subjectList, chaptersOf, questionsOf, chapterQuestions, allQuestions, paperYear, ar, subjectUrl, practiceUrl, questionUrl } from '../data/index.js';
 
 const subs = allSubjects();
 const ready = subs.filter((s) => s.ready);
 const soon = subjectList().filter((s) => !s.ready);
-const unitWord = (s) => (s.stream === 'arts' ? 'فصول' : 'أبواب');
+const lat = (v) => String(v).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+const yearsOf = (sid) => [...new Set(questionsOf(sid).map((q) => paperYear(q.paper)))]
+  .sort((a, b) => Number(lat(b)) - Number(lat(a)))
+  .join(' و');
 const plural = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? few : many);
 const pracFirst = (sid) => chaptersOf(sid).filter((c) => chapterQuestions(sid, c.id).length)[0];
 const pracHref = practiceUrl(ready[0].id, pracFirst(ready[0].id));
+const firstQ = allQuestions()[0];
+const second = ready[1];
+const pracMap = {};
+for (const s of subs) for (const c of chaptersOf(s.id)) if (chapterQuestions(s.id, c.id).length) pracMap[`${s.id}:${c.id}`] = practiceUrl(s.id, c);
 ---
 <Base
   wide
   copyright
   title="حلّها — أسئلة ٣ث ونماذج الوزارة بالحل"
-  description="أسئلة النماذج الاسترشادية للصف الثالث الثانوي، مقسمة على أبواب كتاب الوزارة، مع بحث في نص السؤال وحل خطوة بخطوة. فيزياء وتاريخ."
+  description={`أسئلة النماذج الاسترشادية للصف الثالث الثانوي، مقسمة على أبواب كتاب الوزارة، مع بحث في نص السؤال وحل خطوة بخطوة. ${ready.map((s) => s.name).join(' و')}.`}
   path="/"
 >
 <section class="hero">
 <div class="kicker">الثانوية العامة · ٢٠٢٦ / ٢٠٢٧</div>
 <h1>أسئلة الوزارة، محلولة خطوة بخطوة.</h1>
-<p class="lede">اختار المادة والباب، اقرا السؤال وحاول، وبعدها شوف الحل خطوة بخطوة مع سبب كل اختيار. مفيش حساب ومفيش تسجيل.</p>
+<div class="ctarow"><a class="btn-lg" href={subjectUrl(ready[0].id)}>ابدأ من {ready[0].name}</a><a class="resume" id="resume" href="#" hidden>كمّل من حيث وقفت</a>{second && <a class="quiet" href={subjectUrl(second.id)}>أو ابدأ بـ{second.name}</a>}</div>
 <SearchBox />
-<div class="ctarow"><a class="btn-lg" href="/الفيزياء/">ابدأ من الفيزياء</a><a class="quiet" href="/التاريخ/">أو ابدأ بالتاريخ</a></div>
+<p class="lede">اختار المادة والباب، اقرا السؤال وحاول، وبعدها شوف الحل خطوة بخطوة مع سبب كل اختيار.</p>
+{EXAM_DATE && (
+  <div class="count" id="count">
+    <span class="cgrow"><span class="cl">باقي على {EXAM_LABEL}</span><b class="cn" id="cdays">—</b></span>
+    <span class="cl" id="cdate"></span>
+  </div>
+)}
 </section>
 
 <div class="steps">
-  <StepCard n="١" title="اختار المادة والباب" text="كل مادة مقسمة على أبواب كتاب الوزارة، والأسئلة مرقمة زي الورقة." href="/الفيزياء/" label="افتح صفحة الفيزياء" />
+  <StepCard n="١" title="اختار المادة والباب" text="كل مادة مقسمة على أبواب كتاب الوزارة، والأسئلة مرقمة زي الورقة." href={subjectUrl(ready[0].id)} label={`افتح صفحة ${ready[0].name}`} />
   <StepCard n="٢" title="حل سؤال ورا سؤال" text="اختار إجابتك، وبعدها افتح الحل. سؤال واحد في الصفحة، ومن غير إعلان فوقه." href={pracHref} label="ابدأ التدريب" />
-  <StepCard n="٣" title="شوف الحل خطوة بخطوة" text="كل خطوة مشروحة، والإجابة في شريط لوحدها في الآخر." href="/الفيزياء/الورقة/النموذج-الأول/7/" label="شوف سؤال محلول" />
+  <StepCard n="٣" title="شوف الحل خطوة بخطوة" text="كل خطوة مشروحة، والإجابة في شريط لوحدها في الآخر." href={questionUrl(firstQ)} label="شوف سؤال محلول" />
 </div>
 
 <div class="sect"><b>المواد</b><span class="sm">{plural(ready.length, 'مادة واحدة متاحة', 'مادتان متاحتان', ar(ready.length) + ' مواد متاحة', ar(ready.length) + ' مادة متاحة')}</span></div>
@@ -39,13 +53,53 @@ const pracHref = practiceUrl(ready[0].id, pracFirst(ready[0].id));
 {ready.map((s) => (
   <SubjectCard
     name={s.name}
-    meta={`${ar(chaptersOf(s.id).length)} ${unitWord(s)} · ${ar(questionsOf(s.id).length)} سؤالًا · نماذج ٢٠٢٦`}
+    meta={`${ar(chaptersOf(s.id).length)} ${s.unitPlural} · ${ar(questionsOf(s.id).length)} سؤالًا · نماذج ${yearsOf(s.id)}`}
     href={subjectUrl(s.id)}
-    label={`افتح ${unitWord(s) === 'فصول' ? 'فصول التاريخ' : 'أبواب الفيزياء'}`}
+    label={`افتح ${s.unitPlural} ${s.name}`}
   />
 ))}
 </div>
 <div class="soon">{soon.map((s) => <span class="tag">{s.name} · قريباً</span>)}</div>
 
+<div class="sect"><b>أدواتك</b><span class="sm">بتتحفظ على جهازك</span></div>
+<div class="tools">
+  <a class="tool" href="/مراجعة/"><b>المراجعة</b><span>الأسئلة اللي غلطت فيها بترجع لك بعد أسبوع</span></a>
+  <a class="tool" href="/تحليلي/"><b>تحليلي</b><span>أقوى وأضعف باب عندك بالأرقام</span></a>
+  <a class="tool" href="/أخطائي/"><b>أخطائي</b><span>كل الأسئلة اللي غلطت فيها</span></a>
+  <a class="tool" href="/المحفوظات/"><b>المحفوظات</b><span>الأسئلة اللي حفظتها</span></a>
+</div>
+
 <div class="source">الأسئلة من النماذج الاسترشادية لوزارة التربية والتعليم المصرية. الحلول والشرح من إعدادنا.</div>
+
+<script is:inline set:html={`window.__PRAC=${JSON.stringify(pracMap)};`}></script>
+<script is:inline set:html={`(function(){
+var PRAC=window.__PRAC||{};var best=null;
+try{
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    if(!k||k.indexOf('halha:pr:')!==0)continue;
+    var st=null;try{st=JSON.parse(localStorage.getItem(k)||'null')}catch(e){continue}
+    if(!st||st.fin)continue;
+    var done=st.a?Object.keys(st.a).length:0;
+    if(!done)continue;
+    var t=st.t||0;
+    if(!best||t>best.t)best={t:t,key:k.slice(9)};
+  }
+}catch(e){}
+if(!best)return;
+var url=PRAC[best.key];if(!url)return;
+var a=document.getElementById('resume');
+if(!a)return;
+a.href=url;
+a.hidden=false;
+})();`}></script>
+{EXAM_DATE && (
+<script is:inline set:html={`(function(){
+var AR='٠١٢٣٤٥٦٧٨٩';var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return AR[+c]})};
+var d=new Date('${EXAM_DATE}T00:00:00+02:00');if(isNaN(d.getTime()))return;
+var days=Math.ceil((d-new Date())/86400000);
+var el=document.getElementById('cdays');if(el)el.textContent=days>0?(ar(days)+' يوم'):'الامتحان بدأ';
+var cd=document.getElementById('cdate');if(cd)cd.textContent=ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear());
+})();`}></script>
+)}
 </Base>

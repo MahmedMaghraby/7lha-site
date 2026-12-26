@@ -5,14 +5,50 @@ import SolutionSteps from './SolutionSteps.astro';
 import AnswerBar from './AnswerBar.astro';
 import ResultRow from './ResultRow.astro';
 
-const { q, chapter, paper, total, prev, next, related = [], chapterHref, prevHref, nextHref } = Astro.props;
-const letters = ['أ', 'ب', 'ج', 'د'];
+const { q, chapter, paper, total, prev, next, related = [], chapterHref, prevHref, nextHref, shareUrl } = Astro.props;
+const SUPA_URL = import.meta.env.PUBLIC_SUPABASE_URL || '';
+const SUPA_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+const canReport = Boolean(SUPA_URL && SUPA_KEY);
+const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 ---
 <div class="q-head"><h1 class="q-text">{q.text}</h1>
-<p class="q-meta">{chapter.name} · {paper.label} · <b>٢٠٢٦</b> · سؤال {ar(q.qno)} من {ar(total)}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p></div>
+<p class="q-meta">{chapter.name} · {paper.label} · <b>{paper.year}</b> · سؤال {ar(q.qno)} من {ar(total)}{q.type === 'essay' ? ' · سؤال مقالي' : ' · اختيار من متعدد'}</p>
+{q.source && <p class="q-src">المصدر: {q.source}</p>}</div>
 <PageBar items={[{ href: chapterHref, label: 'رجوع لأسئلة الباب', ghost: true }]} />
+<div class="qactions">
+{q.hint && <button class="pillbtn" type="button" id="hintbtn" aria-expanded="false" aria-controls="hintbox">هينت</button>}
+<button class="pillbtn savebtn" type="button" data-qid={q.id} aria-pressed="false">حفظ</button>
+{canReport && <button class="pillbtn" type="button" id="reportbtn" aria-expanded="false" aria-controls="reportbox">إبلاغ</button>}
+{shareUrl && <a class="quiet" href={`https://wa.me/?text=${encodeURIComponent(`سؤال ${ar(q.qno)} — ${chapter.name} (${paper.label})\n${shareUrl}`)}`} target="_blank" rel="noopener">شارك السؤال على واتساب</a>}
+</div>
+{q.hint && (
+  <div class="hint open" id="hintbox" hidden><b>هينت</b><p>{clean(q.hint)}</p></div>
+)}
+{canReport && (
+  <div class="reportbox" id="reportbox" hidden>
+    <p class="sm">قولنا المشكلة في السؤال ده وهنراجعه.</p>
+    <div class="rchips">
+      <button type="button" class="rchip" data-reason="الاختيارات غلط">الاختيارات غلط</button>
+      <button type="button" class="rchip" data-reason="الإجابة غلط">الإجابة غلط</button>
+      <button type="button" class="rchip" data-reason="الشرح مش واضح">الشرح مش واضح</button>
+      <button type="button" class="rchip" data-reason="الشكل ناقص">الشكل ناقص</button>
+      <button type="button" class="rchip" data-reason="حاجة تانية">حاجة تانية</button>
+    </div>
+    <textarea id="reportnote" rows="2" placeholder="تفاصيل زيادة (اختياري)"></textarea>
+    <button class="btn" type="button" id="reportsend">ابعت الإبلاغ</button>
+    <p class="sm" id="reportmsg" hidden></p>
+  </div>
+)}
+{q.figNote && (
+  <p class="fignote">السؤال ده فيه شكل. {paper.url
+    ? <a href={paper.url} target="_blank" rel="noopener">شوفه في الورقة الأصلية (PDF)</a>
+    : 'شوفه في ورقة الوزارة الأصلية.'}</p>
+)}
 {q.fig && <div class="fig"><b>الشكل</b><Fragment set:html={q.fig} /></div>}
+{q.img && (
+  <figure class="qfig"><img src={q.img} alt={q.imgAlt || ''} loading="lazy" decoding="async" /></figure>
+)}
 {q.choices && q.choices.length > 0 && (
   <div class="opts">{q.choices.map((c, i) => (<div class="opt"><span class="l">{letters[i]}</span><span>{clean(c)}</span></div>))}</div>
 )}
@@ -21,10 +57,46 @@ const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 {related.length > 0 && (
   <>
     <div class="sect"><b>أسئلة تانية في نفس الباب</b><span class="sm"><a href={chapterHref}>كل الباب</a></span></div>
-    {related.map((r) => <ResultRow href={r.href} title={r.text} meta={`سؤال <b>${ar(r.qno)}</b> · ${r.paper} · ٢٠٢٦`} />)}
+    {related.map((r) => <ResultRow href={r.href} title={r.text} meta={`سؤال <b>${ar(r.qno)}</b> · ${r.paper} · ${r.year}`} />)}
   </>
 )}
 <div class="bar">
 {prev ? <a class="btn ghost2" href={prevHref}>السؤال السابق</a> : <span class="btn ghost2" aria-disabled="true" style="opacity:.55">السؤال السابق</span>}
 {next ? <a class="btn" href={nextHref}>السؤال التالي</a> : <a class="btn" href={chapterHref}>كل أسئلة الباب</a>}
 </div>
+
+<script is:inline set:html={`(function(){
+var b=document.querySelector('.savebtn[data-qid]');if(!b)return;
+var id=b.getAttribute('data-qid');var K='halha:saved';
+function read(){try{var a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function paint(on){b.textContent=on?'محفوظ ✓':'حفظ';b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)}
+paint(read().indexOf(id)>-1);
+var hb=document.getElementById('hintbtn');var hx=document.getElementById('hintbox');
+if(hb&&hx){hb.addEventListener('click',function(){var open=hx.hidden;hx.hidden=!open;hb.setAttribute('aria-expanded',open?'true':'false');hb.classList.toggle('on',open);hb.textContent=open?'اقفل الهينت':'هينت'});}
+b.addEventListener('click',function(){var a=read();var i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}paint(i===-1)});
+})();`}></script>
+
+<script is:inline set:html={`(function(){
+var API='${SUPA_URL}',KEY='${SUPA_KEY}';
+if(!API||!KEY)return;
+var QID='${q.id}';
+var btn=document.getElementById('reportbtn'),box=document.getElementById('reportbox');
+if(!btn||!box)return;
+var reason='',note=document.getElementById('reportnote'),msg=document.getElementById('reportmsg'),send=document.getElementById('reportsend');
+var chips=[].slice.call(document.querySelectorAll('.rchip'));
+chips.forEach(function(c){c.addEventListener('click',function(){reason=c.getAttribute('data-reason');chips.forEach(function(x){x.classList.toggle('on',x===c)})})});
+btn.addEventListener('click',function(){var open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');btn.classList.toggle('on',open)});
+function say(t){if(msg){msg.hidden=false;msg.textContent=t}}
+send.addEventListener('click',function(){
+  if(!reason){say('اختار نوع المشكلة الأول.');return}
+  send.disabled=true;say('بيبعت…');
+  fetch(API+'/rest/v1/questions?select=id&external_id=eq.'+encodeURIComponent(QID)+'&limit=1',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+   .then(function(r){return r.json()})
+   .then(function(rows){
+     var id=rows&&rows[0]&&rows[0].id;if(!id)throw new Error('no id');
+     return fetch(API+'/rest/v1/reports',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({question_id:id,reason:reason,note:(note&&note.value)||null})});
+   })
+   .then(function(r){if(!r.ok)throw new Error('bad');say('وصلنا الإبلاغ، شكرًا. هنراجع السؤال.');})
+   .catch(function(){send.disabled=false;say('مقدرناش نبعت دلوقتي. جرّب تاني بعد شوية.')});
+});
+})();`}></script>

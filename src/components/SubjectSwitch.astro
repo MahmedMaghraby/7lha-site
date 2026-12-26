@@ -1,0 +1,10 @@
+---
+import { allSubjects } from '../data/index.js';
+const ready = allSubjects().filter((s) => s.ready);
+const { path = '/' } = Astro.props;
+const here = decodeURIComponent(path || '/');
+const current = ready.find((s) => here === `/${s.name}/` || here.startsWith(`/${s.name}/`));
+---
+<div class="subjectbar"><div class="in">
+{ready.map((s) => (<a href={`/${s.name}/`} class={current && current.id === s.id ? 'on' : ''}>{s.name}</a>))}
+</div></div>

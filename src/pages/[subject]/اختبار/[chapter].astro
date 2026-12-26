@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QuizApp from '../../../components/QuizApp.jsx';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, chapterUrl, subjectUrl, forQuiz, ar, slug } from '../../../data/index.js';
+
+export function getStaticPaths() {
+  return allSubjects().flatMap((s) => chaptersOf(s.id)
+    .filter((c) => chapterQuestions(s.id, c.id).length > 0)
+    .map((c) => ({ params: { subject: s.name, chapter: slug(c.name) }, props: { sid: s.id, chId: c.id } })));
+}
+const { sid, chId } = Astro.props;
+const info = subjectInfo(sid);
+const c = chaptersOf(sid).find((x) => x.id === chId);
+const list = chapterQuestions(sid, c.id);
+const size = Math.min(10, list.length);
+---
+<Base
+  title={`اختبار سريع — ${c.name} — ${info.name} ٣ث`}
+  description={`${ar(size)} أسئلة عشوائية من ${c.name} في ${info.name}، اختبر نفسك في دقايق.`}
+  path={`${chapterUrl(sid, c)}اختبار/`}
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: chapterUrl(sid, c), label: c.name }, { label: 'اختبار سريع' }]}
+>
+<div class="hd"><div class="kicker">اختبار سريع · {info.unitName} {ar(c.id)}</div><h1>{c.name}</h1>
+<p class="sub">{ar(size)} أسئلة عشوائية من الباب، كل مرة تختار غيرها. الحل والإجابة بعد كل سؤال.</p></div>
+<QuizApp client:load mode="quiz" pick={size} questions={list.map(forQuiz)} backHref={chapterUrl(sid, c)} backLabel="رجوع للباب" />
+</Base>

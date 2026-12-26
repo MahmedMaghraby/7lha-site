@@ -97,7 +97,7 @@ export default function SearchApp({ subjects = [], papers = [], chapters = [] })
       </label>
       <div className="sect"><b id="count">{term ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b><span className="sm" id="hint">{term ? 'داخل نص الأسئلة' : 'كل الأسئلة المحمّلة'}</span></div>
       <div id="results">
-        {list.map((it) => (<a className="res" key={it.id} href={it.u}><span className="qt" dangerouslySetInnerHTML={{ __html: mark(it.t, term) }} /><span className="rm">{it.c} · {it.p} · ٢٠٢٦</span></a>))}
+        {list.map((it) => (<a className="res" key={it.id} href={it.u}><span className="qt" dangerouslySetInnerHTML={{ __html: mark(it.t, term) }} /><span className="rm">{it.c} · {it.p} · {it.y}</span></a>))}
       </div>
       {list.length === 0 && (
         <div className="empty" id="empty">

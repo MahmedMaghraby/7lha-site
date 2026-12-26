@@ -31,3 +31,17 @@ export const subjectList = () => S.allSubjects();
 export const subjectBySlug = (name) => Object.values(SUBJECT_INFO).find((s) => s.name === name);
 export const questionByNo = (sid, pid, qno) => QUESTIONS.find((q) => q.subject === sid && q.paper === pid && String(q.qno) === String(qno));
 export { SUBJECTS };
+
+// The shape the question runner (QuizApp) expects on the client.
+export const forQuiz = (q) => ({
+  id: q.id, qno: q.qno, text: q.text, type: q.type,
+  choices: q.choices || null,
+  answer: typeof q.answer === 'number' ? q.answer : null,
+  steps: q.steps || [], final: q.final || '', fig: q.fig || null,
+  hint: q.hint || '', source: q.source || '', figNote: !!q.figNote,
+  img: q.img || '', imgAlt: q.imgAlt || '',
+  paperUrl: paperOf(q.paper).url || '', paperLabel: paperOf(q.paper).label,
+  chapterName: (chapterById(q.subject, q.ch) || {}).name || '',
+  sid: q.subject, ch: q.ch,
+  href: S.questionUrl(q),
+});

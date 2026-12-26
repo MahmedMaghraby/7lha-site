@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allSubjects, chaptersOf, chapterQuestions, chapterUrl, practiceUrl, ar } from '../../data/index.js';
+
+const subs = allSubjects().map((s) => ({
+  id: s.id,
+  name: s.name,
+  unitPlural: s.unitPlural,
+  chapters: chaptersOf(s.id)
+    .map((c) => ({ id: c.id, name: c.name, n: chapterQuestions(s.id, c.id).length, url: chapterUrl(s.id, c) }))
+    .filter((c) => c.n > 0),
+}));
+const map = {};
+for (const s of subs) for (const c of s.chapters) map[`${s.id}:${c.id}`] = { name: c.name, sid: s.id, url: c.url, n: c.n, sname: s.name };
+---
+<Base
+  title="تحليلي — حلّها ٣ث"
+  description="أقوى وأضعف باب عندك بالأرقام، من كل اللي حلته في التدريب والامتحانات."
+  path="/تحليلي/"
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { label: 'تحليلي' }]}
+>
+<div class="hd"><div class="kicker">تحليل الأداء</div><h1>تحليلي</h1>
+<p class="sub">كل سؤال بتحله بيتسجل على جهازك، والصفحة دي بتجمعهم: أقوى باب، أضعف باب، ونسبة كل باب.</p></div>
+
+<div class="empty" id="aempty" hidden>
+  <p>لسه مفيش بيانات كفاية.</p>
+  <p class="sm">حل شوية أسئلة في التدريب أو امتحن ورقة، وهتلاقي هنا أقوى وأضعف باب عندك.</p>
+  <p style="margin-top:16px"><a class="btn-sm" href="/">ابدأ من مادة</a></p>
+</div>
+
+<div id="abody" hidden>
+  <div class="sect"><b>الخلاصة</b><span class="sm" id="atotal">—</span></div>
+  <div class="sumcards">
+    <div class="sumcard good"><span class="k">أقوى باب</span><b id="abest">—</b><span class="v" id="abestv">—</span></div>
+    <div class="sumcard bad"><span class="k">أضعف باب</span><b id="aworst">—</b><span class="v" id="aworstv">—</span></div>
+  </div>
+
+  <div class="sect"><b>كل الأبواب</b><span class="sm">مرتبة بالنسبة</span></div>
+  <div id="atable"></div>
+</div>
+
+<script is:inline set:html={`window.__CH=${JSON.stringify(map)};`}></script>
+<script is:inline set:html={`(function(){
+var AR='٠١٢٣٤٥٦٧٨٩';var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return AR[+c]})};
+var CH=window.__CH||{};
+var A=[];try{A=JSON.parse(localStorage.getItem('halha:attempts')||'[]')||[]}catch(e){}
+if(!Array.isArray(A))A=[];
+var by={};
+A.forEach(function(a){if(!a||!a.id)return;var k=a.sid+':'+a.ch;var r=by[k]||(by[k]={n:0,sum:0});r.n++;r.sum+=(typeof a.s==='number'?a.s:(a.ok?1:0))});
+var rows=Object.keys(by).map(function(k){var r=by[k];var meta=CH[k]||{name:k,url:'/'};return {k:k,n:r.n,pct:Math.round(r.sum/r.n*100),name:meta.name,url:meta.url,sname:meta.sname||''}}).filter(function(r){return r.n>0});
+rows.sort(function(a,b){return b.pct-a.pct||b.n-a.n});
+var total=rows.reduce(function(s,r){return s+r.n},0);
+document.getElementById('atotal').textContent=ar(total)+' إجابة متسجلة في '+ar(rows.length)+' باب';
+document.getElementById('abody').hidden=false;
+if(!rows.length){document.getElementById('abody').hidden=true;document.getElementById('aempty').hidden=false;return}
+document.getElementById('aempty').hidden=true;
+var best=rows[0],worst=rows[rows.length-1];
+document.getElementById('abest').textContent=best.name;
+document.getElementById('abestv').textContent=ar(best.pct)+'٪ صح · '+ar(best.n)+' إجابة';
+document.getElementById('aworst').textContent=worst.name;
+document.getElementById('aworstv').textContent=ar(worst.pct)+'٪ صح · '+ar(worst.n)+' إجابة';
+var t=document.getElementById('atable');
+t.innerHTML=rows.map(function(r){
+  return '<a class="arow" href="'+r.url+'"><span class="an"><b>'+r.name+'</b><span class="sm">'+r.sname+' · '+ar(r.n)+' إجابة</span></span><span class="ab"><i style="width:'+r.pct+'%"></i></span><span class="ap">'+ar(r.pct)+'٪</span></a>';
+}).join('');
+})();`}></script>
+</Base>
