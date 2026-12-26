@@ -69,7 +69,7 @@ export const paperKind = (pid) => (PAPERS[pid] && PAPERS[pid].kind) || 'model';
 export const questionYear = (q) => paperYear(q.paper);
 export const yearsIn = (list) => [...new Set(list.map(questionYear))];
 export const paperBySlug = (sid, s) => papersOf(sid).map((p) => PAPERS[p]).find((p) => S.slug(p.label) === s);
-export const subjectInfo = (sid) => SUBJECT_INFO[sid];
+export const subjectInfo = (sid) => S.subjectInfo(sid);
 export const subjectBySlug = (name) => Object.values(SUBJECT_INFO).find((s) => s.name === name);
 export const questionByNo = (sid, pid, qno) => QUESTIONS.find((q) => q.subject === sid && q.paper === pid && String(q.qno) === String(qno));
 
