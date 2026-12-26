@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import PrefsForm from '../../components/PrefsForm.astro';
+---
+<Base title="الإعدادات — حلّها" description="غيّر شعبتك وموادك وطريقة عرض الأسئلة والوضع الافتراضي في أي وقت." path="/إعدادات/" crumbs={[{ href: '/', label: 'المواد' }, { label: 'الإعدادات' }]}>
+<div class="hd"><div class="kicker">الإعدادات</div><h1>إعداداتك</h1>
+<p class="sub">نفس اختيارات التسجيل، وتقدر تغيّرها في أي وقت.</p></div>
+<PrefsForm after="/" />
+</Base>
