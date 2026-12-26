@@ -32,9 +32,11 @@ const get = async (table, query = 'select=*') => {
     });
     if (!res.ok) throw new Error(`${table}: ${res.status} ${await res.text()}`);
     let rows = await res.json();
-    if (!rows.length && from === 0 && page > 0) {
-      // A silent empty first page has happened; ask once more before believing it.
-      const again = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${query}&limit=${page}&offset=0`, {
+    // The API has returned an empty page mid-table under load. Ask twice more
+    // with a short pause before believing the table ended here.
+    for (let attempt = 0; !rows.length && attempt < 2; attempt += 1) {
+      await new Promise((r) => setTimeout(r, 300));
+      const again = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${query}&limit=${page}&offset=${from}`, {
         headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
       });
       if (again.ok) rows = await again.json();
@@ -54,7 +56,8 @@ const countRows = async (table) => {
     });
     const range = res.headers.get('content-range') || '';
     const total = Number(range.split('/')[1]);
-    return Number.isFinite(total) ? total : null;
+    // A content table is never empty: a 0 here is a bad header, not a fact.
+    return Number.isFinite(total) && total > 0 ? total : null;
   } catch (e) {
     return null;
   }
@@ -123,6 +126,36 @@ const main = async () => {
   const paperById = new Map(papers.map((p) => [p.id, p]));
   const chapterById = new Map(chaptersSorted.map((c) => [c.id, c]));
 
+  const mapQuestions = (rows) => rows.map((q) => {
+    const p = paperById.get(q.paper_id);
+    const c = chapterById.get(q.chapter_id);
+    const s = subjById.get(q.subject_id);
+    return {
+      external_id: q.external_id || q.id,
+      subject_slug: s ? s.slug : '',
+      paper_slug: p ? p.slug : '',
+      chapter_number: c ? (c.number ?? c.sort_order ?? 0) : 0,
+      chapter_name: c ? c.name_ar : '',
+      question_no: q.question_no,
+      type: q.type || 'mcq',
+      question_text: q.question_text,
+      choice_a: q.choice_a, choice_b: q.choice_b, choice_c: q.choice_c, choice_d: q.choice_d,
+      choice_e: q.choice_e || '',
+      correct_choice: q.correct_choice,
+      solution_ar: q.solution_ar,
+      hint_ar: q.hint_ar,
+      final_answer: q.final_answer,
+      key_terms: q.key_terms || [],
+      image: q.image || '',
+      image_alt: q.image_alt || '',
+      // Held rows travel with the snapshot so the build can count them, and
+      // the build drops them from the pages. Clearing a flag shows the row
+      // again on the next build without re-fetching.
+      flagged: q.flagged === true || q.flagged === 'true',
+      flag_reason: q.flag_reason || '',
+    };
+  });
+
   const snapshot = {
     built_at: new Date().toISOString(),
     subjects: subjects.map((s) => ({
@@ -154,35 +187,7 @@ const main = async () => {
         name_ar: c.name_ar || '',
       };
     }),
-    questions: questions.map((q) => {
-      const p = paperById.get(q.paper_id);
-      const c = chapterById.get(q.chapter_id);
-      const s = subjById.get(q.subject_id);
-      return {
-        external_id: q.external_id || q.id,
-        subject_slug: s ? s.slug : '',
-        paper_slug: p ? p.slug : '',
-        chapter_number: c ? (c.number ?? c.sort_order ?? 0) : 0,
-        chapter_name: c ? c.name_ar : '',
-        question_no: q.question_no,
-        type: q.type || 'mcq',
-        question_text: q.question_text,
-        choice_a: q.choice_a, choice_b: q.choice_b, choice_c: q.choice_c, choice_d: q.choice_d,
-        choice_e: q.choice_e || '',
-        correct_choice: q.correct_choice,
-        solution_ar: q.solution_ar,
-        hint_ar: q.hint_ar,
-        final_answer: q.final_answer,
-        key_terms: q.key_terms || [],
-        image: q.image || '',
-        image_alt: q.image_alt || '',
-        // Held rows travel with the snapshot so the build can count them, and
-        // the build drops them from the pages. Clearing a flag shows the row
-        // again on the next build without re-fetching.
-        flagged: q.flagged === true || q.flagged === 'true',
-        flag_reason: q.flag_reason || '',
-      };
-    }),
+    questions: mapQuestions(questions),
   };
 
   // Counts, printed and checked. A fetch that quietly returns part of a table is
@@ -198,6 +203,19 @@ const main = async () => {
     ['subjects', snapshot.subjects.length, null],
   ];
   for (const [name, got, db] of report) console.log(`[content] ${name}: fetched ${got}${db == null ? '' : `, database says ${db}`}`);
+  // The API has served partial tables under load (1000, then 1200, of 1964) and
+  // once reported a total of 0. Before failing the build, refetch the questions
+  // once: a second clean read is cheap, a failed deploy is not.
+  const questionsShort = dbQuestions != null && Math.abs(snapshot.questions.length - dbQuestions) > 5;
+  if (questionsShort || snapshot.questions.length === 0) {
+    console.log(`[content] questions came back short (${snapshot.questions.length} of ${dbQuestions ?? '?'}); refetching once`);
+    const again = await get('questions', 'select=*');
+    if (again.length > snapshot.questions.length) {
+      const sorted = again.slice().sort((a, b) => String(a.paper_id).localeCompare(String(b.paper_id)) || (a.question_no || 0) - (b.question_no || 0));
+      snapshot.questions = mapQuestions(sorted);
+      console.log(`[content] refetch returned ${snapshot.questions.length} questions`);
+    }
+  }
   const short = (name, got, db, tol) => {
     if (db == null || Math.abs(got - db) <= tol) return;
     const err = new Error(`${name}: fetched ${got} but the database says ${db}. Refusing to publish a short bank.`);
