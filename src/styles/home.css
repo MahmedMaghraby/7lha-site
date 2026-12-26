@@ -151,7 +151,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hm-num b[data-n="2"]{font-size:clamp(1.58rem,3.15vw,2.02rem)}
 .hm-num b[data-n="3"]{font-size:clamp(1.64rem,3.28vw,2.12rem)}
 .hm-num span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
-.hm-grp{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--muted);margin:26px 0 8px}
+.hm-grp{font-size:14px;font-weight:600;letter-spacing:normal;color:var(--muted);margin:26px 0 8px}
 .hm-exam{border:1px solid var(--line);border-radius:var(--r-3);padding:clamp(20px,3vw,34px);display:grid;gap:14px;max-width:640px}
 .hm-exam p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.75}
 .hm-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:clamp(36px,6vw,64px);border-block-start:1px solid var(--line)}

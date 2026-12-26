@@ -33,3 +33,15 @@
 :root[data-theme="night"] .h-cta:not(.ghost),:root[data-theme="dark"] .h-cta:not(.ghost){
   background:var(--btn,#f3eee3);color:var(--btn-text,#14110c);border-color:var(--btn,#f3eee3);
 }
+
+/* ── شبكة أمان للعربي ──
+   العربي حروفه بتتوصل: أي letter-spacing بيقطّع الوصل، وأي font-style:italic
+   بيرسم إمالة صناعية بتلخبط رسم الحروف والهمزات. الاتنين ممنوعين على أي نص عربي. */
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,html[lang="ar"] h5,
+html[lang="ar"] p,html[lang="ar"] a,html[lang="ar"] span,html[lang="ar"] b,html[lang="ar"] strong,
+html[lang="ar"] em,html[lang="ar"] i,html[lang="ar"] label,html[lang="ar"] button,html[lang="ar"] li{
+  letter-spacing:normal !important;
+}
+html[lang="ar"] em,html[lang="ar"] i,html[lang="ar"] .sx-h2 em,html[lang="ar"] .sx-auth-h1 em{
+  font-style:normal !important;
+}

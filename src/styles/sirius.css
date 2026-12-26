@@ -1,7 +1,6 @@
 /* حلّها — الرئيسية بنظام سيريس المقاس (كريمي + ذهبي + زر أسود).
    كل حاجة هنا متقيّدة بـhtml.sx، فاللي بيتغيّر هو الرئيسية بس. */
 
-@font-face{font-family:"Amiri It";src:url("/fonts/amiri-ar-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 html.sx{
   --bg:#f7f5ef;--surface:#fffefa;--surface-soft:#f0ece2;--surface-strong:#e5ded0;
@@ -9,7 +8,7 @@ html.sx{
   --line:#d7cdbb;--hair:rgba(69,63,53,.11);
   --gold:#c99b3d;--gold-text:#795a25;--gold-fill:#94702f;
   --sans:"Plex Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --serif:Amiri,Georgia,serif;--serif-it:"Amiri It",Amiri,Georgia,serif;
+  --serif:Amiri,Georgia,serif;
   --ease-1:cubic-bezier(.22,1,.36,1);--ease-liquid:cubic-bezier(.34,1.3,.5,1);
   --g:32px;--frame:1180px;
 }
@@ -55,7 +54,7 @@ html.sx .h-foot-in{width:min(var(--frame),calc(100% - 2 * var(--g)));padding:44p
 html.sx .h-foot-brand{display:inline-flex;align-items:center;min-height:0;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}
 html.sx .h-foot-in>span{display:none}
 html.sx .h-foot-in a[href="/بحث/"]{display:none}
-html.sx .h-foot-in a:not(.h-foot-brand){min-height:0;font-size:13.12px;font-weight:600;letter-spacing:.13px;color:var(--warm);text-decoration:none;padding:0 6px;border-radius:999px}
+html.sx .h-foot-in a:not(.h-foot-brand){min-height:0;font-size:13.12px;font-weight:600;letter-spacing:normal;color:var(--warm);text-decoration:none;padding:0 6px;border-radius:999px}
 html.sx .h-foot-in a:not(.h-foot-brand):hover{color:var(--gold-text)}
 
 /* ── الظهور مع النزول ── */
@@ -70,7 +69,7 @@ html.sx .sx-page{width:min(var(--frame),calc(100% - 2 * var(--g)));margin-inline
 /* ── كتلة الترحيب ── */
 html.sx .sx-hello{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:15px;padding:24px 8px 0;margin-block-start:3px}
 html.sx .sx-av{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#e8e3d8;border:1px solid rgba(121,90,37,.2);color:var(--gold-text);font-family:var(--serif);font-size:24px;font-weight:700;line-height:1}
-html.sx .sx-eyebrow{margin:0;font-size:13.28px;font-weight:800;letter-spacing:.06em;color:var(--muted-2);line-height:1.6}
+html.sx .sx-eyebrow{margin:0;font-size:13.28px;font-weight:800;letter-spacing:normal;color:var(--muted-2);line-height:1.6}
 html.sx .sx-name{margin:2px 0 0;font-size:31.2px;font-weight:700;line-height:1.2;color:#716a5e;font-family:var(--sans)}
 html.sx .sx-meta{margin:2px 0 0;font-size:12px;color:var(--muted-2)}
 html.sx .sx-streak{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:9px;align-items:center;margin-block-start:14px}
@@ -102,8 +101,8 @@ html.sx .w2{transform:rotate(-16deg)}
 html.sx .w2 .sx-moon{offset-path:ellipse(30.7% 32.1% at 50% 50%)}
 html.sx .w3 .sx-moon{offset-path:ellipse(20.5% 21.4% at 50% 50%)}
 @keyframes sxOrbit{from{offset-distance:0%}to{offset-distance:100%}}
-html.sx .sx-h2{margin:0 auto;max-width:440px;font-size:70px;font-weight:400;line-height:1.08;letter-spacing:-1.4px;color:var(--ink);font-family:var(--sans)}
-html.sx .sx-h2 em{display:block;font-family:var(--serif-it);font-style:italic;font-weight:450;font-size:1.07em;color:rgb(121,90,37);letter-spacing:-2.184px}
+html.sx .sx-h2{margin:0 auto;max-width:440px;font-size:70px;font-weight:400;line-height:1.32;letter-spacing:normal;color:var(--ink);font-family:var(--sans)}
+html.sx .sx-h2 em{display:block;font-family:var(--serif);font-style:normal;font-weight:700;font-size:1.02em;line-height:1.24;margin-top:.02em;color:var(--gold-text);letter-spacing:normal}
 html.sx .sx-lede{margin:14px auto 0;max-width:440px;font-size:14.4px;line-height:1.7;color:var(--muted-2)}
 
 /* ── كرتان إجراء (كبسولة) ── */
@@ -132,7 +131,7 @@ html.sx .sx-act-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stro
 html.sx .gold .sx-act-ic svg{fill:currentColor;stroke:none}
 html.sx .sx-act:hover .sx-act-ic{transform:scale(1.08)}
 html.sx .sx-act-t{display:block;text-align:start;min-width:0}
-html.sx .sx-act-t i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.6px;color:var(--warm);opacity:.9}
+html.sx .sx-act-t i{display:block;font-style:normal;font-size:9.5px;letter-spacing:normal;color:var(--warm);opacity:.9}
 html.sx .sx-act-t b{display:block;font-size:16px;font-weight:600;color:var(--ink);line-height:1.45}
 html.sx .sx-act-t u{display:block;text-decoration:none;font-size:11px;color:var(--warm);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.sx .sx-act-go{width:30px;height:30px;border-radius:50%;background:rgba(73,67,57,.05);display:grid;place-items:center;color:var(--warm)}
@@ -145,7 +144,7 @@ html.sx .sx-stats{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 28px 54px -48px rgba(45,38,27,.28);
   text-align:center;
 }
-html.sx .sx-stats .sx-eyebrow{font-size:11px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--warm)}
+html.sx .sx-stats .sx-eyebrow{font-size:11px;font-weight:500;letter-spacing:normal;color:var(--warm)}
 html.sx .sx-stats h2{margin:6px 0 0;font-size:27px;font-weight:500;line-height:1.5;color:var(--ink);font-family:var(--sans)}
 html.sx .sx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-block-start:24px;border-block-start:1px solid rgba(69,63,53,.09);padding-block-start:20px}
 html.sx .sx-cell{padding:6px 12px 5px}
@@ -180,8 +179,8 @@ html.sx .sx-target p{margin:10px 0 0;max-width:636px;font-size:13.6px;line-heigh
   html.sx .sx-name{font-size:24px}
   html.sx .sx-orbits{aspect-ratio:366/250}
   html.sx .sx-mark{font-size:82px}
-  html.sx .sx-h2{font-size:46.8px;letter-spacing:-2px;max-width:330px}
-  html.sx .sx-h2 em{letter-spacing:-1.6px}
+  html.sx .sx-h2{font-size:46.8px;letter-spacing:normal;max-width:330px}
+  html.sx .sx-h2 em{letter-spacing:normal}
   html.sx .sx-acts{grid-template-columns:1fr;gap:10px;margin-block-end:50px}
   html.sx .sx-act{min-height:72px;padding:9px 11px}
   html.sx .sx-stats{padding:27px 12px 20px;border-radius:20px}
