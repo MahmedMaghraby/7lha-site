@@ -135,12 +135,10 @@ const jsonld = singleQuestionLd(q, {
 
 </article>
 {(solBlocks.length > 0 || isEssay) ? (
-  <div class="q-solbar"><button class="q-solbtn" id="solBtn" type="button" aria-expanded="false" aria-controls="sol">شوف الشرح</button></div>
-) : null}
-{(solBlocks.length > 0 || isEssay) ? (
   <section class="qc qc-exp" id="sol" hidden>
     <div class="qc-exphead">
       <h2 id="solTitle">{solTitle}</h2>
+      <button class="q-solbtn" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">اقفل الشرح</button>
       {hasAr && hasEn && (
         <div class="qc-lang" id="solLang" role="group" aria-label="لغة الشرح">
           <button type="button" data-sol-lang="ar" aria-pressed={isEn ? 'false' : 'true'}>عربي</button>

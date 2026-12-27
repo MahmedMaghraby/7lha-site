@@ -45,3 +45,61 @@ export const trialPicks = () => PICKS.map(pickOf).filter(Boolean);
 
 export const trialQuestions = () =>
   trialPicks().map(({ id, lang, subject, text, choices }) => ({ id, lang, subject, text, choices }));
+
+// مجموعة التجربة حسب اختيار الزائر: مسار + لغة.
+// الخمسة من أول باب في أول مادة في المسار، مش عشوائي من المادة كلها.
+import { allSubjects, allQuestions as _allQ, subjectInfo as _si, chaptersOf as _chaptersOf } from '../data/index.js';
+import { TRACKS } from './tracks.js';
+
+const isEnSubject = (sid) => /_en$/.test(String(sid));
+
+const shape = (q, sid) => {
+  const lang = isEnSubject(sid) ? 'en' : 'ar';
+  const name = _si(sid).name;
+  return {
+    id: q.id,
+    lang,
+    subject: lang === 'en' ? `${name} · English` : name,
+    text: q.text,
+    choices: (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== ''),
+    answer: Number(q.answer),
+    solution: lang === 'en' ? String(q.solutionEn || '').trim() : (q.steps || []).join('\n\n') || q.final || '',
+  };
+};
+
+export const trialSet = (trackId, lang) => {
+  const track = TRACKS.find((t) => t.id === trackId);
+  if (!track) return { questions: [], key: {} };
+  const want = lang === 'en' ? 'en' : 'ar';
+  const sids = (track.withShared || track.subjects || []).filter((sid) => (want === 'en' ? isEnSubject(sid) : !isEnSubject(sid)));
+  for (const sid of sids) {
+    const chs = (_chaptersOf(sid) || []).slice().sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
+    for (const ch of chs) {
+      const qs = _allQ().filter(
+        (q) =>
+          q.subject === sid &&
+          q.chapter === ch.id &&
+          q.type !== 'essay' &&
+          (q.choices || []).filter(Boolean).length >= 3 &&
+          (q.steps || []).length &&
+          (want === 'en' ? String(q.solutionEn || '').trim().length > 0 : true)
+      );
+      if (qs.length >= 5) {
+        const five = qs.slice(0, 5).map((q) => shape(q, sid));
+        const key = {};
+        for (const q of five) key[q.id] = { a: q.answer, s: q.solution };
+        return { questions: five.map(({ answer, solution, ...rest }) => rest), key, subject: sid, chapter: ch.name || '' };
+      }
+    }
+  }
+  return { questions: [], key: {} };
+};
+
+export const trialAll = () => {
+  const out = {};
+  for (const t of TRACKS) for (const lang of ['ar', 'en']) {
+    const set = trialSet(t.id, lang);
+    if (set.questions.length) out[`${t.id}|${lang}`] = set;
+  }
+  return out;
+};

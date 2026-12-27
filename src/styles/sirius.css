@@ -249,3 +249,7 @@ html.sx .sx-prefs{margin-inline-start:auto;align-self:center;display:inline-flex
 html.sx .sx-prefs b{color:var(--gold-text);font-weight:600}
 html.sx .sx-prefs:hover{background:rgba(255,255,255,.85);border-color:var(--gold);color:var(--ink)}
 @media (max-width:600px){html.sx .sx-prefs{height:34px;padding:0 10px;font-size:11.5px}}
+
+/* لوجو الهيدر في صفحات html.sx — نفس علامة باقي الموقع */
+html.sx .h-brand .h-mark{width:28px;height:28px;flex:0 0 28px;display:inline-block;vertical-align:middle;border-radius:8px}
+html.sx .h-brand{align-items:center}
