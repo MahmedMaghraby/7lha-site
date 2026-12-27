@@ -157,7 +157,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const WORD = new Map(KEYS.map((k) => [k, new RegExp(`(?<![A-Za-z\\-])${esc(k)}(?![A-Za-z\\-])`, 'gi')]));
 
 // «الـ» ملزوقة بمصطلح إنجليزي: العربي بياخد أداة التعريف مرة واحدة بس.
-const DEF_TERM = /الـ\s*([A-Za-z][A-Za-z' -]{1,40})/g;
+const DEF_TERM = /الـ\s*([A-Za-z][A-Za-z'\-]*(?: [A-Za-z][A-Za-z'\-]*){0,3})/g;
 const lookup = (raw) => {
   const t = String(raw || '').trim().toLowerCase();
   if (!t) return null;
