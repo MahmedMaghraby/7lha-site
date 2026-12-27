@@ -1,7 +1,7 @@
 ---
 import Home from '../layouts/Home.astro';
 import PrefsDialog from '../components/PrefsDialog.astro';
-import { allSubjects, subjectInfo, ar } from '../data/index.js';
+import { allSubjects, subjectInfo, subjectUrl, ar } from '../data/index.js';
 import '../styles/sirius.css';
 import '../styles/palette.css';
 import '../styles/landing.css';
@@ -44,7 +44,7 @@ const GREET = ['جاهز؟', 'أهلاً بيك', 'مساء الخير', 'يلا
   <section class="lp-rows">
     <h2>ابدأ من مادتك</h2>
     {subs.slice(0, 6).map((s) => (
-      <a class="lp-row" href={`/${encodeURIComponent(s.name)}/`}>
+      <a class="lp-row" href={subjectUrl(s.id)}>
         <i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg></i>
         <span><b>{s.name}</b><u>{ar(s.chapterCount)} فصل</u></span>
         <span class="lp-row-n"><b>{ar(s.count)}</b><u>سؤال</u></span>
