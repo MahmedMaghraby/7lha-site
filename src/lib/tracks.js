@@ -1,9 +1,11 @@
-// أربع مسارات: بكالوريا، علمي علوم، علمي رياضة، أدبي.
+// نظامين، وجوّه كل نظام مساراته.
+// ثانوية عامة: علمي علوم، علمي رياضة، أدبي. بكالوريا: الأربعة اللي في القرار
+// الوزاري ١٥٠/٢٠٢٦.
 // اللغة مش مسار: كل مادة ليها سلاج عربي وسلاج إنجليزي (biology وbiology_en)،
 // فالمسار بيحدد المواد، واللغة سويتش جوّه المسارين العلميين بس.
-// أدبي ملهوش سويتش: التاريخ والإحصاء عربي، والإحصاء الإنجليزي أدبي برضه.
-// بكالوريا كمان ملهوش سويتش: مادته اسمها بيقول لغتها (البرمجة عربي،
-// البرمجة والفيزياء إنجليزي)، فسويتش فوقيها هيخلي الطالب يشوف مواد مش بتاعته.
+//
+// المواد المشتركة بتتبع النظام مش المسار: عربي ثانوية عامة غير عربي بكالوريا
+// (منهج تاني خالص)، فلكل نظام مفاتيحه.
 const SCIENCE = {
   'sci-bio': {
     ar: ['biology', 'chemistry', 'physics', 'geology'],
@@ -17,13 +19,19 @@ const SCIENCE = {
 
 const ARTS = { ar: ['history', 'statistics', 'statistics_en'] };
 
-const BAC = { ar: ['programming-ai', 'programming-ai_en', 'physics_bac2_en'] };
+const SHARED_THANAWEYA = ['arabic', 'lang1'];
+// عربي وإنجليزي بكالوريا مواد مستقلة في الداتا (arabic_bac / lang1_bac)،
+// لسه من غير محتوى فبيظهروا «قريبًا».
+const SHARED_BAC = ['arabic_bac', 'lang1_bac', 'history'];
 
-// المواد المشتركة: في كل مسار، وبنفس الشكل على «عربي» و«لغات».
-// السويتش بيبدّل مواد التخصص بس (أحياء عربي ↔ Biology مثلاً).
-// بكالوريا بياخد التاريخ كمان، وأدبي عنده التاريخ أصلًا في مواده.
-const SHARED = ['arabic', 'lang1'];
-const SHARED_BAC = ['arabic', 'lang1', 'history'];
+// مواد في قرار البكالوريا ولسه مش على الموقع خالص: بنقولها للطالب بدل ما
+// نعلّم له حاجة وهمية.
+const BAC_MISSING = {
+  'bac-life': [],
+  'bac-eng': [],
+  'bac-biz': ['الاقتصاد'],
+  'bac-arts': ['الجغرافيا'],
+};
 
 const union = (m) => [...new Set([].concat(...Object.values(m)))];
 
@@ -32,33 +40,44 @@ export const LANGS = [
   { id: 'en', label: 'لغات' },
 ];
 
-const track = (id, label, hasLang, subjectsByLang, shared) => {
+export const SYSTEMS = [
+  { id: 'thanaweya', label: 'ثانوية عامة' },
+  { id: 'bac', label: 'بكالوريا' },
+];
+
+const track = (id, label, system, hasLang, subjectsByLang, shared) => {
   const subjects = union(subjectsByLang);
-  return { id, label, hasLang, subjectsByLang, shared, subjects, withShared: [...new Set([...subjects, ...shared])] };
+  return {
+    id,
+    label,
+    system,
+    hasLang,
+    subjectsByLang,
+    shared,
+    subjects,
+    withShared: [...new Set([...subjects, ...shared])],
+    missing: BAC_MISSING[id] || [],
+  };
 };
 
 export const TRACKS = [
-  track('bac', 'بكالوريا', false, BAC, SHARED_BAC),
-  track('sci-bio', 'علمي علوم', true, SCIENCE['sci-bio'], SHARED),
-  track('sci-math', 'علمي رياضة', true, SCIENCE['sci-math'], SHARED),
-  track('arts', 'أدبي', false, ARTS, SHARED),
-];
-
-// مسارات البكالوريا الأربعة (قرار وزاري ١٥٠/٢٠٢٦). المشترك فوق في SHARED_BAC،
-// وكل مسار بيضيف مواده. «missing» = مواد في القرار ولسه مش على الموقع، بنقولها
-// للطالب بدل ما نعلّم له حاجة وهمية.
-export const BAC_CORE = ['arabic', 'lang1', 'history'];
-export const BAC_CORE_MISSING = ['اللغة العربية', 'اللغة الأجنبية الأولى'];
-export const BAC_TRACKS = [
-  { id: 'bac-life', label: 'الطب وعلوم الحياة', subjects: ['biology', 'chemistry'], missing: [] },
-  { id: 'bac-eng', label: 'الهندسة وعلوم الحاسب', subjects: ['math', 'physics', 'programming-ai'], missing: [] },
-  { id: 'bac-biz', label: 'الأعمال', subjects: ['math'], missing: ['الاقتصاد'] },
-  { id: 'bac-arts', label: 'الآداب والفنون', subjects: ['statistics'], missing: ['الجغرافيا'] },
+  track('sci-bio', 'علمي علوم', 'thanaweya', true, SCIENCE['sci-bio'], SHARED_THANAWEYA),
+  track('sci-math', 'علمي رياضة', 'thanaweya', true, SCIENCE['sci-math'], SHARED_THANAWEYA),
+  track('arts', 'أدبي', 'thanaweya', false, ARTS, SHARED_THANAWEYA),
+  track('bac-life', 'الطب وعلوم الحياة', 'bac', false, { ar: ['biology', 'chemistry'] }, SHARED_BAC),
+  track('bac-eng', 'الهندسة وعلوم الحاسب', 'bac', false, { ar: ['math', 'physics', 'programming-ai'] }, SHARED_BAC),
+  track('bac-biz', 'الأعمال', 'bac', false, { ar: ['math'] }, SHARED_BAC),
+  track('bac-arts', 'الآداب والفنون', 'bac', false, { ar: ['statistics'] }, SHARED_BAC),
 ];
 
 export const TRACK_KEY = 'halha:track2';
+export const SYSTEM_KEY = 'halha:system';
 export const LANG_KEY = 'halha:lang';
+
 export const trackById = (id) => TRACKS.find((t) => t.id === id) || null;
+export const tracksOfSystem = (system) => TRACKS.filter((t) => t.system === system);
+export const systemOfTrack = (id) => (trackById(id) || {}).system || null;
+export const systemById = (id) => SYSTEMS.find((s) => s.id === id) || null;
 
 export const subjectsOfTrack = (id, lang = 'ar') => {
   const t = trackById(id);
@@ -66,3 +85,32 @@ export const subjectsOfTrack = (id, lang = 'ar') => {
   const byLang = t.subjectsByLang || {};
   return byLang[lang] || byLang.ar || t.subjects || [];
 };
+
+// الاختيار المحفوظ: الشكل القديم كان {id} أو {id:'bac', bac:'bac-eng'}،
+// والجديد {system, track}. بنقرا الاتنين عشان اختيار الطالب القديم ميتكسرش.
+export const choiceOf = (saved) => {
+  if (!saved || typeof saved !== 'object') return null;
+  const id = saved.track || saved.id;
+  if (!id) return null;
+  // بكالوريا كانت مسار واحد كبير ومعه برنامج جوّه.
+  if (id === 'bac') {
+    const inner = saved.bac && trackById(saved.bac) ? saved.bac : 'bac-eng';
+    return { system: 'bac', track: inner };
+  }
+  const t = trackById(id);
+  if (!t) return null;
+  return { system: t.system, track: t.id };
+};
+
+// بنكتب الشكل الجديد ومعه id، عشان أي كود لسه بيقرا id يشتغل زي الأول.
+export const choiceToSave = (choice) => {
+  if (!choice || !choice.track) return null;
+  const out = { system: choice.system, track: choice.track, id: choice.track };
+  if (choice.system === 'bac') out.bac = choice.track;
+  return out;
+};
+
+// متوافق مع اللي كان بيناديها قبل كده.
+export const BAC_TRACKS = tracksOfSystem('bac');
+export const BAC_CORE = SHARED_BAC;
+export const BAC_CORE_MISSING = [];

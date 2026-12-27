@@ -167,6 +167,9 @@ export const unitWord = (sid, plural = false) => {
 const SOON = [
   { id: 'arabic', name: 'اللغة العربية', tracks: ['arts', 'science-bio', 'science-math'] },
   { id: 'lang1', name: 'اللغة الأجنبية الأولى', tracks: ['arts', 'science-bio', 'science-math'] },
+  // عربي وإنجليزي بكالوريا منهجهم غير ثانوية عامة، فمالهمش نفس المفتاح.
+  { id: 'arabic_bac', name: 'اللغة العربية — بكالوريا', tracks: ['bac'] },
+  { id: 'lang1_bac', name: 'اللغة الأجنبية الأولى — بكالوريا', tracks: ['bac'] },
   { id: 'geography', name: 'الجغرافيا', tracks: ['arts'] },
 ];
 

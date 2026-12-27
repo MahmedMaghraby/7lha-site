@@ -1,43 +1,101 @@
 ---
 import Home from '../../layouts/Home.astro';
-import { TRACKS } from '../../lib/tracks.js';
+import { SYSTEMS, tracksOfSystem } from '../../lib/tracks.js';
 import { ar } from '../../data/index.js';
 
-// كل المسارات الأربعة، من الداتا نفسها — مش مكتوبين بالإيد هنا.
-const list = TRACKS;
+// خطوتين: النظام الأول (ثانوية عامة / بكالوريا)، وبعدها المسار جوّه النظام.
+// الاتنين من lib/tracks.js — مفيش مسار مكتوب بالإيد هنا.
+const groups = SYSTEMS.map((s) => ({ ...s, tracks: tracksOfSystem(s.id) }));
 ---
-<style>.h-n{display:inline-block;min-width:1.4em;color:var(--faint);font-variant-numeric:tabular-nums}</style>
 <Home
-  title="اختار مسارك — حلّها"
-  description="اختار مسارك: بكالوريا، علمي علوم، علمي رياضة، أو أدبي. المواد بتتغيّر حسب مسارك، وجوّه المسارين العلميين تقدر تختار عربي أو لغات."
+  title="اختار نظامك ومسارك — حلّها"
+  description="اختار نظامك الأول: ثانوية عامة ولا بكالوريا، وبعدها مسارك. المواد بتتغيّر حسب المسار، والمواد المشتركة بتتبع النظام."
   path="/مسارات/"
 >
 <div class="h-main">
   <section class="h-sec" style="padding-block-start:clamp(32px,7vw,72px)">
-    <h1 class="h-h2" style="font-size:clamp(1.5rem,4.4vw,2.2rem);margin-bottom:6px">اختار مسارك</h1>
-    <p class="h-lede" style="margin-top:0">المواد بتتغيّر حسب مسارك. بكالوريا وأدبي موادهم ثابتة، وجوّه علمي علوم وعلمي رياضة تقدر تختار عربي أو لغات. تقدر تغيّره في أي وقت.</p>
-    <div class="h-list" style="margin-top:26px">
-      {list.map((t, i) => (
-        <a class="h-row" href={`/المواد/?t=${t.id}`} data-track={t.id}>
-          <span class="h-t"><span class="h-n">{ar(i + 1)}</span> {t.label}</span>
-          <span class="h-m">{ar(t.withShared.length)} مواد</span>
+    <h1 class="h-h2" style="font-size:clamp(1.5rem,4.4vw,2.2rem);margin-bottom:6px">اختار نظامك</h1>
+    <p class="h-lede" style="margin-top:0">ثانوية عامة ولا بكالوريا؟ المواد المشتركة بتختلف بينهم، فبنبدأ بالنظام.</p>
+    <div class="h-list" style="margin-top:22px" id="systems">
+      {groups.map((g, i) => (
+        <button type="button" class="h-row" data-sys={g.id}>
+          <span class="h-t"><span class="h-n">{ar(i + 1)}</span> {g.label}</span>
+          <span class="h-m">{ar(g.tracks.length)} مسارات</span>
           <svg class="h-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-        </a>
+        </button>
       ))}
     </div>
-    <p class="h-note"><a href="/">رجوع</a></p>
+
+    {groups.map((g) => (
+      <div class="sys-tracks" data-sys-group={g.id} hidden>
+        <h2 class="h-h2" style="font-size:clamp(1.2rem,3.4vw,1.5rem);margin:34px 0 6px">اختار مسارك في {g.label}</h2>
+        <div class="h-list" style="margin-top:16px">
+          {g.tracks.map((t, i) => (
+            <a class="h-row" href={`/المواد/?t=${t.id}&sys=${g.id}`} data-track={t.id} data-sys={g.id}>
+              <span class="h-t"><span class="h-n">{ar(i + 1)}</span> {t.label}</span>
+              <span class="h-m">{ar(t.withShared.length)} مواد</span>
+              <svg class="h-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+            </a>
+          ))}
+        </div>
+        <p class="h-note"><a href="#" data-sys-back>غيّر النظام</a></p>
+      </div>
+    ))}
+    <p class="h-note" id="sysHint">اختار النظام الأول عشان تشوف مساراته.</p>
   </section>
 </div>
 </Home>
 <script is:inline>
-// الصفوف لينكات حقيقية، فالتنقّل شغال من غير JavaScript. السكريبت ده بس
-// بيكتب المسار في المتصفح قبل ما يمشي، عشان /المواد/ يفتح على المسار الصح
-// من غير ما يعتمد على ?t= في الرابط.
 (function () {
+  var KEY = 'halha:track2';
+  var SKEY = 'halha:system';
+  var groups = [].slice.call(document.querySelectorAll('[data-sys-group]'));
+  var btns = [].slice.call(document.querySelectorAll('#systems button[data-sys]'));
+  var hint = document.getElementById('sysHint');
+
+  function show(sys) {
+    groups.forEach(function (g) { g.hidden = g.getAttribute('data-sys-group') !== sys; });
+    btns.forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-sys') === sys ? 'true' : 'false'); });
+    if (hint) hint.hidden = !!sys;
+  }
+
+  // الطالب اللي اختار قبل كده: بنفتح على نظامه على طول.
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  var sys = null;
+  try { sys = localStorage.getItem(SKEY); } catch (e) {}
+  if (saved) {
+    var id = saved.track || saved.id;
+    if (id === 'bac' || saved.system === 'bac') sys = 'bac';
+    else if (saved.system) sys = saved.system;
+    else if (id) sys = 'thanaweya';
+  }
+  show(sys && document.querySelector('[data-sys-group="' + sys + '"]') ? sys : null);
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = b.getAttribute('data-sys');
+      try { localStorage.setItem(SKEY, s); } catch (e) {}
+      show(s);
+      var g = document.querySelector('[data-sys-group="' + s + '"]');
+      if (g && g.scrollIntoView) g.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  });
+
   document.addEventListener('click', function (e) {
+    var back = e.target.closest('[data-sys-back]');
+    if (back) { e.preventDefault(); show(null); return; }
     var a = e.target.closest('a[data-track]');
     if (!a) return;
-    try { localStorage.setItem('halha:track2', JSON.stringify({ id: a.getAttribute('data-track') })); } catch (err) {}
+    // الصف لينك حقيقي، فالتنقّل شغال من غير JavaScript؛ ده بس بيحفظ الاختيار.
+    try {
+      var t = a.getAttribute('data-track');
+      var s = a.getAttribute('data-sys') || '';
+      var out = { system: s, track: t, id: t };
+      if (s === 'bac') out.bac = t;
+      localStorage.setItem(KEY, JSON.stringify(out));
+      localStorage.setItem(SKEY, s);
+    } catch (err) {}
   });
 })();
 </script>

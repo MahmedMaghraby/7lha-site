@@ -1,18 +1,19 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
 import { allSubjects, subjectList, subjectUrl, ar, num } from '../../data/index.js';
-import { TRACKS, LANGS } from '../../lib/tracks.js';
+import { TRACKS, LANGS, SYSTEMS } from '../../lib/tracks.js';
 
 const subs = allSubjects();
-// المواد المشتركة (اللغة العربية واللغة الأجنبية الأولى) لسه من غير محتوى،
-// فبتظهر في كل مسار كسطر «قريبًا» من غير لينك، ومش بتتأثر بسويتش اللغة.
+// المواد المشتركة بتتبع النظام مش المسار (عربي بكالوريا غير عربي ثانوية)،
+// فكل مسار بيجيب مشتركه هو. اللي منها لسه من غير محتوى بيظهر «قريبًا»
+// وبيتخفي زي أي مادة مش في المسار.
 const all = subjectList();
-const sharedIds = [...new Set(TRACKS.flatMap((t) => t.shared || []))];
-const soon = sharedIds
-  .filter((id) => !subs.some((s) => s.id === id))
-  .map((id) => ({ id, name: (all.find((s) => s.id === id) || {}).name || id }));
+const soon = all.filter((s) => !subs.some((r) => r.id === s.id)).map((s) => ({ id: s.id, name: s.name }));
+const sysLabel = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.label]));
 const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
   label: t.label,
+  system: t.system,
+  systemLabel: sysLabel[t.system] || '',
   hasLang: !!t.hasLang,
   byLang: t.subjectsByLang || { ar: t.subjects || [] },
   subjects: t.subjects || [],
@@ -57,15 +58,26 @@ const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
   try { fromUrl = new URLSearchParams(location.search).get('t') || ''; } catch (e) {}
   if (fromUrl && map[fromUrl]) {
     id = fromUrl;
-    try { localStorage.setItem(KEY, JSON.stringify({ id: id })); } catch (e) {}
+    try {
+      var o = { system: map[id].system, track: id, id: id };
+      if (o.system === 'bac') o.bac = id;
+      localStorage.setItem(KEY, JSON.stringify(o));
+    } catch (e) {}
   }
   if (!id) {
-    try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); id = v && v.id ? v.id : null; } catch (e) {}
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+      // القديم: {id:'bac', bac:'bac-eng'} أو {id:'sci-bio'} — بنقرا الاتنين.
+      if (v) {
+        id = v.track || v.id || null;
+        if (id === 'bac') id = v.bac || 'bac-eng';
+      }
+    } catch (e) {}
   }
   // مفيش مسار لا في الرابط ولا في المتصفح: الرئيسية هي اللي بتختار.
   if (!id || !map[id]) { location.replace('/'); return; }
   var keep = map[id];
-  document.getElementById('tname').textContent = keep.label;
+  document.getElementById('tname').textContent = keep.systemLabel ? `${keep.label} · ${keep.systemLabel}` : keep.label;
 
   var seg = document.getElementById('lseg');
   var rows = [].slice.call(document.querySelectorAll('#subs .q-row'));

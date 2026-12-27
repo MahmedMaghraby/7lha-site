@@ -1,13 +1,21 @@
 ---
 import { allSubjects } from '../data/index.js';
-import { TRACKS, BAC_CORE, BAC_CORE_MISSING, BAC_TRACKS } from '../lib/tracks.js';
+import { TRACKS, SYSTEMS } from '../lib/tracks.js';
 // نفس الاختيارات في مكانين: مرة عند التسجيل، ومرة من الإعدادات في أي وقت.
 // الصفحة دي هي المصدر الوحيد للفورم، عشان مايبقاش فيه نسختين يختلفوا.
 const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLabel, stream: s.stream }));
-// المسارات من مصدر واحد (lib/tracks.js): نفس اللي بيستخدمه فهرس المواد والرئيسية.
-const tracks = TRACKS.map((t) => ({ id: t.id, label: t.label, hasLang: t.hasLang, subjects: t.subjects }));
-// مسارات البكالوريا من مصدر واحد (lib/tracks.js): نفس اللي بيقراه فورم التسجيل واللوحة.
-const BAC = BAC_TRACKS;
+const nameOf = (id) => (subs.find((s) => s.id === id) || {}).name || id;
+// خطوتين: النظام الأول، وبعدها مساراته. المواد المشتركة بتبع النظام.
+const systems = SYSTEMS;
+const tracks = TRACKS.map((t) => ({
+  id: t.id,
+  label: t.label,
+  system: t.system,
+  hasLang: t.hasLang,
+  subjects: t.withShared,
+  subjNames: t.subjects.map(nameOf).join(' + '),
+  missing: t.missing || [],
+}));
 const { after = '/' } = Astro.props;
 ---
 <form class="prefs" id="prefs" data-after={after}>
@@ -17,14 +25,14 @@ const { after = '/' } = Astro.props;
   </fieldset>
 
   <fieldset>
-    <legend>الشعبة</legend>
-    {tracks.map((t) => (<label class="inline"><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} checked={t.id === 'sci-bio'} /> {t.label}{t.hasLang && <span class="muted"> — عربي / لغات</span>}</label>))}
+    <legend>النظام</legend>
+    {systems.map((s) => (<label class="inline"><input type="radio" name="system" value={s.id} checked={s.id === 'thanaweya'} /> {s.label}</label>))}
   </fieldset>
-  <fieldset id="bacbox" hidden>
-    <legend>مسار البكالوريا</legend>
-    <p class="muted" style="font-size:13px;margin:0 0 4px">مواد تالتة ثانوي: العربي واللغة الأجنبية الأولى والتاريخ، ومعاهم مواد مسارك.</p>
-    {BAC.map((b) => (<label class="inline"><input type="radio" name="bactrack" value={b.id} data-subs={[...BAC_CORE, ...b.subjects].join(',')} data-missing={b.missing.join('|')} /> {b.label} <span class="muted">— {b.subjects.map((x) => subs.find((y) => y.id === x)?.name || x).join(' + ')}{b.missing.length ? ` (+ ${b.missing.join('، ')})` : ''}</span></label>))}
-    <p class="muted" id="bacnote" hidden data-core={BAC_CORE_MISSING.join('، ')} style="font-size:13px;margin:4px 0 0"></p>
+
+  <fieldset>
+    <legend>الشعبة</legend>
+    {tracks.map((t) => (<label class="inline" data-sys-track={t.system} hidden={t.system !== 'thanaweya'}><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} data-missing={t.missing.join('|')} checked={t.id === 'sci-bio'} /> {t.label}{t.hasLang && <span class="muted"> — عربي / لغات</span>}{t.system === 'bac' && <span class="muted"> — {t.subjNames}{t.missing.length ? ` (+ ${t.missing.join('، ')})` : ''}</span>}</label>))}
+    <p class="muted" id="bacnote" hidden style="font-size:13px;margin:4px 0 0"></p>
   </fieldset>
 
   <fieldset>
@@ -81,7 +89,8 @@ if (currentUser()) {
     const [prof, saved] = await Promise.all([loadProfile(), loadSubjects()]);
     if (prof) {
       setRadio('year', prof.year);
-      setRadio('track', prof.track);
+      // بروفايل قديم ممكن يكون فيه 'bac' لوحده: نودّيه على مسار بكالوريا.
+      setRadio('track', prof.track === 'bac' ? 'bac-eng' : prof.track);
       setRadio('explain', prof.explain_lang || 'auto');
     }
     if (saved && saved.length) {
@@ -98,66 +107,70 @@ if (currentUser()) {
       if (layout) setRadio('layout', layout);
       if (mode) setRadio('mode', mode);
     } catch (err) {}
-    // البكالوريا: لو الطالب اختار مسار من قبل، نرجّعه زي ما سابه.
+    // الاختيار المحفوظ في المتصفح: الشكل الجديد {system, track} أو القديم {id, bac}.
     try {
       const savedTrack = JSON.parse(localStorage.getItem('halha:track2') || 'null');
-      const chosen = form.querySelector('input[name=track]:checked');
-      if (savedTrack && savedTrack.id === 'bac' && chosen && chosen.value === 'bac') {
-        bacBox.hidden = false;
-        if (savedTrack.bac) {
-          const b = form.querySelector(`input[name=bactrack][value="${savedTrack.bac}"]`);
-          if (b) b.checked = true;
-        }
-        applyBac(form.querySelector('input[name=bactrack]:checked'));
+      if (savedTrack) {
+        let id = savedTrack.track || savedTrack.id || null;
+        if (id === 'bac') id = savedTrack.bac || 'bac-eng';
+        const el = id ? form.querySelector(`input[name=track][value="${id}"]`) : null;
+        if (el) { el.checked = true; }
       }
     } catch (err) {}
+    showTracks((form.querySelector('input[name=system]:checked') || {}).value || 'thanaweya');
   })();
 }
 
 // اختيار المسار بيحدد مواده تلقائيًا، والطالب يقدر يعدّل بعدها.
-const bacBox = document.getElementById('bacbox');
 const bacNote = document.getElementById('bacnote');
 const checkSubjects = (ids) => {
   form.querySelectorAll('input[name=subject]').forEach((i) => { i.checked = ids.includes(i.value); });
 };
-// البكالوريا ليها خطوة تانية: المسار جوه البكالوريا هو اللي بيحدد المواد.
-const applyBac = (radio) => {
-  if (!radio) return;
-  checkSubjects((radio.dataset.subs || '').split(',').filter(Boolean));
-  if (bacNote) {
-    const missing = [(radio.dataset.missing || '').split('|').filter(Boolean).join('، '), bacNote.dataset.core || '']
-      .filter(Boolean).join('، ');
-    bacNote.hidden = false;
-    bacNote.textContent = 'لسه بنجهّز: ' + missing + '. باقي مواد مسارك معلّمة تحت.';
+// الشعبة بتتغير حسب النظام: ثانوية عامة ليها ٣ مسارات وبكالوريا ليها ٤.
+const trackLabels = [...form.querySelectorAll('[data-sys-track]')];
+const showTracks = (sys) => {
+  trackLabels.forEach((l) => { l.hidden = l.getAttribute('data-sys-track') !== sys; });
+  const visible = trackLabels.filter((l) => !l.hidden);
+  const checked = form.querySelector('input[name=track]:checked');
+  // لو المسار المختار مش تابع للنظام الجديد، نختار أول مسار فيه.
+  if (!checked || checked.closest('[data-sys-track]').hidden) {
+    const first = visible.length ? visible[0].querySelector('input[name=track]') : null;
+    if (first) { first.checked = true; }
   }
+  const now = form.querySelector('input[name=track]:checked');
+  if (now) checkSubjects((now.dataset.subs || '').split(',').filter(Boolean));
 };
+const noteFor = (radio) => {
+  if (!bacNote) return;
+  const missing = (radio.dataset.missing || '').split('|').filter(Boolean);
+  bacNote.hidden = missing.length === 0;
+  if (missing.length) bacNote.textContent = 'لسه بنجهّز: ' + missing.join('، ') + '. باقي مواد مسارك معلّمة تحت.';
+};
+form.querySelectorAll('input[name=system]').forEach((r) => {
+  r.addEventListener('change', () => showTracks(r.value));
+});
 form.querySelectorAll('input[name=track]').forEach((r) => {
   r.addEventListener('change', () => {
-    if (bacBox) bacBox.hidden = r.value !== 'bac';
-    if (r.value === 'bac' && bacBox) {
-      const first = bacBox.querySelector('input[name=bactrack]:checked') || bacBox.querySelector('input[name=bactrack]');
-      if (first) { first.checked = true; applyBac(first); }
-    } else {
-      checkSubjects((r.dataset.subs || '').split(',').filter(Boolean));
-      if (bacNote) bacNote.hidden = true;
-    }
+    checkSubjects((r.dataset.subs || '').split(',').filter(Boolean));
+    noteFor(r);
   });
-});
-form.querySelectorAll('input[name=bactrack]').forEach((r) => {
-  r.addEventListener('change', () => applyBac(r));
 });
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = form.elements;
-  const track = (f.track.value || 'sci-bio');
+  const trackEl = form.querySelector('input[name=track]:checked');
+  const track = trackEl ? trackEl.value : 'sci-bio';
+  const systemEl = form.querySelector('input[name=system]:checked');
+  const system = systemEl ? systemEl.value : 'thanaweya';
   const layout = f.layout.value || 'one';
   const mode = f.mode.value || 'training';
   const explain = f.explain && (f.explain.value === 'ar' || f.explain.value === 'en') ? f.explain.value : 'auto';
   try {
     // المسار نفسه بيتحفظ للزائر كمان: فهرس المواد والرئيسية بيقروا من هنا.
-    const bacEl = form.querySelector('input[name=bactrack]:checked');
-    localStorage.setItem('halha:track2', JSON.stringify({ id: track, ...(track === 'bac' && bacEl ? { bac: bacEl.value } : {}) }));
+    // بنكتب الشكل الجديد ومعه id، عشان أي كود لسه بيقرا id يشتغل زي الأول.
+    localStorage.setItem('halha:track2', JSON.stringify({ system, track, id: track, ...(system === 'bac' ? { bac: track } : {}) }));
+    localStorage.setItem('halha:system', system);
     localStorage.setItem('halha:prefsSeen', '1');
     localStorage.setItem('halha:layout', layout);
     localStorage.setItem('halha:mode', mode);
@@ -191,6 +204,8 @@ form.addEventListener('submit', async (e) => {
 .prefs fieldset{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .prefs legend{font-size:14px;color:var(--ink2);padding:0 6px}
 .prefs .inline{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+/* hidden على label لازم يغلب display:flex، وإلا مسارات النظام التاني تفضل ظاهرة */
+.prefs .inline[hidden]{display:none}
 .prefs input[type=radio],.prefs input[type=checkbox]{accent-color:var(--gold,#c99b3d);width:18px;height:18px;flex:0 0 18px}
 .prefs .muted{opacity:.6}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}

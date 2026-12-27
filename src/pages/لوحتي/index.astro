@@ -1,17 +1,19 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
 import { allSubjects, subjectPath, ar } from '../../data/index.js';
-import { TRACKS, BAC_TRACKS, BAC_CORE } from '../../lib/tracks.js';
+import { TRACKS, SYSTEMS } from '../../lib/tracks.js';
 
 const subs = allSubjects();
 const have = new Set(subs.map((s) => s.id));
-// المسارات من نفس المصدر اللي فورم التسجيل بيقرا منه (lib/tracks.js).
+const sysLabel = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.label]));
+// مسار واحد لكل مفتاح: المسارات السبعة بقت في نظامين، والمشترك بيتبع النظام.
 const trackMap = Object.fromEntries(
-  TRACKS.map((t) => [t.id, { label: t.label, subjects: (t.withShared || t.subjects).filter((id) => have.has(id)) }]),
-);
-// البكالوريا ليها خطوة تانية: مواد المسار + المواد المشتركة.
-const bacMap = Object.fromEntries(
-  BAC_TRACKS.map((b) => [b.id, { label: b.label, subjects: [...new Set([...BAC_CORE, ...b.subjects])].filter((id) => have.has(id)) }]),
+  TRACKS.map((t) => [t.id, {
+    label: t.label,
+    system: t.system,
+    systemLabel: sysLabel[t.system] || '',
+    subjects: (t.withShared || t.subjects).filter((id) => have.has(id)),
+  }]),
 );
 ---
 <Quiet
@@ -50,12 +52,11 @@ const bacMap = Object.fromEntries(
   </div>
 </div>
 </Quiet>
-<script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};window.__B=${JSON.stringify(bacMap)};`}></script>
+<script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};`}></script>
 <script>
 import { ar, solved, track } from '../../lib/dash.client.js';
 
 const map = window.__M || {};
-const bacs = window.__B || {};
 const saved = (() => {
   try {
     return JSON.parse(localStorage.getItem('halha:track2') || 'null');
@@ -63,16 +64,22 @@ const saved = (() => {
     return null;
   }
 })();
-// البكالوريا: المسار الجوّه هو اللي بيحدد المواد، مش المسار الكبير لوحده.
-const keep = saved && (saved.id === 'bac' && bacs[saved.bac] ? bacs[saved.bac] : map[saved.id]);
-if (!saved || !saved.id || !keep) {
+// الاختيار المحفوظ: الشكل الجديد {system, track} والقديم {id} أو {id:'bac', bac}.
+const savedTrack = (() => {
+  if (!saved) return null;
+  let id = saved.track || saved.id || null;
+  if (id === 'bac') id = saved.bac || 'bac-eng';
+  return id;
+})();
+const keep = savedTrack ? map[savedTrack] : null;
+if (!keep) {
   location.replace('/');
 } else {
   const idOf = track();
   if (!idOf) location.replace('/');
   else {
     const who = document.getElementById('who');
-    who.textContent = `مسارك: ${keep.label} — ${ar(keep.subjects.length)} مواد.`;
+    who.textContent = `مسارك: ${keep.label}${keep.systemLabel ? ' · ' + keep.systemLabel : ''} — ${ar(keep.subjects.length)} مواد.`;
 
     const rows = [].slice.call(document.querySelectorAll('#subs .q-row'));
     const shown = rows.filter((r) => keep.subjects.indexOf(r.getAttribute('data-s')) !== -1);
