@@ -89,7 +89,7 @@ const jsonld = singleQuestionLd(q, {
       </button>
     </div>
   </div>
-  <h1 class="qc-q"><Fragment set:html={mathHtml(clean(q.text))} /></h1>
+  <h1 class="qc-q"><span><Fragment set:html={mathHtml(clean(q.text))} /></span></h1>
 {img && (
   <figure class="q-fig">
     <img src={img} alt={q.image_alt || `شكل سؤال ${num(q.qno, q.subject)}`} loading="lazy" decoding="async" width={dims ? dims.w : undefined} height={dims ? dims.h : undefined} />
