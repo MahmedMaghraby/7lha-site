@@ -96,7 +96,6 @@ const jsonld = {
   <div class="q-opts qc-opts" id="opts" role="group" aria-label={isEn ? 'Choices' : 'الاختيارات'}>
     {choices.map((c, i) => (
       <button class="q-opt qc-opt" type="button" data-i={i} data-ok={String(i) === String(q.answer) ? '1' : '0'}>
-        <span class="qc-shape" data-shape={i % 4} aria-hidden="true"></span>
         <span class="q-l qc-l">{letters[i]}</span>
         <span class="q-c qc-c">{clean(c)}</span>
         <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>
@@ -219,11 +218,6 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .15s,transform .12s}
 .qc-opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
 .qc-opt:disabled{cursor:default}
-.qc-shape{flex:0 0 auto;width:13px;height:13px;background:var(--gold);opacity:.85}
-.qc-shape[data-shape="0"]{clip-path:polygon(50% 0,100% 100%,0 100%)}
-.qc-shape[data-shape="1"]{transform:rotate(45deg);border-radius:2px}
-.qc-shape[data-shape="2"]{border-radius:50%}
-.qc-shape[data-shape="3"]{border-radius:3px;opacity:.6}
 .qc-l{flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--surface-soft);font-size:14px;font-weight:600;color:var(--ink2)}
 .qc-c{flex:1;min-width:0;font-size:16px;line-height:1.55}
 .qc-opt.is-right{border-color:var(--gold);background:var(--surface-soft)}
@@ -266,9 +260,8 @@ function showSol(right){
   if(solEl)solEl.hidden=false;
   if(!verdictEl)return;
   if(right===true){
-    verdictEl.className='qc-verdict is-ok';
-    verdictEl.textContent=${JSON.stringify(isEn ? 'Correct. Well done.' : 'تمام — إجابتك صح.')};
-    verdictEl.hidden=false;
+    // اختار صح: علامة ✓ والشرح كفاية، مفيش شريط كلام.
+    verdictEl.hidden=true;
   }else if(right===false){
     verdictEl.className='qc-verdict is-bad';
     verdictEl.textContent=okLetter
