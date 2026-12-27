@@ -11,12 +11,25 @@ const chapters = chaptersOf(sid);
 const papers = papersOf(sid);
 const qs = questionsOf(sid);
 // الدروس: العمود لسه مش موجود في الداتا، فبيطلع فاضي وبعدين الشابتر بيفتح أسئلته على طول.
-const lessonsOf = (list) => [...new Set(list.map((q) => q.lesson).filter(Boolean))]
-  .sort((a, b) => {
-    const pa = String(a.number ?? a).split('-').map((x) => parseInt(x, 10) || 0);
-    const pb = String(b.number ?? b).split('-').map((x) => parseInt(x, 10) || 0);
+// الدرس ممكن يكون نص (الملفات القديمة) أو { number, title } من السنابشوت، فالمفتاح
+// هو الرقم والعنوان هو العنوان — نفس اللي صفحة الشابتر وPractice بيعملوه. قبل كده
+// كان بيتطبع الكائن نفسه فالصفحة كانت بتطلع [object Object] لكل درس.
+const lkeyOf = (l) => (l && typeof l === 'object' ? String(l.number ?? '') : String(l ?? ''));
+const ltitleOf = (l) => (l && typeof l === 'object' ? String(l.title || l.number || '') : String(l ?? ''));
+const lessonsOf = (list) => {
+  const map = new Map();
+  for (const q of list) {
+    if (!q.lesson) continue;
+    const key = lkeyOf(q.lesson);
+    if (!key) continue;
+    if (!map.has(key)) map.set(key, { key, title: ltitleOf(q.lesson) });
+  }
+  return [...map.values()].sort((a, b) => {
+    const pa = a.key.split('-').map((x) => parseInt(x, 10) || 0);
+    const pb = b.key.split('-').map((x) => parseInt(x, 10) || 0);
     return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0);
   });
+};
 ---
 <Quiet
   title={`${info.name} — حلّها`}
@@ -52,9 +65,9 @@ const lessonsOf = (list) => [...new Set(list.map((q) => q.lesson).filter(Boolean
           <>
             {lessons.length > 0 ? lessons.map((l) => (
               <label class="q-lesson">
-                <input type="checkbox" checked value={l} data-lesson />
-                <span>{l}</span>
-                <span class="q-m">{ar(list.filter((q) => q.lesson === l).length)}</span>
+                <input type="checkbox" checked value={l.key} data-lesson />
+                <span>{l.title}</span>
+                <span class="q-m">{ar(list.filter((q) => lkeyOf(q.lesson) === l.key).length)}</span>
               </label>
             )) : (
               <label class="q-lesson">
