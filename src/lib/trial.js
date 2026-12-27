@@ -2,6 +2,8 @@
 // كل سؤال بلغة مادته بالكامل: النص والخيارات والشرح.
 // الإجابة والشرح مش بيتحطوا في صفحة التجربة — بيتجابوا من /trial-key.json وقت الإجابة.
 import { allQuestions, subjectInfo } from '../data/index.js';
+import { qForClient } from './qa.js';
+import { figureExists } from './site.js';
 
 const PICKS = [
   { sid: 'biology', lang: 'ar' },
@@ -13,6 +15,16 @@ const PICKS = [
 
 // كلمة لاتينية من ٣ حروف أو أكتر = ترجمة أو شرح إنجليزي جوه سؤال عربي.
 // الرموز والوحدات (R، L، cm، ρ) حرف أو حرفين، فمش بتتحسب.
+
+// سؤال بيقول «الشكل» أو «figure» ومفيش صورة موجودة = سؤال ناقص، مش يتحط في التجربة.
+const FIG_RE = /الشكل|شكل\b|figure|diagram/i;
+const imgOf = (q) => {
+  const img = q.img || q.image || '';
+  return figureExists(img) ? img : '';
+};
+const badFigure = (q) => FIG_RE.test(String(q.text || '')) && !imgOf(q);
+const altOf = (q) => String(q.imgAlt || q.image_alt || '').trim();
+
 const latinWords = (t) => (String(t).match(/[A-Za-z]{3,}/g) || []).length;
 
 const score = (q) => latinWords(q.text) + latinWords((q.choices || []).join(' ')) + latinWords((q.steps || []).join(' '));
@@ -24,11 +36,15 @@ const pickOf = ({ sid, lang }) => {
       x.type !== 'essay' &&
       (x.choices || []).filter(Boolean).length >= 3 &&
       (x.steps || []).length &&
-      (lang === 'ar' ? true : String(x.solutionEn || '').trim().length > 0)
+      (lang === 'ar' ? true : String(x.solutionEn || '').trim().length > 0) &&
+      !badFigure(x)
   );
   if (!cands.length) return null;
+  // التجربة أول انطباع: نفضّل سؤال من غير صورة، ولو مفيش، صورة موجودة ومتأكد منها.
+  const noImg = cands.filter((x) => !imgOf(x));
+  const pool = noImg.length ? noImg : cands;
   // العربي: أنضف سؤال من أي كلمة إنجليزي. الإنجليزي: الأول.
-  const q = lang === 'ar' ? cands.reduce((best, x) => (score(x) < score(best) ? x : best)) : cands[0];
+  const q = lang === 'ar' ? pool.reduce((best, x) => (score(x) < score(best) ? x : best)) : pool[0];
   const name = subjectInfo(sid).name;
   return {
     id: q.id,
@@ -36,6 +52,8 @@ const pickOf = ({ sid, lang }) => {
     subject: lang === 'en' ? `${name} · English` : name,
     text: q.text,
     choices: q.choices.filter((c) => c !== null && c !== undefined && String(c).trim() !== ''),
+    image: imgOf(q),
+    imageAlt: altOf(q),
     answer: Number(q.answer),
     solution: lang === 'en' ? String(q.solutionEn || '').trim() : (q.steps || []).join('\n\n') || q.final || '',
   };
@@ -54,16 +72,19 @@ import { TRACKS } from './tracks.js';
 const isEnSubject = (sid) => /_en$/.test(String(sid));
 
 const shape = (q, sid) => {
+  const c = qForClient(q);
   const lang = isEnSubject(sid) ? 'en' : 'ar';
   const name = _si(sid).name;
   return {
-    id: q.id,
+    id: c.id,
     lang,
     subject: lang === 'en' ? `${name} · English` : name,
-    text: q.text,
-    choices: (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== ''),
-    answer: Number(q.answer),
-    solution: lang === 'en' ? String(q.solutionEn || '').trim() : (q.steps || []).join('\n\n') || q.final || '',
+    text: c.text,
+    choices: c.choices,
+    image: c.image || '',
+    imageAlt: c.imageAlt || '',
+    answer: Number(c.answer),
+    solution: lang === 'en' ? String(c.solutionEn || '').trim() : c.solution || '',
   };
 };
 
@@ -83,10 +104,13 @@ export const trialSet = (trackId, lang) => {
           q.type !== 'essay' &&
           (q.choices || []).filter(Boolean).length >= 3 &&
           (q.steps || []).length &&
-          (want === 'en' ? String(q.solutionEn || '').trim().length > 0 : true)
+          (want === 'en' ? String(q.solutionEn || '').trim().length > 0 : true) &&
+          !badFigure(q)
       );
       if (qs.length >= 5) {
-        const five = qs.slice(0, 5).map((q) => shape(q, sid));
+        const noImg = qs.filter((q) => !imgOf(q));
+        const pool = noImg.length >= 5 ? noImg : qs;
+        const five = pool.slice(0, 5).map((q) => shape(q, sid));
         const key = {};
         for (const q of five) key[q.id] = { a: q.answer, s: q.solution };
         return { questions: five.map(({ answer, solution, ...rest }) => rest), key, subject: sid, chapter: ch.name || '' };

@@ -10,6 +10,7 @@ const picks = trialQuestions();
     <p class="t-step" id="step">سؤال ١ من ٥</p>
     <h1 class="t-q" id="qt"></h1>
     <p class="t-sub" id="qsub"></p>
+    <figure class="t-fig" id="fig" hidden><img id="figImg" alt="" loading="lazy" /></figure>
     <div class="t-opts" id="opts" role="group" aria-label="الاختيارات"></div>
     <div class="t-sol" id="sol" hidden>
       <button class="t-show" type="button" id="showSol">شوف الشرح</button>
@@ -31,6 +32,12 @@ const picks = trialQuestions();
   </section>
 </div>
 </Home>
+
+<style>
+.t-fig{margin:0 0 16px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;place-items:center}
+.t-fig img{max-width:100%;height:auto;border-radius:10px;display:block}
+</style>
+
 <script is:inline set:html={`window.__Q=${JSON.stringify(picks)};`}></script>
 <script>
 import { mathHtml } from '../../lib/bidi.js';
@@ -45,6 +52,7 @@ import { mathHtml } from '../../lib/bidi.js';
   var opts = document.getElementById('opts'), sol = document.getElementById('sol'), solTxt = document.getElementById('solTxt');
   var showSol = document.getElementById('showSol'), next = document.getElementById('next');
   var done = document.getElementById('done');
+  var fig = document.getElementById('fig'), figImg = document.getElementById('figImg');
 
   function render() {
     var q = Q[pos];
@@ -54,6 +62,15 @@ import { mathHtml } from '../../lib/bidi.js';
     qt.setAttribute('dir', q.lang === 'en' ? 'ltr' : 'rtl');
     qsub.textContent = q.subject;
     qsub.setAttribute('dir', q.lang === 'en' ? 'ltr' : 'rtl');
+    if (q.image) {
+      figImg.src = q.image;
+      figImg.alt = q.imageAlt || '';
+      fig.hidden = false;
+    } else {
+      fig.hidden = true;
+      figImg.removeAttribute('src');
+      figImg.alt = '';
+    }
     opts.innerHTML = '';
     q.choices.forEach(function (c, i) {
       var b = document.createElement('button');
