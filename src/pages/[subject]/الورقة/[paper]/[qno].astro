@@ -320,6 +320,9 @@ a.qc-chip:hover{color:var(--gold-text)}
 @media (prefers-reduced-motion:reduce){.qc-crowd.is-loading{animation:none;background:var(--surface-soft)}}
 .qc-marks{background:#E9EFFC;color:#12389A;border-color:transparent}
 :root[data-theme="night"] .qc-marks,:root[data-theme="dark"] .qc-marks{background:#132A5E;color:#A9C4FF}
+
+/* الضغط بيكسب الهوفر: الزرار بيتنقر لتحت ويرجع بنابض */
+.qc-opt:active:not(:disabled),.qc-opt:active:hover:not(:disabled){transform:translateY(1.5px) scale(.98);transition-duration:90ms}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
