@@ -1,6 +1,6 @@
 import { allSubjects, chaptersOf, papersOf, paperUrl, subjectUrl, chapterUrl, allQuestions, questionUrl, SITE_URL } from '../data/index.js';
 export async function GET() {
-  const urls = ['/', '/حل/', '/حل/شابتر/', '/حل/امتحان/', '/الخصوصية/', '/الشروط/'];
+  const urls = ['/', '/المواد/', '/حل/', '/حل/شابتر/', '/حل/امتحان/', '/الخصوصية/', '/الشروط/'];
   for (const s of allSubjects()) {
     urls.push(subjectUrl(s.id));
     chaptersOf(s.id).forEach((c) => urls.push(chapterUrl(s.id, c)));
