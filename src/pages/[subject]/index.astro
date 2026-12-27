@@ -91,7 +91,7 @@ const lessonsOf = (list) => {
 {papers.map((pid) => (
   <a class="q-row" href={paperUrl(sid, pid)}>
     <span class="q-t">{paperCleanLabel(pid)}</span>
-    <span class="q-m">{ar(paperQuestions(pid).length)}</span>
+    <span class="q-m">{num(paperQuestions(pid).length, sid)}</span>
     <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
   </a>
 ))}
