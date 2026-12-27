@@ -43,7 +43,7 @@ const sup = (s) => {
     const e = readExp(s, i);
     if (!e) { out += '^'; i++; continue; }
     // المسافة جوه الأس بتتضيّق: بحجم ٦٥٪ المسافة العادية بتبان كأنها فجوة
-    const inner = e.inner.replace(/ +/g, '\u2009');
+    const inner = e.inner.replace(/ +/g, '\u00a0');
     out += '<sup style="white-space:nowrap">' + sup(inner) + '</sup>';
     i = e.end;
   }

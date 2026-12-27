@@ -275,3 +275,5 @@ body{min-height:100vh}
 /* English text inside RTL pages: let each text block take its direction from its
    first strong character so ? and ... stay at the end of English sentences. */
 .q-qt,.q-c,.qc-opt .q-c,.q-opt .q-c{unicode-bidi:plaintext}
+/* الأس (الرفع): حجم مقروء ومسافة بسيطة عن الأساس، ومش بيتقسم على سطرين. */
+sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter-spacing:0}
