@@ -92,6 +92,18 @@ button{font-family:inherit;color:inherit}
 
 /* السؤال */
 .q-bar{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2);padding:16px 0 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+/* مؤقت الجلسة: رقم صغير في نفس سطر العدّاد، من غير ما يزاحم «صح» */
+.q-clock{font-size:12px;color:var(--ink2);opacity:.85;font-variant-numeric:tabular-nums}
+/* تقرير النتيجة بعد آخر سؤال */
+.q-result{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--surface,#fffefa)}
+.q-result-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.q-result-top b{font-size:22px;font-weight:700;color:var(--ink)}
+.q-result-pct{font-size:15px;font-weight:600;color:var(--gold)}
+.q-result-line{margin:6px 0 0;font-size:13px;color:var(--ink2)}
+.q-result-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink2)}
+.q-result-q{border:1px solid var(--line);background:var(--surface-soft,#f0ece2);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+.q-result-actions{display:flex;gap:8px;margin-top:14px}
+.q-result-actions .q-btn{flex:1;text-align:center;text-decoration:none}
 .q-qt{font-size:21px;line-height:1.7;font-weight:600;margin:22px 0 0;text-align:start;letter-spacing:normal}
 .q-fig{margin:16px 0 0}
 .q-fig img{display:block;max-width:100%;height:auto;max-height:52vh;object-fit:contain;border-radius:8px;cursor:zoom-in}

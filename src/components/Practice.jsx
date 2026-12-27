@@ -67,6 +67,14 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     return chosen.length ? chosen : all;
   }, [all]);
 
+  // مؤقت الجلسة: بيبدأ مع أول فتح للتدريب، وبيتكمل بعد الريفريش لأنه متخزن
+  // مع الإجابات، وبيتقفل أول ما الطالب يخلص.
+  const [startedAt, setStartedAt] = useState(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
   useEffect(() => {
     try {
       const raw = localStorage.getItem('halha:p:' + storageKey);
@@ -76,17 +84,24 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           setAnswers(prev.a);
           setPos(Math.min(Math.max(prev.pos || 0, 0), Math.max(questions.length - 1, 0)));
         }
+        if (prev && prev.s) setStartedAt(prev.s);
       }
     } catch (e) {}
     setSaved(readBM());
     setReady(true);
   }, [storageKey, questions.length]);
 
-  const save = (a, p) => {
-    try { localStorage.setItem('halha:p:' + storageKey, JSON.stringify({ a, pos: p, t: Date.now() })); } catch (e) {}
+  const save = (a, p, start) => {
+    try { localStorage.setItem('halha:p:' + storageKey, JSON.stringify({ a, pos: p, t: Date.now(), s: start || startedAt || Date.now() })); } catch (e) {}
   };
 
   const total = questions.length;
+  useEffect(() => {
+    if (!ready || startedAt) return;
+    const start = Date.now();
+    setStartedAt(start);
+    save(answers, pos, start);
+  }, [ready, startedAt]);
   const q = questions[Math.min(pos, Math.max(total - 1, 0))];
   // النص المعروض: العمود اللي الطالب اختاره. لو الإنجليزي مش موجود بنعرض
   // العربي ونقول له إنه لسه ما اتترجمش — الفراغ أسوأ من لغة تانية.
@@ -102,6 +117,10 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const hintFallback = wantEn && !hintEn && !!(q && q.hint) && !hideHint;
   const score = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;
   const answeredCount = questions.filter((x) => answers[x.id] !== undefined).length;
+  const finished = total > 0 && answeredCount === total;
+  const elapsed = startedAt ? Math.max(0, Math.floor((now - startedAt) / 1000)) : 0;
+  const clock = `${ar(Math.floor(elapsed / 60))}:${ar(String(elapsed % 60).padStart(2, '0'))}`;
+  const wrongOnes = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) !== String(x.answer));
 
   const pick = (i) => {
     if (!q || answers[q.id] !== undefined) return;
@@ -152,7 +171,11 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
 
   return (
     <div className="q-prac" data-ready={ready ? '1' : '0'}>
-      <div className="q-bar"><span>سؤال {ar(pos + 1)} من {ar(total)}</span><span>{ar(score)} صح</span></div>
+      <div className="q-bar">
+        <span>سؤال {ar(pos + 1)} من {ar(total)}</span>
+        <span className="q-clock" aria-label="وقت الجلسة">{clock}</span>
+        <span>{ar(score)} صح</span>
+      </div>
       <div className="q-actions">
         {!hideHint && (
         <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} aria-label="تلميح" title="تلميح">
@@ -231,7 +254,43 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
           : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
       </div>
-      {answeredCount === total && <p className="q-sub q-center" style={{ marginTop: '16px' }}>{ar(score)} صح من {ar(total)}</p>}
+      {finished && (
+        <div className="q-result" role="region" aria-label="نتيجة التدريب">
+          <div className="q-result-top">
+            <b>{ar(score)} من {ar(total)}</b>
+            <span className="q-result-pct">{ar(Math.round((score / Math.max(total, 1)) * 100))}٪</span>
+          </div>
+          <p className="q-result-line">الوقت {clock} · صح {ar(score)} · غلط {ar(total - score)}</p>
+          {wrongOnes.length > 0 && (
+            <div className="q-result-list">
+              <span>راجع اللي غلطت فيه:</span>
+              {wrongOnes.slice(0, 12).map((x) => (
+                <button
+                  type="button"
+                  key={x.id}
+                  className="q-result-q"
+                  onClick={() => go(questions.indexOf(x))}
+                >سؤال {ar(questions.indexOf(x) + 1)}</button>
+              ))}
+            </div>
+          )}
+          <div className="q-result-actions">
+            <button
+              type="button"
+              className="q-btn"
+              onClick={() => {
+                const start = Date.now();
+                setAnswers({});
+                setPos(0);
+                setStartedAt(start);
+                save({}, 0, start);
+                window.scrollTo(0, 0);
+              }}
+            >ابدأ تاني</button>
+            <a className="q-btn ghost" href={backHref}>{backLabel}</a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
