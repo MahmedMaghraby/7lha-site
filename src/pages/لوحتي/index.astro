@@ -2,6 +2,7 @@
 import Quiet from '../../layouts/Quiet.astro';
 import { allSubjects, subjectPath, ar } from '../../data/index.js';
 import { TRACKS, SYSTEMS } from '../../lib/tracks.js';
+import PrefsDialog from '../../components/PrefsDialog.astro';
 
 const subs = allSubjects();
 const have = new Set(subs.map((s) => s.id));
@@ -22,7 +23,7 @@ const trackMap = Object.fromEntries(
   path="/لوحتي/"
   noindex
 >
-<p class="q-crumb"><a href="/">المسار</a></p>
+<p class="q-crumb"><a href="/مسارات/" data-prefs-open>المسار</a></p>
 <h1 class="q-h1">لوحتك</h1>
 <p class="q-sub" id="who">مواد مسارك، وتقدمك في كل مادة.</p>
 <div class="q-prog" aria-hidden="true"><i id="bar"></i></div>
@@ -39,7 +40,7 @@ const trackMap = Object.fromEntries(
       </button>
     ))}
     </div>
-    <p class="q-note"><a href="/المحفوظات/">المحفوظات</a> · <a href="/أخطائي/">أخطائي</a> · <a href="/">غيّر المسار</a></p>
+    <p class="q-note"><a href="/المحفوظات/">المحفوظات</a> · <a href="/أخطائي/">أخطائي</a> · <a href="/مسارات/" data-prefs-open>غيّر المسار</a></p>
   </div>
 
   <div class="dash-col" id="panel" hidden>
@@ -51,6 +52,7 @@ const trackMap = Object.fromEntries(
     <div class="q-list" id="chs"></div>
   </div>
 </div>
+<PrefsDialog after="/لوحتي/" />
 </Quiet>
 <script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};`}></script>
 <script>
