@@ -259,7 +259,9 @@ const main = async () => {
   const papersWithQuestions = new Set(
     questions.map((q) => (paperById.get(q.paper_id) || {}).slug).filter(Boolean),
   );
-  snapshot.papers = snapshot.papers.filter((p) => papersWithQuestions.has(p.slug));
+  // ورقة من غير أسئلة بتتشال، إلا لو ليها لينك PDF: الورقة الأصلية لوحدها
+  // فايدة للطالب (بيقراها من المصدر)، وده اللي بيطلبه الورق القديم.
+  snapshot.papers = snapshot.papers.filter((p) => papersWithQuestions.has(p.slug) || (p.pdf_url && String(p.pdf_url).trim()));
   const prevCount = snapshotCount();
   if (prevCount > snapshot.questions.length) {
     // A short read keeps the last good snapshot. A table that genuinely lost
