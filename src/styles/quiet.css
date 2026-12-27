@@ -272,3 +272,6 @@ body:has(.q-modal[open]){overflow:hidden}
 :root[data-theme="night"] .q-theme .i-sun{display:block}
 :root[data-theme="night"] .q-theme .i-moon{display:none}
 body{min-height:100vh}
+/* English text inside RTL pages: let each text block take its direction from its
+   first strong character so ? and ... stay at the end of English sentences. */
+.q-qt,.q-c,.qc-opt .q-c,.q-opt .q-c{unicode-bidi:plaintext}
