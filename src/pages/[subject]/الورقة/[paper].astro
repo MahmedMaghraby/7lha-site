@@ -24,6 +24,11 @@ const paperMarks = list.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
 // الدرجة الكلية مش رسمية لما الورقة نفسها بتقول إن مفيش نموذج إجابة وزارة
 // (٢٠٢٢: نسخة مدرّس من غير صفحة تعليمات، والدرجات محسوبة من الحل). الرقم
 // بيفضل ظاهر، وبس يتقال جنبه إنه مستنتج — الطالب ما يتقالهوش رقم رسمي وهو مش رسمي.
+// «٣ث» عربي، فمكانها مش في سطر إنجليزي: في النسخة الإنجليزية بتتكتب
+// (3rd secondary) بالإنجليزي ولاتيني، أو تختفي لو المادة مش ثانوية.
+const gradeTxt = gradeShort(sid)
+  ? (isEn ? (gradeShort(sid) === '٢ث' ? '2nd secondary' : '3rd secondary') : gradeShort(sid))
+  : '';
 const marksDerived = /مستنتجة|لا يوجد نموذج|derived|no ministry answer model/i.test(String((paperOf(pid) || {}).marks_source || ''));
 // الورقة الأصلية: بتظهر بس لو لينك الـPDF متسجّل على الورقة في الداتابيز.
 const pdf = (paperOf(pid) || {}).pdf_url || '';
@@ -60,7 +65,7 @@ const HELD_WHY = isEn
 <div id="paperHead">
   <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
   <h1 class="q-h1">{label}</h1>
-  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
+  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
   {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
   {pdf && (
     <p style="margin-top:12px">
