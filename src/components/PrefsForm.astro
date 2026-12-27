@@ -1,11 +1,13 @@
 ---
 import { allSubjects } from '../data/index.js';
-import { TRACKS } from '../lib/tracks.js';
+import { TRACKS, BAC_CORE, BAC_CORE_MISSING, BAC_TRACKS } from '../lib/tracks.js';
 // نفس الاختيارات في مكانين: مرة عند التسجيل، ومرة من الإعدادات في أي وقت.
 // الصفحة دي هي المصدر الوحيد للفورم، عشان مايبقاش فيه نسختين يختلفوا.
 const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLabel, stream: s.stream }));
 // المسارات من مصدر واحد (lib/tracks.js): نفس اللي بيستخدمه فهرس المواد والرئيسية.
 const tracks = TRACKS.map((t) => ({ id: t.id, label: t.label, lang: t.lang, subjects: t.subjects }));
+// مسارات البكالوريا من مصدر واحد (lib/tracks.js): نفس اللي بيقراه فورم التسجيل واللوحة.
+const BAC = BAC_TRACKS;
 const { after = '/' } = Astro.props;
 ---
 <form class="prefs" id="prefs" data-after={after}>
@@ -17,6 +19,12 @@ const { after = '/' } = Astro.props;
   <fieldset>
     <legend>الشعبة</legend>
     {tracks.map((t) => (<label class="inline"><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} checked={t.id === 'sci-bio'} /> {t.label}{t.hasLang && <span class="muted">— عربي / لغات</span>}</label>))}
+  </fieldset>
+  <fieldset id="bacbox" hidden>
+    <legend>مسار البكالوريا</legend>
+    <p class="muted" style="font-size:13px;margin:0 0 4px">مواد تالتة ثانوي: العربي واللغة الأجنبية الأولى والتاريخ، ومعاهم مواد مسارك.</p>
+    {BAC.map((b) => (<label class="inline"><input type="radio" name="bactrack" value={b.id} data-subs={[...BAC_CORE, ...b.subjects].join(',')} data-missing={b.missing.join('|')} /> {b.label} <span class="muted">— {b.subjects.map((x) => subs.find((y) => y.id === x)?.name || x).join(' + ')}{b.missing.length ? ` (+ ${b.missing.join('، ')})` : ''}</span></label>))}
+    <p class="muted" id="bacnote" hidden data-core={BAC_CORE_MISSING.join('، ')} style="font-size:13px;margin:4px 0 0"></p>
   </fieldset>
 
   <fieldset>
@@ -90,15 +98,53 @@ if (currentUser()) {
       if (layout) setRadio('layout', layout);
       if (mode) setRadio('mode', mode);
     } catch (err) {}
+    // البكالوريا: لو الطالب اختار مسار من قبل، نرجّعه زي ما سابه.
+    try {
+      const savedTrack = JSON.parse(localStorage.getItem('halha:track2') || 'null');
+      const chosen = form.querySelector('input[name=track]:checked');
+      if (savedTrack && savedTrack.id === 'bac' && chosen && chosen.value === 'bac') {
+        bacBox.hidden = false;
+        if (savedTrack.bac) {
+          const b = form.querySelector(`input[name=bactrack][value="${savedTrack.bac}"]`);
+          if (b) b.checked = true;
+        }
+        applyBac(form.querySelector('input[name=bactrack]:checked'));
+      }
+    } catch (err) {}
   })();
 }
 
 // اختيار المسار بيحدد مواده تلقائيًا، والطالب يقدر يعدّل بعدها.
+const bacBox = document.getElementById('bacbox');
+const bacNote = document.getElementById('bacnote');
+const checkSubjects = (ids) => {
+  form.querySelectorAll('input[name=subject]').forEach((i) => { i.checked = ids.includes(i.value); });
+};
+// البكالوريا ليها خطوة تانية: المسار جوه البكالوريا هو اللي بيحدد المواد.
+const applyBac = (radio) => {
+  if (!radio) return;
+  checkSubjects((radio.dataset.subs || '').split(',').filter(Boolean));
+  if (bacNote) {
+    const missing = [(radio.dataset.missing || '').split('|').filter(Boolean).join('، '), bacNote.dataset.core || '']
+      .filter(Boolean).join('، ');
+    bacNote.hidden = false;
+    bacNote.textContent = 'لسه بنجهّز: ' + missing + '. باقي مواد مسارك معلّمة تحت.';
+  }
+};
 form.querySelectorAll('input[name=track]').forEach((r) => {
   r.addEventListener('change', () => {
-    const ids = (r.dataset.subs || '').split(',').filter(Boolean);
-    form.querySelectorAll('input[name=subject]').forEach((i) => { i.checked = ids.includes(i.value); });
+    if (bacBox) bacBox.hidden = r.value !== 'bac';
+    if (r.value === 'bac' && bacBox) {
+      const first = bacBox.querySelector('input[name=bactrack]:checked') || bacBox.querySelector('input[name=bactrack]');
+      if (first) { first.checked = true; applyBac(first); }
+    } else {
+      checkSubjects((r.dataset.subs || '').split(',').filter(Boolean));
+      if (bacNote) bacNote.hidden = true;
+    }
   });
+});
+form.querySelectorAll('input[name=bactrack]').forEach((r) => {
+  r.addEventListener('change', () => applyBac(r));
 });
 
 form.addEventListener('submit', async (e) => {
@@ -110,7 +156,8 @@ form.addEventListener('submit', async (e) => {
   const explain = f.explain && (f.explain.value === 'ar' || f.explain.value === 'en') ? f.explain.value : 'auto';
   try {
     // المسار نفسه بيتحفظ للزائر كمان: فهرس المواد والرئيسية بيقروا من هنا.
-    localStorage.setItem('halha:track2', JSON.stringify({ id: track }));
+    const bacEl = form.querySelector('input[name=bactrack]:checked');
+    localStorage.setItem('halha:track2', JSON.stringify({ id: track, ...(track === 'bac' && bacEl ? { bac: bacEl.value } : {}) }));
     localStorage.setItem('halha:prefsSeen', '1');
     localStorage.setItem('halha:layout', layout);
     localStorage.setItem('halha:mode', mode);

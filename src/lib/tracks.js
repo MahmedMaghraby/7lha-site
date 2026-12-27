@@ -44,6 +44,18 @@ export const TRACKS = [
   track('arts', 'أدبي', false, ARTS, SHARED),
 ];
 
+// مسارات البكالوريا الأربعة (قرار وزاري ١٥٠/٢٠٢٦). المشترك فوق في SHARED_BAC،
+// وكل مسار بيضيف مواده. «missing» = مواد في القرار ولسه مش على الموقع، بنقولها
+// للطالب بدل ما نعلّم له حاجة وهمية.
+export const BAC_CORE = ['arabic', 'lang1', 'history'];
+export const BAC_CORE_MISSING = ['اللغة العربية', 'اللغة الأجنبية الأولى'];
+export const BAC_TRACKS = [
+  { id: 'bac-life', label: 'الطب وعلوم الحياة', subjects: ['biology', 'chemistry'], missing: [] },
+  { id: 'bac-eng', label: 'الهندسة وعلوم الحاسب', subjects: ['math', 'physics', 'programming-ai'], missing: [] },
+  { id: 'bac-biz', label: 'الأعمال', subjects: ['math'], missing: ['الاقتصاد'] },
+  { id: 'bac-arts', label: 'الآداب والفنون', subjects: ['statistics'], missing: ['الجغرافيا'] },
+];
+
 export const TRACK_KEY = 'halha:track2';
 export const LANG_KEY = 'halha:lang';
 export const trackById = (id) => TRACKS.find((t) => t.id === id) || null;
