@@ -166,6 +166,8 @@ def main():
             'flagged': False, 'flag_reason': None,
             # من mark_schemes عن طريق اللودر، مش محسوبة هنا
             'marks': q['marks'],
+            # رقم الورقة المطبوع جانب رقم البنك، لو البنك سجّله
+            'printed_number': q.get('printed_number'),
         })
     print('questions to post', len(rows), 'skipped (no paper/chapter)', skipped)
 

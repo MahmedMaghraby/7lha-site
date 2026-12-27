@@ -229,6 +229,27 @@ def fetch_mark_rules(path=None):
     return schemes, printed
 
 
+def printed_no(row):
+    """رقم السؤال كما هو مطبوع في الورقة، لو البنك سجّله.
+
+    رقم البنك (question_no) هو اللي بيتعمل بيه external_id، وبيختلف عن المطبوع
+    لما الورقة تتقسّم أو تترقّم من جديد. حجب صف كان بيتأخر لأن اللي بيبلّغ
+    بيشوف الرقم المطبوع ومش لاقيه في الداتا. القيمة دي بتتخزن جانب رقم البنك،
+    ومش بنخمّنها: لو البنك مش قايلها تفضل فاضية.
+    """
+    for key in ('printed_number', 'printed_no', 'printed'):
+        v = row.get(key)
+        if v is None or str(v).strip() == '':
+            continue
+        try:
+            return int(v)
+        except (TypeError, ValueError):
+            m = re.search(r'\d+', str(v).translate(AR2LAT))
+            if m:
+                return int(m.group(0))
+    return None
+
+
 def marks_for(scheme, question_no):
     """The mark the paper prints for this question number, or None.
 
@@ -563,6 +584,8 @@ def main():
                 # مش مكتوبة في الداتا: محسوبة من mark_schemes بالشريحة اللي السؤال واقع فيها
                 'marks': marks,
                 'mark_scheme': scheme_slug,
+                # رقم الورقة المطبوع جانب رقم البنك
+                'printed_number': printed_no(r),
             })
 
     # two papers in the same subject cannot share a display name: the site builds
@@ -656,6 +679,12 @@ def main():
     print(f'paper totals computed from those marks: {len(papers) - len(no_total)}'
           f' | left empty, no questions: {len(no_total)}' + (f' {no_total}' if no_total else ''))
     print(f'papers on the {DEFAULT_MARK_SCHEME} fallback (no scheme printed): {len(on_default)}')
+    no_printed = [q['external_id'] for q in questions if q['printed_number'] is None]
+    differs = [q['external_id'] for q in questions
+               if q['printed_number'] is not None and int(q['printed_number']) != int(q['question_no'])]
+    print(f'printed_number carried from the bank: {len(questions) - len(no_printed)} of {len(questions)}'
+          + (f' | missing: {len(no_printed)}' if no_printed else '')
+          + (f' | differs from the bank number: {len(differs)} {differs[:6]}' if differs else ''))
 
     if args.post:
         key = os.environ.get('SUPABASE_SERVICE_KEY')
