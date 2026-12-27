@@ -242,7 +242,7 @@ if (!keep) {
         const subjDone = shown.filter((r) => r.getAttribute('data-done') === '1').length;
         const countTo = (node, val, suffix) => {
           if (!node) return;
-          const fmt = (n) => ar(n) + (suffix ? '٪' : '');
+          const fmt = (n) => String(n) + (suffix ? '٪' : '');
           if (reduce || !window.requestAnimationFrame) { node.textContent = fmt(val); return; }
           let t0 = null;
           const step = (t) => {
