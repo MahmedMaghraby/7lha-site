@@ -123,6 +123,30 @@
   [data-tilt].is-tilting { transition: transform 90ms ease-out; }
 }
 
+
+/* كل زرار بيتحرك تحت الصباع ويرجع بنابض — مفيش زرار ساكت */
+@media (prefers-reduced-motion: no-preference) {
+  button, .btn, .h-cta, a.btn, .q-opt, .t-opt, [role="button"], .qc-tool {
+    transition: transform 220ms cubic-bezier(.34,1.56,.64,1),
+      background-color 180ms ease-out, border-color 180ms ease-out,
+      color 180ms ease-out, border-radius 200ms cubic-bezier(.34,1.56,.64,1);
+  }
+  button:active, .btn:active, .h-cta:active, a.btn:active,
+  .q-opt:active, .t-opt:active, [role="button"]:active, .qc-tool:active {
+    transform: translateY(1.5px) scale(0.98);
+    transition-duration: 90ms;
+  }
+  /* القلب السايل: بينضغط ويرتد */
+  .qc-star svg { transition: transform 240ms cubic-bezier(.34,1.56,.64,1); }
+  .qc-star[aria-pressed="true"] svg { animation: heart-pop 320ms cubic-bezier(.34,1.56,.64,1); }
+}
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(.82); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
