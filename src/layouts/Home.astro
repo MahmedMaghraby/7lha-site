@@ -33,7 +33,11 @@ const canonical = new URL(path, site).href;
 (function () {
   try {
     var t = localStorage.getItem('halha:theme');
-    if (t === 'night' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    if (t === 'dark') t = 'night';
+    if (t !== 'night' && t !== 'light') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'night' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();
 </script>

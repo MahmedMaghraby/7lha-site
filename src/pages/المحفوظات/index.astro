@@ -42,6 +42,7 @@ import Base from '../../layouts/Base.astro';
 .bm-m{display:block;margin-top:6px;font-size:13px;color:var(--ink2)}
 .bm-del{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:none;color:var(--ink2);font-size:18px;line-height:1;cursor:pointer}
 .bm-del:hover{border-color:#c0553f;color:#c0553f}
+:root[data-theme="night"] .bm-del:hover,:root[data-theme="dark"] .bm-del:hover{border-color:#e0796a;color:#e0796a}
 @media (max-width:520px){
   .bm-row{padding:12px 0}
   .bm-t{font-size:15px}
