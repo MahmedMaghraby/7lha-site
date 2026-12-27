@@ -30,7 +30,7 @@ form.addEventListener('submit', async (e) => {
   const btn = form.querySelector('button');
   btn.disabled = true;
   msg.textContent = 'بنبعت…';
-  const res = await requestPasswordReset(email, location.origin + '/إعادة-تعيين/');
+  const res = await requestPasswordReset(email, location.origin + '/');
   btn.disabled = false;
   msg.textContent = res.ok
     ? 'بعتنالك لينك على ' + email + '. افتحه واكتب كلمة السر الجديدة.'
