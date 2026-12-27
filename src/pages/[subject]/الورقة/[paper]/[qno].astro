@@ -149,11 +149,11 @@ const jsonld = singleQuestionLd(q, {
       )}
     </div>
     <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
-      {solBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
+      {solBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span>{clean(st)}</p>)}
     </div>
     {otherBlocks.length > 0 && (
       <div class="q-solset qc-steps" data-lang={isEn ? 'ar' : 'en'} hidden>
-        {otherBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
+        {otherBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span>{clean(st)}</p>)}
       </div>
     )}
     <p class="q-note" id="solNote" hidden></p>
@@ -253,11 +253,10 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-opt.is-wrong .q-mark.bad{stroke:var(--bad)}
 .qc-exp{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
 .qc-exp h2{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink2)}
-/* خطوات الشرح: كل خطوة في سطر، وعلامة صغيرة قبلها */
-.qc-steps{counter-reset:qstep}
+/* خطوات الشرح: كل خطوة في سطر، ورقمها بأرقام المادة (عربي-هندي في العربي) */
 .qc-steps .q-p{position:relative;padding-inline-start:18px;margin:0 0 8px}
 .qc-steps .q-p:last-child{margin-bottom:0}
-.qc-steps .q-p::before{counter-increment:qstep;content:counter(qstep);position:absolute;inset-inline-start:0;top:.35em;font-size:11px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.qc-steps .q-n{position:absolute;inset-inline-start:0;top:.35em;font-size:11px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .qc-exphead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .qc-exphead h2{margin:0}
 .qc-lang{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft)}
