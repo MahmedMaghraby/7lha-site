@@ -5,7 +5,7 @@ import { TRACKS, BAC_CORE, BAC_CORE_MISSING, BAC_TRACKS } from '../lib/tracks.js
 // الصفحة دي هي المصدر الوحيد للفورم، عشان مايبقاش فيه نسختين يختلفوا.
 const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLabel, stream: s.stream }));
 // المسارات من مصدر واحد (lib/tracks.js): نفس اللي بيستخدمه فهرس المواد والرئيسية.
-const tracks = TRACKS.map((t) => ({ id: t.id, label: t.label, lang: t.lang, subjects: t.subjects }));
+const tracks = TRACKS.map((t) => ({ id: t.id, label: t.label, hasLang: t.hasLang, subjects: t.subjects }));
 // مسارات البكالوريا من مصدر واحد (lib/tracks.js): نفس اللي بيقراه فورم التسجيل واللوحة.
 const BAC = BAC_TRACKS;
 const { after = '/' } = Astro.props;
