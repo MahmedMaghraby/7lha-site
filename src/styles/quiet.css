@@ -58,6 +58,10 @@ button{font-family:inherit;color:inherit}
 .q-row:hover{border-color:var(--surface-strong);box-shadow:0 10px 26px -20px rgba(50,43,31,.55);transform:translateY(-1px)}
 .q-row:hover .q-t{color:var(--gold-text)}
 .q-row .q-t{flex:1;min-width:0;font-size:16px;line-height:1.5}
+/* مادة مشتركة لسه من غير محتوى: سطر عادي بس مش لينك ومش بيتحرك على اللمس */
+.q-row.is-soon{opacity:.72;cursor:default;border-style:dashed}
+.q-row.is-soon:hover{border-color:var(--line);box-shadow:none;transform:none}
+.q-row.is-soon:hover .q-t{color:inherit}
 .q-row .q-m{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .q-chev{width:18px;height:18px;flex:0 0 18px;stroke:var(--ink3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .q-n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums}

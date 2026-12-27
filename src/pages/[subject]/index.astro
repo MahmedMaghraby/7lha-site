@@ -1,11 +1,13 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
-import { num, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
+import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
 }
 const { sid } = Astro.props;
+// المادة الإنجليزية واجهتها إنجليزي في العدّادات والتابات، والعربية زي ما هي.
+const isEn = /_en$/.test(String(sid || ''));
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const papers = papersOf(sid);
@@ -33,16 +35,18 @@ const lessonsOf = (list) => {
 ---
 <Quiet
   title={`${info.name} — حلّها`}
-  description={`أسئلة ${info.name} مقسمة على ${unitWord(sid, true)} كتاب الوزارة، ${num(qs.length, sid)} سؤالًا محلولًا.`}
+  description={isEn
+    ? `Questions from ${info.name}, split by the ministry book's chapters. ${num(qs.length, sid)} ${qWord(sid)} solved.`
+    : `أسئلة ${info.name} مقسمة على ${unitWord(sid, true)} كتاب الوزارة، ${num(qs.length, sid)} سؤالًا محلولًا.`}
   path={subjectUrl(sid)}
 >
 <p class="q-crumb"><a href="/المواد/">موادك</a></p>
 <h1 class="q-h1">{info.name}</h1>
-<p class="q-sub">{num(chapters.length, sid)} {unitWord(sid, true)} · {num(qs.length, sid)} سؤالًا</p>
+<p class="q-sub">{num(chapters.length, sid)} {unitWord(sid, true)} · {num(qs.length, sid)} {qWord(sid)}</p>
 
-<div class="q-seg" role="tablist" aria-label="طريقة الحل">
-  <button type="button" role="tab" aria-selected="true" data-panel="ch">شباتر</button>
-  <button type="button" role="tab" aria-selected="false" data-panel="ex">امتحان كامل</button>
+<div class="q-seg" role="tablist" aria-label={isEn ? 'Practice mode' : 'طريقة الحل'}>
+  <button type="button" role="tab" aria-selected="true" data-panel="ch">{isEn ? unitWord(sid, true) : 'شباتر'}</button>
+  <button type="button" role="tab" aria-selected="false" data-panel="ex">{isEn ? 'Full exam' : 'امتحان كامل'}</button>
 </div>
 
 <section class="q-panel" id="panel-ch" role="tabpanel">
@@ -60,7 +64,7 @@ const lessonsOf = (list) => {
       </button>
       <div class="q-acc-body" hidden>
         {list.length === 0 ? (
-          <p class="q-sub">مفيش أسئلة في {unitWord(sid)} ده لسه.</p>
+          <p class="q-sub">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>
         ) : (
           <>
             {lessons.length > 0 ? lessons.map((l) => (
@@ -72,11 +76,11 @@ const lessonsOf = (list) => {
             )) : (
               <label class="q-lesson">
                 <input type="checkbox" checked value="" data-lesson />
-                <span>كل الأسئلة</span>
+                <span>{isEn ? 'All questions' : 'كل الأسئلة'}</span>
                 <span class="q-m">{num(list.length, sid)}</span>
               </label>
             )}
-            <a class="q-btn" data-start href={chapterUrl(sid, c)}>ابدأ</a>
+            <a class="q-btn" data-start href={chapterUrl(sid, c)}>{isEn ? 'Start' : 'ابدأ'}</a>
           </>
         )}
       </div>

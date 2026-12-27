@@ -1,7 +1,9 @@
-// تلات مسارات: علمي علوم، علمي رياضة، أدبي.
+// أربع مسارات: بكالوريا، علمي علوم، علمي رياضة، أدبي.
 // اللغة مش مسار: كل مادة ليها سلاج عربي وسلاج إنجليزي (biology وbiology_en)،
 // فالمسار بيحدد المواد، واللغة سويتش جوّه المسارين العلميين بس.
 // أدبي ملهوش سويتش: التاريخ والإحصاء عربي، والإحصاء الإنجليزي أدبي برضه.
+// بكالوريا كمان ملهوش سويتش: مادته اسمها بيقول لغتها (البرمجة عربي،
+// البرمجة والفيزياء إنجليزي)، فسويتش فوقيها هيخلي الطالب يشوف مواد مش بتاعته.
 const SCIENCE = {
   'sci-bio': {
     ar: ['biology', 'chemistry', 'physics', 'geology'],
@@ -15,6 +17,14 @@ const SCIENCE = {
 
 const ARTS = { ar: ['history', 'statistics', 'statistics_en'] };
 
+const BAC = { ar: ['programming-ai', 'programming-ai_en', 'physics_bac2_en'] };
+
+// المواد المشتركة: في كل مسار، وبنفس الشكل على «عربي» و«لغات».
+// السويتش بيبدّل مواد التخصص بس (أحياء عربي ↔ Biology مثلاً).
+// بكالوريا بياخد التاريخ كمان، وأدبي عنده التاريخ أصلًا في مواده.
+const SHARED = ['arabic', 'lang1'];
+const SHARED_BAC = ['arabic', 'lang1', 'history'];
+
 const union = (m) => [...new Set([].concat(...Object.values(m)))];
 
 export const LANGS = [
@@ -22,10 +32,16 @@ export const LANGS = [
   { id: 'en', label: 'لغات' },
 ];
 
+const track = (id, label, hasLang, subjectsByLang, shared) => {
+  const subjects = union(subjectsByLang);
+  return { id, label, hasLang, subjectsByLang, shared, subjects, withShared: [...new Set([...subjects, ...shared])] };
+};
+
 export const TRACKS = [
-  { id: 'sci-bio', label: 'علمي علوم', hasLang: true, subjectsByLang: SCIENCE['sci-bio'], subjects: union(SCIENCE['sci-bio']) },
-  { id: 'sci-math', label: 'علمي رياضة', hasLang: true, subjectsByLang: SCIENCE['sci-math'], subjects: union(SCIENCE['sci-math']) },
-  { id: 'arts', label: 'أدبي', hasLang: false, subjectsByLang: ARTS, subjects: union(ARTS) },
+  track('bac', 'بكالوريا', false, BAC, SHARED_BAC),
+  track('sci-bio', 'علمي علوم', true, SCIENCE['sci-bio'], SHARED),
+  track('sci-math', 'علمي رياضة', true, SCIENCE['sci-math'], SHARED),
+  track('arts', 'أدبي', false, ARTS, SHARED),
 ];
 
 export const TRACK_KEY = 'halha:track2';

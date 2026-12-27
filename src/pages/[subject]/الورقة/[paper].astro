@@ -1,7 +1,7 @@
 ---
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, num, subjectUrl, paperUrl, subjectPath, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
@@ -11,21 +11,27 @@ export function getStaticPaths() {
   })));
 }
 const { sid, pid } = Astro.props;
+// المادة الإنجليزية: العدّاد والحجب وجنب زرار البدء بالإنجليزي.
+const isEn = /_en$/.test(String(sid || ''));
 const info = subjectInfo(sid);
 const label = paperCleanLabel(pid);
 const list = paperQuestions(pid);
 const items = list.map(qForClient);
 const held = heldCountOfPaper(pid);
-const HELD_WHY = 'الورقة الأصلية المطبوعة فيها حروف ناقصة في المكان ده — السؤال محجوب لحد ما تيجي نسخة نضيفة.';
+const HELD_WHY = isEn
+  ? 'The printed paper has missing characters at this spot, so the question stays hidden until a clean copy arrives.'
+  : 'الورقة الأصلية المطبوعة فيها حروف ناقصة في المكان ده — السؤال محجوب لحد ما تيجي نسخة نضيفة.';
 ---
 <Quiet
   title={`${label} — ${info.name} — حلّها`}
-  description={`${label}: ${num(list.length, sid)} سؤالًا محلولًا في ${info.name}. ابدأ التدريب وسؤال واحد في الشاشة.`}
+  description={isEn
+    ? `${label}: ${num(list.length, sid)} ${qWord(sid)} solved in ${info.name}. Start practice, one question on the screen.`
+    : `${label}: ${num(list.length, sid)} سؤالًا محلولًا في ${info.name}. ابدأ التدريب وسؤال واحد في الشاشة.`}
   path={paperUrl(sid, pid)}
 >
 <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
 <h1 class="q-h1">{label}</h1>
-<p class="q-sub">{num(list.length, sid)} سؤالًا{held > 0 ? ` · ${num(held, sid)} سؤال مش متاح` : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
+<p class="q-sub">{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
 {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
-<Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate="ابدأ التدريب" backHref={subjectUrl(sid)} backLabel={info.name} />
+<Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
 </Quiet>

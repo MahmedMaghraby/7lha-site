@@ -1,7 +1,7 @@
 ---
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, num, subjectUrl, chapterUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, num, qWord, subjectUrl, chapterUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
@@ -11,6 +11,8 @@ export function getStaticPaths() {
   })));
 }
 const { sid, chId } = Astro.props;
+// المادة الإنجليزية: العدّاد وسطر الدروس بالإنجليزي.
+const isEn = /_en$/.test(String(sid || ''));
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const c = chapters.find((x) => x.id === chId);
@@ -37,15 +39,19 @@ const lessonGroups = [];
 }
 ---
 <Quiet
-  title={`${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''} (${num(list.length, sid)} سؤالًا محلولًا)`}
-  description={`أسئلة ${c.name} في ${info.name}: ${num(list.length, sid)} سؤالًا من نماذج الوزارة، مع الحل خطوة بخطوة.`}
+  title={isEn
+    ? `${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''} (${num(list.length, sid)} ${qWord(sid)} solved)`
+    : `${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''} (${num(list.length, sid)} سؤالًا محلولًا)`}
+  description={isEn
+    ? `Questions on ${c.name} in ${info.name}: ${num(list.length, sid)} ${qWord(sid)} from the ministry models, with a step by step solution.`
+    : `أسئلة ${c.name} في ${info.name}: ${num(list.length, sid)} سؤالًا من نماذج الوزارة، مع الحل خطوة بخطوة.`}
   path={chapterUrl(sid, c)}
 >
 <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a> · {unitWord(sid)} {num(c.id, sid)}</p>
 <h1 class="q-h1">{c.name}</h1>
 {lessonGroups.length > 1 && (
   <div class="q-lessons">
-    <p class="q-sub">دروس {c.name}: اختار درس، أو حلّ الشابتر كله.</p>
+    <p class="q-sub">{isEn ? `Lessons in ${c.name}: pick a lesson, or solve the whole chapter.` : `دروس ${c.name}: اختار درس، أو حلّ الشابتر كله.`}</p>
     <div class="q-lchips">
       {lessonGroups.map((l) => (
         <a class="q-btn ghost" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>{l.title || l.key} · {num(l.count, sid)}</a>
@@ -55,5 +61,5 @@ const lessonGroups = [];
 )}
 {list.length > 0
   ? <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} lang={/_en$/.test(sid) ? 'en' : 'ar'} backHref={subjectUrl(sid)} backLabel={info.name} />
-  : <p class="q-sub" style="margin-top:24px">مفيش أسئلة في {unitWord(sid)} ده لسه.</p>}
+  : <p class="q-sub" style="margin-top:24px">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>}
 </Quiet>

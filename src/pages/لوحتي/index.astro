@@ -4,7 +4,7 @@ import { allSubjects, subjectPath, ar } from '../../data/index.js';
 import { TRACKS } from '../../lib/tracks.js';
 
 const subs = allSubjects();
-const map = Object.fromEntries(TRACKS.map((t) => [t.id, { label: t.label, subjects: t.subjects }]));
+const map = Object.fromEntries(TRACKS.map((t) => [t.id, { label: t.label, subjects: t.withShared || t.subjects }]));
 const total = subs.reduce((n, s) => n + s.count, 0);
 ---
 <Quiet

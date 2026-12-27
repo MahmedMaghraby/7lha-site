@@ -1,14 +1,22 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
-import { allSubjects, subjectUrl, ar, num } from '../../data/index.js';
+import { allSubjects, subjectList, subjectUrl, ar, num } from '../../data/index.js';
 import { TRACKS, LANGS } from '../../lib/tracks.js';
 
 const subs = allSubjects();
+// المواد المشتركة (اللغة العربية واللغة الأجنبية الأولى) لسه من غير محتوى،
+// فبتظهر في كل مسار كسطر «قريبًا» من غير لينك، ومش بتتأثر بسويتش اللغة.
+const all = subjectList();
+const sharedIds = [...new Set(TRACKS.flatMap((t) => t.shared || []))];
+const soon = sharedIds
+  .filter((id) => !subs.some((s) => s.id === id))
+  .map((id) => ({ id, name: (all.find((s) => s.id === id) || {}).name || id }));
 const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
   label: t.label,
   hasLang: !!t.hasLang,
   byLang: t.subjectsByLang || { ar: t.subjects || [] },
   subjects: t.subjects || [],
+  shared: t.shared || [],
 }]));
 ---
 <Quiet title="موادك — حلّها" description="مواد مسارك، مقسمة على أبواب كتاب الوزارة." path="/المواد/">
@@ -26,6 +34,12 @@ const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
     <span class="q-m" dir={/_en$/.test(s.id) ? 'ltr' : 'rtl'}>{num(s.chapterCount, s.id)} {s.unitPlural} · {num(s.count, s.id)} {/_en$/.test(s.id) ? 'questions' : 'سؤالًا'}</span>
     <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
   </a>
+))}
+{soon.map((s) => (
+  <div class="q-row is-soon" data-s={s.id} aria-disabled="true">
+    <span class="q-t">{s.name}</span>
+    <span class="q-m">قريبًا</span>
+  </div>
 ))}
 </div>
 <p class="q-note"><a href="/لوحتي/">لوحتك</a> · <a href="/">غيّر المسار</a></p>
@@ -61,7 +75,7 @@ const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
   if (keep.hasLang) seg.hidden = false;
 
   function paint() {
-    var list = (keep.byLang && (keep.byLang[lang] || keep.byLang.ar)) || keep.subjects || [];
+    var list = ((keep.byLang && (keep.byLang[lang] || keep.byLang.ar)) || keep.subjects || []).concat(keep.shared || []);
     rows.forEach(function (r) { r.hidden = list.indexOf(r.getAttribute('data-s')) === -1; });
     [].slice.call(seg.querySelectorAll('button')).forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-lang') === lang ? 'true' : 'false');

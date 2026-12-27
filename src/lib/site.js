@@ -61,6 +61,8 @@ const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
 // الأرقام في المسار الإنجليزي لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
 export const num = (n, sid) => (/_en$/.test(String(sid || '')) ? String(n == null ? '' : n) : ar(n));
+// الكلمة اللي جنب الرقم: «35 questions» على الإنجليزي، «٣٥ سؤالًا» على العربي.
+export const qWord = (sid, one = false) => (/_en$/.test(String(sid || '')) ? (one ? 'question' : 'questions') : one ? 'سؤال' : 'سؤالًا');
 
 // الصف بيتحسب من المادة، مش ثابت للموقع كله: البرمجة مادة تانية بكالوريا
 // (كتاب الوزارة بيقول 2nd Year)، والباقي تالتة. العنوان اللي جاي من المحتوى
@@ -117,8 +119,7 @@ export const paperOf = (pid) => {
 export const questionCount = (sid) => questionsOf(sid).length;
 
 /* ---- الشعب ----
-   تلات شعب رسمية: علمي علوم، علمي رياضة، أدبي.
-   البوابة سؤالين: علمي ولا أدبي، ولو علمي: علوم ولا رياضة. */
+   أربع مسارات: بكالوريا، علمي علوم، علمي رياضة، أدبي. */
 export const TRACKS = [
   { id: 'science', name: 'علمي', sub: [{ id: 'bio', name: 'علوم' }, { id: 'math', name: 'رياضة' }] },
   { id: 'arts', name: 'أدبي' },
@@ -139,6 +140,10 @@ const SUBJECT_TRACKS = {
   history: ['arts'],
   statistics: ['arts'],
   statistics_en: ['arts'],
+  // بكالوريا مسار لوحده: البرمجة والذكاء الاصطناعي (عربي وإنجليزي) وفيزياء بكالوريا إنجليزي.
+  'programming-ai': ['bac'],
+  'programming-ai_en': ['bac'],
+  physics_bac2_en: ['bac'],
 };
 
 export const subjectStream = (sid) => ((SUBJECT_INFO[sid] || {}).stream === 'arts' ? 'arts' : 'science');
@@ -146,10 +151,16 @@ export const tracksOf = (sid) => SUBJECT_TRACKS[sid] || ['arts', 'science-bio', 
 
 export const isReady = (sid) => !!(SUBJECT_INFO[sid] && (SUBJECT_INFO[sid].papers || []).length) && questionsOf(sid).length > 0;
 
+const ARABIC_LETTERS = /[\u0600-\u06FF]/;
 export const unitWord = (sid, plural = false) => {
   const info = SUBJECT_INFO[sid] || {};
+  const isEn = /_en$/.test(String(sid || ''));
+  const db = (plural ? (info.unitPlural || info.unit_plural) : (info.unitName || info.unit_name)) || '';
+  // مادة إنجليزي ووحدة عربية في الداتا (البرمجة وفيزياء البكالوريا عندهم «وحدات»):
+  // بنعرض Chapter/Chapters بدلها من غير ما نلمس الداتا، عشان الصفحة تطلع إنجليزي كاملة.
+  if (isEn && (!db || ARABIC_LETTERS.test(db))) return plural ? 'Chapters' : 'Chapter';
   const fallback = subjectStream(sid) === 'arts' ? (plural ? 'فصول' : 'فصل') : (plural ? 'أبواب' : 'باب');
-  return (plural ? (info.unitPlural || info.unit_plural) : (info.unitName || info.unit_name)) || fallback;
+  return db || fallback;
 };
 
 /* مواد رسمية لسه من غير محتوى — بتظهر «قريبًا» عشان الطالب يشوف اللي جاي */
