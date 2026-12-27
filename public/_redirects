@@ -47,20 +47,3 @@
 /programming-ai_en/الباب/تطبيقات-الويب/ /programming-ai_en/الباب/Web-Applications/ 301
 /programming-ai_en/الباب/تصميم-الويب-والوسائط/ /programming-ai_en/الباب/Web-Design-and-Media/ 301
 /c/* /c/ 200
-
-# صفحات التدريب القديمة: نفس محتوى صفحة الباب بالظبط، فكل لينك تدريب بيحوّل على الباب.
-/التاريخ/تدريب/* /التاريخ/الباب/:splat 301
-/الفيزياء/تدريب/* /الفيزياء/الباب/:splat 301
-/الأحياء/تدريب/* /الأحياء/الباب/:splat 301
-/biology_en/تدريب/* /biology_en/الباب/:splat 301
-/الكيمياء/تدريب/* /الكيمياء/الباب/:splat 301
-/chemistry_en/تدريب/* /chemistry_en/الباب/:splat 301
-/الجيولوجيا/تدريب/* /الجيولوجيا/الباب/:splat 301
-/math_en/تدريب/* /math_en/الباب/:splat 301
-/الرياضيات البحتة/تدريب/* /الرياضيات البحتة/الباب/:splat 301
-/physics_en/تدريب/* /physics_en/الباب/:splat 301
-/statistics_en/تدريب/* /statistics_en/الباب/:splat 301
-/الإحصاء/تدريب/* /الإحصاء/الباب/:splat 301
-/البرمجة%20والذكاء%20الاصطناعي/تدريب/* /البرمجة%20والذكاء%20الاصطناعي/الباب/:splat 301
-/programming-ai_en/تدريب/* /programming-ai_en/الباب/:splat 301
-/physics_bac2_en/تدريب/* /physics_bac2_en/الباب/:splat 301
