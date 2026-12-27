@@ -22,7 +22,7 @@ const { after = '/' } = Astro.props;
   <fieldset>
     <legend>المواد</legend>
     <div class="subgrid">
-      {subs.map((s) => (<label class="inline"><input type="checkbox" name="subject" value={s.id} checked={s.stream === 'science'} /> {s.name} — {s.lang}</label>))}
+      {subs.map((s) => (<label class="inline"><input type="checkbox" name="subject" value={s.id} checked={tracks[0].subjects.includes(s.id)} /> {s.name} — {s.lang}</label>))}
     </div>
   </fieldset>
 
@@ -36,6 +36,7 @@ const { after = '/' } = Astro.props;
     <legend>الوضع الافتراضي</legend>
     <label class="inline"><input type="radio" name="mode" value="training" checked /> تدريب — بيتصحح فوراً</label>
     <label class="inline"><input type="radio" name="mode" value="exam" /> امتحان — بيتسلّم في الآخر</label>
+    <label class="inline"><input type="radio" name="mode" value="browse" /> بصمجة — الإجابة والشرح ظاهرين على طول</label>
   </fieldset>
 
   <fieldset>

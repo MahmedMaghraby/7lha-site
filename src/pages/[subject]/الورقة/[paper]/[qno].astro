@@ -204,6 +204,20 @@ if(opts){
 }
 var es=document.getElementById('essay');
 if(es){es.addEventListener('input',function(){var sd=document.getElementById('sol');if(sd&&es.value.trim().length>3)sd.hidden=false;});}
+// وضع البصمجة: الإجابة الصح والشرح ظاهرين على طول، من غير ما الطالب يختار.
+try{
+  if(localStorage.getItem('halha:mode')==='browse'){
+    if(opts){
+      opts.setAttribute('data-done','1');
+      opts.classList.add('is-locked');
+      [].slice.call(opts.querySelectorAll('.q-opt')).forEach(function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-ok')==='1'){x.classList.add('is-right');var m=x.querySelector('.q-mark.ok');if(m)m.hidden=false;}
+      });
+    }
+    var sdB=document.getElementById('sol');if(sdB)sdB.hidden=false;
+  }
+}catch(e){}
 // لغة الشرح: «لغة المادة» هي الافتراضي؛ لو الطالب اختار عربي أو إنجليزي
 // بنبدّل النسخة المعروضة، ولو اللغة المطلوبة مش موجودة بنسيب المتاح ونقول السبب.
 (function(){
