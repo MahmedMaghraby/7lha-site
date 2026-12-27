@@ -77,5 +77,25 @@ const shareImage = new URL(ogImage, site).href;
   paint();
 })();
 </script>
+<script is:inline>
+  // الشكل اللي نسبة عرضه لطوله كبيرة (شريط) بيتعرض بحجم مقروء وبيتسحب أفقيًا.
+  (function () {
+    var WIDE = 6;
+    function mark(im) {
+      if (!im.naturalWidth || !im.naturalHeight) return;
+      if (im.naturalWidth / im.naturalHeight > WIDE && im.parentElement) {
+        im.parentElement.classList.add('is-wide');
+      }
+    }
+    function scan() {
+      var list = document.querySelectorAll('.q-fig img');
+      for (var i = 0; i < list.length; i++) {
+        var im = list[i];
+        if (im.complete) mark(im); else im.addEventListener('load', function () { mark(this); });
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+  })();
+</script>
 </body>
 </html>
