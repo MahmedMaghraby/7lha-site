@@ -20,11 +20,6 @@ const { after = '/' } = Astro.props;
 ---
 <form class="prefs" id="prefs" data-after={after}>
   <fieldset>
-    <legend>السنة</legend>
-    <label class="inline"><input type="radio" name="year" value="2026" checked /> ٢٠٢٥/٢٠٢٦</label>
-  </fieldset>
-
-  <fieldset>
     <legend>النظام</legend>
     {systems.map((s) => (<label class="inline"><input type="radio" name="system" value={s.id} checked={s.id === 'thanaweya'} /> {s.label}</label>))}
   </fieldset>

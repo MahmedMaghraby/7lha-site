@@ -63,6 +63,11 @@ const tracks = TRACKS.map((t) => {
         <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
         <label>الإيميل <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
         <label>الباسورد <input name="password" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل" minlength="8" required /></label>
+        <label>السنة
+          <select name="year">
+            <option value="2026" selected>٢٠٢٥/٢٠٢٦</option>
+          </select>
+        </label>
       </fieldset>
 
       <fieldset class="sg-step" data-step="electives" hidden>
@@ -104,21 +109,31 @@ const tracks = TRACKS.map((t) => {
 </div>
 </Home>
 
-<style>
+<style is:global>
+  /* الخطوات دي بتتبني بالـJS كمان (لستة المسارات والمواد)، فالستايل لازم يكون
+     global مش scoped — الـscoped بيحطّ data-attribute على عناصر البيلد بس،
+     والعناصر اللي بتتولد بعد كده مكانت بتاخدش الستايل خالص. */
   .sg-dots{display:flex;gap:6px;margin:14px 0 4px;padding:0;list-style:none}
-  .sg-dots li{flex:1;height:3px;border-radius:999px;background:var(--line2);opacity:.5}
-  .sg-dots li.on{background:var(--accent);opacity:1}
-  .sg-dots li.done{background:var(--accent);opacity:.45}
-  .sg-step{border:0;margin:0;padding:0}
-  .sg-q{font-size:15px;font-weight:700;color:var(--ink);padding:0;margin:14px 0 10px}
-  .sg-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;background:var(--surface);cursor:pointer;font-size:15px}
-  .sg-opt input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
-  .sg-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
-  .sg-note{font-size:12.5px;color:var(--ink2);margin:6px 0 0}
-  .sg-err{font-size:13px;color:var(--bad);min-height:18px;margin:8px 0 0}
+  .sg-dots li{flex:1;height:3px;border-radius:999px;background:var(--line2,#b3c6ab);opacity:.5}
+  .sg-dots li.on{background:var(--accent,#1f5b3d);opacity:1}
+  .sg-dots li.done{background:var(--accent,#1f5b3d);opacity:.45}
+  .sg-step{border:0;margin:0;padding:0;min-width:0}
+  .sg-q{font-size:15px;font-weight:700;color:var(--ink,#131a12);padding:0;margin:14px 0 10px}
+  html.sx .sx-auth-form .sg-opt{display:flex;flex-direction:row;align-items:center;gap:12px;border:1px solid var(--line,#c6d6bf);border-radius:14px;padding:13px 14px;margin:0 0 8px;background:var(--surface,#fdfefb);cursor:pointer;font-size:15px;line-height:1.5;color:var(--ink,#131a12)}
+  html.sx .sx-auth-form .sg-opt > span{flex:1;min-width:0}
+  html.sx .sx-auth-form .sg-opt input{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:22px;height:22px;min-height:22px;max-height:22px;box-sizing:border-box;padding:0;margin:0;border:2px solid var(--line,#c6d6bf);background:var(--surface,#fdfefb);position:relative;cursor:pointer;transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease}
+  html.sx .sx-auth-form .sg-opt input[type=radio]{border-radius:50%}
+  html.sx .sx-auth-form .sg-opt input[type=checkbox]{border-radius:5px}
+  html.sx .sx-auth-form .sg-opt input:checked{border-color:var(--gold,#3c7d5c);background:var(--gold,#3c7d5c)}
+  html.sx .sx-auth-form .sg-opt input[type=radio]:checked::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--surface,#fdfefb)}
+  html.sx .sx-auth-form .sg-opt input[type=checkbox]:checked::after{content:'';position:absolute;left:6px;top:2px;width:6px;height:12px;border:solid var(--surface,#fdfefb);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  html.sx .sx-auth-form .sg-opt input:focus-visible{outline:2px solid var(--accent,#1f5b3d);outline-offset:2px}
+  html.sx .sx-auth-form .sg-opt:has(input:checked){border-color:var(--accent,#1f5b3d);background:var(--accent-soft,#dfeade)}
+  .sg-note{font-size:12.5px;color:var(--ink2,#5f6b58);margin:6px 0 0}
+  .sg-err{font-size:13px;color:var(--bad,#a02c22);min-height:18px;margin:8px 0 0}
   .sg-actions{display:flex;gap:10px;align-items:center;margin-top:6px}
   .sg-actions .sx-auth-btn{flex:1}
-  .sg-back{border:0;background:transparent;color:var(--ink2);font-size:14px;cursor:pointer;padding:10px}
+  .sg-back{border:0;background:transparent;color:var(--ink2,#5f6b58);font-size:14px;cursor:pointer;padding:10px}
 </style>
 
 <script>
@@ -271,6 +286,7 @@ nextBtn.addEventListener('click', async () => {
     name: f.name.value.trim(),
     phone: f.phone.value.trim(),
     track: state.track || null,
+    year: Number(f.year.value) || null,
     explain_lang: state.lang === 'en' ? 'en' : 'ar',
   });
   if (!prof.ok) {
