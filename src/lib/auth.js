@@ -254,3 +254,21 @@ export const updatePassword = async (password) => {
   if (!res.ok) return { ok: false, error: data.msg || data.message || 'update_failed' };
   return { ok: true };
 };
+
+// كود الدعوة اللي الطالب بيكتبه بنفسه. بيتحفظ في metadata بتاعة المستخدم،
+// وبيغلب الكود اللي جاي من الرابط عشان ده اللي هو كتبه بإيده.
+export const saveReferral = async (code) => {
+  const token = accessToken();
+  const clean = String(code || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+  if (!token || !clean) return { ok: false };
+  try {
+    const res = await fetch(`${URL_BASE}/auth/v1/user`, {
+      method: 'PUT',
+      headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: { referral_code: clean } }),
+    });
+    return { ok: res.ok, code: clean };
+  } catch (e) {
+    return { ok: false, code: clean };
+  }
+};
