@@ -152,6 +152,7 @@ const main = async () => {
       chapter_number: c ? (c.number ?? c.sort_order ?? 0) : 0,
       chapter_name: c ? c.name_ar : '',
       question_no: q.question_no,
+      marks: Number(q.marks || 0),
       lesson: l ? { number: l.number, title: l.title } : null,
       type: q.type || 'mcq',
       question_text: q.question_text,

@@ -22,3 +22,22 @@ const { searchIcon = true } = Astro.props;
 {searchIcon && <a class="hds" href="/بحث/" aria-label="ابحث في نص الأسئلة" title="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="M15.6 15.6 20 20"></path></svg></a>}
 <button class="hds themebtn" type="button" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></button>
 </div></header>
+<script is:inline>
+// المنيو بتطلع من ركن الزرار اللي اتضغط، مش من نصها.
+(function () {
+  var btn = document.getElementById('solveBtn');
+  var menu = document.getElementById('solveMenu');
+  if (!btn || !menu) return;
+  function origin() {
+    var b = btn.getBoundingClientRect();
+    var m = menu.getBoundingClientRect();
+    if (!m.width) return;
+    var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+    var x = (b.left + b.width / 2) - m.left;
+    var ox = rtl ? (m.width - x) : x;
+    menu.style.transformOrigin = ox.toFixed(0) + 'px 0px';
+  }
+  btn.addEventListener('click', function () { origin(); });
+})();
+</script>
+

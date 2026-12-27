@@ -95,6 +95,13 @@
   }
 }
 
+
+/* المنيو بتطلع من ركن الزرار */
+@media (prefers-reduced-motion: no-preference) {
+  .navdrop { transition: opacity 140ms ease-out, transform 140ms ease-out; }
+  .navdrop[hidden] { display: none; }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
