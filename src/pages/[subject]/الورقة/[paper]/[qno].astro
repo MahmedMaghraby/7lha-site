@@ -318,7 +318,8 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-crowd.is-loading{width:132px;height:15px;border-radius:999px;border-color:transparent;background:linear-gradient(90deg,var(--surface-soft) 0%,var(--line) 50%,var(--surface-soft) 100%);background-size:200% 100%;animation:crowd-shimmer 1.1s linear infinite}
 @keyframes crowd-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.qc-crowd.is-loading{animation:none;background:var(--surface-soft)}}
-.qc-marks{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.qc-marks{background:#E9EFFC;color:#12389A;border-color:transparent}
+:root[data-theme="night"] .qc-marks,:root[data-theme="dark"] .qc-marks{background:#132A5E;color:#A9C4FF}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
