@@ -356,7 +356,10 @@ a.qc-chip:hover{color:var(--gold-text)}
   }
   g.addEventListener('click', function () { setTimeout(place, 0); });
   window.addEventListener('resize', place);
+  window.addEventListener('load', place);
   place();
+  setTimeout(place, 60);
+  setTimeout(place, 400);
 })();
 </script>
 
