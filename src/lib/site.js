@@ -133,6 +133,8 @@ const SUBJECT_TRACKS = {
   geology: ['science-bio'],
   math: ['science-math'],
   math_en: ['science-math'],
+  'applied-math': ['science-math'],
+  'applied-math_en': ['science-math'],
   chemistry: ['science-bio', 'science-math'],
   chemistry_en: ['science-bio', 'science-math'],
   physics: ['science-bio', 'science-math'],

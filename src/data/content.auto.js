@@ -41,14 +41,25 @@ const SUBJECTS_BY_NAME = {
   'الفيزياء': 'physics',
   'التاريخ': 'history',
   'الرياضيات': 'math',
+  'الرياضيات التطبيقية': 'applied-math',
+  'Applied Mathematics': 'applied-math_en',
   'الإحصاء': 'statistics',
   'الجيولوجيا': 'geology',
   biology: 'biology', chemistry: 'chemistry', physics: 'physics', history: 'history',
   math: 'math', statistics: 'statistics', geology: 'geology',
   biology_en: 'biology_en', chemistry_en: 'chemistry_en', physics_en: 'physics_en', math_en: 'math_en',
+  'applied-math': 'applied-math', 'applied-math_en': 'applied-math_en',
 };
 
 const SUBJECT_META = {
+  'applied-math': {
+    name: 'الرياضيات التطبيقية', stream: 'science', unitName: 'باب', unitPlural: 'أبواب',
+    title: 'الرياضيات التطبيقية — الصف الثالث الثانوي (علمي)', bookTitle: 'كتاب الوزارة — الرياضيات التطبيقية', bookUrl: '',
+  },
+  'applied-math_en': {
+    name: 'Applied Mathematics', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    title: 'Applied Mathematics — 3rd secondary (English medium)', bookTitle: 'Ministry book — Applied Mathematics', bookUrl: '',
+  },
   biology_en: {
     name: 'Biology (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
     title: 'Biology — 3rd secondary (English medium)', bookTitle: 'Ministry book — Biology', bookUrl: '',
