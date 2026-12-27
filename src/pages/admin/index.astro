@@ -90,6 +90,38 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     <div id="saved" class="sm"></div>
   </div>
 
+  <div class="sect"><b>إضافة سؤال جديد</b><span class="sm">بيتحفظ في القاعدة على طول</span></div>
+  <form id="addq" class="sect">
+    <label>كود السؤال <input id="a_external_id" type="text" dir="ltr" placeholder="chem_model7_2026-9" required /></label>
+    <label>المادة <select id="a_subject" required></select></label>
+    <label>الورقة <select id="a_paper"></select></label>
+    <label>الفصل <select id="a_chapter"></select></label>
+    <label>رقم السؤال <input id="a_no" type="number" min="1" required /></label>
+    <label>نوع السؤال <select id="a_type"><option value="mcq">اختيار من متعدد</option><option value="essay">مقالي</option></select></label>
+    <label>نص السؤال <textarea id="a_text" rows="4" required></textarea></label>
+    <label>أ <input id="a_a" /></label>
+    <label>ب <input id="a_b" /></label>
+    <label>ج <input id="a_c" /></label>
+    <label>د <input id="a_d" /></label>
+    <label>هـ <input id="a_e" /></label>
+    <label>المفتاح <input id="a_key" type="text" dir="ltr" placeholder="a" /></label>
+    <label>الدرجة <input id="a_marks" type="number" min="0" step="0.5" /></label>
+    <label>الشرح <textarea id="a_sol" rows="4"></textarea></label>
+    <button type="submit">أضف السؤال</button>
+    <div id="a_msg" class="sm"></div>
+  </form>
+
+  <div class="sect"><b>إضافة نموذج (ورقة) جديد</b></div>
+  <form id="addp" class="sect">
+    <label>السلاج <input id="p_slug" type="text" dir="ltr" placeholder="chem_model7_2026" required /></label>
+    <label>اسم الورقة <input id="p_name" type="text" placeholder="نموذج ٧ — كيمياء" required /></label>
+    <label>الليبل <input id="p_label" type="text" placeholder="نموذج ٧" /></label>
+    <label>السنة <input id="p_year" type="number" min="1950" max="2100" /></label>
+    <label>المادة <select id="p_subject" required></select></label>
+    <button type="submit">أضف النموذج</button>
+    <div id="p_msg" class="sm"></div>
+  </form>
+
   <div class="sect"><b>تغيير الباسورد</b></div>
   <form id="pform" class="sect">
     <label>باسورد جديد <input id="p1" type="password" dir="ltr" autocomplete="new-password" /></label>
@@ -332,8 +364,80 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     el('saved').textContent = 'اتحفظ — ' + changes.length + ' خانة، والتعديل اتسجل.';
   };
 
+  /* ── إضافة سؤال / نموذج ──
+     الفورم بيحفظ مباشرة في questions و papers. لو الصلاحية لسه مش موجودة،
+     السيرفر بيرجع 42501 وبنقولها بالعربي بدل ما الفورم يعلّق. */
+  let addLists = null;
+  const fillAddSelects = async () => {
+    if (addLists) return addLists;
+    const [subs, paps, chaps] = await Promise.all([
+      api('/rest/v1/subjects?select=id,name_ar,slug&order=sort_order'),
+      api('/rest/v1/papers?select=id,slug,name_ar,subject_id&order=name_ar'),
+      api('/rest/v1/chapters?select=id,name_ar,number,subject_id&order=number'),
+    ]);
+    addLists = { subs, paps, chaps };
+    const opt = (v, t) => '<option value="' + esc(v) + '">' + esc(t) + '</option>';
+    el('a_subject').innerHTML = subs.map((x) => opt(x.id, x.name_ar || x.slug)).join('');
+    el('p_subject').innerHTML = el('a_subject').innerHTML;
+    el('a_paper').innerHTML = '<option value="">— من غير ورقة —</option>' + paps.map((x) => opt(x.id, x.name_ar || x.slug)).join('');
+    el('a_chapter').innerHTML = '<option value="">— من غير فصل —</option>' + chaps.map((x) => opt(x.id, (x.number ? x.number + '. ' : '') + (x.name_ar || ''))).join('');
+    return addLists;
+  };
+  const addErr = (box, e) => {
+    const raw = String(e && e.message ? e.message : e);
+    el(box).textContent = /42501|permission denied/i.test(raw)
+      ? 'الصلاحية لسه مش موجودة على القاعدة — الفورم شغال، بس محتاج الـgrant والـpolicy.'
+      : 'مقدرتش أحفظ: ' + raw;
+  };
+  const submitAdd = async (e) => {
+    e.preventDefault();
+    const v = (id) => (el(id) ? el(id).value.trim() : '');
+    const row = {
+      external_id: v('a_external_id'),
+      subject_id: v('a_subject') || null,
+      paper_id: v('a_paper') || null,
+      chapter_id: v('a_chapter') || null,
+      question_no: v('a_no') ? Number(v('a_no')) : null,
+      type: v('a_type') || 'mcq',
+      question_text: v('a_text'),
+      choice_a: v('a_a') || null, choice_b: v('a_b') || null, choice_c: v('a_c') || null,
+      choice_d: v('a_d') || null, choice_e: v('a_e') || null,
+      correct_choice: v('a_key') || null,
+      marks: v('a_marks') ? Number(v('a_marks')) : null,
+      solution_ar: v('a_sol') || null,
+    };
+    if (!row.external_id || !row.question_text) { el('a_msg').textContent = 'الكود ونص السؤال مطلوبين.'; return; }
+    el('a_msg').textContent = 'بيتحفظ…';
+    try {
+      const out = await api('/rest/v1/questions', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(row) });
+      el('a_msg').textContent = 'اتضاف — ' + (out && out[0] ? out[0].external_id : row.external_id);
+      el('addq').reset();
+    } catch (err) { addErr('a_msg', err); }
+  };
+  const submitAddPaper = async (e) => {
+    e.preventDefault();
+    const v = (id) => (el(id) ? el(id).value.trim() : '');
+    const row = {
+      slug: v('p_slug'), name_ar: v('p_name'), label: v('p_label') || null,
+      year: v('p_year') ? Number(v('p_year')) : null,
+      kind: 'model', subject_id: v('p_subject') || null,
+    };
+    if (!row.slug || !row.name_ar) { el('p_msg').textContent = 'السلاج والاسم مطلوبين.'; return; }
+    el('p_msg').textContent = 'بيتحفظ…';
+    try {
+      await api('/rest/v1/papers', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+      el('p_msg').textContent = 'اتضاف — ' + row.slug;
+      el('addp').reset();
+      addLists = null;
+    } catch (err) { addErr('p_msg', err); }
+  };
+
   const init = () => {
     try {
+    el('addq').addEventListener('submit', submitAdd);
+    el('addq').addEventListener('focusin', () => { fillAddSelects().catch(() => {}); }, { once: true });
+    el('addp').addEventListener('submit', submitAddPaper);
+    el('addp').addEventListener('focusin', () => { fillAddSelects().catch(() => {}); }, { once: true });
     el('lform').addEventListener('submit', async (e) => {
       e.preventDefault();
       el('loginerr').textContent = '';

@@ -236,7 +236,7 @@ body:has(.q-modal[open]){overflow:hidden}
   --line:#1E2B45;--line2:#1D2942;--fill:#131C31;
   --accent:#A9C4FF;--accent-soft:#1A2540;
   --gold:#4A7BE0;
-  --btn:#E9EFFB;--btn-text:#070C18;
+  --btn:#1543B0;--btn-text:#FFFFFF;
   --bad:#f08a7a;--bad-soft:#3a1f1b;
   --page:#070C18;--surface:#0E1526;
   --shadow:0 18px 44px rgba(0,0,0,.6);

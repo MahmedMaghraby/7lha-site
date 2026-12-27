@@ -16,7 +16,7 @@
 }
 :root[data-theme="night"]{
   --bg:#070C18;--surface:#0E1526;--text:#E9EFFB;--muted:#9AA9C2;--faint:#8c8271;--line:#2b3630;
-  --accent:#4A7BE0;--accent-soft:#0E1526;--on-accent:#070C18;--btn:#E9EFFB;--btn-text:#070C18;--gold:#4A7BE0;
+  --accent:#4A7BE0;--accent-soft:#0E1526;--on-accent:#070C18;--btn:#1543B0;--btn-text:#FFFFFF;--gold:#4A7BE0;
 }
 
 *,*::before,*::after{box-sizing:border-box}
