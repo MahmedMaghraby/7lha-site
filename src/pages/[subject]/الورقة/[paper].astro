@@ -1,8 +1,9 @@
 ---
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort, questionUrl, chapterById } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
+import { quizLd, questionLd } from '../../../lib/schema.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => papersOf(s.id).map((pid) => ({
@@ -18,6 +19,21 @@ const label = paperCleanLabel(pid);
 const list = paperQuestions(pid);
 const items = list.map(qForClient);
 const held = heldCountOfPaper(pid);
+// Quiz للورقة: كل أسئلتها اللي بتتعرض فعلًا، مبني من نفس الداتا
+const ld = quizLd({
+  name: `${label} — ${info.name}`,
+  description: isEn
+    ? `${label}: ${list.length} questions solved in ${info.name}.`
+    : `${label}: ${num(list.length, sid)} سؤالًا محلولًا في ${info.name}.`,
+  url: paperUrl(sid, pid),
+  about: info.name,
+  questions: list.map((q) => questionLd(q, {
+    url: questionUrl(q),
+    subjectName: info.name,
+    chapterName: chapterById(sid, q.ch)?.name,
+    paperLabel: label,
+  })),
+});
 const HELD_WHY = isEn
   ? 'The printed paper has missing characters at this spot, so the question stays hidden until a clean copy arrives.'
   : 'الورقة الأصلية المطبوعة فيها حروف ناقصة في المكان ده — السؤال محجوب لحد ما تيجي نسخة نضيفة.';
@@ -29,6 +45,7 @@ const HELD_WHY = isEn
     : `${label}: ${num(list.length, sid)} سؤالًا محلولًا في ${info.name}. ابدأ التدريب وسؤال واحد في الشاشة.`}
   path={paperUrl(sid, pid)}
 >
+<Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} /></Fragment>
 <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
 <h1 class="q-h1">{label}</h1>
 <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>

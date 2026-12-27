@@ -4,6 +4,7 @@ import { maybeSample } from '../../../../lib/preview.js';
 import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, subjectPath, figureExists, figureDims } from '../../../../data/index.js';
 import { splitSteps } from '../../../../data/content.auto.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../../lib/supabase-public.js';
+import { singleQuestionLd } from '../../../../lib/schema.js';
 
 export function getStaticPaths() {
   return maybeSample(allQuestions().filter((q) => q.paper)).map((q) => {
@@ -43,20 +44,16 @@ const okIdx = typeof q.answer === 'number' ? q.answer : -1;
 const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذجية') : (isEn ? 'Explanation' : 'الشرح');
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const dims = img ? figureDims(img) : null;
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'Quiz',
+// Quiz + Question + Answer مبنيين من نفس الداتا اللي الصفحة بتعرضها.
+// eduQuestionType=Flashcard زي ما جوجل موثّق للـEducation Q&A.
+const jsonld = singleQuestionLd(q, {
   name: `سؤال ${num(q.qno, q.subject)} — ${ch ? ch.name : s.name} — ${s.name}`,
-  inLanguage: /_en$/.test(String(q.subject || '')) ? 'en' : 'ar',
-  educationalLevel: 'الثانوية العامة',
-  about: { '@type': 'Thing', name: s.name },
-  hasPart: {
-    '@type': 'Question',
-    eduQuestionType: isEssay ? 'Essay' : 'Multiple choice',
-    text: q.text,
-    ...(choices.length ? { suggestedAnswer: choices.map((c) => ({ '@type': 'Answer', text: c })) } : {}),
-  },
-};
+  url: questionUrl(q),
+  subjectName: s.name,
+  chapterName: ch ? ch.name : '',
+  paperLabel: p ? p.label : '',
+  about: s.name,
+});
 ---
 <Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow
   ogType="article" ogImage={img || undefined}>
