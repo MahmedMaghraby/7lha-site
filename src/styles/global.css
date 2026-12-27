@@ -85,7 +85,7 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .res .qt{font-size:17px;line-height:1.6;display:block}
 .res .rm{font-size:14px;line-height:1.6;color:var(--ink2);display:block;margin-top:8px}
 .res .rm b{color:var(--ink)}
-.res mark{background:#E4F1EE;color:var(--ink);border-radius:2px}
+.res mark{background:#EDF2FB;color:var(--ink);border-radius:2px}
 .res.qrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0}
 .res.qrow .qn{display:grid;place-items:center;min-height:28px;padding:0 6px;border:1px solid var(--line2);border-radius:8px;font-size:14px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
 .res.qrow:hover .qn{border-color:var(--accent);color:var(--accent)}
@@ -129,7 +129,7 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .step h3{font-size:14px;line-height:1.6;font-weight:600;color:var(--accent);margin-bottom:4px}
 .step p{font-size:17px;line-height:1.6}
 .ans{display:flex;align-items:baseline;gap:8px;margin-top:8px;padding:16px;background:var(--accent);border-radius:10px;color:#fff}
-.ans b{font-size:14px;font-weight:600;color:#CFE8E1;white-space:nowrap}
+.ans b{font-size:14px;font-weight:600;color:#DDE4EF;white-space:nowrap}
 .ans span{font-size:17px;font-weight:600}
 .bar{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;margin-top:24px;padding:12px 0 16px;background:#fff;border-top:1px solid var(--line)}
 .bar .btn{flex:1;height:48px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-size:17px;font-weight:600;display:grid;place-items:center;text-decoration:none}

@@ -39,7 +39,7 @@ html.sx[data-theme="night"]{
   --ink:#E9EFFB;
   --muted:#9AA9C2;           /* 8.96 على --bg */
   --muted-2:#9AA9C2;
-  --warm:#c2cfc1;             /* 11.51 على --bg */
+  --warm:#9AA9C2;             /* 11.51 على --bg */
   --line:#1E2B45;
   --hair:rgba(214,255,222,.12);
   --gold:#4A7BE0;             /* 7.36 على --surface */
@@ -48,7 +48,7 @@ html.sx[data-theme="night"]{
 }
 html.sx[data-theme="night"] body{
   background:radial-gradient(circle at top left,rgba(74,123,224,.10),transparent 34rem),
-             linear-gradient(135deg,#070C18,#131a15);
+             linear-gradient(135deg,#070C18,#0E1526);
 }
 
 /* ── ٣) quiet.css — :root نهاري ──────────────────────────────────────── */
@@ -85,14 +85,14 @@ html.sx[data-theme="night"] body{
   --surface-strong:#1A2540;
   --ink:#E9EFFB;              /* 16.65 على --page */
   --ink2:#9AA9C2;            /* 8.96 على --page */
-  --ink3:#8e9c8e;
+  --ink3:#9AA9C2;
   --line:#1E2B45;
-  --line2:#3a473c;
+  --line2:#1D2942;
   --fill:#131C31;
-  --warm:#c2cfc1;
+  --warm:#9AA9C2;
   --hair:rgba(214,255,222,.12);
   --accent:#A9C4FF;
-  --accent-soft:#1f2a22;
+  --accent-soft:#0E1526;
   --gold:#4A7BE0;
   --gold-text:#A9C4FF;   /* 11.46 على --page */
   --gold-fill:#1543B0;
@@ -115,7 +115,7 @@ html.sx[data-theme="night"] body{
   --info:#2a6b7a;      --info-soft:#e4eef1;
 }
 :root[data-theme="night"],html.sx[data-theme="night"]{
-  --ok:#7fc9a2;        --ok-soft:#1b2a22;
+  --ok:#4ADE9B;        --ok-soft:#0C2A22;
   --warn:#e0b464;      --warn-soft:#2e2517;
   --err:#f08a7a;    --err-soft:#33201c;
   --info:#7fbcc9;      --info-soft:#16272b;

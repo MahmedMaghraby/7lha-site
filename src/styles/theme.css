@@ -24,7 +24,7 @@
 :root[data-theme="dark"] .seg,:root[data-theme="dark"] .q-seg{background:#0E1526}
 :root[data-theme="night"] .seg a.on,:root[data-theme="night"] .q-seg button[aria-selected="true"],
 :root[data-theme="dark"] .seg a.on,:root[data-theme="dark"] .q-seg button[aria-selected="true"]{
-  background:#1f2a22;color:#E9EFFB;
+  background:#0E1526;color:#E9EFFB;
   box-shadow:0 1px 0 rgba(255,255,255,.05),0 6px 14px -10px rgba(0,0,0,.65);
 }
 

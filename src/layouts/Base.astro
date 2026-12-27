@@ -50,7 +50,7 @@ const ogImage = new URL('/og.png', site).href;
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#070C18" media="(prefers-color-scheme: dark)" />
 <script is:inline>
 (function(){try{if(localStorage.getItem('halha:ref'))return;var q=new URLSearchParams(location.search),c=q.get('c')||q.get('ref');if(!c&&/^\/c\/[^\/]+\/?$/.test(location.pathname)){c=decodeURIComponent(location.pathname.split('/')[2]||'')}if(c){c=String(c).trim().toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40);if(c)localStorage.setItem('halha:ref',c)}}catch(e){}})();
 (function(){try{var t=localStorage.getItem('halha:theme');if(t==='dark'){t='night'}if(t!=='night'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'night':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
