@@ -290,11 +290,16 @@ function showSol(right){
     // اختار صح: علامة ✓ والشرح كفاية، مفيش شريط كلام.
     verdictEl.hidden=true;
   }else if(right===false){
-    verdictEl.className='qc-verdict is-bad';
-    verdictEl.textContent=okLetter
-      ? ${JSON.stringify(isEn ? 'The correct answer is ' : 'الإجابة الصح: ')} + okLetter + ' · ' + okText
-      : ${JSON.stringify(isEn ? 'The answer is in the explanation below.' : 'الإجابة في الشرح تحت.')};
-    verdictEl.hidden=false;
+    // سطر «الإجابة الصح: ج» اتشال: علامة ✓ على الاختيار الصح كفاية، والسطر
+    // كان بيكرر نفس المعلومة. لو مفيش حرف إجابة (سؤال مقالي) بنسيب السطر
+    // اللي بيقول إن الحل تحت.
+    if(okLetter){
+      verdictEl.hidden=true;
+    }else{
+      verdictEl.className='qc-verdict is-bad';
+      verdictEl.textContent=${JSON.stringify(isEn ? 'The answer is in the explanation below.' : 'الإجابة في الشرح تحت.')};
+      verdictEl.hidden=false;
+    }
   }else{
     verdictEl.hidden=true;
   }

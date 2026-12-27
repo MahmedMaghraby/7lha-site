@@ -194,7 +194,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                   <div className="sol">
                     {q.hint && lang !== 'en' && <div className="hintbox"><b>تلميح</b><p>{q.hint}</p></div>}
                     <p className={'verdict' + (right ? ' good' : picked === null ? '' : ' bad')}>
-                      {q.answer === undefined || q.answer === null ? 'سؤال مقالي: قارن إجابتك بالخطوات' : picked === null ? 'الإجابة الصح: ' + letters[q.answer] : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات'}
+                      {q.answer === undefined || q.answer === null ? 'سؤال مقالي: قارن إجابتك بالخطوات' : picked === null ? '' : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات'}
                     </p>
                     <div className="solh"><b>الحل خطوة بخطوة</b><span className="sm">{ar(q.steps.length)} خطوات</span></div>
                     {q.steps.map((s, si) => (<div className="step" key={si}><h3>الخطوة {ar(si + 1)}</h3><p>{s}</p></div>))}
