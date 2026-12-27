@@ -61,19 +61,19 @@ const SUBJECT_META = {
     title: 'Applied Mathematics — 3rd secondary (English medium)', bookTitle: 'Ministry book — Applied Mathematics', bookUrl: '',
   },
   biology_en: {
-    name: 'Biology (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    name: 'Biology', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
     title: 'Biology — 3rd secondary (English medium)', bookTitle: 'Ministry book — Biology', bookUrl: '',
   },
   chemistry_en: {
-    name: 'Chemistry (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    name: 'Chemistry', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
     title: 'Chemistry — 3rd secondary (English medium)', bookTitle: 'Ministry book — Chemistry', bookUrl: '',
   },
   physics_en: {
-    name: 'Physics (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    name: 'Physics', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
     title: 'Physics — 3rd secondary (English medium)', bookTitle: 'Ministry book — Physics', bookUrl: '',
   },
   math_en: {
-    name: 'Math (English)', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
+    name: 'Math', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
     title: 'Math — 3rd secondary (English medium)', bookTitle: 'Ministry book — Math', bookUrl: '',
   },
   geology: {

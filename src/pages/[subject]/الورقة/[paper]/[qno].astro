@@ -146,7 +146,8 @@ const jsonld = singleQuestionLd(q, {
   <section class="qc qc-exp" id="sol" hidden>
     <div class="qc-exphead">
       <h2 id="solTitle">{solTitle}</h2>
-      <button class="q-solbtn" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">اقفل الشرح</button>
+      <button class="q-solbtn" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">{isEn ? 'Close' : 'اقفل الشرح'}</button>
+      {nb.next && <a class="q-solbtn q-skip" id="solSkip" href={questionUrl(nb.next)}>{isEn ? 'Skip' : 'تخطي'}</a>}
       {hasAr && hasEn && (
         <div class="qc-lang" id="solLang" role="group" aria-label="لغة الشرح">
           <button type="button" data-sol-lang="ar" aria-pressed={isEn ? 'false' : 'true'}>عربي</button>
@@ -323,6 +324,14 @@ a.qc-chip:hover{color:var(--gold-text)}
 
 /* الضغط بيكسب الهوفر: الزرار بيتنقر لتحت ويرجع بنابض */
 .qc-opt:active:not(:disabled),.qc-opt:active:hover:not(:disabled){transform:translateY(1.5px) scale(.98);transition-duration:90ms}
+
+/* زرار التخطي في كارت الحل: نفس شكل زرار الشرح بس شفاف، وبيوديك للسؤال اللي بعده */
+.qc-exphead h2{margin-inline-end:auto}
+.qc-exphead .q-solbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:12px;font-family:inherit;font-weight:600;font-size:14px;border:1px solid var(--hair);background:var(--card,#fff);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.qc-exphead .q-skip{border-color:transparent;background:transparent;color:var(--ink2);padding:0 10px}
+.qc-exphead .q-skip:hover{background:var(--surface-soft);color:var(--ink)}
+:root[data-theme="night"] .qc-exphead .q-solbtn,:root[data-theme="dark"] .qc-exphead .q-solbtn{background:rgba(255,255,255,.06);border-color:var(--hair)}
+:root[data-theme="night"] .qc-exphead .q-skip,:root[data-theme="dark"] .qc-exphead .q-skip{background:transparent;border-color:transparent}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
@@ -449,7 +458,7 @@ function showSol(right){
 // question_option_shares، والمقام هو attempts بتاع question_stats نفسه.
 var SB_URL=${JSON.stringify(SUPABASE_URL)},SB_KEY=${JSON.stringify(SUPABASE_ANON_KEY)};
 var crowdEl=document.getElementById('crowd');
-var MIN_ATTEMPTS=20;
+var MIN_ATTEMPTS=1;
 function arNum(n){var d='٠١٢٣٤٥٦٧٨٩';return ${isEn ? 'String(n)' : "String(n).replace(/[0-9]/g,function(x){return d[+x]})"};}
 function showCrowd(){
   if(!crowdEl||crowdEl.getAttribute('data-on')==='1')return;
