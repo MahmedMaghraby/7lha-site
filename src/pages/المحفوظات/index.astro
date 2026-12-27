@@ -74,7 +74,7 @@ const empty = document.getElementById('bempty');
 const listBox = document.getElementById('blist');
 
 const paintEmpty = (n) => {
-  if (count) count.textContent = n ? `${ar(n)} سؤال محفوظ` : 'لسه مفيش أسئلة محفوظة';
+  if (count) count.textContent = n ? `${ar(n)} سؤال محفوظ` : '';
   if (empty) empty.hidden = n > 0;
   if (clear) clear.hidden = n === 0;
 };
@@ -148,7 +148,7 @@ const draw = (ids, qs, names) => {
     const name = document.createElement('b');
     name.textContent = (names && names[sid]) || sid;
     const n = document.createElement('span');
-    n.textContent = `${ar(items.length)} سؤال`;
+    n.textContent = `${ar(items.length)} ${items.length === 1 ? 'سؤال محفوظ' : 'أسئلة محفوظة'}`;
     head.append(name, n);
     group.append(head);
 
@@ -177,7 +177,7 @@ const draw = (ids, qs, names) => {
         const gc = group.querySelector('.unit span');
         const inGroup = group.querySelectorAll('.bm-row').length;
         if (!inGroup) group.remove();
-        else if (gc) gc.textContent = `${ar(inGroup)} سؤال`;
+        else if (gc) gc.textContent = `${ar(inGroup)} ${inGroup === 1 ? 'سؤال محفوظ' : 'أسئلة محفوظة'}`;
         paintEmpty(left);
       });
       row.append(a, del);
