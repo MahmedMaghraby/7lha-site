@@ -113,5 +113,25 @@ const canonical = new URL(path, site).href;
     } catch (e) {}
   })();
 </script>
+<script is:inline>
+// الزرار بيتجاذب ناحية الماوس ٤ بكسل ويرجع. ماوس بس، ومحترم تقليل الحركة.
+(function () {
+  try {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var MAX = 4;
+    document.querySelectorAll('.h-cta').forEach(function (el) {
+      el.setAttribute('data-magnet', '');
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * MAX;
+        var dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * MAX;
+        el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

@@ -76,6 +76,25 @@
   }
 }
 
+
+/* سويتش الوضع الليلي: ينضغط ويستطيل لحظة الضغط قبل ما يقلب */
+@media (prefers-reduced-motion: no-preference) {
+  .q-theme:active,
+  #themeBtn:active,
+  #theme:active {
+    transform: scale(0.88, 0.94);
+    transition: transform 90ms ease-out;
+  }
+}
+
+/* زرار اللاندنج بيتجاذب ناحية الماوس ٤px ويرجع — على الماوس بس */
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .h-cta[data-magnet] {
+    transition: transform 160ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
+    will-change: transform;
+  }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
