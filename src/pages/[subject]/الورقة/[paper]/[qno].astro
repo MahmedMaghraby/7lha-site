@@ -59,10 +59,15 @@ const jsonld = {
 ---
 <Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+<div class="qc-head" dir={isEn ? 'ltr' : 'rtl'}>
+  <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
+  <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
+</div>
 <article class="qc qc-card" dir={isEn ? 'ltr' : 'rtl'}>
-  <div class="qc-top">
-    <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
-    <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
+  <div class="qc-meta">
+    {ch && <a class="qc-chip" href={chapterUrl(q.subject, ch)}>{ch.name}</a>}
+    {q.paper && <span class="qc-chip">{paperOf(q.paper).label}</span>}
+    <span class="qc-chip">{isEn ? `Q${nb.index}` : `س ${num(nb.index, q.subject)}`}</span>
     <div class="qc-tools">
       <button type="button" class="qc-tool qc-star" id="saveBtn" aria-pressed="false" aria-label={isEn ? 'Save question' : 'احفظ السؤال'} title={isEn ? 'Save' : 'احفظ'}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
@@ -80,7 +85,6 @@ const jsonld = {
       </button>
     </div>
   </div>
-  <p class="qc-crumb">{ch ? <a href={chapterUrl(q.subject, ch)}>{ch.name}</a> : <a href={subjectUrl(q.subject)}>{s.name}</a>}</p>
   <h1 class="qc-q">{clean(q.text)}</h1>
 {img && (
   <figure class="q-fig">
@@ -95,8 +99,8 @@ const jsonld = {
         <span class="qc-shape" data-shape={i % 4} aria-hidden="true"></span>
         <span class="q-l qc-l">{letters[i]}</span>
         <span class="q-c qc-c">{clean(c)}</span>
-        <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 12.5l5 5L20 6.5"></path></svg>
-        <svg class="q-mark bad" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>
+        <svg class="q-mark bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
     ))}
   </div>
@@ -109,9 +113,7 @@ const jsonld = {
 
 {showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || (isEn ? 'No hint for this question.' : 'مفيش تلميح للسؤال ده.')}</p>}
 
-<div class="qc-foot">
-  <button type="button" class="qc-reveal" id="revealBtn">{isEssay ? (isEn ? 'Compare with the model answer' : 'قارن بالإجابة النموذجية') : (isEn ? 'Show the answer and the steps' : 'اعرض الإجابة والشرح')}</button>
-</div>
+<p class="qc-verdict" id="verdict" hidden role="status"></p>
 <dialog class="q-modal" id="reportDlg" aria-labelledby="reportTitle">
   <div class="q-card">
     <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
@@ -129,31 +131,22 @@ const jsonld = {
     <p class="q-thanks" id="reportThanks" hidden>شكرًا — وصلنا تبليغك.</p>
   </div>
 </dialog>
-{(solBlocks.length > 0 || isEssay) ? (
-  <div class="qc-sheet" id="sol" hidden>
-    <button type="button" class="qc-sheet-bg" id="solBg" aria-label={isEn ? 'Close' : 'اقفل'} tabindex="-1"></button>
-    <div class="qc-sheet-in" role="dialog" aria-modal="true" aria-labelledby="solTitle">
-      <div class="qc-sheet-top">
-        <b id="solTitle">{solTitle}</b>
-        <button type="button" class="qc-sheet-x" id="solX" aria-label={isEn ? 'Close' : 'اقفل'}>×</button>
-      </div>
-      {okIdx >= 0 && choices[okIdx] !== undefined && (
-        <p class="qc-ans"><span>{isEn ? 'Answer' : 'الإجابة'}</span><b>{letters[okIdx]} · {clean(choices[okIdx])}</b></p>
-      )}
-      <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
-        {solBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
-      </div>
-      {otherBlocks.length > 0 && (
-        <div class="q-solset qc-steps" data-lang={isEn ? 'ar' : 'en'} hidden>
-          {otherBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
-        </div>
-      )}
-      <p class="q-note" id="solNote" hidden></p>
-      <button type="button" class="qc-sheet-done" id="solDone">{isEn ? 'Done' : 'تمام'}</button>
-    </div>
-  </div>
-) : null}
+
 </article>
+{(solBlocks.length > 0 || isEssay) ? (
+  <section class="qc qc-exp" id="sol" hidden>
+    <h2 id="solTitle">{solTitle}</h2>
+    <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
+      {solBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
+    </div>
+    {otherBlocks.length > 0 && (
+      <div class="q-solset qc-steps" data-lang={isEn ? 'ar' : 'en'} hidden>
+        {otherBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
+      </div>
+    )}
+    <p class="q-note" id="solNote" hidden></p>
+  </section>
+) : null}
 {img && (
   <div class="q-lb" id="figLb" hidden role="dialog" aria-modal="true" aria-label="الصورة كاملة">
     <button type="button" class="q-lb-x" id="figLbX" aria-label="اقفل الصورة">×</button>
@@ -204,8 +197,12 @@ const jsonld = {
 .qc-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:0 30px 60px -46px rgba(50,43,31,.55)}
 :root[data-theme="night"] .qc-card,:root[data-theme="dark"] .qc-card{box-shadow:0 30px 60px -46px rgba(0,0,0,.9)}
 @media (min-width:760px){.qc-card{padding:24px 26px 22px}}
-.qc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:nowrap}
-.qc-prog{flex:1;min-width:40px;height:6px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
+.qc-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px;max-width:760px}
+.qc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.qc-chip{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface-soft);color:var(--ink2);text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+a.qc-chip:hover{color:var(--gold-text)}
+.qc-meta .qc-tools{margin-inline-start:auto}
+.qc-prog{flex:1;min-width:40px;height:4px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
 .qc-prog i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .3s ease}
 .qc-count{font-size:12.5px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .qc-tools{display:flex;gap:6px;flex:0 0 auto}
@@ -214,12 +211,9 @@ const jsonld = {
 .qc-tool:hover{color:var(--ink);border-color:var(--gold)}
 .qc-star svg{fill:currentColor;stroke:none}
 .qc-star[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--surface-soft)}
-.qc-crumb{margin:0 0 4px;font-size:13px;color:var(--ink2)}
-.qc-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line2)}
-.qc-crumb a:hover{color:var(--gold-text);border-color:var(--gold)}
 /* منطقة السؤال بارتفاع أدنى ثابت: النص الطويل مايوقّعش الأزرار تحت */
-.qc-q{margin:0 0 16px;font-size:21px;line-height:1.6;font-weight:600;min-height:4.2em;display:flex;align-items:center}
-@media (min-width:760px){.qc-q{font-size:24px;min-height:3.4em}}
+.qc-q{margin:0 0 14px;font-size:21px;line-height:1.6;font-weight:600;min-height:3.4em;display:flex;align-items:center}
+@media (min-width:760px){.qc-q{font-size:24px;min-height:2.8em}}
 .qc .q-fig{margin:0 0 16px}
 .qc-opts{display:flex;flex-direction:column;gap:10px;margin:0}
 .qc-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .15s,transform .12s}
@@ -237,29 +231,24 @@ const jsonld = {
 .qc-opt.is-wrong{border-color:var(--bad)}
 .qc-opt.is-wrong .qc-l{background:var(--bad-soft);color:var(--bad)}
 .qc-essay{margin-top:16px}
+.qc-verdict{margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600}
+.qc-verdict{background:var(--surface-soft);border:1px solid var(--line);border-inline-start:3px solid var(--gold);color:var(--ink)}
+.qc-verdict.is-ok,.qc-verdict.is-bad{background:var(--surface-soft);border-color:var(--line);border-inline-start-color:var(--gold);color:var(--ink)}
+.qc-opts.is-locked .qc-opt:not(.is-right):not(.is-wrong){opacity:.55}
+.qc-opt .q-mark{flex:0 0 auto;width:20px;height:20px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-inline-start:auto;display:none}
+.qc-opt.is-right .q-mark.ok,.qc-opt.is-wrong .q-mark.bad{display:block}
+.qc-opt.is-right .q-mark.ok{stroke:var(--gold)}
+.qc-opt.is-wrong .q-mark.bad{stroke:var(--bad)}
+.qc-exp{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.qc-exp h2{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink2)}
+.qc-exp .qc-ans{margin:0 0 12px}
+.qc-exp .qc-steps p:last-child{margin-bottom:0}
 .qc .q-hint{margin-top:14px}
-.qc-foot{margin-top:16px}
-.qc-reveal{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .15s}
-.qc-reveal:hover{opacity:.9}
-/* الشيت: بيطلع من تحت بحكة واحدة، والإجابة والشرح جواه */
-.qc-sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.qc-sheet[hidden]{display:none}
-.qc-sheet-bg{position:absolute;inset:0;border:0;padding:0;background:rgba(20,17,12,.42);cursor:pointer}
-:root[data-theme="night"] .qc-sheet-bg,:root[data-theme="dark"] .qc-sheet-bg{background:rgba(0,0,0,.62)}
-.qc-sheet-in{position:relative;width:min(720px,100%);max-height:82vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:0 -30px 70px -40px rgba(0,0,0,.55)}
-@media (min-width:760px){.qc-sheet{align-items:center}.qc-sheet-in{border-radius:22px;border-bottom:1px solid var(--line);transform:translateY(18px) scale(.98);opacity:0;transition:transform .22s ease,opacity .22s ease;max-height:78vh}}
-.qc-sheet.is-open .qc-sheet-in{transform:none;opacity:1}
-.qc-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-16px;background:var(--surface);padding:2px 0 8px;margin:-2px 0 0;z-index:1}
-.qc-sheet-top b{font-size:16px}
-.qc-sheet-x{width:36px;height:36px;border:1px solid var(--line2);border-radius:10px;background:none;color:var(--ink2);font-size:20px;line-height:1;cursor:pointer}
-.qc-sheet-x:hover{color:var(--ink);border-color:var(--gold)}
-.qc-ans{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 14px;padding:12px 14px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--line)}
+:root[data-theme="night"] .qc-ans{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 14px;padding:12px 14px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--line)}
 .qc-ans span{font-size:12.5px;color:var(--ink2)}
 .qc-ans b{font-size:16px}
 .qc-steps p{font-size:16px;line-height:1.75;margin:0 0 12px}
 .qc-steps p:last-child{margin-bottom:0}
-.qc-sheet-done{width:100%;min-height:48px;margin-top:16px;border:1px solid var(--line2);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.qc-sheet-done:hover{border-color:var(--gold)}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
@@ -269,26 +258,28 @@ const jsonld = {
 <script is:inline set:html={`(function(){
 var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};
 var solEl=document.getElementById('sol');
-function openSol(){
-  if(!solEl)return;
-  solEl.hidden=false;
-  requestAnimationFrame(function(){solEl.classList.add('is-open');});
-  document.documentElement.style.overflow='hidden';
-}
-function closeSol(){
-  if(!solEl)return;
-  solEl.classList.remove('is-open');
-  document.documentElement.style.overflow='';
-  setTimeout(function(){if(!solEl.classList.contains('is-open'))solEl.hidden=true;},240);
+var verdictEl=document.getElementById('verdict');
+var okLetter=${JSON.stringify(okIdx >= 0 && choices[okIdx] !== undefined ? letters[okIdx] : '')};
+var okText=${JSON.stringify(okIdx >= 0 && choices[okIdx] !== undefined ? clean(choices[okIdx]) : '')};
+// الشرح بيظهر في مكانه في الصفحة تحت الكارت، أول ما الطالب يختار.
+function showSol(right){
+  if(solEl)solEl.hidden=false;
+  if(!verdictEl)return;
+  if(right===true){
+    verdictEl.className='qc-verdict is-ok';
+    verdictEl.textContent=${JSON.stringify(isEn ? 'Correct. Well done.' : 'تمام — إجابتك صح.')};
+    verdictEl.hidden=false;
+  }else if(right===false){
+    verdictEl.className='qc-verdict is-bad';
+    verdictEl.textContent=okLetter
+      ? ${JSON.stringify(isEn ? 'The correct answer is ' : 'الإجابة الصح: ')} + okLetter + ' · ' + okText
+      : ${JSON.stringify(isEn ? 'The answer is in the explanation below.' : 'الإجابة في الشرح تحت.')};
+    verdictEl.hidden=false;
+  }else{
+    verdictEl.hidden=true;
+  }
 }
 (function(){
-  var x=document.getElementById('solX'),done=document.getElementById('solDone'),bg=document.getElementById('solBg');
-  if(x)x.addEventListener('click',closeSol);
-  if(done)done.addEventListener('click',closeSol);
-  if(bg)bg.addEventListener('click',closeSol);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&solEl&&!solEl.hidden)closeSol();});
-  var rv=document.getElementById('revealBtn');
-  if(rv)rv.addEventListener('click',openSol);
   // زر الصوت: قارئ المتصفح نفسه. لو المتصفح مش داعمه، الزرار يفضل مخفي.
   var ab=document.getElementById('audioBtn');
   if(ab&&('speechSynthesis' in window)){
@@ -316,12 +307,12 @@ if(opts){
       if(right){x.classList.add('is-right');var m=x.querySelector('.q-mark.ok');if(m)m.hidden=false;}
       else if(x===b){x.classList.add('is-wrong');var w=x.querySelector('.q-mark.bad');if(w)w.hidden=false;}
     });
-    openSol();
+    showSol(b.getAttribute('data-ok')==='1');
     try{var k='solved:'+subj,d=JSON.parse(localStorage.getItem(k)||'[]');if(d.indexOf(qid)===-1){d.push(qid);localStorage.setItem(k,JSON.stringify(d));}}catch(err){}
   });
 }
 var es=document.getElementById('essay');
-if(es){es.addEventListener('input',function(){if(es.value.trim().length>3)openSol();});}
+if(es){es.addEventListener('input',function(){if(es.value.trim().length>3)showSol(null);});}
 // وضع البصمجة: الإجابة الصح والشرح ظاهرين على طول، من غير ما الطالب يختار.
 try{
   if(localStorage.getItem('halha:mode')==='browse'){
@@ -333,7 +324,7 @@ try{
         if(x.getAttribute('data-ok')==='1'){x.classList.add('is-right');var m=x.querySelector('.q-mark.ok');if(m)m.hidden=false;}
       });
     }
-    openSol();
+    showSol(null);
   }
 }catch(e){}
 // لغة الشرح: «لغة المادة» هي الافتراضي؛ لو الطالب اختار عربي أو إنجليزي
