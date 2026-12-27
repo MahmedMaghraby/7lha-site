@@ -113,6 +113,11 @@ const jsonld = singleQuestionLd(q, {
 
 {showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || (isEn ? 'No hint for this question.' : 'مفيش تلميح للسؤال ده.')}</p>}
 
+<div class="q-wall" id="wallMsg" hidden>
+  <p class="q-wall-t">{isEn ? 'You finished your 5 free questions.' : 'خلصت الـ٥ أسئلة المجانية.'}</p>
+  <p class="q-wall-s">{isEn ? 'Sign up to keep solving and save your progress.' : 'سجّل عشان تكمّل الحل وتحفظ تقدمك.'}</p>
+  <div class="q-wall-a"><a class="q-btn" href="/تسجيل/">{isEn ? 'Sign up' : 'سجّل وكمّل'}</a><a class="q-btn ghost" href="/دخول/">{isEn ? 'I have an account' : 'عندي حساب'}</a></div>
+</div>
 <p class="qc-verdict" id="verdict" hidden role="status"></p>
 <div class="qc-crowd" id="crowd" hidden></div>
 <dialog class="q-modal" id="reportDlg" aria-labelledby="reportTitle">
@@ -295,6 +300,11 @@ a.qc-chip:hover{color:var(--gold-text)}
 
 /* كارت السؤال: أبيض هو البطل، وخلفية الصفحة أهدى منه. لون أفعال واحد،
    والباقي زخرفة. كل اختيار عليه شكل، مش لون بس. */
+
+.q-wall{margin:16px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.q-wall-t{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.q-wall-s{margin:6px 0 12px;font-size:14px;color:var(--warm)}
+.q-wall-a{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
@@ -426,10 +436,25 @@ try{
   var solved=JSON.parse(localStorage.getItem('solved:'+subj)||'[]');
   if(solved.indexOf(qid)!==-1)showCrowd();
 }catch(err){}
+// حد التجربة: الزائر بيحل ٥ أسئلة مجانية، وبعدها بنطلب تسجيل. أي خطأ = بنسمح.
+function wallOk(){
+  try{
+    if(localStorage.getItem('halha:session'))return true;
+    var n=Number(localStorage.getItem('halha:trialDone')||0)||0;
+    if(n>=5){
+      var w=document.getElementById('wallMsg');
+      if(w){w.hidden=false;if(w.scrollIntoView)w.scrollIntoView({block:'center',behavior:'smooth'});}
+      return false;
+    }
+    localStorage.setItem('halha:trialDone',String(n+1));
+    return true;
+  }catch(e){return true;}
+}
 var opts=document.getElementById('opts');
 if(opts){
   opts.addEventListener('click',function(e){
     var b=e.target.closest('.q-opt');if(!b||opts.getAttribute('data-done')==='1')return;
+    if(!wallOk())return;
     opts.setAttribute('data-done','1');
     opts.classList.add('is-locked');
     [].slice.call(opts.querySelectorAll('.q-opt')).forEach(function(x){

@@ -104,6 +104,13 @@ import { mathHtml } from '../../lib/bidi.js';
   function pick(i) {
     if (answered) return;
     answered = true;
+    // الزائر: كل إجابة بتتعد، وأول ٥ بس مسموحين في الموقع كله.
+    try {
+      if (!localStorage.getItem('halha:session')) {
+        var n = Number(localStorage.getItem('halha:trialDone') || 0) || 0;
+        localStorage.setItem('halha:trialDone', String(n + 1));
+      }
+    } catch (e) {}
     var q = Q[pos];
     loadKey().then(function (k) {
       var ans = k[q.id] ? k[q.id].a : -1;
