@@ -147,5 +147,38 @@ const shareImage = new URL(ogImage, site).href;
   });
 })();
 </script>
+
+<script is:inline>
+// الكارت بيميل مع سرعة الماوس، ويرجع مكانه لما الحركة تهدى.
+(function () {
+  var cards = document.querySelectorAll('[data-tilt]');
+  if (!cards.length) return;
+  if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MAX = 2.5;
+  [].forEach.call(cards, function (el) {
+    var last = null, raf = null, idle = null;
+    function reset() {
+      el.classList.remove('is-tilting');
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
+    }
+    el.addEventListener('pointermove', function (e) {
+      var now = performance.now();
+      if (last) {
+        var dx = e.clientX - last.x, dy = e.clientY - last.y, dt = Math.max(16, now - last.t);
+        var speed = Math.min(1, Math.sqrt(dx * dx + dy * dy) / dt * 0.9);
+        el.classList.add('is-tilting');
+        el.style.setProperty('--tilt-y', (Math.sign(dx) * speed * MAX).toFixed(2) + 'deg');
+        el.style.setProperty('--tilt-x', (-Math.sign(dy) * speed * MAX).toFixed(2) + 'deg');
+      }
+      last = { x: e.clientX, y: e.clientY, t: now };
+      if (idle) clearTimeout(idle);
+      idle = setTimeout(reset, 140);
+    });
+    el.addEventListener('pointerleave', function () { if (idle) clearTimeout(idle); last = null; reset(); });
+  });
+})();
+</script>
 </body>
 </html>

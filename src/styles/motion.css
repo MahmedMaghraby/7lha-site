@@ -112,6 +112,17 @@
 }
 [data-hold].is-holding { opacity: .85; }
 
+
+/* ميل الكروت مع سرعة الماوس (مش مكانه)، ٢.٥ درجة بالكتير، وبيرجع بسرعة */
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  [data-tilt] {
+    transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 220ms cubic-bezier(.22,.9,.3,1);
+    will-change: transform;
+  }
+  [data-tilt].is-tilting { transition: transform 90ms ease-out; }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
