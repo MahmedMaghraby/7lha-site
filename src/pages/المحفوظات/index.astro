@@ -11,22 +11,23 @@ import Base from '../../layouts/Base.astro';
 <div class="hd"><div class="kicker">محفوظات</div><h1>المحفوظات</h1>
 <p class="sub">الأسئلة اللي حفظتها بترجع لها من هنا في أي وقت. بتتحفظ على جهازك.</p></div>
 
-<div class="bm-bar">
-  <span id="bcount">…</span>
+<div class="bm-bar" id="bbar" hidden>
+  <span id="bcount"></span>
   <button class="bm-clear" type="button" id="bclear" hidden>امسح الكل</button>
 </div>
 
 <div class="empty" id="bempty" hidden>
   <p>مفيش أسئلة محفوظة لسه.</p>
   <p class="sm">لما تشوف سؤال وعايز ترجع له، دوس «احفظ» في صفحة السؤال، وهتلاقيه هنا.</p>
-  <p style="margin-top:16px"><a class="btn-sm" href="/حل/شابتر/">ابدأ من الشابترات</a></p>
+  <a class="btn-sm bm-start" href="/المواد/">اختار مادة وابدأ</a>
 </div>
 
-<div id="blist"></div>
+<div id="blist" hidden></div>
 </Base>
 
 <style is:global>
 .bm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 4px;flex-wrap:wrap}
+.bm-start{margin-top:18px;display:inline-flex}
 .bm-bar span{font-size:15px;color:var(--ink2)}
 .bm-clear{font:inherit;font-size:13px;color:var(--ink2);background:none;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .bm-clear:hover{border-color:var(--accent);color:var(--ink)}
@@ -72,17 +73,21 @@ const count = document.getElementById('bcount');
 const clear = document.getElementById('bclear');
 const empty = document.getElementById('bempty');
 const listBox = document.getElementById('blist');
+const bar = document.getElementById('bbar');
 
+// الحالة الفاضية بتقول الرسالة مرة واحدة: العدّاد والزرار بيختفوا خالص.
 const paintEmpty = (n) => {
   if (count) count.textContent = n ? `${ar(n)} سؤال محفوظ` : '';
   if (empty) empty.hidden = n > 0;
   if (clear) clear.hidden = n === 0;
+  if (bar) bar.hidden = n === 0;
+  if (listBox) listBox.hidden = n === 0;
 };
 
 const render = () => {
   const ids = read().map(idOf).filter(Boolean);
   listBox.textContent = '';
-  paintEmpty(ids.length);
+  paintEmpty(0);
   if (!ids.length) return;
 
   // أسماء المواد ومعرّفات أسئلتها من نفس ملف اللوحة (صغير ومخزّن)، وبعدها
@@ -185,7 +190,11 @@ const draw = (ids, qs, names) => {
     });
     listBox.append(group);
   });
-  if (count && shown) count.textContent = `${ar(shown)} سؤال محفوظ في ${ar(bySubject.size)} مواد`;
+  if (count && shown) count.textContent = `${ar(shown)} سؤال محفوظ في ${ar(bySubject.size)} ${bySubject.size === 1 ? 'مادة' : 'مواد'}`;
+  if (bar) bar.hidden = shown === 0;
+  if (listBox) listBox.hidden = shown === 0;
+  if (empty) empty.hidden = shown > 0;
+  if (clear) clear.hidden = shown === 0;
 };
 
 if (clear) {
