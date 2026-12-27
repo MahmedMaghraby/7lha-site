@@ -1,7 +1,28 @@
 ---
 import Home from '../../layouts/Home.astro';
 import '../../styles/auth.css';
+import { SYSTEMS, TRACKS, LANGS } from '../../lib/tracks.js';
+import { allSubjects } from '../../data/index.js';
+
+// التسجيل خمس خطوات بالترتيب اللي محمد وافق عليه: النظام ← المسار ← عربي/لغات
+// ← البيانات ← (المواد الاختيارية للبكالوريا بس). اللغة بتظهر بس للمسارات
+// اللي ليها نسختين (علمي علوم/رياضة)، والمواد الاختيارية بتتخطى بالكامل لو
+// المسار مفيهوش مواد زيادة على المواد المشتركة.
+const subjects = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLabel }));
+const CORE = ['arabic', 'lang1', 'arabic_bac', 'lang1_bac', 'history'];
+const tracks = TRACKS.map((t) => {
+  const own = (t.subjects || []).filter((id) => CORE.indexOf(id) === -1);
+  return {
+    id: t.id, label: t.label, system: t.system, hasLang: !!t.hasLang,
+    electives: own.map((id) => {
+      const s = subjects.find((x) => x.id === id);
+      return { id, name: s ? s.name : id, lang: s ? s.lang : '' };
+    }),
+    missing: t.missing || [],
+  };
+});
 ---
+<script type="application/json" id="subNames" set:html={JSON.stringify(Object.fromEntries(subjects.map((x) => [x.id, x.name])))} />
 <Home sirius title="إنشاء حساب — حلّها" description="سجّل عشان نحفظ تقدمك وتكمّل من حيث وقفت. الحل والتصفح شغالين من غير حساب." path="/تسجيل/" noindex>
 <div class="sx-auth">
 
@@ -13,15 +34,52 @@ import '../../styles/auth.css';
       <a class="is-on" href="/تسجيل/" aria-current="page">حساب جديد</a>
     </nav>
 
-    <form class="sx-auth-form" id="signup">
-      <label>الاسم <input name="name" autocomplete="name" required /></label>
-      <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
-      <label>الإيميل <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
-      <label>الباسورد <input name="password" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل" minlength="8" required /></label>
-      <button class="sx-auth-btn" type="submit">
-        اعمل الحساب
-        <span class="sx-auth-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
-      </button>
+    <ol class="sg-dots" id="dots" aria-label="خطوات التسجيل"></ol>
+
+    <form class="sx-auth-form sg-form" id="signup" novalidate>
+      <fieldset class="sg-step" data-step="system">
+        <legend class="sg-q">إنت في أي نظام؟</legend>
+        {SYSTEMS.map((s) => (
+          <label class="sg-opt"><input type="radio" name="system" value={s.id} /> <span>{s.label}</span></label>
+        ))}
+      </fieldset>
+
+      <fieldset class="sg-step" data-step="track" hidden>
+        <legend class="sg-q">مسارك إيه؟</legend>
+        <div id="trackList"></div>
+      </fieldset>
+
+      <fieldset class="sg-step" data-step="lang" hidden>
+        <legend class="sg-q">بتذاكر عربي ولا لغات؟</legend>
+        {LANGS.map((l) => (
+          <label class="sg-opt"><input type="radio" name="lang" value={l.id} /> <span>{l.label}</span></label>
+        ))}
+        <p class="sg-note">ده اللي بيحدد المواد اللي هتظهرلك.</p>
+      </fieldset>
+
+      <fieldset class="sg-step" data-step="data" hidden>
+        <legend class="sg-q">بياناتك</legend>
+        <label>الاسم <input name="name" autocomplete="name" required /></label>
+        <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
+        <label>الإيميل <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+        <label>الباسورد <input name="password" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل" minlength="8" required /></label>
+      </fieldset>
+
+      <fieldset class="sg-step" data-step="electives" hidden>
+        <legend class="sg-q">موادك الاختيارية</legend>
+        <div id="electiveList"></div>
+        <p class="sg-note">المواد المشتركة ثابتة لكل المسارات، واللي هنا اللي بتختاره.</p>
+      </fieldset>
+
+      <p class="sg-err" id="err" aria-live="polite"></p>
+
+      <div class="sg-actions">
+        <button class="sx-auth-btn" type="button" id="next">
+          <span id="nextTxt">التالي</span>
+          <span class="sx-auth-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
+        </button>
+        <button class="sg-back" type="button" id="back" hidden>رجوع</button>
+      </div>
       <p class="sx-auth-msg" id="msg" aria-live="polite"></p>
     </form>
   </section>
@@ -34,7 +92,7 @@ import '../../styles/auth.css';
       ونعرف نرجّعك لنفس السؤال اللي وقفت عنده، على أي جهاز.
     </p>
     <a class="sx-auth-try" href="/المواد/">
-      <span class="sx-auth-try-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
+      <span class="sx-auth-try-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg></span>
       <span>
         <b>جرّب الموقع الأول</b>
         <span>اختار مادة وحلّ سؤال، من غير ما تسجّل</span>
@@ -45,42 +103,190 @@ import '../../styles/auth.css';
 
 </div>
 </Home>
+
+<style>
+  .sg-dots{display:flex;gap:6px;margin:14px 0 4px;padding:0;list-style:none}
+  .sg-dots li{flex:1;height:3px;border-radius:999px;background:var(--line2);opacity:.5}
+  .sg-dots li.on{background:var(--accent);opacity:1}
+  .sg-dots li.done{background:var(--accent);opacity:.45}
+  .sg-step{border:0;margin:0;padding:0}
+  .sg-q{font-size:15px;font-weight:700;color:var(--ink);padding:0;margin:14px 0 10px}
+  .sg-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;background:var(--surface);cursor:pointer;font-size:15px}
+  .sg-opt input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+  .sg-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .sg-note{font-size:12.5px;color:var(--ink2);margin:6px 0 0}
+  .sg-err{font-size:13px;color:var(--bad);min-height:18px;margin:8px 0 0}
+  .sg-actions{display:flex;gap:10px;align-items:center;margin-top:6px}
+  .sg-actions .sx-auth-btn{flex:1}
+  .sg-back{border:0;background:transparent;color:var(--ink2);font-size:14px;cursor:pointer;padding:10px}
+</style>
+
 <script>
 import { signUp, saveProfile, claimLocalAttempts } from '../../lib/auth.js';
+import { SYSTEMS, TRACKS, LANGS, SYSTEM_KEY, TRACK_KEY, LANG_KEY, choiceToSave } from '../../lib/tracks.js';
+
 const form = document.getElementById('signup');
 const msg = document.getElementById('msg');
-const say = (t) => { msg.textContent = t; };
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
+const err = document.getElementById('err');
+const dots = document.getElementById('dots');
+const nextBtn = document.getElementById('next');
+const nextTxt = document.getElementById('nextTxt');
+const backBtn = document.getElementById('back');
+const trackList = document.getElementById('trackList');
+const electiveList = document.getElementById('electiveList');
+const ELECT_KEY = 'halha:electives';
+
+const state = { system: '', track: '', lang: '', electives: [] };
+
+// استرجاع أي اختيار قديم على الجهاز (نفس مفاتيح التفضيلات) عشان الطالب
+// اللي اختار قبل كده يلاقي خطواته متعلمة.
+try {
+  state.system = localStorage.getItem(SYSTEM_KEY) || '';
+  const t = JSON.parse(localStorage.getItem(TRACK_KEY) || 'null');
+  if (t && t.id) state.track = t.id;
+  state.lang = localStorage.getItem(LANG_KEY) || '';
+  const e = JSON.parse(localStorage.getItem(ELECT_KEY) || 'null');
+  if (Array.isArray(e)) state.electives = e;
+} catch (e) {}
+
+const trackById = (id) => TRACKS.find((t) => t.id === id) || null;
+const tracksOf = (sys) => TRACKS.filter((t) => t.system === sys);
+const trackSubjects = (id) => {
+  const t = trackById(id);
+  if (!t) return [];
+  return (t.subjectsByLang && (t.subjectsByLang[state.lang || 'ar'] || t.subjectsByLang.ar)) || t.subjects || [];
+};
+const electivesOf = (id) => {
+  const t = trackById(id);
+  if (!t) return [];
+  const core = ['arabic', 'lang1', 'arabic_bac', 'lang1_bac', 'history'];
+  return (t.subjects || []).filter((s) => core.indexOf(s) === -1);
+};
+
+const steps = () => {
+  const out = ['system', 'track'];
+  const t = trackById(state.track);
+  if (t && t.hasLang) out.push('lang');
+  out.push('data');
+  if (t && t.system === 'bac' && electivesOf(t.id).length) out.push('electives');
+  return out;
+};
+let idx = 0;
+
+const paint = () => {
+  const list = steps();
+  if (idx >= list.length) idx = list.length - 1;
+  const cur = list[idx];
+  dots.innerHTML = list.map((s, i) => `<li class="${i === idx ? 'on' : i < idx ? 'done' : ''}"></li>`).join('');
+  form.querySelectorAll('.sg-step').forEach((el) => { el.hidden = el.dataset.step !== cur; });
+  nextTxt.textContent = cur === 'data' ? 'اعمل الحساب' : cur === 'electives' ? 'خلّص التسجيل' : 'التالي';
+  backBtn.hidden = idx === 0;
+  err.textContent = '';
+};
+
+const fillTracks = () => {
+  trackList.innerHTML = tracksOf(state.system).map((t) => (
+    `<label class="sg-opt"><input type="radio" name="track" value="${t.id}" ${state.track === t.id ? 'checked' : ''}/> <span>${t.label}${t.hasLang ? ' <span class="sg-note">— عربي / لغات</span>' : ''}</span></label>`
+  )).join('');
+};
+
+const fillElectives = () => {
+  const ids = electivesOf(state.track);
+  electiveList.innerHTML = ids.map((id) => {
+    const on = state.electives.indexOf(id) !== -1 || state.electives.length === 0;
+    return `<label class="sg-opt"><input type="checkbox" name="elective" value="${id}" ${on ? 'checked' : ''}/> <span>${nameOf(id)}</span></label>`;
+  }).join('');
+};
+
+form.addEventListener('change', (e) => {
+  const n = e.target.name;
+  if (n === 'system') { state.system = e.target.value; state.track = ''; fillTracks(); }
+  if (n === 'track') { state.track = e.target.value; }
+  if (n === 'lang') { state.lang = e.target.value; }
+  if (n === 'elective') {
+    state.electives = [...form.querySelectorAll('input[name=elective]:checked')].map((x) => x.value);
+  }
+});
+
+const valid = (cur) => {
+  if (cur === 'system') return !!state.system;
+  if (cur === 'track') return !!state.track;
+  if (cur === 'lang') return !!state.lang;
+  if (cur === 'electives') return true;
+  if (cur === 'data') {
+    const f = form.elements;
+    if (!f.name.value.trim()) return 'اكتب اسمك.';
+    if (!/^01[0-9]{9}$/.test(f.phone.value.trim())) return 'الموبايل مطلوب، ١١ رقم ويبدأ بـ٠١.';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) return 'الإيميل مش مظبوط.';
+    if (f.password.value.length < 8) return 'الباسورد ٨ حروف على الأقل.';
+  }
+  return true;
+};
+
+backBtn.addEventListener('click', () => { idx = Math.max(0, idx - 1); if (steps()[idx] === 'track') fillTracks(); paint(); });
+
+nextBtn.addEventListener('click', async () => {
+  const list = steps();
+  const cur = list[idx];
+  const ok = valid(cur);
+  if (ok !== true) { err.textContent = ok; return; }
+
+  if (cur === 'electives') {
+    state.electives = [...form.querySelectorAll('input[name=elective]:checked')].map((x) => x.value);
+  }
+  // أي خطوة غير الأخيرة: نعدّي للي بعدها. البيانات بتتحفظ بس في الآخر.
+  if (cur !== 'electives' && list[idx + 1] && list[idx + 1] !== undefined) {
+    idx += 1;
+    const nx = list[idx];
+    if (nx === 'track') fillTracks();
+    if (nx === 'electives') fillElectives();
+    paint();
+    return;
+  }
+
+  // الحفظ
+  nextBtn.disabled = true;
+  msg.textContent = 'بنعمل الحساب…';
   const f = form.elements;
-  const btn = form.querySelector('button');
-  btn.disabled = true;
-  say('بنعمل الحساب…');
   const up = await signUp(f.email.value.trim(), f.password.value);
   if (!up.ok) {
-    say(up.error === 'offline' ? 'الحسابات مش متاحة دلوقتي.' : 'مقدرناش نعمل الحساب. اتأكد من الإيميل والباسورد (٨ حروف على الأقل).');
-    btn.disabled = false;
+    msg.textContent = up.error === 'offline' ? 'الحسابات مش متاحة دلوقتي.' : 'مقدرناش نعمل الحساب. اتأكد من الإيميل والباسورد (٨ حروف على الأقل).';
+    nextBtn.disabled = false;
     return;
   }
-  if (up.needsConfirm) {
-    say('بعتنا لك إيميل تأكيد. افتحه وبعدها ادخل.');
-    btn.disabled = false;
-    return;
-  }
-  // المسار اللي الطالب اختاره قبل التسجيل بيتحفظ مع الحساب، وبعدها يدخل على لوحته
-  // على طول بدل ما يعدّي على صفحة التفضيلات تاني.
-  let track = null;
-  try { const v = JSON.parse(localStorage.getItem('halha:track2') || 'null'); track = v && v.id ? v.id : null; } catch (err) {}
-  const prof = await saveProfile({ name: f.name.value.trim(), phone: f.phone.value.trim(), ...(track ? { track } : {}) });
+  if (up.needsConfirm) { msg.textContent = 'بعتنا لك إيميل تأكيد. افتحه وبعدها ادخل.'; nextBtn.disabled = false; return; }
+
+  // الاختيار بيتحفظ على الجهاز زي التفضيلات (المفاتيح نفسها)، وبيتبعت للبروفايل
+  // اللي عنده أعمدة ليه: track و explain_lang. النظام والمواد الاختيارية ليهم
+  // جدول/عمود لسه بيتضاف، فبيستنوا على الجهاز لحد ما يجهزوا.
+  try {
+    localStorage.setItem(SYSTEM_KEY, state.system);
+    const saved = choiceToSave({ system: state.system, track: state.track });
+    if (saved) localStorage.setItem(TRACK_KEY, JSON.stringify(saved));
+    localStorage.setItem(LANG_KEY, state.lang || 'ar');
+    localStorage.setItem(ELECT_KEY, JSON.stringify(state.electives));
+  } catch (e) {}
+
+  const prof = await saveProfile({
+    name: f.name.value.trim(),
+    phone: f.phone.value.trim(),
+    track: state.track || null,
+    explain_lang: state.lang === 'en' ? 'en' : 'ar',
+  });
   if (!prof.ok) {
-    // الحساب اتعمل بس البروفايل ما اتكتبش: القاعدة لسه مش جاهزة. نقول الحقيقة
-    // بدل ما نقول «تمام» ونخلي الطالب يفتح الموقع ويلاقي صفر.
-    say('الحساب اتعمل بس حفظ بياناتك لسه مش متاح. جرّب تاني بعد شوية.');
-    btn.disabled = false;
+    msg.textContent = 'الحساب اتعمل بس حفظ بياناتك لسه مش متاح. جرّب تاني بعد شوية.';
+    nextBtn.disabled = false;
     return;
   }
   const moved = await claimLocalAttempts();
-  say(moved > 0 ? `تمام. نقلنا ${moved} إجابة من الجهاز لحسابك.` : 'تمام، حسابك جاهز.');
-  setTimeout(() => { location.href = track ? '/لوحتي/' : '/تفضيلات/'; }, 1200);
+  msg.textContent = moved > 0 ? `تمام. نقلنا ${moved} إجابة من الجهاز لحسابك.` : 'تمام، حسابك جاهز.';
+  setTimeout(() => { location.href = '/لوحتي/'; }, 1100);
 });
+
+// أسماء المواد للاختيارية (بتتولد من الداتا وقت البيلد)
+let subNames = {};
+try { subNames = JSON.parse(document.getElementById('subNames').textContent || '{}'); } catch (e) {}
+const nameOf = (id) => subNames[id] || id;
+fillTracks();
+paint();
 </script>

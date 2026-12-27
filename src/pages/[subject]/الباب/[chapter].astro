@@ -47,18 +47,9 @@ const lessonGroups = [];
     : `أسئلة ${c.name} في ${info.name}: ${num(list.length, sid)} سؤالًا من نماذج الوزارة، مع الحل خطوة بخطوة.`}
   path={chapterUrl(sid, c)}
 >
-<p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a> · {unitWord(sid)} {num(c.id, sid)}</p>
-<h1 class="q-h1">{c.name}</h1>
-{lessonGroups.length > 1 && (
-  <div class="q-lessons">
-    <p class="q-sub">{isEn ? `Lessons in ${c.name}: pick a lesson, or solve the whole chapter.` : `دروس ${c.name}: اختار درس، أو حلّ الشابتر كله.`}</p>
-    <div class="q-lchips">
-      {lessonGroups.map((l) => (
-        <a class="q-btn ghost" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>{l.title || l.key} · {num(l.count, sid)}</a>
-      ))}
-    </div>
-  </div>
-)}
+{/* صفحة الحل بتبدأ بالسؤال. العنوان الكبير وقايمة الدروس كانوا بيدفعوا السؤال
+    تحت نص الشاشة على الموبايل، فاتشالوا من فوق. العنوان لسه في <title> وفي
+    صفحة المادة، والدروس في لوحة الطالب (/لوحتي/). */}
 {list.length > 0
   ? <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} lang={/_en$/.test(sid) ? 'en' : 'ar'} backHref={subjectUrl(sid)} backLabel={info.name} />
   : <p class="q-sub" style="margin-top:24px">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>}

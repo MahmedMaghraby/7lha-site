@@ -46,9 +46,25 @@ const HELD_WHY = isEn
   path={paperUrl(sid, pid)}
 >
 <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} /></Fragment>
-<p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
-<h1 class="q-h1">{label}</h1>
-<p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
-{held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
+{/* العنوان هنا للتعريف بالورقة قبل ما الطالب يبدأ بس. أول ما يبدأ الحل،
+    العنوان بيتشال والسؤال يبقى أول حاجة تحت شريط رفيع — عشان على الموبايل
+    السؤال مايتدفعش تحت نص الشاشة. */}
+<div id="paperHead">
+  <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
+  <h1 class="q-h1">{label}</h1>
+  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
+  {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
+</div>
 <Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
+<script is:inline>
+  // أول ما الحل يبدأ (البوابة تختفي ويظهر .q-prac) بنشيل عنوان الورقة من فوق.
+  (function () {
+    var head = document.getElementById('paperHead');
+    if (!head) return;
+    var hide = function () { if (document.querySelector('.q-prac')) { head.style.display = 'none'; return true; } return false; };
+    if (hide()) return;
+    var mo = new MutationObserver(function () { if (hide()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
 </Quiet>
