@@ -1,28 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { allSubjects, chaptersOf, chapterQuestions, questionUrl, practiceUrl, paperOf, paperYear, ar } from '../../data/index.js';
-
-const subs = allSubjects();
-const groups = subs
-  .map((s) => ({
-    s,
-    chapters: chaptersOf(s.id)
-      .map((c) => ({ c, qs: chapterQuestions(s.id, c.id) }))
-      .filter((g) => g.qs.length > 0),
-  }))
-  .filter((g) => g.chapters.length > 0);
-
-const answers = {};
-const pracMap = {};
-for (const g of groups) {
-  for (const ch of g.chapters) {
-    pracMap[`${g.s.id}:${ch.c.id}`] = practiceUrl(g.s.id, ch.c);
-    for (const q of ch.qs) answers[q.id] = typeof q.answer === 'number' ? q.answer : null;
-  }
-}
-const first = groups[0];
-const firstPrac = first ? practiceUrl(first.s.id, first.chapters[0].c) : '/';
-const totalQ = Object.keys(answers).length;
 ---
 <Base
   title="أخطائي — حلّها ٣ث"
@@ -34,78 +11,209 @@ const totalQ = Object.keys(answers).length;
 <div class="hd"><div class="kicker">مراجعة</div><h1>أخطائي</h1>
 <p class="sub">الأسئلة اللي غلطت فيها في التدريب، مجموعة عشان تراجعها قبل الامتحان. بتتحفظ على جهازك.</p></div>
 
-<div class="sect"><b>الأسئلة</b><span class="sm" id="mcount">لسه مفيش أسئلة</span></div>
+<div class="sect" id="mbar" hidden><b>الأسئلة</b><span class="sm" id="mcount"></span></div>
 <button class="btn-sm ghost" type="button" id="mclear" hidden>امسح القائمة</button>
 
 <div class="empty" id="mempty" hidden>
   <p>مفيش أسئلة محفوظة لسه.</p>
   <p class="sm">لما تحل تدريب وتغلط في سؤال، هيتجمع هنا لوحده.</p>
-  <p style="margin-top:16px"><a class="btn-sm" href={firstPrac}>ابدأ التدريب</a></p>
+  <a class="btn-sm" style="margin-top:18px;display:inline-flex" href="/حل/شابتر/">ابدأ التدريب</a>
 </div>
 
-<div id="mlist">
-{groups.map((g) => (
-  <div class="mgroup" hidden>
-    <div class="unit"><b>{g.s.name}</b><span data-gcount>—</span></div>
-    {g.chapters.map((ch) => (
-      <div class="mchap" hidden>
-        <div class="sect"><b>{ch.c.name}</b><span class="sm"><a href={practiceUrl(g.s.id, ch.c)}>افتح التدريب</a></span></div>
-        {ch.qs.map((q) => (
-          <a class="res mrow" data-qid={q.id} hidden href={questionUrl(q)}>
-            <span class="qt">{q.text}</span>
-            <span class="rm">سؤال <b>{ar(q.qno)}</b> · {paperOf(q.paper).label} · {paperYear(q.paper)}</span>
-          </a>
-        ))}
-      </div>
-    ))}
-  </div>
-))}
-</div>
+<div id="mlist" hidden></div>
+</Base>
 
-<script is:inline set:html={`window.__QANS=${JSON.stringify(answers)};window.__PRAC=${JSON.stringify(pracMap)};`}></script>
-<script is:inline set:html={`(function(){
-var AR='٠١٢٣٤٥٦٧٨٩';var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return AR[+c]})};
-var ANS=window.__QANS||{};
-var clearedAt=0;try{clearedAt=+(localStorage.getItem('halha:clearedAt')||0)}catch(e){}
-var wrong={};
-var keys=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('halha:pr:')===0)keys.push(k)}}catch(e){}
-keys.forEach(function(k){
-  var st=null;try{st=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
-  if(!st||!st.a)return;
-  var ts=st.ts||{};
-  Object.keys(st.a).forEach(function(id){
-    var got=st.a[id];
-    if(got===undefined||got===null||got===-1)return;
-    var ans=ANS[id];
-    if(ans===undefined||ans===null)return;
-    if(String(got)===String(ans))return;
-    if(ts[id]&&ts[id]<=clearedAt)return;
-    wrong[id]=1;
+<style is:global>
+.wgroup{border-top:1px solid var(--line);margin-top:24px;padding-top:8px}
+.wgroup>.unit{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 4px}
+.wgroup>.unit b{font-size:17px}
+.wgroup>.unit span{font-size:13px;color:var(--ink2)}
+.wchap{margin-top:14px}
+.wchap>.sect{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wchap .sect b{font-size:15px}
+.wrow{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.wrow:hover .wt{color:var(--gold-text)}
+.wt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.55}
+.wm{display:block;margin-top:6px;font-size:13px;color:var(--ink2)}
+</style>
+
+<script>
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
+
+const bar = document.getElementById('mbar');
+const count = document.getElementById('mcount');
+const clear = document.getElementById('mclear');
+const empty = document.getElementById('mempty');
+const listBox = document.getElementById('mlist');
+
+// نفس قاعدة الصفحة القديمة: الإجابة الغلط بتتقرا من حفظ التدريب على الجهاز،
+// واللي اتشال بـ«امسح القائمة» مابيرجعش تاني.
+const clearedAt = (() => {
+  try {
+    return +(localStorage.getItem('halha:clearedAt') || 0);
+  } catch (e) {
+    return 0;
+  }
+})();
+
+const wrong = {};
+try {
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const k = localStorage.key(i);
+    if (k && (k.indexOf('halha:pr:') === 0 || k.indexOf('halha:p:') === 0)) keys.push(k);
+  }
+  keys.forEach((k) => {
+    let st = null;
+    try {
+      st = JSON.parse(localStorage.getItem(k) || 'null');
+    } catch (e) {}
+    if (!st || !st.a) return;
+    const ts = st.ts || {};
+    Object.keys(st.a).forEach((id) => {
+      const got = st.a[id];
+      if (got === undefined || got === null || got === -1) return;
+      if (ts[id] && ts[id] <= clearedAt) return;
+      if (!wrong[id]) wrong[id] = [];
+      wrong[id].push(got);
+    });
   });
-});
-var rows=[].slice.call(document.querySelectorAll('.mrow'));
-var n=0;
-rows.forEach(function(r){var on=!!wrong[r.getAttribute('data-qid')];r.hidden=!on;if(on)n++});
-[].slice.call(document.querySelectorAll('.mchap')).forEach(function(c){c.hidden=![].slice.call(c.querySelectorAll('.mrow')).some(function(r){return !r.hidden})});
-[].slice.call(document.querySelectorAll('.mgroup')).forEach(function(g){
-  var vis=[].slice.call(g.querySelectorAll('.mrow')).filter(function(r){return !r.hidden}).length;
-  g.hidden=vis===0;
-  var gc=g.querySelector('[data-gcount]');
-  if(gc)gc.textContent=ar(vis)+' سؤالًا غلطت فيها';
-});
-var count=document.getElementById('mcount');if(count)count.textContent=n?ar(n)+' سؤالًا':'لسه مفيش أسئلة';
-var empty=document.getElementById('mempty');if(empty)empty.hidden=n>0;
-var clear=document.getElementById('mclear');
-if(clear){
-  clear.hidden=n===0;
-  clear.addEventListener('click',function(){
-    try{localStorage.setItem('halha:clearedAt',String(Date.now()))}catch(e){}
-    rows.forEach(function(r){r.hidden=true});
-    [].slice.call(document.querySelectorAll('.mchap,.mgroup')).forEach(function(c){c.hidden=true});
-    if(count)count.textContent='لسه مفيش أسئلة';
-    if(empty)empty.hidden=false;
-    clear.hidden=true;
+} catch (e) {}
+
+const ids = Object.keys(wrong);
+
+const showEmpty = () => {
+  if (bar) bar.hidden = true;
+  if (clear) clear.hidden = true;
+  if (listBox) listBox.hidden = true;
+  if (empty) empty.hidden = false;
+};
+
+if (!ids.length) {
+  showEmpty();
+} else {
+  fetch('/dash-ids.json')
+    .then((r) => r.json())
+    .then((bySubjectIds) => {
+      const sidOf = {};
+      Object.keys(bySubjectIds).forEach((sid) => {
+        (bySubjectIds[sid] || []).forEach((id) => { sidOf[id] = sid; });
+      });
+      const wanted = [];
+      const seen = {};
+      ids.forEach((id) => {
+        const sid = sidOf[id];
+        if (sid && !seen[sid]) {
+          seen[sid] = 1;
+          wanted.push(sid);
+        }
+      });
+      if (!wanted.length) {
+        showEmpty();
+        return null;
+      }
+      return Promise.all(wanted.map((sid) => fetch(`/wrong-index/${sid}.json`).then((r) => r.json())))
+        .then((files) => {
+          const qs = {};
+          files.forEach((f) => {
+            Object.keys(f.questions || {}).forEach((id) => {
+              qs[id] = { ...f.questions[id], sname: f.name, chapters: f.chapters };
+            });
+          });
+          draw(qs);
+        });
+    })
+    .catch(() => {
+      if (count) count.textContent = 'مقدرناش نقرا أخطاءك دلوقتي. جرّب تحديث الصفحة.';
+      if (bar) bar.hidden = false;
+    });
+}
+
+function draw(qs) {
+  // الغلط بيتأكد من الإجابة الصح اللي في الفهرس، مش من علامة محفوظة على الجهاز.
+  const bySubject = new Map();
+  ids.forEach((id) => {
+    const q = qs[id];
+    if (!q || q.a === null || q.a === undefined) return;
+    const got = wrong[id];
+    const stillWrong = got.some((v) => String(v) !== String(q.a));
+    if (!stillWrong) return;
+    if (!bySubject.has(q.sname)) bySubject.set(q.sname, new Map());
+    const chapters = bySubject.get(q.sname);
+    if (!chapters.has(q.c)) chapters.set(q.c, { name: (q.chapters && q.chapters[q.c] && q.chapters[q.c].n) || 'باب', prac: (q.chapters && q.chapters[q.c] && q.chapters[q.c].p) || '', rows: [] });
+    chapters.get(q.c).rows.push({ id, ...q });
+  });
+
+  let total = 0;
+  bySubject.forEach((chapters) => chapters.forEach((c) => { total += c.rows.length; }));
+
+  listBox.textContent = '';
+  if (!total) {
+    showEmpty();
+    return;
+  }
+  if (listBox) listBox.hidden = false;
+  if (bar) bar.hidden = false;
+  if (empty) empty.hidden = true;
+  if (clear) clear.hidden = false;
+  if (count) count.textContent = `${ar(total)} سؤال في ${ar(bySubject.size)} ${bySubject.size === 1 ? 'مادة' : 'مواد'}`;
+
+  bySubject.forEach((chapters, name) => {
+    const group = document.createElement('div');
+    group.className = 'wgroup';
+    const head = document.createElement('div');
+    head.className = 'unit';
+    const nb = document.createElement('b');
+    nb.textContent = name;
+    let n = 0;
+    chapters.forEach((c) => { n += c.rows.length; });
+    const ns = document.createElement('span');
+    ns.textContent = `${ar(n)} سؤال`;
+    head.append(nb, ns);
+    group.append(head);
+
+    chapters.forEach((c) => {
+      const box = document.createElement('div');
+      box.className = 'wchap';
+      const sect = document.createElement('div');
+      sect.className = 'sect';
+      const cb = document.createElement('b');
+      cb.textContent = c.name;
+      const link = document.createElement('span');
+      link.className = 'sm';
+      const a = document.createElement('a');
+      a.href = c.prac || '/';
+      a.textContent = 'افتح التدريب';
+      link.append(a);
+      sect.append(cb, link);
+      box.append(sect);
+
+      c.rows.forEach((q) => {
+        const row = document.createElement('a');
+        row.className = 'wrow';
+        row.href = q.h;
+        const t = document.createElement('span');
+        t.className = 'wt';
+        t.textContent = q.t || 'سؤال';
+        const m = document.createElement('span');
+        m.className = 'wm';
+        m.textContent = q.m || '';
+        row.append(t, m);
+        box.append(row);
+      });
+      group.append(box);
+    });
+    listBox.append(group);
   });
 }
-})();`}></script>
-</Base>
+
+if (clear) {
+  clear.addEventListener('click', () => {
+    try {
+      localStorage.setItem('halha:clearedAt', String(Date.now()));
+    } catch (e) {}
+    showEmpty();
+  });
+}
+</script>
