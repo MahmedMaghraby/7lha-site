@@ -262,9 +262,11 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-steps .q-n{position:absolute;inset-inline-start:0;top:.35em;font-size:11px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .qc-exphead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .qc-exphead h2{margin:0}
-.qc-lang{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft)}
+.qc-lang{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);position:relative}
+.qc-lang .qc-ind{position:absolute;top:3px;bottom:3px;inset-inline-start:0;border-radius:999px;background:#0B1730;z-index:0;transition:transform .18s ease-out,width .18s ease-out}
+.qc-lang button{position:relative;z-index:1}
 .qc-lang button{border:0;background:transparent;padding:4px 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
-.qc-lang button[aria-pressed="true"]{background:#0B1730;color:#FFFFFF}
+.qc-lang button[aria-pressed="true"]{background:transparent;color:#FFFFFF}
 .qc-exp .qc-ans{margin:0 0 12px}
 .qc-exp .qc-steps p:last-child{margin-bottom:0}
 .qc .q-hint{margin-top:14px}
@@ -305,6 +307,11 @@ a.qc-chip:hover{color:var(--gold-text)}
 .q-wall-t{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
 .q-wall-s{margin:6px 0 12px;font-size:14px;color:var(--warm)}
 .q-wall-a{display:flex;gap:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.qc-lang .qc-ind{transition:none}}
+.qc-next{position:relative;overflow:hidden}
+.qc-next::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:0;background:rgba(255,255,255,.22);transition:width .22s ease-out;pointer-events:none}
+.qc-next.is-filling::after{width:100%}
+@media (prefers-reduced-motion:reduce){.qc-next::after{transition:none}}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
@@ -330,6 +337,43 @@ a.qc-chip:hover{color:var(--gold-text)}
   }
   show();
   setInterval(function(){t+=1;show();},1000);
+})();
+</script>
+
+<script is:inline>
+// مؤشر بيتزحلق بين «عربي» و«English» بدل ما الخلفية تنور وتطفي.
+(function () {
+  var g = document.getElementById('solLang');
+  if (!g) return;
+  var ind = document.createElement('span');
+  ind.className = 'qc-ind';
+  g.insertBefore(ind, g.firstChild);
+  function place() {
+    var b = g.querySelector('button[aria-pressed="true"]');
+    if (!b) { ind.style.width = '0px'; return; }
+    ind.style.width = b.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  }
+  g.addEventListener('click', function () { setTimeout(place, 0); });
+  window.addEventListener('resize', place);
+  place();
+})();
+</script>
+
+<script is:inline>
+// «السؤال اللي بعده» بيمتلي بنفسه كشريط تقدّم قبل ما ينقل، بدل ما يقف ساكت.
+(function () {
+  var a = document.querySelector('.qc-next');
+  if (!a) return;
+  a.addEventListener('click', function (e) {
+    if (a.dataset.filling === '1') return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    e.preventDefault();
+    a.dataset.filling = '1';
+    a.classList.add('is-filling');
+    setTimeout(function () { location.href = a.href; }, 240);
+  });
 })();
 </script>
 </Quiet>
