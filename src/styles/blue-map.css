@@ -57,3 +57,11 @@ body{background:var(--bg);color:var(--ink)}
     --on-primary:#08111F;
   }
 }
+
+/* على الموبايل التنقل بقى في البار السفلي، فلينكات الهيدر القديمة بتتشال
+   عشان الكبسولة ما تتكسرش على سطرين. الديسكتوب زي ما هو. */
+@media (max-width:899px){
+  .hd-site .mainnav, .hd-site .hds:not(.themebtn){display:none}
+  .hd .pill{display:none}
+  .hd .h-link{display:none}
+}
