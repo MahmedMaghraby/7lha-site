@@ -153,6 +153,10 @@ const main = async () => {
       chapter_name: c ? c.name_ar : '',
       question_no: q.question_no,
       marks: Number(q.marks || 0),
+      // القطعة اللي السؤال بيقراها (أسئلة العربي). بتتنقل زي marks بالظبط،
+      // وأول ما عمود passages.question_id يبقى موجود القيمة بتوصل من غير
+      // أي خطوة زيادة. لحد ساعتها بتوصل فاضية وده مش خطأ.
+      passage_id: q.passage_id || '',
       lesson: l ? { number: l.number, title: l.title } : null,
       type: q.type || 'mcq',
       question_text: q.question_text,

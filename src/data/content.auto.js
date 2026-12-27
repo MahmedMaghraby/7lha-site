@@ -7,7 +7,7 @@
 //
 // Row fields: subject, chapter, paper, question_no, type, question_text,
 // choice_a..d, correct_choice, solution_ar, hint_ar, final_answer, flagged,
-// flag_reason.
+// flag_reason, marks, passage_id.
 //
 // Rows with flagged = true / "1" are left out of the site: the collector
 // marked them as uncertain, and a study site must not teach a doubtful answer.
@@ -268,6 +268,7 @@ export function buildAuto() {
         paper: pid,
         qno: Number(r.question_no),
         marks: Number(r.marks || 0),
+        passageId: String(r.passage_id || ''),
         type,
         text: String(r.question_text || '').trim(),
         choices,
@@ -435,6 +436,7 @@ export function buildFromSnapshot(snap) {
       paper: q.paper_slug,
       qno: Number(q.question_no),
       marks: Number(q.marks || 0),
+      passageId: String(q.passage_id || ''),
       type,
       text,
       choices,
