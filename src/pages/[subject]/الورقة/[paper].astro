@@ -21,6 +21,10 @@ const items = list.map(qForClient);
 const held = heldCountOfPaper(pid);
 // إجمالي درجات الورقة من درجات أسئلتها (لو الورقة مطبوعة بدرجات).
 const paperMarks = list.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+// الدرجة الكلية مش رسمية لما الورقة نفسها بتقول إن مفيش نموذج إجابة وزارة
+// (٢٠٢٢: نسخة مدرّس من غير صفحة تعليمات، والدرجات محسوبة من الحل). الرقم
+// بيفضل ظاهر، وبس يتقال جنبه إنه مستنتج — الطالب ما يتقالهوش رقم رسمي وهو مش رسمي.
+const marksDerived = /مستنتجة|لا يوجد نموذج/.test(String((paperOf(pid) || {}).marks_source || ''));
 // الورقة الأصلية: بتظهر بس لو لينك الـPDF متسجّل على الورقة في الداتابيز.
 const pdf = (paperOf(pid) || {}).pdf_url || '';
 // Quiz للورقة: كل أسئلتها اللي بتتعرض فعلًا، مبني من نفس الداتا
@@ -56,7 +60,7 @@ const HELD_WHY = isEn
 <div id="paperHead">
   <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
   <h1 class="q-h1">{label}</h1>
-  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks` : ` · ${num(paperMarks, sid)} درجة`) : ''}</p>
+  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
   {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
   {pdf && (
     <p style="margin-top:12px">
