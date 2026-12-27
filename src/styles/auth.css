@@ -113,16 +113,16 @@ html.sx .sx-auth-rule{width:190px;height:1px;margin-top:34px;background:rgba(60,
 }
 
 /* ── الوضع الليلي ── */
-html.sx[data-theme="night"] .sx-auth-card{background:var(--surface);border-color:rgba(214,255,222,.12);box-shadow:0 30px 60px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+html.sx[data-theme="night"] .sx-auth-card{background:var(--surface);border-color:rgba(29,41,66,.12);box-shadow:0 30px 60px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
 html.sx[data-theme="night"] .sx-auth-mark{background:#131C31;border-color:rgba(226,189,118,.3);box-shadow:0 14px 28px -18px rgba(0,0,0,.8)}
 html.sx[data-theme="night"] .sx-seg{background:rgba(255,255,255,.05)}
 html.sx[data-theme="night"] .sx-seg a.is-on{background:rgba(255,255,255,.12);color:#E9EFFB;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-html.sx[data-theme="night"] .sx-auth-form input{background:rgba(255,255,255,.04);border-color:rgba(214,255,222,.14);color:#E9EFFB}
+html.sx[data-theme="night"] .sx-auth-form input{background:rgba(255,255,255,.04);border-color:rgba(29,41,66,.14);color:#E9EFFB}
 html.sx[data-theme="night"] .sx-auth-form input::placeholder{color:#8d8474}
 html.sx[data-theme="night"] .sx-auth-btn{background:#E9EFFB;color:#0B1730}
 html.sx[data-theme="night"] .sx-auth-btn:hover{background:#fff}
 html.sx[data-theme="night"] .sx-auth-btn .sx-auth-ic{background:rgba(0,0,0,.08)}
 html.sx[data-theme="night"] .sx-auth-tag,
 html.sx[data-theme="night"] .sx-auth-try{background:rgba(255,255,255,.05);border-color:rgba(226,189,118,.24)}
-html.sx[data-theme="night"] .sx-auth-rule{background:rgba(214,255,222,.2)}
+html.sx[data-theme="night"] .sx-auth-rule{background:rgba(29,41,66,.2)}
 html.sx[data-theme="night"] .sx-auth-msg.is-err{color:#e8937e}

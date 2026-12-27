@@ -232,7 +232,7 @@ body:has(.q-modal[open]){overflow:hidden}
    والليل بيتفعّل بس من زرار المستخدم (مفيش prefers-color-scheme). ── */
 :root[data-theme="night"]{
   --ink:#E9EFFB;--ink2:#9AA9C2;--ink3:#9a9080;
-  --surface-soft:#131C31;--surface-strong:#1E2B45;--warm:#9AA9C2;--gold-text:#A9C4FF;--gold-fill:#4A7BE0;--hair:rgba(214,255,222,.12);
+  --surface-soft:#131C31;--surface-strong:#1E2B45;--warm:#9AA9C2;--gold-text:#A9C4FF;--gold-fill:#4A7BE0;--hair:rgba(29,41,66,.12);
   --line:#1E2B45;--line2:#1D2942;--fill:#131C31;
   --accent:#A9C4FF;--accent-soft:#1A2540;
   --gold:#4A7BE0;
@@ -243,10 +243,10 @@ body:has(.q-modal[open]){overflow:hidden}
   color-scheme:dark;
 }
 :root[data-theme="night"] body{background:radial-gradient(circle at top left,rgba(21,67,176,.10),transparent 34rem),linear-gradient(135deg,#070C18,#0E1526);background-repeat:no-repeat;background-size:auto,100% 100%}
-:root[data-theme="night"] .q-hd-in{background:rgba(26,21,15,.86);border-color:rgba(214,255,222,.12);box-shadow:0 12px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+:root[data-theme="night"] .q-hd-in{background:rgba(26,21,15,.86);border-color:rgba(29,41,66,.12);box-shadow:0 12px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
 :root[data-theme="night"] .q-hd a.q-link{color:var(--ink2)}
 :root[data-theme="night"] .q-hd a.q-link:hover{background:rgba(74,123,224,.12);color:var(--ink)}
-:root[data-theme="night"] .q-hd a.q-login{background:rgba(255,255,255,.06);border-color:rgba(214,255,222,.16);color:var(--ink2)}
+:root[data-theme="night"] .q-hd a.q-login{background:rgba(255,255,255,.06);border-color:rgba(29,41,66,.16);color:var(--ink2)}
 :root[data-theme="night"] .q-row{background:var(--surface);border-color:var(--line)}
 :root[data-theme="night"] .q-row:hover{border-color:var(--line2);box-shadow:0 10px 26px -20px rgba(0,0,0,.8)}
 :root[data-theme="night"] .q-acc-body{background:var(--surface);border-color:var(--line)}

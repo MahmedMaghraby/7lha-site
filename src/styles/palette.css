@@ -41,7 +41,7 @@ html.sx[data-theme="night"]{
   --muted-2:#9AA9C2;
   --warm:#9AA9C2;             /* 11.51 على --bg */
   --line:#1E2B45;
-  --hair:rgba(214,255,222,.12);
+  --hair:rgba(29,41,66,.12);
   --gold:#4A7BE0;             /* 7.36 على --surface */
   --gold-text:#A9C4FF;   /* 11.46 على --bg */
   --gold-fill:#1543B0;
@@ -90,7 +90,7 @@ html.sx[data-theme="night"] body{
   --line2:#1D2942;
   --fill:#131C31;
   --warm:#9AA9C2;
-  --hair:rgba(214,255,222,.12);
+  --hair:rgba(29,41,66,.12);
   --accent:#A9C4FF;
   --accent-soft:#0E1526;
   --gold:#4A7BE0;

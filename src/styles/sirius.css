@@ -218,31 +218,31 @@ html.sx .h-foot{padding-block-end:calc(64px + 24px)}
 html.sx[data-theme="night"]{
   --bg:#070C18;--surface:#0E1526;--surface-soft:#131C31;--surface-strong:#1A2540;
   --text:#E9EFFB;--ink:#E9EFFB;--muted:#9AA9C2;--muted-2:#9AA9C2;--warm:#9AA9C2;
-  --line:#2b3630;--hair:rgba(214,255,222,.12);
+  --line:#2b3630;--hair:rgba(29,41,66,.12);
   --gold:#4A7BE0;--gold-text:#6D9BFF;--gold-fill:#1543B0;
 }
 html.sx[data-theme="night"] body{
   background:radial-gradient(circle at top left,rgba(74,123,224,.10),transparent 34rem),
              linear-gradient(135deg,#070C18,#0E1526);
 }
-html.sx[data-theme="night"] .h-bar-in{background:rgba(26,21,15,.86);border-color:rgba(214,255,222,.12);box-shadow:0 12px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
-html.sx[data-theme="night"] .h-nav{background:rgba(255,255,255,.06);border-color:rgba(214,255,222,.10)}
+html.sx[data-theme="night"] .h-bar-in{background:rgba(26,21,15,.86);border-color:rgba(29,41,66,.12);box-shadow:0 12px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+html.sx[data-theme="night"] .h-nav{background:rgba(255,255,255,.06);border-color:rgba(29,41,66,.10)}
 html.sx[data-theme="night"] .h-link[aria-current="page"]{background:rgba(255,255,255,.1);color:#E9EFFB}
-html.sx[data-theme="night"] .h-login{background:rgba(255,255,255,.06);border-color:rgba(214,255,222,.14)}
+html.sx[data-theme="night"] .h-login{background:rgba(255,255,255,.06);border-color:rgba(29,41,66,.14)}
 html.sx[data-theme="night"] .sx-av{background:#0E1526;border-color:rgba(226,189,118,.3)}
 html.sx[data-theme="night"] .sx-orbits ellipse{stroke:rgba(226,214,190,.16)}
 html.sx[data-theme="night"] .sx-orbits ellipse.o3{stroke:rgba(226,214,190,.28)}
 html.sx[data-theme="night"] .sx-star{color:#9AA9C2}
 html.sx[data-theme="night"] .sx-name{color:#9AA9C2}
-html.sx[data-theme="night"] .sx-prefs{background:rgba(255,255,255,.06);border-color:rgba(214,255,222,.14);color:#9AA9C2}
+html.sx[data-theme="night"] .sx-prefs{background:rgba(255,255,255,.06);border-color:rgba(29,41,66,.14);color:#9AA9C2}
 html.sx[data-theme="night"] .sx-prefs:hover{background:rgba(255,255,255,.12);border-color:var(--gold);color:var(--ink)}
 html.sx[data-theme="night"] .sx-moon::after{background:#7A88A3}
 html.sx[data-theme="night"] .sx-act.gold{background:linear-gradient(rgba(74,123,224,.10),rgba(255,255,255,.03)),#131C31;border-color:rgba(74,123,224,.28)}
-html.sx[data-theme="night"] .sx-act.plain{background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.02)),#0E1526;border-color:rgba(214,255,222,.1)}
-html.sx[data-theme="night"] .sx-stats{background:linear-gradient(114deg,transparent 31%,rgba(255,255,255,.06) 47%,transparent 63%),linear-gradient(#131C31,#0E1526);border-color:rgba(214,255,222,.1)}
-html.sx[data-theme="night"] .sx-target{background:linear-gradient(125deg,rgba(255,255,255,.05),transparent 36%),linear-gradient(#0E1526,#0E1526);border-color:rgba(214,255,222,.1)}
-html.sx[data-theme="night"] .sx-target-btn{background:rgba(255,255,255,.06);border-color:rgba(214,255,222,.16);color:#E9EFFB}
-html.sx[data-theme="night"] .h-foot{border-color:rgba(214,255,222,.1)}
+html.sx[data-theme="night"] .sx-act.plain{background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.02)),#0E1526;border-color:rgba(29,41,66,.1)}
+html.sx[data-theme="night"] .sx-stats{background:linear-gradient(114deg,transparent 31%,rgba(255,255,255,.06) 47%,transparent 63%),linear-gradient(#131C31,#0E1526);border-color:rgba(29,41,66,.1)}
+html.sx[data-theme="night"] .sx-target{background:linear-gradient(125deg,rgba(255,255,255,.05),transparent 36%),linear-gradient(#0E1526,#0E1526);border-color:rgba(29,41,66,.1)}
+html.sx[data-theme="night"] .sx-target-btn{background:rgba(255,255,255,.06);border-color:rgba(29,41,66,.16);color:#E9EFFB}
+html.sx[data-theme="night"] .h-foot{border-color:rgba(29,41,66,.1)}
 
 /* زرار المسار في كارت السلسلة + بوب أب التفضيلات */
 html.sx .sx-prefs{margin-inline-start:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid rgba(21,40,80,.13);border-radius:999px;background:rgba(255,255,255,.5);color:var(--warm);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
