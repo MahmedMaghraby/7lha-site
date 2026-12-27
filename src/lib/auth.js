@@ -216,3 +216,41 @@ export const claimLocalAttempts = async () => {
   const n = await res.json().catch(() => 0);
   return Number(n) || 0;
 };
+
+// نسيت الباسورد: سوبابيز بيبعت لينك فيه توكن في الـhash، والصفحة بتقراه
+// وتخلي المستخدم يكتب باسورد جديد. مفيش باسورد بيتخزن عندنا في أي حالة.
+export const requestPasswordReset = async (email, redirectTo) => {
+  if (!authEnabled()) return { ok: false, error: 'offline' };
+  const { ok, data } = await post('/auth/v1/recover', { email, redirect_to: redirectTo });
+  if (!ok) return { ok: false, error: data.msg || data.error_description || data.message || 'recover_failed' };
+  return { ok: true };
+};
+
+// اللينك بيرجّع access_token في الـhash. بنقراه مرة واحدة ونحفظه كسيشن.
+export const adoptRecoverySession = () => {
+  try {
+    const h = String(location.hash || '').replace(/^#/, '');
+    if (!h) return false;
+    const q = new URLSearchParams(h);
+    const access = q.get('access_token');
+    const refresh = q.get('refresh_token');
+    if (!access) return false;
+    writeSession({ access_token: access, refresh_token: refresh, user: null });
+    history.replaceState(null, '', location.pathname + location.search);
+    return true;
+  } catch (e) { return false; }
+};
+
+export const updatePassword = async (password) => {
+  if (!authEnabled()) return { ok: false, error: 'offline' };
+  const token = accessToken();
+  if (!token) return { ok: false, error: 'no_session' };
+  const res = await fetch(`${URL_BASE}/auth/v1/user`, {
+    method: 'PUT',
+    headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return { ok: false, error: data.msg || data.message || 'update_failed' };
+  return { ok: true };
+};

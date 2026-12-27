@@ -1,0 +1,50 @@
+---
+import Home from '../../layouts/Home.astro';
+import '../../styles/auth.css';
+---
+<Home sirius title="كلمة سر جديدة — حلّها" description="اكتب كلمة السر الجديدة لحسابك." path="/إعادة-تعيين/" noindex>
+<div class="sx-auth">
+  <section class="sx-auth-card">
+    <span class="sx-auth-mark" aria-hidden="true">٣</span>
+    <form class="sx-auth-form" id="reset" hidden>
+      <label>كلمة السر الجديدة
+        <input name="p1" type="password" autocomplete="new-password" minlength="6" placeholder="••••••••" required />
+      </label>
+      <label>تأكيدها
+        <input name="p2" type="password" autocomplete="new-password" minlength="6" placeholder="••••••••" required />
+      </label>
+      <button class="sx-auth-btn" type="submit">احفظ</button>
+      <p class="sx-auth-msg" id="msg" aria-live="polite"></p>
+    </form>
+    <p class="sx-auth-msg" id="bad">اللينك مش صالح أو انتهت صلاحيته. <a href="/نسيت-الباسورد/">اطلب لينك جديد</a>.</p>
+  </section>
+</div>
+<script>
+import { adoptRecoverySession, updatePassword } from '../../lib/auth.js';
+const form = document.getElementById('reset');
+const bad = document.getElementById('bad');
+const msg = document.getElementById('msg');
+if (adoptRecoverySession()) {
+  form.hidden = false;
+  bad.hidden = true;
+}
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const p1 = form.elements.p1.value;
+  const p2 = form.elements.p2.value;
+  if (p1 !== p2) { msg.textContent = 'الكلمتين مش زي بعض.'; return; }
+  if (p1.length < 6) { msg.textContent = 'كلمة السر ٦ حروف على الأقل.'; return; }
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  msg.textContent = 'بنحفظ…';
+  const res = await updatePassword(p1);
+  btn.disabled = false;
+  if (res.ok) {
+    msg.textContent = 'تمام، كلمة السر اتغيرت.';
+    setTimeout(() => { location.href = '/دخول/'; }, 1200);
+  } else {
+    msg.textContent = 'ما قدرناش نحفظ كلمة السر. جرّب تطلب لينك جديد.';
+  }
+});
+</script>
+</Home>

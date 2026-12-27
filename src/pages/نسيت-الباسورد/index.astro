@@ -1,0 +1,40 @@
+---
+import Home from '../../layouts/Home.astro';
+import '../../styles/auth.css';
+---
+<Home sirius title="نسيت كلمة السر — حلّها" description="اكتب إيميلك وهنبعتلك لينك تعمل بيه كلمة سر جديدة." path="/نسيت-الباسورد/" noindex>
+<div class="sx-auth">
+  <section class="sx-auth-card">
+    <span class="sx-auth-mark" aria-hidden="true">٣</span>
+    <nav class="sx-seg" aria-label="دخول أو حساب جديد">
+      <a href="/دخول/">دخول</a>
+      <a href="/تسجيل/">حساب جديد</a>
+    </nav>
+    <form class="sx-auth-form" id="recover">
+      <label>الإيميل
+        <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      </label>
+      <button class="sx-auth-btn" type="submit">ابعتلي لينك</button>
+      <p class="sx-auth-msg" id="msg" aria-live="polite"></p>
+    </form>
+    <p class="sx-auth-note"><a href="/دخول/">رجعت أفتكرها؟ ادخل</a></p>
+  </section>
+</div>
+<script>
+import { requestPasswordReset } from '../../lib/auth.js';
+const form = document.getElementById('recover');
+const msg = document.getElementById('msg');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = form.elements.email.value.trim();
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  msg.textContent = 'بنبعت…';
+  const res = await requestPasswordReset(email, location.origin + '/إعادة-تعيين/');
+  btn.disabled = false;
+  msg.textContent = res.ok
+    ? 'بعتنالك لينك على ' + email + '. افتحه واكتب كلمة السر الجديدة.'
+    : 'ما قدرناش نبعت اللينك دلوقتي. اتأكد من الإيميل وجرب تاني.';
+});
+</script>
+</Home>
