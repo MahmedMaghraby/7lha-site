@@ -3,6 +3,7 @@ import Home from '../layouts/Home.astro';
 import PrefsDialog from '../components/PrefsDialog.astro';
 import { allSubjects, subjectInfo, ar } from '../data/index.js';
 import '../styles/sirius.css';
+import '../styles/palette.css';
 
 const subs = allSubjects();
 const questions = subs.reduce((n, s) => n + s.count, 0);

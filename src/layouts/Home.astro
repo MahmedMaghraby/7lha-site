@@ -2,6 +2,7 @@
 import '../styles/home.css';
 import '../styles/motion.css';
 import '../styles/theme.css';
+import '../styles/palette.css';
 import { SITE_URL } from '../data/index.js';
 
 const { title, description = '', path = '/', sirius = false } = Astro.props;
@@ -24,7 +25,7 @@ const canonical = new URL(path, site).href;
 <meta property="og:title" content={title} />
 {description && <meta property="og:description" content={description} />}
 <meta property="og:url" content={canonical} />
-<meta name="theme-color" content="#f7f5ef" />
+<meta name="theme-color" content="#f2f6f0" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="preload" href="/fonts/amiri-ar-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />

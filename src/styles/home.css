@@ -8,15 +8,15 @@
 @font-face{font-family:"Plex Arabic";src:url("/fonts/plex-ar-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
 :root{
-  --bg:#f7f5ef;--surface:#fffefa;--text:#15120e;--muted:#6f685e;--faint:#8a8377;--line:#d7cdbb;
-  --accent:#795a25;--accent-soft:#f0e6d2;--on-accent:#fbfaf5;--btn:#1c1c1c;--btn-text:#fbfaf5;--gold:#c99b3d;
+  --bg:#f2f6f0;--surface:#fdfefb;--text:#131a12;--muted:#5f6b58;--faint:#78826f;--line:#c6d6bf;
+  --accent:#1f5b3d;--accent-soft:#dfeade;--on-accent:#fbfaf5;--btn:#1c1c1c;--btn-text:#fbfaf5;--gold:#3c7d5c;
   --display:Amiri,Georgia,serif;
   --body:"Plex Arabic","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
   --w:600px;--g:16px;
 }
 :root[data-theme="night"]{
-  --bg:#14110c;--surface:#1d1913;--text:#f3eee3;--muted:#b3a894;--faint:#8c8271;--line:#332c22;
-  --accent:#d2aa5c;--accent-soft:#2a2318;--on-accent:#14110c;--btn:#f3eee3;--btn-text:#14110c;--gold:#d2aa5c;
+  --bg:#0f1411;--surface:#161d18;--text:#eef4ec;--muted:#a9b8a9;--faint:#8c8271;--line:#2b3630;
+  --accent:#6fb98d;--accent-soft:#1f2a22;--on-accent:#0f1411;--btn:#eef4ec;--btn-text:#0f1411;--gold:#6fb98d;
 }
 
 *,*::before,*::after{box-sizing:border-box}

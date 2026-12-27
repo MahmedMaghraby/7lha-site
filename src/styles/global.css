@@ -4,12 +4,12 @@
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 :root{
-  --ink:#15120e;--ink2:#5d584f;--line:#d7cdbb;--line2:#c6b9a2;--fill:#f0ece2;
-  --accent:#795a25;--accent-d:#5e451b;--accent-x:#463210;
-  --btn:#1c1c1c;--btn-text:#fbfaf5;--gold:#c99b3d;
+  --ink:#131a12;--ink2:#4f5f4c;--line:#c6d6bf;--line2:#b3c6ab;--fill:#e8f0e4;
+  --accent:#1f5b3d;--accent-d:#5e451b;--accent-x:#463210;
+  --btn:#1c1c1c;--btn-text:#fbfaf5;--gold:#3c7d5c;
 }
 html{-webkit-text-size-adjust:100%}
-body{background:#f7f5ef;color:var(--ink);font-family:"Plex Arabic","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:#f2f6f0;color:var(--ink);font-family:"Plex Arabic","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 b,strong{font-weight:600}
 button{font-family:inherit}

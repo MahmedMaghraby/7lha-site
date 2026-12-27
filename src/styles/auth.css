@@ -21,7 +21,7 @@ html.sx .sx-auth-mark{
   width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
   font-family:var(--serif);font-size:30px;font-weight:700;line-height:1;
   color:var(--gold);background:var(--surface);
-  border:1px solid rgba(201,155,61,.35);
+  border:1px solid rgba(60,125,92,.35);
   box-shadow:0 14px 28px -18px rgba(120,86,26,.6),inset 0 1px 0 rgba(255,255,255,.8);
   pointer-events:none;
 }
@@ -30,7 +30,7 @@ html.sx .sx-auth-card .sx-seg{margin-top:14px}
 /* ── الشريط المقسّم ── */
 html.sx .sx-seg{
   display:flex;gap:4px;height:54px;padding:4px;
-  background:#f0ece2;border-radius:999px;
+  background:#e8f0e4;border-radius:999px;
 }
 html.sx .sx-seg a{
   flex:1;display:grid;place-items:center;border-radius:999px;
@@ -39,7 +39,7 @@ html.sx .sx-seg a{
 }
 html.sx .sx-seg a:hover{color:var(--text)}
 html.sx .sx-seg a.is-on{
-  background:#fffefa;color:var(--text);
+  background:#fdfefb;color:var(--text);
   box-shadow:0 1px 2px rgba(60,50,34,.1),0 6px 14px -8px rgba(60,50,34,.22);
 }
 
@@ -49,16 +49,16 @@ html.sx .sx-auth-form label{display:flex;flex-direction:column;gap:7px;font-size
 html.sx .sx-auth-form input{
   font-family:inherit;font-size:16px;min-height:52px;padding:12px 14px;
   border:1px solid var(--line);border-radius:10px;
-  background:#fffefa;color:var(--text);
+  background:#fdfefb;color:var(--text);
   transition:border-color .16s var(--ease-1),box-shadow .16s var(--ease-1);
 }
 html.sx .sx-auth-form input::placeholder{color:#b6ab98}
-html.sx .sx-auth-form input:focus{outline:none;border-color:rgba(201,155,61,.7);box-shadow:0 0 0 3px rgba(201,155,61,.14)}
+html.sx .sx-auth-form input:focus{outline:none;border-color:rgba(60,125,92,.7);box-shadow:0 0 0 3px rgba(60,125,92,.14)}
 html.sx .sx-auth-btn{
   position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
   width:100%;min-height:54px;margin-top:6px;padding:0 56px 0 20px;
   font-family:inherit;font-size:15.5px;font-weight:600;
-  color:#fffefa;background:#1c1c1c;border:0;border-radius:10px;cursor:pointer;
+  color:#fdfefb;background:#1c1c1c;border:0;border-radius:10px;cursor:pointer;
   transition:transform .16s var(--ease-1),background .16s var(--ease-1),opacity .16s;
 }
 html.sx .sx-auth-btn:hover{background:#2a2a2a;transform:translateY(-1px)}
@@ -76,7 +76,7 @@ html.sx .sx-auth-msg.is-err{color:#a8422f}
 html.sx .sx-auth-txt{max-width:520px;min-width:0}
 html.sx .sx-auth-tag{
   display:inline-block;margin:0 0 18px;padding:5px 12px;border-radius:999px;
-  background:rgba(255,253,246,.7);border:1px solid rgba(201,155,61,.28);
+  background:rgba(255,253,246,.7);border:1px solid rgba(60,125,92,.28);
   color:var(--gold-text);font-size:12px;font-weight:600;letter-spacing:normal;
 }
 html.sx .sx-auth-h1{
@@ -88,14 +88,14 @@ html.sx .sx-auth-lede{margin:20px 0 0;max-width:44ch;font-size:15.5px;line-heigh
 html.sx .sx-auth-try{
   display:inline-flex;align-items:center;gap:14px;margin-top:28px;
   padding:10px 22px 10px 10px;border-radius:999px;text-decoration:none;
-  background:rgba(255,253,246,.72);border:1px solid rgba(201,155,61,.3);
+  background:rgba(255,253,246,.72);border:1px solid rgba(60,125,92,.3);
   color:var(--text);
   transition:transform .18s var(--ease-1),border-color .18s var(--ease-1),box-shadow .18s var(--ease-1);
 }
-html.sx .sx-auth-try:hover{transform:translateY(-2px);border-color:rgba(201,155,61,.55);box-shadow:0 18px 30px -24px rgba(60,50,34,.5)}
+html.sx .sx-auth-try:hover{transform:translateY(-2px);border-color:rgba(60,125,92,.55);box-shadow:0 18px 30px -24px rgba(60,50,34,.5)}
 html.sx .sx-auth-try-ic{
   width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
-  background:linear-gradient(160deg,#d8ab52,#a97f2c 70%);color:#fffefa;
+  background:linear-gradient(160deg,#6fb98d,#4e9b70 70%);color:#fdfefb;
 }
 html.sx .sx-auth-try-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html.sx .sx-auth-try b{display:block;font-size:14px;font-weight:700;line-height:1.4}
@@ -113,16 +113,16 @@ html.sx .sx-auth-rule{width:190px;height:1px;margin-top:34px;background:rgba(60,
 }
 
 /* ── الوضع الليلي ── */
-html.sx[data-theme="night"] .sx-auth-card{background:var(--surface);border-color:rgba(255,240,214,.12);box-shadow:0 30px 60px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
-html.sx[data-theme="night"] .sx-auth-mark{background:#241d14;border-color:rgba(226,189,118,.3);box-shadow:0 14px 28px -18px rgba(0,0,0,.8)}
+html.sx[data-theme="night"] .sx-auth-card{background:var(--surface);border-color:rgba(214,255,222,.12);box-shadow:0 30px 60px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+html.sx[data-theme="night"] .sx-auth-mark{background:#1c241d;border-color:rgba(226,189,118,.3);box-shadow:0 14px 28px -18px rgba(0,0,0,.8)}
 html.sx[data-theme="night"] .sx-seg{background:rgba(255,255,255,.05)}
-html.sx[data-theme="night"] .sx-seg a.is-on{background:rgba(255,255,255,.12);color:#f3eee3;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-html.sx[data-theme="night"] .sx-auth-form input{background:rgba(255,255,255,.04);border-color:rgba(255,240,214,.14);color:#f3eee3}
+html.sx[data-theme="night"] .sx-seg a.is-on{background:rgba(255,255,255,.12);color:#eef4ec;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+html.sx[data-theme="night"] .sx-auth-form input{background:rgba(255,255,255,.04);border-color:rgba(214,255,222,.14);color:#eef4ec}
 html.sx[data-theme="night"] .sx-auth-form input::placeholder{color:#8d8474}
-html.sx[data-theme="night"] .sx-auth-btn{background:#f3eee3;color:#1c1c1c}
+html.sx[data-theme="night"] .sx-auth-btn{background:#eef4ec;color:#1c1c1c}
 html.sx[data-theme="night"] .sx-auth-btn:hover{background:#fff}
 html.sx[data-theme="night"] .sx-auth-btn .sx-auth-ic{background:rgba(0,0,0,.08)}
 html.sx[data-theme="night"] .sx-auth-tag,
 html.sx[data-theme="night"] .sx-auth-try{background:rgba(255,255,255,.05);border-color:rgba(226,189,118,.24)}
-html.sx[data-theme="night"] .sx-auth-rule{background:rgba(255,240,214,.2)}
+html.sx[data-theme="night"] .sx-auth-rule{background:rgba(214,255,222,.2)}
 html.sx[data-theme="night"] .sx-auth-msg.is-err{color:#e8937e}
