@@ -201,6 +201,8 @@ const main = async () => {
         // here made the grades agent fix the column after every build.
         marks_source: p.marks_source || '',
         mark_scheme: p.mark_scheme || '',
+        // لينك الورقة الأصلية (PDF) لما يكون مرفوع عندنا. فاضي = مفيش زرار.
+        pdf_url: p.pdf_url || '',
       };
     }),
     chapters: chaptersSorted.map((c) => {

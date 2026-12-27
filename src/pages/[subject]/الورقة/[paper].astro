@@ -19,6 +19,8 @@ const label = paperCleanLabel(pid);
 const list = paperQuestions(pid);
 const items = list.map(qForClient);
 const held = heldCountOfPaper(pid);
+// الورقة الأصلية: بتظهر بس لو لينك الـPDF متسجّل على الورقة في الداتابيز.
+const pdf = (paperOf(pid) || {}).pdf_url || '';
 // Quiz للورقة: كل أسئلتها اللي بتتعرض فعلًا، مبني من نفس الداتا
 const ld = quizLd({
   name: `${label} — ${info.name}`,
@@ -54,6 +56,13 @@ const HELD_WHY = isEn
   <h1 class="q-h1">{label}</h1>
   <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
   {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
+  {pdf && (
+    <p style="margin-top:12px">
+      <a class="q-btn ghost" href={pdf} target="_blank" rel="noopener noreferrer">
+        {isEn ? 'Original paper (PDF)' : 'الورقة الأصلية'}
+      </a>
+    </p>
+  )}
 </div>
 <Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
 <script is:inline>
