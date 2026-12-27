@@ -125,9 +125,9 @@ button{font-family:inherit;color:inherit}
 .q-opt:disabled{cursor:default;color:var(--ink)}
 .q-opt .q-l{flex:0 0 22px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
 .q-opt .q-c{flex:1;min-width:0}
-.q-opt.is-right{border-color:var(--accent);background:var(--accent-soft)}
-.q-opt.is-right .q-l{color:var(--accent)}
-.q-opt.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q-opt.is-right{border-color:var(--ok);background:var(--ok-bg)}
+.q-opt.is-right .q-l{color:var(--ok)}
+.q-opt.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
 .q-opt.is-wrong .q-l{color:var(--bad)}
 .q-verdict{margin-top:14px;font-size:15px;font-weight:600}
 .q-verdict.ok{color:var(--gold-text)}
@@ -148,9 +148,9 @@ button{font-family:inherit;color:inherit}
 /* الخيارات: الحالة بتبان في الخيار نفسه، مش في صندوق تحت. */
 .q-opt{border-width:1px}
 .q-opt .q-l{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:13px;font-weight:600;color:var(--ink2);margin-top:1px}
-.q-opt.is-right{border-color:var(--gold);background:var(--accent-soft);border-width:1.5px}
-.q-opt.is-right .q-l{background:var(--gold-text);border-color:var(--gold-text);color:#FFFFFF}
-.q-opt.is-wrong{border-color:var(--bad);background:var(--bad-soft);border-width:1.5px}
+.q-opt.is-right{border-color:var(--ok);background:var(--ok-bg);border-width:1.5px}
+.q-opt.is-right .q-l{background:var(--ok);border-color:var(--ok);color:#FFFFFF}
+.q-opt.is-wrong{border-color:var(--bad);background:var(--bad-bg);border-width:1.5px}
 .q-opt.is-wrong .q-l{background:var(--bad);border-color:var(--bad);color:#fff}
 .q-mark{width:20px;height:20px;flex:0 0 20px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .q-mark.ok{stroke:var(--accent)}
@@ -254,8 +254,8 @@ body:has(.q-modal[open]){overflow:hidden}
 :root[data-theme="night"] .q-btn.ghost:hover{background:#131C31;border-color:var(--ink2)}
 :root[data-theme="night"] .q-opt{background:var(--surface);border-color:var(--line)}
 :root[data-theme="night"] .q-opt:hover{border-color:var(--ink2)}
-:root[data-theme="night"] .q-opt.is-right{border-color:var(--accent)}
-:root[data-theme="night"] .q-opt.is-right .q-l{background:var(--accent);border-color:var(--accent);color:#070C18}
+:root[data-theme="night"] .q-opt.is-right{border-color:var(--ok)}
+:root[data-theme="night"] .q-opt.is-right .q-l{background:var(--ok);border-color:var(--ok);color:#070C18}
 :root[data-theme="night"] .q-opt.is-wrong .q-l{background:var(--bad);border-color:var(--bad);color:#070C18}
 :root[data-theme="night"] .q-ta,
 :root[data-theme="night"] .q-report button,
