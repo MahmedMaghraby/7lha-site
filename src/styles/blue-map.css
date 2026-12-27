@@ -48,3 +48,12 @@ body{background:var(--bg);color:var(--ink)}
 .tabbar a.on .ti{background:var(--accent)}
 @media(min-width:900px){.tabbar{display:none}}
 @media(max-width:899px){body:has(.tabbar){padding-bottom:84px}}
+
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]):not([data-theme="night"]){
+    --bg:#070C18;--surface:#0E1526;--border:#1D2942;--field:#586B94;--ink:#E9EFFB;--muted:#9AA9C2;
+    --primary:#6D9BFF;--primary-press:#5A8AF0;--accent:#16244A;--accent-ink:#9CC0FF;
+    --ok:#4ADE9B;--ok-bg:#0C2A22;--bad:#FF8A80;--bad-bg:#2A1416;--track:#1B2740;
+    --on-primary:#08111F;
+  }
+}
