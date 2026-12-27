@@ -6,6 +6,7 @@ import { splitSteps } from '../../../../data/content.auto.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../../lib/supabase-public.js';
 import { singleQuestionLd } from '../../../../lib/schema.js';
 import { mathHtml } from '../../../../lib/math.js';
+import { texHtml, hasTex } from '../../../../lib/tex.js';
 
 export function getStaticPaths() {
   return maybeSample(allQuestions().filter((q) => q.paper)).map((q) => {
@@ -47,6 +48,8 @@ const hintTxt = isEn ? String(q.hintEn || '').trim() : String(q.hint || '').trim
 const showHint = isEn ? !!hintTxt : true;
 const okIdx = typeof q.answer === 'number' ? q.answer : -1;
 const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذجية') : (isEn ? 'Explanation' : 'الشرح');
+// الصفحة اللي فيها معادلة LaTeX بتجيب ستايل KaTeX، وغيرها مابيحمّلهوش أصلاً.
+const needsTex = hasTex(q.text) || choices.some(hasTex) || solBlocks.concat(otherBlocks).some(hasTex) || hasTex(hintTxt);
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const dims = img ? figureDims(img) : null;
 // Quiz + Question + Answer مبنيين من نفس الداتا اللي الصفحة بتعرضها.
@@ -63,6 +66,7 @@ const jsonld = singleQuestionLd(q, {
 <Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow
   ogType="article" ogImage={img || undefined}>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+{needsTex && <link rel="stylesheet" href="/katex/katex.min.css" />}
 <div class="qc-head" dir={isEn ? 'ltr' : 'rtl'}>
   <a class="qc-back" href={paperUrl(q.subject, q.paper)} aria-label={isEn ? 'Back to the paper' : 'ارجع للورقة'}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
@@ -83,7 +87,7 @@ const jsonld = singleQuestionLd(q, {
       <span class="qc-chip qc-marks">{isEn ? `${q.marks} mark${Number(q.marks) > 1 ? 's' : ''}` : (Number(q.marks) === 1 ? 'درجة' : Number(q.marks) === 2 ? 'درجتان' : `${num(q.marks, q.subject)} درجات`)}</span>
     )}
   </div>
-  <h1 class="qc-q"><span><Fragment set:html={mathHtml(clean(q.text))} /></span></h1>
+  <h1 class="qc-q"><span><Fragment set:html={texHtml(clean(q.text))} /></span></h1>
 {img && (
   <figure class="q-fig">
     <img src={img} alt={q.image_alt || `شكل سؤال ${num(q.qno, q.subject)}`} loading="lazy" decoding="async" width={dims ? dims.w : undefined} height={dims ? dims.h : undefined} />
@@ -95,7 +99,7 @@ const jsonld = singleQuestionLd(q, {
     {choices.map((c, i) => (
       <button class="q-opt qc-opt" type="button" data-i={i} data-ok={String(i) === String(q.answer) ? '1' : '0'}>
         <span class="q-l qc-l">{letters[i]}</span>
-        <span class="q-c qc-c"><Fragment set:html={mathHtml(clean(c))} /></span>
+        <span class="q-c qc-c"><Fragment set:html={texHtml(clean(c))} /></span>
         <span class="q-pc" data-pc={i} aria-hidden="true"></span>
         <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>
         <svg class="q-mark bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -156,11 +160,11 @@ const jsonld = singleQuestionLd(q, {
       )}
     </div>
     <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
-      {solBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span>{clean(st)}</p>)}
+      {solBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span><Fragment set:html={texHtml(clean(st))} /></p>)}
     </div>
     {otherBlocks.length > 0 && (
       <div class="q-solset qc-steps" data-lang={isEn ? 'ar' : 'en'} hidden>
-        {otherBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span>{clean(st)}</p>)}
+        {otherBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span><Fragment set:html={texHtml(clean(st))} /></p>)}
       </div>
     )}
     <p class="q-note" id="solNote" hidden></p>
