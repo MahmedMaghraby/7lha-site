@@ -172,11 +172,14 @@ import { mathHtml } from '../../lib/bidi.js';
 .t-opt:disabled{cursor:default}
 .t-l{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:13px;font-weight:600;color:var(--muted);margin-top:1px}
 .t-c{flex:1;min-width:0}
-.t-opt.is-right{border-color:var(--accent);background:var(--accent-soft);border-width:1.5px}
-.t-opt.is-right .t-l{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.t-opt.is-wrong{border-color:#B3261E;background:#FBEBE9;border-width:1.5px}
-:root[data-theme="night"] .t-opt.is-wrong{background:#2a1512;border-color:#e0796b}
-.t-opt.is-wrong .t-l{background:#B3261E;border-color:#B3261E;color:#fff}
+.t-opt.is-right{border-color:var(--ok);background:var(--ok-bg);border-width:1.5px}
+.t-opt.is-right .t-l{background:var(--ok);border-color:var(--ok);color:#FFFFFF}
+.t-opt.is-right .t-txt{color:var(--ok)}
+.t-opt.is-wrong{border-color:var(--bad);background:var(--bad-bg);border-width:1.5px}
+.t-opt.is-wrong .t-l{background:var(--bad);border-color:var(--bad);color:#FFFFFF}
+.t-opt.is-wrong .t-txt{color:var(--bad)}
+:root[data-theme="night"] .t-opt.is-right .t-l{color:#070C18}
+:root[data-theme="night"] .t-opt.is-wrong .t-l{color:#070C18}
 .t-sol{margin-top:20px}
 .t-show{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .t-show:hover{border-color:var(--faint)}
