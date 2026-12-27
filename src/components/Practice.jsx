@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
 import { loadProfile } from '../lib/auth.js';
+import { mathHtml } from '../lib/math.js';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
@@ -189,7 +190,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
         </button>
       </div>
-      <h2 className="q-qt">{clean(q.text)}</h2>
+      <h2 className="q-qt" dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />
       {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
 
       {isEssay ? (
@@ -210,7 +211,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
             return (
               <button key={i} type="button" className={cls} data-ok={String(i) === String(q.answer) ? '1' : '0'} onClick={() => pick(i)} disabled={has} aria-pressed={isPicked}>
                 <span className="q-l">{LETTERS[i]}</span>
-                <span className="q-c">{clean(c)}</span>
+                <span className="q-c" dangerouslySetInnerHTML={{ __html: mathHtml(clean(c)) }} />
                 {isRight && <IconCheck />}
                 {isPicked && !isRight && <IconX />}
               </button>
