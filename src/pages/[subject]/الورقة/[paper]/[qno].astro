@@ -60,22 +60,23 @@ const jsonld = {
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 <div class="q-meta">
 <p class="q-crumb">{ch ? <a href={chapterUrl(q.subject, ch)}>{ch.name}</a> : <a href={subjectUrl(q.subject)}>{s.name}</a>}</p>
-<span class="q-count">سؤال {num(nb.index, q.subject)} من {num(nb.total, q.subject)}</span>
+<span class="q-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
 <div class="q-actions">
   {showHint && (
-  <button type="button" class="q-act" id="hintBtn" aria-expanded="false" aria-label="تلميح" title="تلميح">
+  <button type="button" class="q-act" id="hintBtn" aria-expanded="false" aria-label={isEn ? 'Hint' : 'تلميح'} title={isEn ? 'Hint' : 'تلميح'}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
+    <span class="q-act-t">{isEn ? 'Hint' : 'تلميح'}</span>
   </button>
   )}
-  <button type="button" class="q-act" id="saveBtn" aria-pressed="false" aria-label="احفظ السؤال" title="احفظ">
+  <button type="button" class="q-act" id="saveBtn" aria-pressed="false" aria-label={isEn ? 'Save question' : 'احفظ السؤال'} title={isEn ? 'Save' : 'احفظ'}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
   </button>
-  <button type="button" class="q-act" id="reportBtn" aria-expanded="false" aria-label="بلّغ عن مشكلة" title="بلّغ">
+  <button type="button" class="q-act" id="reportBtn" aria-expanded="false" aria-label={isEn ? 'Report a problem' : 'بلّغ عن مشكلة'} title={isEn ? 'Report' : 'بلّغ'}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
   </button>
 </div>
 </div>
-<article>
+<article dir={isEn ? 'ltr' : 'rtl'}>
 
 <h1 class="q-qt">{clean(q.text)}</h1>
 {img && (
@@ -102,7 +103,7 @@ const jsonld = {
   </div>
 )}
 
-{showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
+{showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || (isEn ? 'No hint for this question.' : 'مفيش تلميح للسؤال ده.')}</p>}
 <dialog class="q-modal" id="reportDlg" aria-labelledby="reportTitle">
   <div class="q-card">
     <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
@@ -179,8 +180,8 @@ const jsonld = {
 })();
 </script>
 <div class="q-nav">
-  {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>السابق</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>أسئلة {ch ? ch.name : s.name}</a>}
-  {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>التالي</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>خلصت {ch ? ch.name : s.name}</a>}
+  {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
+  {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : `خلصت ${ch ? ch.name : s.name}`}</a>}
 </div>
 </Quiet>
 <script is:inline set:html={`(function(){

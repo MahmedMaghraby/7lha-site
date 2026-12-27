@@ -29,8 +29,9 @@ button{font-family:inherit;color:inherit}
 /* الهيدر: البراند ولينك واحد */
 .q-hd{position:sticky;inset-block-start:17px;top:17px;z-index:30;background:transparent;border:0;margin-block-start:17px;padding-inline:var(--g)}
 .q-hd-in{max-width:var(--frame);margin:0 auto;height:72px;padding:10px 16px;display:flex;align-items:center;gap:4px;border:1px solid var(--hair);border-radius:22px;background:rgba(247,245,239,.88);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 32px -14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.14)}
-.q-brand{font-family:var(--serif);font-size:21.6px;line-height:1;font-weight:700;display:inline-flex;align-items:baseline;gap:6px;color:var(--ink)}
+.q-brand{font-family:var(--serif);font-size:21.6px;line-height:1;font-weight:700;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .q-brand span{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--gold-text)}
+.q-brandmark{width:32px;height:32px;border-radius:8px;flex:0 0 32px;align-self:center}
 .q-grow{flex:1}
 .q-hd a.q-link{height:40px;padding:0 16px;border-radius:11px;font-size:12.8px;font-weight:600;color:var(--warm);display:inline-flex;align-items:center;transition:background .16s,color .16s}
 .q-hd a.q-link:hover{background:rgba(201,155,61,.12);color:var(--ink)}
@@ -146,7 +147,7 @@ button{font-family:inherit;color:inherit}
 .q-act:hover{color:var(--ink);background:var(--surface);border-color:var(--line)}
 .q-act svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .q-act#hintBtn{width:auto;padding:0 14px;gap:7px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:14px;font-weight:600;color:var(--ink2)}
-.q-act#hintBtn::after{content:"تلميح"}
+.q-act-t{white-space:nowrap}
 .q-act#hintBtn:hover{color:var(--ink);border-color:var(--gold)}
 .q-actions{gap:6px;margin-inline-start:auto}
 .q-act[aria-pressed=true]{color:var(--gold-text)}
@@ -254,3 +255,4 @@ body:has(.q-modal[open]){overflow:hidden}
 .q-theme .i-sun{display:none}
 :root[data-theme="night"] .q-theme .i-sun{display:block}
 :root[data-theme="night"] .q-theme .i-moon{display:none}
+body{min-height:100vh}
