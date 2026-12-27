@@ -47,7 +47,8 @@ export const readRef = () => {
 export const captureRefFromUrl = (search) => {
   try {
     if (readRef()) return readRef();
-    const code = normalizeRef(new URLSearchParams(search === undefined ? window.location.search : search).get('ref'));
+    const q = new URLSearchParams(search === undefined ? window.location.search : search);
+    const code = normalizeRef(q.get('c') || q.get('ref'));
     if (!code) return null;
     localStorage.setItem(REF_KEY, code);
     return code;

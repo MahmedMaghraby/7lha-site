@@ -54,6 +54,15 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   <div class="sect"><b>الأسئلة المحجوبة</b><span class="sm" id="heldcount"></span></div>
   <div id="held"></div>
 
+  <div class="sect"><b>كودات الدعوة</b><span class="sm" id="codescount"></span></div>
+  <form id="cnew" class="sect">
+    <label>كود جديد (حروف إنجليزي وأرقام) <input id="cnew_code" type="text" dir="ltr" placeholder="khaled1626" required /></label>
+    <label>اسم المركز أو المدرس <input id="cnew_label" type="text" /></label>
+    <button type="submit">أضف الكود</button>
+    <div id="cnew_msg" class="sm"></div>
+  </form>
+  <div id="codes"></div>
+
   <div class="sect"><b>تعديل سؤال</b></div>
   <form id="find" class="sect">
     <label>دور بـ external_id أو بنص السؤال
@@ -162,7 +171,7 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     if (email.toLowerCase() !== ADMIN) { session = null; localStorage.removeItem(SKEY); return gone(); }
     show('app');
     el('who').textContent = email;
-    await Promise.all([numbers(), held()]);
+    await Promise.all([numbers(), held(), codes()]);
   };
 
   const gone = () => { hide('boot'); hide('login'); hide('app'); show('gone'); };
@@ -205,6 +214,67 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     const body = rows.map((r) => '<tr><td class="x">' + esc(r.external_id) + '</td><td>' + esc(smap[r.subject_id] || '—') + '</td><td>' + esc(pmap[r.paper_id] || '—') + '</td><td>' + esc(r.question_no) + '</td><td>' + esc(r.flag_reason || '—') + '</td></tr>').join('');
     el('held').innerHTML = '<table class="held"><thead><tr><th>external_id</th><th>المادة</th><th>الورقة</th><th>رقم</th><th>السبب</th></tr></thead><tbody>' + body + '</tbody></table>';
   };
+
+  // كودات الدعوة: كل كود بعدد الأجهزة والمحاولات وآخر نشاط. مفيش أسماء —
+  // الجهاز هو الهوية الوحيدة على الموقع، فالأرقام دي أجهزة مش طلبة.
+  const newToken = () => (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : String(Date.now()) + Math.random().toString(16).slice(2));
+  const codes = async () => {
+    const rows = await api('/rest/v1/referral_codes?select=code,label,active,created_at,token&order=created_at.desc');
+    const att = await api('/rest/v1/attempts?select=referral_code,user_key,answered_at&referral_code=not.is.null&order=answered_at.desc&limit=5000');
+    const map = {};
+    att.forEach((a) => {
+      const k = a.referral_code;
+      if (!map[k]) map[k] = { devices: new Set(), attempts: 0, last: null };
+      map[k].devices.add(a.user_key);
+      map[k].attempts += 1;
+      if (!map[k].last || a.answered_at > map[k].last) map[k].last = a.answered_at;
+    });
+    el('codescount').textContent = ' — ' + rows.length + ' كود';
+    if (!rows.length) { el('codes').textContent = 'مفيش كودات لسه. أضف واحد من الفورم فوق.'; return; }
+    const body = rows.map((r) => {
+      const m = map[r.code] || { devices: new Set(), attempts: 0, last: null };
+      const centreLink = r.token ? location.origin + '/c/?t=' + encodeURIComponent(r.token) : '';
+      return '<tr>'
+        + '<td class="x">' + esc(r.code) + '</td>'
+        + '<td>' + esc(r.label || '—') + '</td>'
+        + '<td>' + Number(m.devices.size).toLocaleString('ar-EG') + '</td>'
+        + '<td>' + Number(m.attempts).toLocaleString('ar-EG') + '</td>'
+        + '<td>' + (m.last ? new Date(m.last).toLocaleDateString('ar-EG') : '—') + '</td>'
+        + '<td>' + (r.active ? 'شغال' : 'موقوف') + '</td>'
+        + '<td class="x">' + (r.token ? esc(r.token.slice(0, 6)) + '…' : '—') + ' <button type="button" class="rot" data-code="' + esc(r.code) + '">دوّر</button></td>'
+        + '<td>' + (centreLink ? '<a href="' + esc(centreLink) + '" target="_blank" rel="noopener">صفحة السنتر</a>' : '—') + '</td>'
+        + '</tr>';
+    }).join('');
+    el('codes').innerHTML = '<table class="held"><thead><tr><th>الكود</th><th>الاسم</th><th>أجهزة</th><th>محاولات</th><th>آخر نشاط</th><th>الحالة</th><th>التوكن</th><th>لينك السنتر</th></tr></thead><tbody>' + body + '</tbody></table>';
+  };
+
+  el('codes').addEventListener('click', async (e) => {
+    const b = e.target.closest('button.rot');
+    if (!b) return;
+    const code = b.getAttribute('data-code');
+    if (!confirm('تدوير توكن ' + code + '؟ اللينك القديم بتاع السنتر هيقف.')) return;
+    try {
+      await api('/rest/v1/referral_codes?code=eq.' + encodeURIComponent(code), { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ token: newToken() }) });
+      await codes();
+    } catch (err) {
+      alert('مش عارف أدوّر التوكن: ' + err.message);
+    }
+  });
+
+  el('cnew').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = el('cnew_code').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+    if (!code) { el('cnew_msg').textContent = 'الكود لازم حروف إنجليزي أو أرقام.'; return; }
+    try {
+      await api('/rest/v1/referral_codes', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify([{ code, label: el('cnew_label').value.trim() || null, token: newToken() }]) });
+      el('cnew_msg').textContent = 'اتضاف.';
+      el('cnew_code').value = '';
+      el('cnew_label').value = '';
+      await codes();
+    } catch (err) {
+      el('cnew_msg').textContent = 'مش عارف أضيف: ' + err.message;
+    }
+  });
 
   const FIELDS = ['question_text', 'choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e', 'correct_choice', 'solution_ar', 'hint_ar', 'flag_reason'];
   let editing = null;

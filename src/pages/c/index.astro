@@ -1,6 +1,11 @@
 ---
 // A centre's own numbers, by token only: /c/?t=TOKEN
 //
+// /c/<code> is the other job this path has: a student link carrying a referral
+// code. It stores the code (Base does that in the head) and sends the visitor
+// to the site. The centre page never reads a code from the path, so a code can
+// never be mistaken for a token: the token arrives in ?t= only.
+//
 // There are no accounts on this site, and a code like khaled1626 is printed on a
 // poster — it is a share code, not a secret. The token is the secret: long,
 // random, in no link a student ever sees, and revocable by rotation. The page
@@ -8,7 +13,7 @@
 // other, because the function takes a token and nothing else.
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="أرقام المركز — حلّها" description="أرقام الأجهزة اللي جت من كود المركز." path="/c/">
+<Base title="أرقام المركز — حلّها" description="أرقام الأجهزة اللي جت من كود المركز." path="/c/" noindex>
 <div class="hd"><div class="kicker">للمركز / للمدرس</div><h1>أرقام كودك</h1></div>
 <div id="centre" class="c-wrap">
   <p class="c-loading">بنجيب الأرقام…</p>
@@ -22,7 +27,11 @@ import Base from '../../layouts/Base.astro';
   const AR = '٠١٢٣٤٥٦٧٨٩';
   const ar = (n) => String(n ?? 0).replace(/[0-9]/g, (d) => AR[+d]);
   const box = document.getElementById('centre');
-  const token = new URLSearchParams(location.search).get('t') || (location.pathname.split('/')[2] || '');
+  const qp = new URLSearchParams(location.search);
+  const token = qp.get('t') || '';
+  // /c/<code> = لينك طالب بكود دعوة، مش صفحة سنتر. الكود اتخزن في الهيد،
+  // وبنوديه للرئيسية عشان يبدأ من الموقع نفسه.
+  if (!token && location.pathname.split('/')[2]) { location.replace('/'); }
   const show = (html) => { box.innerHTML = html; };
   (async () => {
     if (!token) return show('<p class="c-empty">اللينك ده ناقصه الرمز. خد اللينك كامل من اللي بعتلك الكود.</p>');
