@@ -1,0 +1,30 @@
+/* الباليتة الزرقا على أسماء المتغيرات القديمة.
+   الصفحات القديمة بتستخدم --line/--ink2/--gold… فبنربطها بمتغيرات الباليتة
+   الجديدة بدل ما نعيد كتابة كل صفحة. الشكل يتغيّر، السلوك مايتغيّرش. */
+:root{
+  --line: var(--border);
+  --line2: var(--border);
+  --ink2: var(--muted);
+  --ink3: var(--muted);
+  --gold: var(--primary);
+  --gold-text: var(--primary);
+  --accent-soft: var(--accent);
+  --warm: var(--bg);
+  --faint: var(--muted);
+  --muted: var(--muted);
+  --bg: var(--bg);
+  --serif: 'PlexAr', system-ui, sans-serif;
+  --display: 'PlexAr', system-ui, sans-serif;
+}
+html[data-theme="night"]{
+  --line: var(--border);
+  --line2: var(--border);
+  --ink2: var(--muted);
+  --ink3: var(--muted);
+  --gold: var(--primary);
+  --gold-text: var(--primary);
+  --accent-soft: var(--accent);
+  --warm: var(--bg);
+  --faint: var(--muted);
+}
+body{background:var(--bg);color:var(--ink)}
