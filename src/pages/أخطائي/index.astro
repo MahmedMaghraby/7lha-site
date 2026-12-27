@@ -29,7 +29,9 @@ import Base from '../../layouts/Base.astro';
 .wgroup>.unit b{font-size:17px}
 .wgroup>.unit span{font-size:13px;color:var(--ink2)}
 .wchap{margin-top:14px}
-.wchap>.sect{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wchap>.sect{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.wchap>.sect b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wchap>.sect span{flex:0 0 auto}
 .wchap .sect b{font-size:15px}
 .wrow{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
 .wrow:hover .wt{color:var(--gold-text)}
