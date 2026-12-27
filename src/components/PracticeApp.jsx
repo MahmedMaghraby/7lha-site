@@ -7,7 +7,11 @@ const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 
 export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null, lang = 'ar' }) {
-  const total = questions.length;
+  // اللوحة بتفتح مجموعة محددة: درس معيّن، وعدد أسئلة تحدده هي (?lesson=&n=).
+  // التصفية بتحصل بعد التحميل، مش في الرسم الأول، عشان الصفحة تفضل زي ما
+  // اتبنت على السيرفر ومايحصلش تعارض في الترطيب (hydration).
+  const [items, setItems] = useState(questions);
+  const total = items.length;
   const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
   // إعداد العرض: سؤال واحد في الشاشة (الافتراضي) أو الأسئلة تحت بعض. الإعداد
@@ -27,9 +31,31 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       if (lay === 'stacked' || lay === 'one') setLayout(lay);
       const md = localStorage.getItem('halha:mode');
       if (md === 'exam' || md === 'training') setMode(md);
+      const params = new URLSearchParams(window.location.search);
+      const wantLesson = params.get('lesson');
+      const wantN = parseInt(params.get('n') || '', 10);
+      if (wantLesson || wantN > 0) {
+        let picked = wantLesson ? questions.filter((q) => q.lesson === wantLesson) : questions;
+        if (wantN > 0) picked = picked.slice(0, wantN);
+        if (picked.length) setItems(picked);
+      }
     } catch (e) {}
     setReady(true);
   }, [storageKey]);
+
+  // لو اللوحة فتحت درس معيّن، سطر العنوان بيقول الدرس وعدد أسئلته بدل عدد الباب كله.
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.get('lesson')) return;
+      const sub = document.querySelector('.prac .sub');
+      if (sub) {
+        const title = (items[0] && items[0].lessonTitle) || 'الدرس';
+        const n = lang === 'ar' ? ar(items.length) : items.length;
+        sub.textContent = `${n} أسئلة من ${title}. تقدمك بيتحفظ على جهازك.`;
+      }
+    } catch (e) {}
+  }, [items, lang]);
 
   const chooseMode = (next) => {
     setMode(next);
@@ -50,12 +76,12 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     try { localStorage.setItem(storageKey, JSON.stringify(stamped)); } catch (e) {}
   };
 
-  const score = questions.filter((q) => q.answer !== undefined && q.answer !== null && state.a[q.id] !== undefined && String(state.a[q.id]) === String(q.answer)).length;
+  const score = items.filter((q) => q.answer !== undefined && q.answer !== null && state.a[q.id] !== undefined && String(state.a[q.id]) === String(q.answer)).length;
   const done = Object.keys(state.a).length;
   const idx = Math.min(Math.max(state.pos || 0, 0), total - 1);
 
   const reveal = (i) => {
-    const q = questions[i];
+    const q = items[i];
     if (statsEnabled() && q.type === 'mcq') {
       const picked = state.a[q.id];
       postAttempt(q.id, picked, picked !== undefined && String(picked) === String(q.answer));
@@ -66,7 +92,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   // وضع التدريب: الاختيار بيفتح التصحيح فوراً. الطالب بيختار، بيعرف صح ولا غلط
   // في اللحظة، من غير زرار تسليم. ده اللي بيخلي التدريب تدريب.
   const pick = (i, c) => {
-    const q = questions[i];
+    const q = items[i];
     if (state.rev[q.id]) return;
     const nextState = { ...state, a: { ...state.a, [q.id]: c } };
     if (mode === 'training') {
@@ -81,7 +107,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   const next = (i) => {
     if (i === total - 1) persist({ ...state, fin: true });
     else if (layout === 'stacked') {
-      const el = document.querySelector(`section.pq[data-id="${questions[i + 1].id}"]`);
+      const el = document.querySelector(`section.pq[data-id="${items[i + 1].id}"]`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else { persist({ ...state, pos: i + 1 }); window.scrollTo(0, 0); }
   };
@@ -89,7 +115,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   // التسليم: الإجابات كلها بتتبعت مرة واحدة، وبعدها المحاولة مقفولة. اللي
   // اتسلّم مش بيتغير — عشان كده «درجتي» لها معنى.
   const submitExam = async () => {
-    const answered = questions.filter((q) => state.a[q.id] !== undefined && state.a[q.id] !== -1);
+    const answered = items.filter((q) => state.a[q.id] !== undefined && state.a[q.id] !== -1);
     if (statsEnabled()) {
       await Promise.all(answered.filter((q) => q.type === 'mcq').map((q) => {
         const c = state.a[q.id];
@@ -105,7 +131,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     window.scrollTo(0, 0);
   };
 
-  const wrong = questions.filter((q) => q.answer !== undefined && q.answer !== null && state.a[q.id] !== undefined && String(state.a[q.id]) !== String(q.answer));
+  const wrong = items.filter((q) => q.answer !== undefined && q.answer !== null && state.a[q.id] !== undefined && String(state.a[q.id]) !== String(q.answer));
 
   return (
     <div className="prac" data-ready={ready ? '1' : '0'}>
@@ -131,7 +157,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
 
       {!state.fin && (
         <div>
-          {questions.map((q, i) => {
+          {items.map((q, i) => {
             const picked = state.a[q.id] !== undefined && state.a[q.id] !== -1 ? state.a[q.id] : null;
             const open = !!state.rev[q.id];
             const mcq = q.choices && q.choices.length > 0;

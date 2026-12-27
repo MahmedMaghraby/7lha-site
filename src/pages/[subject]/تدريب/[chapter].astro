@@ -18,6 +18,8 @@ const nextCh = chapters.slice(i + 1).find((x) => chapterQuestions(sid, x.id).len
 const anyMcq = list.some((q) => q.type !== 'essay' && (q.choices || []).filter((c) => c !== null && String(c).trim() !== '').length > 0);
 const questions = list.map((q) => ({
   id: q.id, qno: q.qno, text: q.text, type: q.type,
+  lesson: q.lesson && q.lesson.number != null ? String(q.lesson.number) : '',
+  lessonTitle: q.lesson && q.lesson.title ? String(q.lesson.title) : '',
   choices: q.choices || null,
   answer: typeof q.answer === 'number' ? q.answer : null,
   steps: q.steps, final: q.final, hint: q.hint || '', img: figureExists(q.img) ? q.img : null, imgAlt: q.imgAlt || '',
