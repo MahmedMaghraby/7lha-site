@@ -23,7 +23,7 @@ const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
 {subs.map((s) => (
   <a class="q-row" href={subjectUrl(s.id)} data-s={s.id}>
     <span class="q-t">{s.name}</span>
-    <span class="q-m">{num(s.chapterCount, s.id)} {s.unitPlural} · {num(s.count, s.id)} سؤالًا</span>
+    <span class="q-m" dir={/_en$/.test(s.id) ? 'ltr' : 'rtl'}>{num(s.chapterCount, s.id)} {s.unitPlural} · {num(s.count, s.id)} {/_en$/.test(s.id) ? 'questions' : 'سؤالًا'}</span>
     <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
   </a>
 ))}
