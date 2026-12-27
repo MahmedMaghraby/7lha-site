@@ -334,6 +334,9 @@ export function buildFromSnapshot(snap) {
       kind: p.kind || 'model',
       marks_source: p.marks_source || 'unknown',
       mark_scheme: p.mark_scheme || '',
+      // لينك الورقة الأصلية (PDF) — من غير السطر ده الورقة بتوصل من الداتابيز
+      // وبعدين يتوه هنا، والزرار ما يظهرش أبدًا.
+      pdf_url: p.pdf_url || '',
     };
     (order[p.subject_slug] = order[p.subject_slug] || []).push(p.slug);
   }
