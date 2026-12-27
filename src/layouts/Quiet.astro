@@ -38,6 +38,7 @@ const shareImage = new URL(ogImage, site).href;
 <link rel="alternate" type="application/xml" href="/sitemap.xml" />
 <slot name="head" />
 <script is:inline>
+(function(){try{if(localStorage.getItem('halha:ref'))return;var q=new URLSearchParams(location.search),c=q.get('c')||q.get('ref');if(c){c=String(c).trim().toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40);if(c)localStorage.setItem('halha:ref',c)}}catch(e){}})();
 (function(){try{var t=localStorage.getItem('halha:theme');if(t==='dark'){t='night'}if(t!=='night'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'night':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 </script>
 </head>
