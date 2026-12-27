@@ -16,7 +16,7 @@ const { after = '/' } = Astro.props;
 
   <fieldset>
     <legend>الشعبة</legend>
-    {tracks.map((t) => (<label class="inline"><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} checked={t.id === 'sci-bio'} /> {t.label} <span class="muted">— {t.lang}</span></label>))}
+    {tracks.map((t) => (<label class="inline"><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} checked={t.id === 'sci-bio'} /> {t.label}{t.hasLang && <span class="muted">— عربي / لغات</span>}</label>))}
   </fieldset>
 
   <fieldset>
