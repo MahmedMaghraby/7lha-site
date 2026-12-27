@@ -1,6 +1,6 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
+import { num, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
@@ -33,12 +33,12 @@ const lessonsOf = (list) => {
 ---
 <Quiet
   title={`${info.name} — حلّها`}
-  description={`أسئلة ${info.name} مقسمة على ${unitWord(sid, true)} كتاب الوزارة، ${ar(qs.length)} سؤالًا محلولًا.`}
+  description={`أسئلة ${info.name} مقسمة على ${unitWord(sid, true)} كتاب الوزارة، ${num(qs.length, sid)} سؤالًا محلولًا.`}
   path={subjectUrl(sid)}
 >
 <p class="q-crumb"><a href="/المواد/">موادك</a></p>
 <h1 class="q-h1">{info.name}</h1>
-<p class="q-sub">{ar(chapters.length)} {unitWord(sid, true)} · {ar(qs.length)} سؤالًا</p>
+<p class="q-sub">{num(chapters.length, sid)} {unitWord(sid, true)} · {num(qs.length, sid)} سؤالًا</p>
 
 <div class="q-seg" role="tablist" aria-label="طريقة الحل">
   <button type="button" role="tab" aria-selected="true" data-panel="ch">شباتر</button>
@@ -53,9 +53,9 @@ const lessonsOf = (list) => {
   return (
     <div class="q-acc" data-acc>
       <button class="q-row" type="button" aria-expanded="false">
-        <span class="q-n">{ar(c.id)}</span>
+        <span class="q-n">{num(c.id, sid)}</span>
         <span class="q-t">{c.name}</span>
-        <span class="q-m">{ar(list.length)}</span>
+        <span class="q-m">{num(list.length, sid)}</span>
         <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
       </button>
       <div class="q-acc-body" hidden>
@@ -67,13 +67,13 @@ const lessonsOf = (list) => {
               <label class="q-lesson">
                 <input type="checkbox" checked value={l.key} data-lesson />
                 <span>{l.title}</span>
-                <span class="q-m">{ar(list.filter((q) => lkeyOf(q.lesson) === l.key).length)}</span>
+                <span class="q-m">{num(list.filter((q) => lkeyOf(q.lesson) === l.key).length, sid)}</span>
               </label>
             )) : (
               <label class="q-lesson">
                 <input type="checkbox" checked value="" data-lesson />
                 <span>كل الأسئلة</span>
-                <span class="q-m">{ar(list.length)}</span>
+                <span class="q-m">{num(list.length, sid)}</span>
               </label>
             )}
             <a class="q-btn" data-start href={chapterUrl(sid, c)}>ابدأ</a>

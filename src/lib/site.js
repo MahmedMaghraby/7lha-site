@@ -59,6 +59,8 @@ export const figureExists = (img) => {
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
+// الأرقام في المسار الإنجليزي لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
+export const num = (n, sid) => (/_en$/.test(String(sid || '')) ? String(n == null ? '' : n) : ar(n));
 
 // الصف بيتحسب من المادة، مش ثابت للموقع كله: البرمجة مادة تانية بكالوريا
 // (كتاب الوزارة بيقول 2nd Year)، والباقي تالتة. العنوان اللي جاي من المحتوى

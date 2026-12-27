@@ -1,7 +1,7 @@
 ---
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, subjectUrl, paperUrl, subjectPath, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, num, subjectUrl, paperUrl, subjectPath, gradeShort } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
@@ -20,12 +20,12 @@ const HELD_WHY = 'الورقة الأصلية المطبوعة فيها حروف
 ---
 <Quiet
   title={`${label} — ${info.name} — حلّها`}
-  description={`${label}: ${ar(list.length)} سؤالًا محلولًا في ${info.name}. ابدأ التدريب وسؤال واحد في الشاشة.`}
+  description={`${label}: ${num(list.length, sid)} سؤالًا محلولًا في ${info.name}. ابدأ التدريب وسؤال واحد في الشاشة.`}
   path={paperUrl(sid, pid)}
 >
 <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
 <h1 class="q-h1">{label}</h1>
-<p class="q-sub">{ar(list.length)} سؤالًا{held > 0 ? ` · ${ar(held)} سؤال مش متاح` : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
+<p class="q-sub">{num(list.length, sid)} سؤالًا{held > 0 ? ` · ${num(held, sid)} سؤال مش متاح` : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
 {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
 <Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate="ابدأ التدريب" backHref={subjectUrl(sid)} backLabel={info.name} />
 </Quiet>

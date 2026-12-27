@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PracticeApp from '../../../components/PracticeApp.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, unitWord, subjectPath, slug, figureExists, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, num, unitWord, subjectPath, slug, figureExists, gradeShort } from '../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id)
@@ -27,14 +27,14 @@ const questions = list.map((q) => ({
 ---
 <Base
   title={`تدريب ${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''}`}
-  description={`تدريب على أسئلة ${c.name} من نماذج الوزارة، سؤال ورا سؤال مع الحل خطوة بخطوة. ${ar(list.length)} أسئلة.`}
+  description={`تدريب على أسئلة ${c.name} من نماذج الوزارة، سؤال ورا سؤال مع الحل خطوة بخطوة. ${num(list.length, sid)} أسئلة.`}
   path={practiceUrl(sid, c)}
   noindex
   crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: chapterUrl(sid, c), label: unitWord(sid) + ' ' + ar(c.id) }, { label: 'تدريب' }]}
 >
 <div class="prac" id="prac">
-<div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {ar(c.id)}</div><h1>{c.name}</h1>
-<p class="sub">{ar(list.length)} أسئلة من النماذج الاسترشادية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
+<div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {num(c.id, sid)}</div><h1>{c.name}</h1>
+<p class="sub">{num(list.length, sid)} أسئلة من النماذج الاسترشادية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
 <PracticeApp
   client:load
   questions={questions}

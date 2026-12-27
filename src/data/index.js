@@ -36,13 +36,16 @@ const yearNumber = (pid) => {
     .replace(/[^0-9]/g, '');
   return raw ? parseInt(raw, 10) : null;
 };
+const enPaper = (pid) => /_en$/.test(String((PAPERS[pid] || {}).subject || ''));
 export const paperExamYear = (pid) => {
   const y = yearNumber(pid);
-  return y ? toArabicDigits(y) : '';
+  if (!y) return '';
+  return enPaper(pid) ? String(y) : toArabicDigits(y);
 };
 export const paperAcademicYear = (pid) => {
   const y = yearNumber(pid);
-  return y ? `${toArabicDigits(y - 1)}/${toArabicDigits(y)}` : '';
+  if (!y) return '';
+  return enPaper(pid) ? `${y - 1}/${y}` : `${toArabicDigits(y - 1)}/${toArabicDigits(y)}`;
 };
 // الاسم اللي بيتعرض للطالب: من غير اسم ملف، ومن غير قوس جواه كلمة ملف/pdf،
 // وبأرقام عربية. الاسم الخام بيفضل زي ما هو في القاعدة والفهرس.
@@ -63,7 +66,9 @@ export const paperCleanLabel = (pid) => {
   const parts = cleaned.split(/\s+[—–]\s+/).map((x) => x.trim()).filter(Boolean);
   const kept = subjName ? parts.filter((x) => x !== subjName && x !== (PAPERS[pid] || {}).subject) : parts;
   const rejoined = (kept.length ? kept : parts).join(' — ');
-  return toArabicDigits(rejoined || raw);
+  // المسار الإنجليزي بأرقام لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
+  const en = /_en$/.test(String((PAPERS[pid] || {}).subject || ''));
+  return en ? (rejoined || raw) : toArabicDigits(rejoined || raw);
 };
 export const paperKind = (pid) => (PAPERS[pid] && PAPERS[pid].kind) || 'model';
 export const questionYear = (q) => paperYear(q.paper);

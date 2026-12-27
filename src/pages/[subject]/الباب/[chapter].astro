@@ -1,7 +1,7 @@
 ---
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, subjectUrl, chapterUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, num, subjectUrl, chapterUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
@@ -40,18 +40,18 @@ const prev = chapters[i - 1];
 const next = chapters[i + 1];
 ---
 <Quiet
-  title={`${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''} (${ar(list.length)} سؤالًا محلولًا)`}
-  description={`أسئلة ${c.name} في ${info.name}: ${ar(list.length)} سؤالًا من نماذج الوزارة، مع الحل خطوة بخطوة.`}
+  title={`${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''} (${num(list.length, sid)} سؤالًا محلولًا)`}
+  description={`أسئلة ${c.name} في ${info.name}: ${num(list.length, sid)} سؤالًا من نماذج الوزارة، مع الحل خطوة بخطوة.`}
   path={chapterUrl(sid, c)}
 >
-<p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a> · {unitWord(sid)} {ar(c.id)}</p>
+<p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a> · {unitWord(sid)} {num(c.id, sid)}</p>
 <h1 class="q-h1">{c.name}</h1>
 {lessonGroups.length > 1 && (
   <div class="q-lessons">
     <p class="q-sub">دروس {c.name}: اختار درس، أو حلّ الشابتر كله.</p>
     <div class="q-lchips">
       {lessonGroups.map((l) => (
-        <a class="q-btn ghost" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>{l.title || l.key} · {ar(l.count)}</a>
+        <a class="q-btn ghost" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>{l.title || l.key} · {num(l.count, sid)}</a>
       ))}
     </div>
   </div>
