@@ -92,7 +92,7 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
         <button className="sbtn" type="submit">ابحث</button>
       </form>
 
-      <div className="chips">
+      <div className="chips sr-chips" role="group" aria-label="المادة">
         <span className="lbl">المادة</span>
         <a className={'chip' + (sid === 'all' ? ' on' : '')} href="/بحث/" onClick={(e) => { e.preventDefault(); setSid('all'); setCh('all'); syncUrl({ sid: 'all', ch: 'all' }); }}>الكل</a>
         {subjects.map((s) => (
@@ -101,10 +101,10 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
         ))}
       </div>
 
-      <div className="chips">
+      <div className="sr-filters">
         <span className="lbl">الباب</span>
         <select value={ch} onChange={(e) => { setCh(e.target.value); syncUrl({ ch: e.target.value }); }}
-          style={{ border: '1px solid var(--line2)', borderRadius: 8, background: 'var(--bg)', color: 'var(--ink)', fontFamily: 'inherit', fontSize: 15, padding: '8px 10px', maxWidth: '100%' }}>
+          className="sr-sel" aria-label="الباب">
           <option value="all">كل الأبواب</option>
           {subjects.map((s) => (
             <optgroup key={s.id} label={s.name}>
@@ -114,7 +114,7 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
         </select>
         <span className="lbl">الورقة</span>
         <select value={pid} onChange={(e) => { setPid(e.target.value); syncUrl({ pid: e.target.value }); }}
-          style={{ border: '1px solid var(--line2)', borderRadius: 8, background: 'var(--bg)', color: 'var(--ink)', fontFamily: 'inherit', fontSize: 15, padding: '8px 10px', maxWidth: '100%' }}>
+          className="sr-sel" aria-label="الورقة">
           <option value="all">كل الأوراق</option>
           {papers.map((p) => (<option key={p.id} value={p.id}>{p.s} — {p.label}</option>))}
         </select>
