@@ -529,7 +529,16 @@ def main():
             ch_name = str(r.get('chapter') or '').strip()
             if ch_name.startswith('الفصل') or ch_name.startswith('الباب'):
                 ch_name = ch_name.split(':', 1)[-1].strip() if ':' in ch_name else ch_name
-            ch_name = ch_name or f'{unit} 1'
+            # الشابتر وحدة التجميع: السؤال لازم يعرف تابعلأي باب، ومفيش سؤال
+            # بيتنشر من غير باب. البنك اللي اسم بابه مش مطابق لاسم في المادة
+            # بيتوقف صفه في held-back.json بسببه، بدل ما ينشر على أول باب
+            # (وده كان بيحط السؤال في باب غلط من غير ما حد ياخد باله).
+            if not ch_name:
+                held.append({'file': base, 'subject': sid, 'paper': label,
+                             'question_no': r.get('question_no'), 'reason': 'السؤال مالوش باب',
+                             'flag_reason': r.get('flag_reason'),
+                             'question_text': str(r.get('question_text') or '')[:160]})
+                continue
             n = chapter_number(r, META[sid])
             if n is None:
                 n = next_chapter_no.setdefault(sid, [1])[0]

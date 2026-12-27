@@ -170,6 +170,10 @@ def main():
             'printed_number': q.get('printed_number'),
         })
     print('questions to post', len(rows), 'skipped (no paper/chapter)', skipped)
+    if skipped:
+        sys.exit(f'{skipped} questions have no paper or no chapter, so they cannot be filed. '
+                 'A question with no chapter is published under a chapter it does not belong to, '
+                 'which is how a student studies the wrong lesson: fix the bank and load it again.')
 
     done = 0
     for i in range(0, len(rows), 200):
