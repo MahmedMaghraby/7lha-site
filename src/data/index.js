@@ -17,7 +17,8 @@ export const chapterById = (sid, id) => chaptersOf(sid).find((c) => c.id === id)
 export const chapterBySlug = (sid, s) => chaptersOf(sid).find((c) => S.slug(c.name) === s);
 // A paper whose every question is held has nothing to show, so it is not
 // listed and its page is not built: an empty paper is worse than a missing one.
-export const papersOf = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].papers.filter((pid) => paperQuestions(pid).length) : []);
+// ورقة ليها أسئلة، أو ورقة ليها لينك PDF أصلي: الاتنين ليهم صفحة.
+export const papersOf = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].papers.filter((pid) => paperQuestions(pid).length || (paperOf(pid) || {}).pdf_url) : []);
 export const paperOf = (pid) => S.paperOf(pid);
 export const paperYear = (pid) => (PAPERS[pid] && PAPERS[pid].year) || '٢٠٢٦';
 
