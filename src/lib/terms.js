@@ -156,29 +156,25 @@ const KEYS = Object.keys(TERMS).sort((a, b) => b.length - a.length);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const WORD = new Map(KEYS.map((k) => [k, new RegExp(`(?<![A-Za-z\\-])${esc(k)}(?![A-Za-z\\-])`, 'gi')]));
 
-// «الـ» ملزوقة بمصطلح إنجليزي: العربي بياخد أداة التعريف مرة واحدة بس.
-const DEF_TERM = /الـ\s*([A-Za-z][A-Za-z'\-]*(?: [A-Za-z][A-Za-z'\-]*){0,3})/g;
-const lookup = (raw) => {
-  const t = String(raw || '').trim().toLowerCase();
-  if (!t) return null;
-  if (TERMS[t]) return TERMS[t];
-  // أطول مطابقة بادئة (الـspinous process)
-  for (const k of KEYS) if (t.startsWith(k)) return TERMS[k];
-  return null;
-};
+// قاعدة واحدة: بنستبدل مصطلح إنجليزي بس لما يكون المصطلح كامل لوحده.
+// ممنوع نستبدل كلمة جوه عبارة إنجليزي أطول — ده اللي كان بيطلع «الـsuperior مفصلي process».
+const LATIN_RUN = /[A-Za-z][A-Za-z'\-]*(?: [A-Za-z][A-Za-z'\-]*)*/g;
+const exact = (raw) => TERMS[String(raw || '').trim().toLowerCase()] || null;
 
 export const arabizeTerms = (text) => {
   let s = String(text == null ? '' : text);
   if (!/[A-Za-z]/.test(s)) return s;
-  s = s.replace(DEF_TERM, (m, word) => {
-    const hit = lookup(word);
+  // ١) «الـ» + مصطلح إنجليزي: بنحاول المصطلح كامل، ولو مش معروف بنسيبه زي ما هو.
+  s = s.replace(/الـ\s*([A-Za-z][A-Za-z'\-]*(?: [A-Za-z][A-Za-z'\-]*){0,3})/g, (m, run) => {
+    const hit = exact(run);
     if (!hit) return m;
     const ar = hit[0];
     return ar.startsWith('ال') ? ar : `ال${ar}`;
   });
-  for (const k of KEYS) {
-    const re = WORD.get(k);
-    if (re.test(s)) s = s.replace(re, TERMS[k][0]);
-  }
+  // ٢) مصطلح إنجليزي لوحده، بشرط إنه المصطلح كله مش جزء من عبارة أطول.
+  s = s.replace(LATIN_RUN, (run) => {
+    const hit = exact(run);
+    return hit ? hit[0] : run;
+  });
   return s;
 };
