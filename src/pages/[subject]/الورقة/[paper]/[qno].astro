@@ -3,6 +3,7 @@ import Quiet from '../../../../layouts/Quiet.astro';
 import { maybeSample } from '../../../../lib/preview.js';
 import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, subjectPath, figureExists, figureDims } from '../../../../data/index.js';
 import { splitSteps } from '../../../../data/content.auto.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../../lib/supabase-public.js';
 
 export function getStaticPaths() {
   return maybeSample(allQuestions().filter((q) => q.paper)).map((q) => {
@@ -98,6 +99,7 @@ const jsonld = {
       <button class="q-opt qc-opt" type="button" data-i={i} data-ok={String(i) === String(q.answer) ? '1' : '0'}>
         <span class="q-l qc-l">{letters[i]}</span>
         <span class="q-c qc-c">{clean(c)}</span>
+        <span class="q-pc" data-pc={i} aria-hidden="true"></span>
         <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>
         <svg class="q-mark bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
@@ -113,6 +115,7 @@ const jsonld = {
 {showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || (isEn ? 'No hint for this question.' : 'مفيش تلميح للسؤال ده.')}</p>}
 
 <p class="qc-verdict" id="verdict" hidden role="status"></p>
+<div class="qc-crowd" id="crowd" hidden></div>
 <dialog class="q-modal" id="reportDlg" aria-labelledby="reportTitle">
   <div class="q-card">
     <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
@@ -227,6 +230,11 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-essay{margin-top:16px}
 .qc-verdict{margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600}
 .qc-verdict{background:var(--surface-soft);border:1px solid var(--line);border-inline-start:3px solid var(--gold);color:var(--ink)}
+/* نسبة اللي اختاروا الاختيار ده: بعد الإجابة بس، وبتقعد في آخر الصف */
+.q-pc{margin-inline-start:auto;align-self:center;font-size:13px;line-height:1;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-pc:empty{display:none}
+.qc-crowd{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);font-size:14px;line-height:1.7;color:var(--ink2)}
+.qc-crowd[hidden]{display:none}
 .qc-verdict.is-ok,.qc-verdict.is-bad{background:var(--surface-soft);border-color:var(--line);border-inline-start-color:var(--gold);color:var(--ink)}
 .qc-opts.is-locked .qc-opt:not(.is-right):not(.is-wrong){opacity:.55}
 .qc-opt .q-mark{flex:0 0 auto;width:20px;height:20px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-inline-start:auto;display:none}
@@ -288,6 +296,55 @@ function showSol(right){
     });
   }
 })();
+// ── إجابات الطلبة ────────────────────────────────────────────────────────
+// النسب مبتظهرش قبل ما الطالب يختار: بتتجاب وتتعرض بعد الإجابة بس (أو لما
+// يفتح سؤال جاوبه قبل كده). الحساب كله من question_stats و
+// question_option_shares، والمقام هو attempts بتاع question_stats نفسه.
+var SB_URL=${JSON.stringify(SUPABASE_URL)},SB_KEY=${JSON.stringify(SUPABASE_ANON_KEY)};
+var crowdEl=document.getElementById('crowd');
+var MIN_ATTEMPTS=20;
+function arNum(n){var d='٠١٢٣٤٥٦٧٨٩';return ${isEn ? 'String(n)' : "String(n).replace(/[0-9]/g,function(x){return d[+x]})"};}
+function showCrowd(){
+  if(!crowdEl||crowdEl.getAttribute('data-on')==='1')return;
+  crowdEl.setAttribute('data-on','1');
+  var h={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
+  fetch(SB_URL+'/rest/v1/questions?select=id&external_id=eq.'+encodeURIComponent(qid)+'&limit=1',{headers:h})
+    .then(function(r){return r.ok?r.json():[]})
+    .then(function(rows){
+      var id=rows&&rows[0]&&rows[0].id;
+      if(!id)return null;
+      return Promise.all([
+        fetch(SB_URL+'/rest/v1/question_stats?select=*&question_id=eq.'+id,{headers:h}).then(function(r){return r.ok?r.json():[]}),
+        fetch(SB_URL+'/rest/v1/question_option_shares?select=chosen_choice,n&question_id=eq.'+id,{headers:h}).then(function(r){return r.ok?r.json():[]})
+      ]);
+    })
+    .then(function(res){
+      if(!res)return;
+      var st=res[0][0]||null,shares=res[1]||[];
+      var attempts=st?Number(st.attempts||0):0;
+      if(attempts<MIN_ATTEMPTS){
+        crowdEl.textContent=${JSON.stringify(isEn ? 'Not enough answers on this question yet to show percentages.' : 'لسه مفيش إجابات كفاية على السؤال ده عشان نعرض نسب.')};
+        crowdEl.hidden=false;
+        return;
+      }
+      var pct=Number(st.correct_pct!=null?st.correct_pct:(attempts?st.correct/attempts*100:0));
+      [].slice.call(document.querySelectorAll('.q-pc')).forEach(function(slot){
+        var i=Number(slot.getAttribute('data-pc'));
+        var letter='abcde'.charAt(i);
+        var row=null;
+        for(var j=0;j<shares.length;j++){if(String(shares[j].chosen_choice)===letter){row=shares[j];break;}}
+        slot.textContent=row?arNum(Math.round(Number(row.n||0)/attempts*100))+'٪':'';
+      });
+      crowdEl.textContent=arNum(Math.round(pct))+'٪ '+${JSON.stringify(isEn ? 'got it right on the first try' : 'جاوبوه صح من أول مرة')}+' · '+arNum(attempts)+' '+${JSON.stringify(isEn ? 'attempts' : 'محاولة')};
+      crowdEl.hidden=false;
+    })
+    .catch(function(){});
+}
+// سؤال جاوبه قبل كده: النسب تظهر من غير ما يعيد الإجابة
+try{
+  var solved=JSON.parse(localStorage.getItem('solved:'+subj)||'[]');
+  if(solved.indexOf(qid)!==-1)showCrowd();
+}catch(err){}
 var opts=document.getElementById('opts');
 if(opts){
   opts.addEventListener('click',function(e){
@@ -301,6 +358,7 @@ if(opts){
       else if(x===b){x.classList.add('is-wrong');var w=x.querySelector('.q-mark.bad');if(w)w.hidden=false;}
     });
     showSol(b.getAttribute('data-ok')==='1');
+    showCrowd();
     try{var k='solved:'+subj,d=JSON.parse(localStorage.getItem(k)||'[]');if(d.indexOf(qid)===-1){d.push(qid);localStorage.setItem(k,JSON.stringify(d));}}catch(err){}
   });
 }
@@ -316,6 +374,7 @@ try{
         x.disabled=true;
         if(x.getAttribute('data-ok')==='1'){x.classList.add('is-right');var m=x.querySelector('.q-mark.ok');if(m)m.hidden=false;}
       });
+      showCrowd();
     }
     showSol(null);
   }
