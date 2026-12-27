@@ -56,7 +56,7 @@ const jsonld = {
   },
 };
 ---
-<Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)}>
+<Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 <div class="q-meta">
 <p class="q-crumb">{ch ? <a href={chapterUrl(q.subject, ch)}>{ch.name}</a> : <a href={subjectUrl(q.subject)}>{s.name}</a>}</p>
