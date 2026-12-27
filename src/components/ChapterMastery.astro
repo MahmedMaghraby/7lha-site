@@ -25,14 +25,38 @@ if (box && URL_BASE && KEY) {
   try { userKey = localStorage.getItem('halha:user'); } catch (e) {}
   if (userKey && qids.length) {
     const want = new Set(qids);
-    fetch(`${URL_BASE}/rest/v1/attempts?select=is_correct,questions(external_id)&user_key=eq.${encodeURIComponent(userKey)}`, {
-      headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
-    })
-      .then((r) => (r.ok ? r.json() : []))
+    const auth = { apikey: KEY, Authorization: `Bearer ${KEY}` };
+    // القراءة المباشرة من attempts محتاجة صلاحية قراءة عامة. لو الجدول اتقفل
+    // قدام الزائر، الـRPC بيرجّع آخر نتيجة لكل سؤال للجهاز ده بس، من غير ما
+    // نكشف صفوف حد تاني. ولو الدالة نفسها لسه مش موجودة، بنرجع للطريقة القديمة.
+    const viaRpc = () =>
+      fetch(`${URL_BASE}/rest/v1/rpc/get_device_mastery`, {
+        method: 'POST',
+        headers: { ...auth, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_user_key: userKey }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rows) =>
+          Array.isArray(rows)
+            ? rows.map((x) => ({ ext: x.external_id, is_correct: !!x.last_correct }))
+            : null
+        )
+        .catch(() => null);
+    const viaTable = () =>
+      fetch(`${URL_BASE}/rest/v1/attempts?select=is_correct,questions(external_id)&user_key=eq.${encodeURIComponent(userKey)}`, {
+        headers: auth,
+      })
+        .then((r) => (r.ok ? r.json() : []))
+        .then((rows) =>
+          rows.map((row) => ({ ext: row.questions && row.questions.external_id, is_correct: !!row.is_correct }))
+        )
+        .catch(() => []);
+    viaRpc()
+      .then((rows) => rows || viaTable())
       .then((rows) => {
         const seen = new Map();
         for (const row of rows) {
-          const ext = row.questions && row.questions.external_id;
+          const ext = row.ext;
           if (!ext || !want.has(ext)) continue;
           // آخر محاولة للسؤال هي اللي تتحسب، مش كل محاولة
           if (!seen.has(ext) || row.is_correct) seen.set(ext, !!row.is_correct);

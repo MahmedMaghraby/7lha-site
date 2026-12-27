@@ -479,9 +479,23 @@ function showCrowd(){
       var id=rows&&rows[0]&&rows[0].id;
       if(!id)return null;
       return Promise.all([
-        fetch(SB_URL+'/rest/v1/question_stats?select=*&question_id=eq.'+id,{headers:h}).then(function(r){return r.ok?r.json():[]}),
-        fetch(SB_URL+'/rest/v1/question_option_shares?select=chosen_choice,n&question_id=eq.'+id,{headers:h}).then(function(r){return r.ok?r.json():[]})
-      ]);
+        fetch(SB_URL+'/rest/v1/question_stats?select=*&question_id=eq.'+id,{headers:h}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}),
+        fetch(SB_URL+'/rest/v1/question_option_shares?select=chosen_choice,n&question_id=eq.'+id,{headers:h}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;})
+      ]).then(function(pair){
+        var statsRows=pair[0],shareRows=pair[1];
+        if(statsRows&&statsRows[0])return [statsRows,shareRows||[]];
+        // الإحصاءات جاية من view فوق attempts. لو الجدول اتقفل أو الـview رجع
+        // فاضي، بنقرا الـRPC المجمّع اللي بيرجّع نفس الأرقام من غير بيانات طالب.
+        return fetch(SB_URL+'/rest/v1/rpc/get_question_stats',{
+          method:'POST',
+          headers:Object.assign({'Content-Type':'application/json'},h),
+          body:JSON.stringify({p_question_id:id})
+        }).then(function(r){return r.ok?r.json():null}).then(function(j){
+          if(!j)return [statsRows||[],shareRows||[]];
+          var sh=(j.shares||[]).map(function(x){return {chosen_choice:x.choice,n:x.n};});
+          return [[{attempts:j.attempts,correct:j.correct,correct_pct:j.correct_pct}],sh];
+        }).catch(function(){return [statsRows||[],shareRows||[]];});
+      });
     })
     .then(function(res){
       if(!res){if(crowdEl){crowdEl.classList.remove('is-loading');crowdEl.hidden=true;}return;}

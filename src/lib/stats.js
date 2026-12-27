@@ -204,15 +204,34 @@ export const fetchStats = async (externalId) => {
   if (!id) return null;
   try {
     const [totals, shares] = await Promise.all([
-      fetch(`${URL_BASE}/rest/v1/question_stats?select=*&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])),
-      fetch(`${URL_BASE}/rest/v1/question_option_shares?select=chosen_choice,n&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])),
+      fetch(`${URL_BASE}/rest/v1/question_stats?select=*&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch(`${URL_BASE}/rest/v1/question_option_shares?select=chosen_choice,n&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
     ]);
-    const row = totals[0] || null;
+    let row = totals[0] || null;
+    let shareRows = shares;
+    // الـviews دول فوق attempts. لو الجدول اتقفل قدام الزائر، الـRPC المجمّع
+    // بيرجّع نفس الأرقام (أعداد بس) من غير أي بيانات طالب.
+    if (!row) {
+      try {
+        const res = await fetch(`${URL_BASE}/rest/v1/rpc/get_question_stats`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ p_question_id: id }),
+        });
+        if (res.ok) {
+          const j = await res.json();
+          if (j) {
+            row = { attempts: j.attempts, correct: j.correct, correct_pct: j.correct_pct };
+            shareRows = (j.shares || []).map((x) => ({ chosen_choice: x.choice, n: x.n }));
+          }
+        }
+      } catch (e) { /* مفيش RPC؟ نرجع للـview زي ما كنا */ }
+    }
     if (!row) return null;
     return {
       attempts: Number(row.attempts || 0),
       right_pct: Number(row.correct_pct ?? (row.attempts ? (row.correct / row.attempts) * 100 : 0)),
-      shares: shares.map((s) => ({ choice: String(s.chosen_choice), n: Number(s.n || 0) })),
+      shares: shareRows.map((s) => ({ choice: String(s.chosen_choice), n: Number(s.n || 0) })),
     };
   } catch (e) {
     return null;
