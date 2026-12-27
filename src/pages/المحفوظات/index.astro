@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="المحفوظات — حلّها ٣ث"
+  description="الأسئلة اللي حفظتها، في مكان واحد، ترجع لها في أي وقت وتكمّل من حيث ما وقفت."
+  path="/المحفوظات/"
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { label: 'المحفوظات' }]}
+>
+<div class="hd"><div class="kicker">محفوظات</div><h1>المحفوظات</h1>
+<p class="sub">الأسئلة اللي حفظتها بترجع لها من هنا في أي وقت. بتتحفظ على جهازك.</p></div>
+
+<div class="bm-bar">
+  <span id="bcount">…</span>
+  <button class="bm-clear" type="button" id="bclear" hidden>امسح الكل</button>
+</div>
+
+<div class="empty" id="bempty" hidden>
+  <p>مفيش أسئلة محفوظة لسه.</p>
+  <p class="sm">لما تشوف سؤال وعايز ترجع له، دوس «احفظ» في صفحة السؤال، وهتلاقيه هنا.</p>
+  <p style="margin-top:16px"><a class="btn-sm" href="/حل/شابتر/">ابدأ من الشابترات</a></p>
+</div>
+
+<div id="blist"></div>
+</Base>
+
+<style is:global>
+.bm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 4px;flex-wrap:wrap}
+.bm-bar span{font-size:15px;color:var(--ink2)}
+.bm-clear{font:inherit;font-size:13px;color:var(--ink2);background:none;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.bm-clear:hover{border-color:var(--accent);color:var(--ink)}
+.bm-group{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}
+.bm-group>.unit{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 6px}
+.bm-group>.unit b{font-size:17px}
+.bm-group>.unit span{font-size:13px;color:var(--ink2)}
+.bm-row{display:flex;align-items:flex-start;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bm-row>a{flex:1;min-width:0;text-decoration:none;color:inherit}
+.bm-row>a:hover .bm-t{color:var(--gold-text)}
+.bm-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.6}
+.bm-m{display:block;margin-top:6px;font-size:13px;color:var(--ink2)}
+.bm-del{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:none;color:var(--ink2);font-size:18px;line-height:1;cursor:pointer}
+.bm-del:hover{border-color:#c0553f;color:#c0553f}
+@media (max-width:520px){
+  .bm-row{padding:12px 0}
+  .bm-t{font-size:15px}
+}
+</style>
+
+<script>
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
+const BM = 'halha:bm';
+
+const read = () => {
+  try {
+    const list = JSON.parse(localStorage.getItem(BM) || '[]');
+    return Array.isArray(list) ? list : [];
+  } catch (e) {
+    return [];
+  }
+};
+const write = (list) => {
+  try {
+    localStorage.setItem(BM, JSON.stringify(list));
+  } catch (e) {}
+};
+// القديم محفوظ كمعرّفات لوحدها، والجديد ممكن يبقى كائنات: بنفهم الاتنين.
+const idOf = (item) => (typeof item === 'string' ? item : item && item.id);
+
+const count = document.getElementById('bcount');
+const clear = document.getElementById('bclear');
+const empty = document.getElementById('bempty');
+const listBox = document.getElementById('blist');
+
+const paintEmpty = (n) => {
+  if (count) count.textContent = n ? `${ar(n)} سؤال محفوظ` : 'لسه مفيش أسئلة محفوظة';
+  if (empty) empty.hidden = n > 0;
+  if (clear) clear.hidden = n === 0;
+};
+
+const render = () => {
+  const ids = read().map(idOf).filter(Boolean);
+  listBox.textContent = '';
+  paintEmpty(ids.length);
+  if (!ids.length) return;
+
+  // أسماء المواد ومعرّفات أسئلتها من نفس ملف اللوحة (صغير ومخزّن)، وبعدها
+  // بنجيب فهرس المواد اللي فيها محفوظات بس.
+  fetch('/dash-ids.json')
+    .then((r) => r.json())
+    .then((bySubjectIds) => {
+      const sidOf = {};
+      Object.keys(bySubjectIds).forEach((sid) => {
+        (bySubjectIds[sid] || []).forEach((id) => { sidOf[id] = sid; });
+      });
+      const wanted = [];
+      const seen = {};
+      ids.forEach((id) => {
+        const sid = sidOf[id];
+        if (sid && !seen[sid]) {
+          seen[sid] = 1;
+          wanted.push(sid);
+        }
+      });
+      if (!wanted.length) {
+        if (count) count.textContent = 'الأسئلة المحفوظة مش موجودة في المحتوى الحالي';
+        if (clear) clear.hidden = false;
+        return;
+      }
+      return Promise.all(wanted.map((sid) => fetch(`/bm-index/${sid}.json`).then((r) => r.json())))
+        .then((files) => {
+          const qs = {};
+          const names = {};
+          files.forEach((f) => {
+            names[f.sid] = f.name;
+            Object.keys(f.questions || {}).forEach((id) => { qs[id] = f.questions[id]; });
+          });
+          draw(ids, qs, names);
+        });
+    })
+    .catch(() => {
+      if (count) count.textContent = 'مقدرناش نقرا المحفوظات دلوقتي. جرّب تحديث الصفحة.';
+    });
+};
+
+const draw = (ids, qs, names) => {
+  const bySubject = new Map();
+  ids.forEach((id) => {
+    const q = qs[id];
+    if (!q) return;
+    const sid = q.s || '—';
+    if (!bySubject.has(sid)) bySubject.set(sid, []);
+    bySubject.get(sid).push({ id, ...q });
+  });
+  listBox.textContent = '';
+  if (!bySubject.size) {
+    if (count) count.textContent = 'الأسئلة المحفوظة مش موجودة في المحتوى الحالي';
+    if (clear) clear.hidden = false;
+    return;
+  }
+  let shown = 0;
+  bySubject.forEach((items, sid) => {
+    const group = document.createElement('div');
+    group.className = 'bm-group';
+    const head = document.createElement('div');
+    head.className = 'unit';
+    const name = document.createElement('b');
+    name.textContent = (names && names[sid]) || sid;
+    const n = document.createElement('span');
+    n.textContent = `${ar(items.length)} سؤال`;
+    head.append(name, n);
+    group.append(head);
+
+    items.forEach((q) => {
+      shown += 1;
+      const row = document.createElement('div');
+      row.className = 'bm-row';
+      const a = document.createElement('a');
+      a.href = q.h;
+      const t = document.createElement('span');
+      t.className = 'bm-t';
+      t.textContent = q.t || 'سؤال';
+      const m = document.createElement('span');
+      m.className = 'bm-m';
+      m.textContent = q.m || '';
+      a.append(t, m);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'bm-del';
+      del.setAttribute('aria-label', 'شيل السؤال من المحفوظات');
+      del.textContent = '×';
+      del.addEventListener('click', () => {
+        write(read().filter((item) => idOf(item) !== q.id));
+        row.remove();
+        const left = listBox.querySelectorAll('.bm-row').length;
+        const gc = group.querySelector('.unit span');
+        const inGroup = group.querySelectorAll('.bm-row').length;
+        if (!inGroup) group.remove();
+        else if (gc) gc.textContent = `${ar(inGroup)} سؤال`;
+        paintEmpty(left);
+      });
+      row.append(a, del);
+      group.append(row);
+    });
+    listBox.append(group);
+  });
+  if (count && shown) count.textContent = `${ar(shown)} سؤال محفوظ في ${ar(bySubject.size)} مواد`;
+};
+
+if (clear) {
+  clear.addEventListener('click', () => {
+    if (!window.confirm('تشيل كل الأسئلة المحفوظة؟')) return;
+    write([]);
+    render();
+  });
+}
+
+render();
+</script>
