@@ -131,14 +131,17 @@ body{background:radial-gradient(circle at top left,rgba(201,155,61,.16),transpar
 .hds{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:11px;color:var(--warm);background:transparent}
 .hds:hover{background:rgba(201,155,61,.12);color:var(--ink);border:0}
 @media (max-width:760px){.hd-site{top:12px;margin-block-start:12px}.hd-in{min-height:60px;height:60px;padding:8px 12px;border-radius:18px}.brand{font-size:19px}.mainnav a{padding:0 9px;font-size:12px}.navbtn{padding:0 8px;font-size:12px}}
-/* شاشات صغيرة: منيو الهيدر بتسحب جوه نفسها بدل ما توسّع الصفحة.
-   قبل كده كانت بتزوّد عرض الصفحة ٥٣px وبتقطع نص المحتوى من اليمين. */
+/* شاشات صغيرة: منيو الهيدر بتوصل كلها من غير سحب ومن غير ما توسّع الصفحة.
+   قبل كده كانت بتزوّد عرض الصفحة ٥٣px وبتقطع نص المحتوى من اليمين.
+   «الإعدادات» بتختفي هنا (موجودة في اللوحة والفوتر)، والباقي بياخد مساحته. */
 @media (max-width:560px){
   .hd-in{min-width:0}
-  .mainnav{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .mainnav::-webkit-scrollbar{display:none}
-  .mainnav a,.navbtn{flex:0 0 auto}
+  .mainnav{min-width:0;gap:0}
+  .mainnav a,.navbtn{padding:0 7px;font-size:11.8px}
+  .mainnav a.nav-settings,.mainnav a.nav-secondary{display:none}
+  .navdrop a.nav-mobile{display:flex}
 }
+@media (min-width:561px){.navdrop a.nav-mobile{display:none}}
 /* عناوين الصفحة */
 .hd{padding:30px 0 0}
 .kicker{font-size:12.5px;font-weight:600;color:var(--gold-text)}
