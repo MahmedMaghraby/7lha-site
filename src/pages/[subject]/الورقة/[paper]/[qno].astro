@@ -261,7 +261,7 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-exphead h2{margin:0}
 .qc-lang{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft)}
 .qc-lang button{border:0;background:transparent;padding:4px 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
-.qc-lang button[aria-pressed="true"]{background:#1c1c1c;color:#fbfaf5}
+.qc-lang button[aria-pressed="true"]{background:#0B1730;color:#FFFFFF}
 .qc-exp .qc-ans{margin:0 0 12px}
 .qc-exp .qc-steps p:last-child{margin-bottom:0}
 .qc .q-hint{margin-top:14px}
@@ -398,20 +398,27 @@ function showCrowd(){
       if(!res)return;
       var st=res[0][0]||null,shares=res[1]||[];
       var attempts=st?Number(st.attempts||0):0;
-      if(attempts<MIN_ATTEMPTS){
-        crowdEl.textContent=${JSON.stringify(isEn ? 'no stats yet' : 'لسه مفيش نسب')};
-        crowdEl.hidden=false;
-        return;
-      }
-      var pct=Number(st.correct_pct!=null?st.correct_pct:(attempts?st.correct/attempts*100:0));
+      var pct=attempts?Number(st.correct_pct!=null?st.correct_pct:(st.correct/attempts*100)):0;
+      // الشرايط بتظهر بعد الإجابة على طول، حتى لو المحاولات لسه قليلة.
+      var picked=document.querySelector('.q-opt.is-right,.q-opt.is-wrong');
+      var pickedI=picked?Number(picked.getAttribute('data-i')):-1;
+      var myPct=-1;
       [].slice.call(document.querySelectorAll('.q-pc')).forEach(function(slot){
         var i=Number(slot.getAttribute('data-pc'));
         var letter='abcde'.charAt(i);
         var row=null;
         for(var j=0;j<shares.length;j++){if(String(shares[j].chosen_choice)===letter){row=shares[j];break;}}
-        slot.textContent=row?arNum(Math.round(Number(row.n||0)/attempts*100))+'٪':'';
+        var share=(row&&attempts)?Math.round(Number(row.n||0)/attempts*100):0;
+        slot.textContent=attempts?arNum(share)+'٪':'';
+        if(i===pickedI&&attempts)myPct=share;
       });
-      crowdEl.textContent=arNum(Math.round(pct))+'٪ '+${JSON.stringify(isEn ? 'first try' : 'من أول مرة')};
+      var lowMsg=${JSON.stringify(isEn ? 'not enough student data on this question yet' : 'لسه مفيش بيانات كفاية من الطلبة على السؤال ده')};
+      var label;
+      if(!attempts){label=lowMsg;}
+      else if(attempts<MIN_ATTEMPTS){label=lowMsg+' ('+arNum(attempts)+' '+${JSON.stringify(isEn ? 'attempts' : 'محاولة')}+')';}
+      else{label=arNum(Math.round(pct))+'٪ '+${JSON.stringify(isEn ? 'first try' : 'من أول مرة')};}
+      if(myPct>=0){label=arNum(myPct)+'٪ '+${JSON.stringify(isEn ? 'picked the same answer' : 'اختاروا نفس إجابتك')}+' · '+label;}
+      crowdEl.textContent=label;
       crowdEl.hidden=false;
     })
     .catch(function(){});
@@ -436,6 +443,14 @@ if(opts){
     showSol(b.getAttribute('data-ok')==='1');
     showCrowd();
     try{var k='solved:'+subj,d=JSON.parse(localStorage.getItem(k)||'[]');if(d.indexOf(qid)===-1){d.push(qid);localStorage.setItem(k,JSON.stringify(d));}}catch(err){}
+    try{
+      var nd=new Date(),dk=nd.getFullYear()+'-'+(nd.getMonth()+1)+'-'+nd.getDate();
+      var dys=JSON.parse(localStorage.getItem('halha:days')||'[]');
+      if(dys.indexOf(dk)===-1){dys.push(dk);if(dys.length>400)dys=dys.slice(-400);localStorage.setItem('halha:days',JSON.stringify(dys));}
+      var ac=JSON.parse(localStorage.getItem('halha:acc')||'null')||{r:0,w:0};
+      if(b.getAttribute('data-ok')==='1'){ac.r=ac.r+1}else{ac.w=ac.w+1}
+      localStorage.setItem('halha:acc',JSON.stringify(ac));
+    }catch(err){}
   });
 }
 var es=document.getElementById('essay');

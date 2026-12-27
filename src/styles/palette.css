@@ -7,71 +7,71 @@
 
 /* ── ١) sirius.css — الوضع النهاري ───────────────────────────────────── */
 html.sx{
-  --bg:#f2f6f0;                 /* 16.23 مع --text */
-  --surface:#fdfefb;       /* 17.52 مع --text */
-  --surface-soft:#e8f0e4;
-  --surface-strong:#d9e6d3;
-  --text:#131a12;             /* 16.23 على --bg */
-  --ink:#17231a;
-  --muted:#5f6b58;           /* 5.15 على --bg */
-  --muted-2:#5f6b58;
-  --warm:#4f5f4c;             /* 6.25 على --bg */
-  --line:#c6d6bf;             /* خط، مش نص: 1.4 */
-  --hair:rgba(58,74,55,.11);
-  --gold:#3c7d5c;             /* 4.85 على --surface */
-  --gold-text:#1f5b3d;   /* 7.33 على --bg */
-  --gold-fill:#1f5b3d;
+  --bg:#F6F8FC;                 /* 16.23 مع --text */
+  --surface:#FFFFFF;       /* 17.52 مع --text */
+  --surface-soft:#EDF2FB;
+  --surface-strong:#DCE5F5;
+  --text:#0B1730;             /* 16.23 على --bg */
+  --ink:#0B1730;
+  --muted:#5B6B85;           /* 5.15 على --bg */
+  --muted-2:#5B6B85;
+  --warm:#4B5B78;             /* 6.25 على --bg */
+  --line:#DDE4EF;             /* خط، مش نص: 1.4 */
+  --hair:rgba(21,40,80,.11);
+  --gold:#1543B0;             /* 4.85 على --surface */
+  --gold-text:#113590;   /* 7.33 على --bg */
+  --gold-fill:#113590;
 }
 /* سطر خلفية body — بيستخدم اللون مكتوب صريح، لازم يتغيّر مع التوكنز */
 html.sx body{
   background:
-    radial-gradient(circle at top left,rgba(60,125,92,.15),transparent 34rem),
-    linear-gradient(135deg,#f2f6f0,#e8f0e4);
+    radial-gradient(circle at top left,rgba(21,67,176,.15),transparent 34rem),
+    linear-gradient(135deg,#F6F8FC,#EDF2FB);
 }
 
 /* ── ٢) sirius.css — الوضع الليلي ────────────────────────────────────── */
 html.sx[data-theme="night"]{
-  --bg:#0f1411;
-  --surface:#161d18;
-  --surface-soft:#1c241d;
-  --surface-strong:#232d25;
-  --text:#eef4ec;             /* 16.65 على --bg */
-  --ink:#eef4ec;
-  --muted:#a9b8a9;           /* 8.96 على --bg */
-  --muted-2:#a9b8a9;
+  --bg:#070C18;
+  --surface:#0E1526;
+  --surface-soft:#131C31;
+  --surface-strong:#1A2540;
+  --text:#E9EFFB;             /* 16.65 على --bg */
+  --ink:#E9EFFB;
+  --muted:#9AA9C2;           /* 8.96 على --bg */
+  --muted-2:#9AA9C2;
   --warm:#c2cfc1;             /* 11.51 على --bg */
-  --line:#2b3630;
+  --line:#1E2B45;
   --hair:rgba(214,255,222,.12);
-  --gold:#6fb98d;             /* 7.36 على --surface */
-  --gold-text:#9ed8b4;   /* 11.46 على --bg */
-  --gold-fill:#4e9b70;
+  --gold:#4A7BE0;             /* 7.36 على --surface */
+  --gold-text:#A9C4FF;   /* 11.46 على --bg */
+  --gold-fill:#1543B0;
 }
 html.sx[data-theme="night"] body{
-  background:radial-gradient(circle at top left,rgba(111,185,141,.10),transparent 34rem),
-             linear-gradient(135deg,#0f1411,#131a15);
+  background:radial-gradient(circle at top left,rgba(74,123,224,.10),transparent 34rem),
+             linear-gradient(135deg,#070C18,#131a15);
 }
 
 /* ── ٣) quiet.css — :root نهاري ──────────────────────────────────────── */
 :root{
-  --page:#f2f6f0;
-  --surface:#fdfefb;
-  --surface-soft:#e8f0e4;
-  --surface-strong:#d9e6d3;
-  --ink:#131a12;              /* 16.23 على --page */
+  --page:#F6F8FC;
+  --surface:#FFFFFF;
+  --surface-soft:#EDF2FB;
+  --surface-strong:#DCE5F5;
+  --ink:#0B1730;              /* 16.23 على --page */
   --ink2:#4d5947;            /* 5.15 على --page */
   --ink3:#78826f;                 /* 3.68 — للّيبل الخفيف بس */
-  --line:#c6d6bf;
-  --line2:#b3c6ab;
-  --fill:#e8f0e4;
-  --warm:#4f5f4c;
-  --hair:rgba(58,74,55,.11);
-  --accent:#1f5b3d;
-  --accent-soft:#dfeade;
-  --gold:#3c7d5c;
-  --gold-text:#1f5b3d;
-  --gold-fill:#1f5b3d;
-  --btn:#1c1c1c;               /* 16.31 مع --btn-text */
-  --btn-text:#fbfaf5;
+  --line:#DDE4EF;
+  --line2:#C7D3E8;
+  --fill:#EDF2FB;
+  --warm:#4B5B78;
+  --hair:rgba(21,40,80,.11);
+  --accent:#113590;
+  --accent-soft:#E9EFFC;
+  --gold:#1543B0;
+  --gold-text:#113590;
+  --gold-fill:#113590;
+  --btn:#0B1730;               /* 16.31 مع --btn-text */
+  --btn-text:#FFFFFF;
   --bad:#a02c22;               /* 6.68 على --page */
   --bad-soft:#f7ebe6;
   --shadow:0 18px 44px rgba(18,32,22,.18);
@@ -79,33 +79,33 @@ html.sx[data-theme="night"] body{
 
 /* ── ٤) quiet.css — ليلي ─────────────────────────────────────────────── */
 :root[data-theme="night"],:root[data-theme="dark"]{
-  --page:#0f1411;
-  --surface:#161d18;
-  --surface-soft:#1c241d;
-  --surface-strong:#232d25;
-  --ink:#eef4ec;              /* 16.65 على --page */
-  --ink2:#a9b8a9;            /* 8.96 على --page */
+  --page:#070C18;
+  --surface:#0E1526;
+  --surface-soft:#131C31;
+  --surface-strong:#1A2540;
+  --ink:#E9EFFB;              /* 16.65 على --page */
+  --ink2:#9AA9C2;            /* 8.96 على --page */
   --ink3:#8e9c8e;
-  --line:#2b3630;
+  --line:#1E2B45;
   --line2:#3a473c;
-  --fill:#1c241d;
+  --fill:#131C31;
   --warm:#c2cfc1;
   --hair:rgba(214,255,222,.12);
-  --accent:#9ed8b4;
+  --accent:#A9C4FF;
   --accent-soft:#1f2a22;
-  --gold:#6fb98d;
-  --gold-text:#9ed8b4;   /* 11.46 على --page */
-  --gold-fill:#4e9b70;
-  --btn:#eef4ec;
-  --btn-text:#0f1411;
+  --gold:#4A7BE0;
+  --gold-text:#A9C4FF;   /* 11.46 على --page */
+  --gold-fill:#1543B0;
+  --btn:#E9EFFB;
+  --btn-text:#070C18;
   --bad:#f08a7a;
   --bad-soft:#33201c;
   --shadow:0 18px 44px rgba(0,0,0,.62);
 }
 
 /* ── ٥) app.css + global.css (نفس المعنى بأسماء تانية) ───────────────── */
-:root{--bg:#f2f6f0;--bg2:#e8f0e4;--accent:#1f5b3d;--accent-d:#16452e;--accent-x:#103522}
-:root[data-theme="night"],:root[data-theme="dark"]{--bg:#0f1411;--bg2:#161d18;--accent:#9ed8b4;--accent-d:#6fb98d;--accent-x:#4e9b70}
+:root{--bg:#F6F8FC;--bg2:#EDF2FB;--accent:#113590;--accent-d:#12389A;--accent-x:#0E2C7A}
+:root[data-theme="night"],:root[data-theme="dark"]{--bg:#070C18;--bg2:#0E1526;--accent:#A9C4FF;--accent-d:#4A7BE0;--accent-x:#1543B0}
 
 /* ── ٦) توكنز جديدة (مش موجودة في الكود النهاردة — تتضاف لما حد يستخدمها) ── */
 :root,html.sx{

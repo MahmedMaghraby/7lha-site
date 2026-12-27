@@ -22,7 +22,7 @@ const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label
 <SearchApp client:load subjects={subjects} chapters={chapters} papers={papers} />
 
 <style is:global>
-  /* البحث: نفس مفردات سيريس — كروت #fdfefb، حدود #c6d6bf، ذهبي للتفاصيل. */
+  /* البحث: نفس مفردات سيريس — كروت #FFFFFF، حدود #DDE4EF، ذهبي للتفاصيل. */
   /* الصفحة على Quiet، فمفردات الفورم (field/sbtn/chip/res) مش متحمّلة من global.css — بنعرّفها هنا. */
   .search-page .searchblock{display:flex;gap:10px;align-items:stretch}
   .search-page .field{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
@@ -42,7 +42,7 @@ const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label
   .search-page .searchblock .field{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:0 14px}
   .search-page .searchblock .field:focus-within{border:1.5px solid var(--gold);padding:0 14px}
   .search-page .searchblock .field input{font-size:16px}
-  .search-page .searchblock .sbtn{height:52px;border-radius:14px;padding:0 20px;font-size:15px;background:var(--btn,#1c1c1c);border-color:var(--btn,#1c1c1c);color:var(--btn-text,#fbfaf5)}
+  .search-page .searchblock .sbtn{height:52px;border-radius:14px;padding:0 20px;font-size:15px;background:var(--btn,#0B1730);border-color:var(--btn,#0B1730);color:var(--btn-text,#FFFFFF)}
   .search-page .searchblock .sbtn:hover{background:#2b2b2b;border-color:#2b2b2b}
 
   /* المواد: سطر واحد بيتسحب أفقيًا بدل خمسة صفوف بتاكل الشاشة */
@@ -76,11 +76,11 @@ const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label
   .search-page .res:hover{border-color:var(--gold);background:var(--surface);transform:translateY(-1px)}
   .search-page .res .qt{display:block;font-size:15.5px;line-height:1.75;color:var(--ink)}
   .search-page .res .rm{display:block;margin-top:7px;font-size:12px;font-weight:600;color:var(--gold-text)}
-  .search-page .res mark{background:rgba(60,125,92,.24);color:inherit;border-radius:4px;padding:0 2px}
-  :root[data-theme="night"] .search-page .res mark{background:rgba(111,185,141,.26)}
+  .search-page .res mark{background:rgba(21,67,176,.24);color:inherit;border-radius:4px;padding:0 2px}
+  :root[data-theme="night"] .search-page .res mark{background:rgba(74,123,224,.26)}
 
   .search-page .emptybox{margin-top:20px;padding:24px 18px;border:1px dashed var(--line);border-radius:18px;background:var(--surface)}
-  .search-page .emptybox .btn-sm{background:var(--btn,#1c1c1c);border-color:var(--btn,#1c1c1c);color:var(--btn-text,#fbfaf5)}
+  .search-page .emptybox .btn-sm{background:var(--btn,#0B1730);border-color:var(--btn,#0B1730);color:var(--btn-text,#FFFFFF)}
 
   @media (max-width:600px){
     .search-page .searchblock .field{height:48px}

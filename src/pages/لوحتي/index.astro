@@ -26,6 +26,12 @@ const trackMap = Object.fromEntries(
 <p class="q-crumb"><a href="/مسارات/" data-prefs-open>المسار</a></p>
 <h1 class="q-h1">لوحتك</h1>
 <p class="q-sub" id="who">مواد مسارك، وتقدمك في كل مادة.</p>
+<div class="bento" id="bento">
+  <div class="bcard"><span class="bl">حلّيت</span><b class="bn" id="b-done">٠</b></div>
+  <div class="bcard"><span class="bl">نسبة الصح</span><b class="bn" id="b-acc">٠٪</b></div>
+  <div class="bcard"><span class="bl">أيام متواصلة</span><b class="bn" id="b-streak">٠</b></div>
+  <div class="bcard"><span class="bl">مواد خلّصتها</span><b class="bn" id="b-subj">٠</b></div>
+</div>
 <div class="q-prog" aria-hidden="true"><i id="bar"></i></div>
 <p class="q-note" id="tot">…</p>
 
@@ -214,7 +220,55 @@ if (!keep) {
         tot.textContent = done
           ? `حليت ${ar(done)} من ${ar(total)} سؤالًا في موادك.`
           : 'لسه ما حليتش حاجة. اختار مادة وابدأ.';
-        if (total) bar.style.width = `${Math.round((done / total) * 100)}%`;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        if (total) bar.style.width = `${pct}%`;
+        // كروت بنتو: الأرقام بتعدّ من صفر عند أول ظهور.
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let acc = null;
+        try { acc = JSON.parse(localStorage.getItem('halha:acc') || 'null'); } catch (e) {}
+        const accPct = acc && (acc.r + acc.w) ? Math.round((acc.r / (acc.r + acc.w)) * 100) : 0;
+        let days = [];
+        try { days = JSON.parse(localStorage.getItem('halha:days') || '[]'); } catch (e) {}
+        const daySet = Object.create(null);
+        days.forEach((k) => { daySet[k] = 1; });
+        let streak = 0;
+        const cur = new Date();
+        for (let i = 0; i < 400; i += 1) {
+          const k = `${cur.getFullYear()}-${cur.getMonth() + 1}-${cur.getDate()}`;
+          if (!daySet[k]) break;
+          streak += 1;
+          cur.setDate(cur.getDate() - 1);
+        }
+        const subjDone = shown.filter((r) => r.getAttribute('data-done') === '1').length;
+        const countTo = (node, val, suffix) => {
+          if (!node) return;
+          const fmt = (n) => ar(n) + (suffix ? '٪' : '');
+          if (reduce || !window.requestAnimationFrame) { node.textContent = fmt(val); return; }
+          let t0 = null;
+          const step = (t) => {
+            if (t0 === null) t0 = t;
+            const p = Math.min(1, (t - t0) / 900);
+            const e = 1 - Math.pow(1 - p, 3);
+            node.textContent = fmt(Math.round(val * e));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        const fire = () => {
+          countTo(document.getElementById('b-done'), done);
+          countTo(document.getElementById('b-acc'), accPct, true);
+          countTo(document.getElementById('b-streak'), streak);
+          countTo(document.getElementById('b-subj'), subjDone);
+          bar.style.width = '0%';
+          requestAnimationFrame(() => { requestAnimationFrame(() => { bar.style.width = `${pct}%`; }); });
+        };
+        const bento = document.getElementById('bento');
+        if (bento && 'IntersectionObserver' in window && !reduce) {
+          const io = new IntersectionObserver((ents) => {
+            ents.forEach((en) => { if (en.isIntersecting) { fire(); io.disconnect(); } });
+          }, { threshold: 0.25 });
+          io.observe(bento);
+        } else fire();
       })
       .catch(() => {
         tot.textContent = 'مقدرناش نقرا تقدمك دلوقتي. جرّب تحديث الصفحة.';
@@ -230,7 +284,7 @@ if (!keep) {
 .dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:6px}
 .dash-col{min-width:0}
 @media (max-width:900px){.dash{grid-template-columns:1fr}}
-#subs .q-row[aria-current="true"]{border-color:var(--gold,#3c7d5c);box-shadow:0 0 0 1px var(--gold,#3c7d5c) inset}
+#subs .q-row[aria-current="true"]{border-color:var(--gold,#1543B0);box-shadow:0 0 0 1px var(--gold,#1543B0) inset}
 .p-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 2px}
 .p-head b{font-size:17px}
 .p-all{font-size:13px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
@@ -245,4 +299,16 @@ if (!keep) {
   .lesson-row .q-chips{justify-content:flex-start}
   .p-head{flex-wrap:wrap;gap:6px}
 }
+
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+@media (max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.bcard{position:relative;background:var(--card,#fff);border:1px solid var(--hair);border-radius:18px;padding:15px 17px;overflow:hidden;transition:border-color .22s,box-shadow .22s,transform .22s}
+.bcard:hover{border-color:var(--gold,#1543B0);box-shadow:0 10px 26px -20px var(--gold,#1543B0);transform:translateY(-2px)}
+.bcard::after{content:"";position:absolute;inset-inline:-30%;bottom:-70px;height:120px;background:radial-gradient(closest-side,rgba(21,67,176,.16),transparent);opacity:0;transition:opacity .25s;pointer-events:none}
+.bcard:hover::after{opacity:1}
+.bl{display:block;font-size:12.5px;font-weight:600;color:var(--warm,#5B6B85);margin-bottom:5px}
+.bn{font-size:30px;line-height:1.15;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+:root[data-theme="night"] .bcard{background:rgba(255,255,255,.04)}
+.q-prog i{transition:width .9s cubic-bezier(.22,.8,.3,1)}
+@media (prefers-reduced-motion:reduce){.bcard,.bcard::after,.q-prog i{transition:none}.bcard:hover{transform:none}}
 </style>

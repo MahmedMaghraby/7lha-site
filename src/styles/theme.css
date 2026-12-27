@@ -2,13 +2,13 @@
    بيتحمّل بعد كل ستايل تاني في الـlayouts عشان يكسب من غير !important. */
 
 .sbtn,.btn-lg,.btn-sm,.bar .btn,.pbtns .btn,.q-btn,.h-cta:not(.ghost){
-  background:var(--btn,#1c1c1c);color:var(--btn-text,#fbfaf5);border-color:var(--btn,#1c1c1c);
+  background:var(--btn,#0B1730);color:var(--btn-text,#FFFFFF);border-color:var(--btn,#0B1730);
 }
 .sbtn:hover,.btn-lg:hover,.btn-sm:hover,.bar .btn:hover,.pbtns .btn:hover,.q-btn:hover,.h-cta:not(.ghost):hover{
-  background:#2b2b2b;border-color:#2b2b2b;color:var(--btn-text,#fbfaf5);
+  background:#2b2b2b;border-color:#2b2b2b;color:var(--btn-text,#FFFFFF);
 }
 .sbtn:disabled,.btn-lg:disabled,.btn-sm:disabled,.pbtns .btn:disabled,.q-btn:disabled{
-  background:#b7ae9d;border-color:#b7ae9d;color:#fdfefb;
+  background:#b7ae9d;border-color:#b7ae9d;color:#FFFFFF;
 }
 
 /* الحقول والحواف */
@@ -16,15 +16,15 @@
 .card,.q-card,.resumecard,.q-gate,.q-solset,.searchblock{border-radius:22px}
 
 /* التاب المقسوم: مسار واحد جوه حاوية كبسولة، والمختار كارت أبيض جوّه — مش طبقتين فوق بعض */
-.seg,.q-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#e8f0e4;border:1px solid var(--line);overflow:hidden}
+.seg,.q-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#EDF2FB;border:1px solid var(--line);overflow:hidden}
 .seg a,.q-seg button{flex:1;height:44px;min-height:44px;border:0;background:transparent;border-radius:999px;color:var(--ink2);font-size:15px;display:grid;place-items:center;text-decoration:none}
 .seg a+a,.q-seg button+button{border:0}
-.seg a.on,.q-seg button[aria-selected="true"]{background:#fdfefb;color:var(--ink);font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.9),0 6px 14px -10px rgba(50,43,31,.45)}
+.seg a.on,.q-seg button[aria-selected="true"]{background:#FFFFFF;color:var(--ink);font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.9),0 6px 14px -10px rgba(50,43,31,.45)}
 :root[data-theme="night"] .seg,:root[data-theme="night"] .q-seg,
-:root[data-theme="dark"] .seg,:root[data-theme="dark"] .q-seg{background:#161d18}
+:root[data-theme="dark"] .seg,:root[data-theme="dark"] .q-seg{background:#0E1526}
 :root[data-theme="night"] .seg a.on,:root[data-theme="night"] .q-seg button[aria-selected="true"],
 :root[data-theme="dark"] .seg a.on,:root[data-theme="dark"] .q-seg button[aria-selected="true"]{
-  background:#1f2a22;color:#eef4ec;
+  background:#1f2a22;color:#E9EFFB;
   box-shadow:0 1px 0 rgba(255,255,255,.05),0 6px 14px -10px rgba(0,0,0,.65);
 }
 
@@ -34,7 +34,7 @@
 :root[data-theme="night"] .btn-sm,:root[data-theme="dark"] .btn-sm,
 :root[data-theme="night"] .q-btn,:root[data-theme="dark"] .q-btn,
 :root[data-theme="night"] .h-cta:not(.ghost),:root[data-theme="dark"] .h-cta:not(.ghost){
-  background:var(--btn,#eef4ec);color:var(--btn-text,#0f1411);border-color:var(--btn,#eef4ec);
+  background:var(--btn,#E9EFFB);color:var(--btn-text,#070C18);border-color:var(--btn,#E9EFFB);
 }
 
 /* ── شبكة أمان للعربي ──
