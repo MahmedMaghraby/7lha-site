@@ -31,7 +31,7 @@ const HELD_WHY = isEn
 >
 <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
 <h1 class="q-h1">{label}</h1>
-<p class="q-sub">{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
+<p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeShort(sid) ? ' ' + gradeShort(sid) : ''}</p>
 {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
 <Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
 </Quiet>
