@@ -243,7 +243,7 @@ a.qc-chip:hover{color:var(--gold-text)}
 /* نسبة اللي اختاروا الاختيار ده: بعد الإجابة بس، وبتقعد في آخر الصف */
 .q-pc{margin-inline-start:auto;align-self:center;font-size:13px;line-height:1;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-pc:empty{display:none}
-.qc-crowd{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);font-size:14px;line-height:1.7;color:var(--ink2)}
+.qc-crowd{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);font-size:11.5px;line-height:1.4;font-weight:500;color:var(--ink2);width:fit-content}
 .qc-crowd[hidden]{display:none}
 .qc-verdict.is-ok,.qc-verdict.is-bad{background:var(--surface-soft);border-color:var(--line);border-inline-start-color:var(--gold);color:var(--ink)}
 .qc-opts.is-locked .qc-opt:not(.is-right):not(.is-wrong){opacity:.55}
@@ -253,6 +253,11 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-opt.is-wrong .q-mark.bad{stroke:var(--bad)}
 .qc-exp{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
 .qc-exp h2{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink2)}
+/* خطوات الشرح: كل خطوة في سطر، وعلامة صغيرة قبلها */
+.qc-steps{counter-reset:qstep}
+.qc-steps .q-p{position:relative;padding-inline-start:18px;margin:0 0 8px}
+.qc-steps .q-p:last-child{margin-bottom:0}
+.qc-steps .q-p::before{counter-increment:qstep;content:counter(qstep);position:absolute;inset-inline-start:0;top:.35em;font-size:11px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .qc-exphead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .qc-exphead h2{margin:0}
 .qc-lang{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft)}
@@ -338,7 +343,7 @@ function showCrowd(){
       var st=res[0][0]||null,shares=res[1]||[];
       var attempts=st?Number(st.attempts||0):0;
       if(attempts<MIN_ATTEMPTS){
-        crowdEl.textContent=${JSON.stringify(isEn ? 'Not enough answers on this question yet to show percentages.' : 'لسه مفيش إجابات كفاية على السؤال ده عشان نعرض نسب.')};
+        crowdEl.textContent=${JSON.stringify(isEn ? 'no stats yet' : 'لسه مفيش نسب')};
         crowdEl.hidden=false;
         return;
       }
@@ -350,7 +355,7 @@ function showCrowd(){
         for(var j=0;j<shares.length;j++){if(String(shares[j].chosen_choice)===letter){row=shares[j];break;}}
         slot.textContent=row?arNum(Math.round(Number(row.n||0)/attempts*100))+'٪':'';
       });
-      crowdEl.textContent=arNum(Math.round(pct))+'٪ '+${JSON.stringify(isEn ? 'got it right on the first try' : 'جاوبوه صح من أول مرة')}+' · '+arNum(attempts)+' '+${JSON.stringify(isEn ? 'attempts' : 'محاولة')};
+      crowdEl.textContent=arNum(Math.round(pct))+'٪ '+${JSON.stringify(isEn ? 'first try' : 'من أول مرة')};
       crowdEl.hidden=false;
     })
     .catch(function(){});

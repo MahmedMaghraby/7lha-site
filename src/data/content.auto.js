@@ -138,13 +138,23 @@ const fileBase = (path) => path.replace(/^.*\//, '').replace(/\.json$/, '');
 
 // A solution is stored as one text field. Where the collector numbered its
 // parts, those parts are the steps; otherwise the whole text is one step.
+// الشرح بيتقسم خطوات: كل خطوة في سطر. النص نفسه ما بيتغيرش خالص — بنقطعه
+// بس. الأول على السطور اللي جاية من المصدر، ولو الشرح كتلة واحدة بنقطعه عند
+// نهاية الجملة (نقطة/علامة استفهام/فاصلة منقوطة)، والجملة اللي أغلبها معادلة
+// بتقف لوحدها عشان تبان.
 export const splitSteps = (text) => {
   const raw = String(text || '').trim();
   if (!raw) return [];
-  const parts = raw
-    .split(/\n+/)
-    .map((line) => line.replace(/^\s*[٠-٩0-9]{1,2}\s*[).\-–]\s*/, '').trim())
-    .filter(Boolean);
+  const clean = (line) => line.replace(/^\s*[٠-٩0-9]{1,2}\s*[).\-–]\s*/, '').trim();
+  let parts = raw.split(/\n+/).map(clean).filter(Boolean);
+  if (parts.length === 1 && parts[0].length > 90) {
+    const one = parts[0];
+    const bySentence = one
+      .split(/(?<=[.!؟؛])\s+/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+    if (bySentence.length > 1) parts = bySentence;
+  }
   return parts.length ? parts : [raw];
 };
 
