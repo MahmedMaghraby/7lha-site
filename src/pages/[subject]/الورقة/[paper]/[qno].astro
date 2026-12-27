@@ -27,10 +27,14 @@ const choices = isEssay ? [] : (q.choices || []).filter((c) => c !== null && c !
 const isEn = /_en$/.test(String(q.subject || ''));
 // حرف الاختيار بيتبع لغة السؤال.
 const letters = isEn ? ['A', 'B', 'C', 'D', 'E'] : ['أ', 'ب', 'ج', 'د', 'هـ'];
-const solEn = isEn ? String(q.solutionEn || '').trim() : '';
+// الشرح الإنجليزي بيتقرا لكل مادة (الترجمة بقت موجودة على كل سؤال)،
+// والتبديل بين العربي والإنجليزي من الكارت نفسه.
+const solEn = String(q.solutionEn || '').trim();
 const solArBlocks = (q.steps && q.steps.length) ? q.steps : (q.final ? [q.final] : []);
 const solEnBlocks = solEn ? splitSteps(solEn) : [];
-const solBlocks = solEnBlocks.length ? solEnBlocks : solArBlocks;
+const solBlocks = isEn
+  ? (solEnBlocks.length ? solEnBlocks : solArBlocks)
+  : (solArBlocks.length ? solArBlocks : solEnBlocks);
 // النسخة التانية (اللغة التانية) بتتحط مخفية، والسكربت بيبدّل حسب تفضيل الطالب.
 const otherBlocks = isEn ? solArBlocks : solEnBlocks;
 const hasEn = solEnBlocks.length > 0;
@@ -135,7 +139,15 @@ const jsonld = singleQuestionLd(q, {
 </article>
 {(solBlocks.length > 0 || isEssay) ? (
   <section class="qc qc-exp" id="sol" hidden>
-    <h2 id="solTitle">{solTitle}</h2>
+    <div class="qc-exphead">
+      <h2 id="solTitle">{solTitle}</h2>
+      {hasAr && hasEn && (
+        <div class="qc-lang" id="solLang" role="group" aria-label="لغة الشرح">
+          <button type="button" data-sol-lang="ar" aria-pressed={isEn ? 'false' : 'true'}>عربي</button>
+          <button type="button" data-sol-lang="en" aria-pressed={isEn ? 'true' : 'false'}>English</button>
+        </div>
+      )}
+    </div>
     <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
       {solBlocks.map((st) => <p class="q-p">{clean(st)}</p>)}
     </div>
@@ -241,6 +253,11 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-opt.is-wrong .q-mark.bad{stroke:var(--bad)}
 .qc-exp{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
 .qc-exp h2{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink2)}
+.qc-exphead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qc-exphead h2{margin:0}
+.qc-lang{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft)}
+.qc-lang button{border:0;background:transparent;padding:4px 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
+.qc-lang button[aria-pressed="true"]{background:#1c1c1c;color:#fbfaf5}
 .qc-exp .qc-ans{margin:0 0 12px}
 .qc-exp .qc-steps p:last-child{margin-bottom:0}
 .qc .q-hint{margin-top:14px}
@@ -395,6 +412,30 @@ try{
   primary.hidden=true;second.hidden=false;
   var t=document.getElementById('solTitle');
   if(t)t.textContent=pref==='en'?'Explanation':'الشرح';
+})();
+// زرار اللغة على الكارت: بيبدّل الشرح المعروض ويفتكر اختيار الطالب.
+(function(){
+  var box=document.getElementById('solLang');if(!box)return;
+  var sol=document.getElementById('sol');if(!sol)return;
+  var sets=[].slice.call(sol.querySelectorAll('.q-solset'));
+  if(sets.length<2)return;
+  function paint(lang){
+    sets.forEach(function(el){el.hidden=el.getAttribute('data-lang')!==lang;});
+    [].slice.call(box.querySelectorAll('button')).forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-sol-lang')===lang?'true':'false');
+    });
+    var t=document.getElementById('solTitle');
+    if(t)t.textContent=lang==='en'?'Explanation':${JSON.stringify(isEssay ? 'الإجابة النموذجية' : 'الشرح')};
+  }
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-sol-lang]');if(!b)return;
+    var lang=b.getAttribute('data-sol-lang');
+    paint(lang);
+    try{localStorage.setItem('halha:explain',lang);}catch(err){}
+  });
+  // لو التفضيل المحفوظ بدّل النسخة المعروضة قبل كده، الزرار يبقى متزامن معاها
+  var shown=sets.filter(function(el){return !el.hidden;})[0];
+  if(shown)paint(shown.getAttribute('data-lang'));
 })();
 var hb=document.getElementById('hintBtn'),hx=document.getElementById('hintBox');
 if(hb&&hx)hb.addEventListener('click',function(){var open=hx.hidden;hx.hidden=!open;hb.setAttribute('aria-expanded',open?'true':'false');});
