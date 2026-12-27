@@ -1,14 +1,24 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
 import { allSubjects, subjectUrl, ar } from '../../data/index.js';
-import { TRACKS } from '../../lib/tracks.js';
+import { TRACKS, LANGS } from '../../lib/tracks.js';
 
 const subs = allSubjects();
-const map = Object.fromEntries(TRACKS.map((t) => [t.id, { label: t.label, subjects: t.subjects }]));
+const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
+  label: t.label,
+  hasLang: !!t.hasLang,
+  byLang: t.subjectsByLang || { ar: t.subjects || [] },
+  subjects: t.subjects || [],
+}]));
 ---
 <Quiet title="موادك — حلّها" description="مواد مسارك، مقسمة على أبواب كتاب الوزارة." path="/المواد/">
 <p class="q-crumb"><a href="/">المسار</a></p>
 <h1 class="q-h1" id="tname">موادك</h1>
+<div class="q-seg" id="lseg" hidden>
+  {LANGS.map((l) => (
+    <button type="button" data-lang={l.id} aria-selected={l.id === 'ar' ? 'true' : 'false'}>{l.label}</button>
+  ))}
+</div>
 <div class="q-list" id="subs">
 {subs.map((s) => (
   <a class="q-row" href={subjectUrl(s.id)} data-s={s.id}>
@@ -24,6 +34,7 @@ const map = Object.fromEntries(TRACKS.map((t) => [t.id, { label: t.label, subjec
 <script is:inline>
 (function () {
   var KEY = 'halha:track2';
+  var LKEY = 'halha:lang';
   var map = window.__S || {};
   var id = null;
   // ?t= هو اللي الرئيسية بتبعته. كان بيتجاهله تماماً، فلينك /المواد/?t=bac
@@ -41,8 +52,28 @@ const map = Object.fromEntries(TRACKS.map((t) => [t.id, { label: t.label, subjec
   if (!id || !map[id]) { location.replace('/'); return; }
   var keep = map[id];
   document.getElementById('tname').textContent = keep.label;
-  [].slice.call(document.querySelectorAll('#subs .q-row')).forEach(function (r) {
-    r.hidden = keep.subjects.indexOf(r.getAttribute('data-s')) === -1;
+
+  var seg = document.getElementById('lseg');
+  var rows = [].slice.call(document.querySelectorAll('#subs .q-row'));
+  var lang = 'ar';
+  try { lang = localStorage.getItem(LKEY) || 'ar'; } catch (e) {}
+  if (!keep.hasLang) lang = 'ar';
+  if (keep.hasLang) seg.hidden = false;
+
+  function paint() {
+    var list = (keep.byLang && (keep.byLang[lang] || keep.byLang.ar)) || keep.subjects || [];
+    rows.forEach(function (r) { r.hidden = list.indexOf(r.getAttribute('data-s')) === -1; });
+    [].slice.call(seg.querySelectorAll('button')).forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+  }
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    lang = b.getAttribute('data-lang');
+    try { localStorage.setItem(LKEY, lang); } catch (err) {}
+    paint();
   });
+  paint();
 })();
 </script>

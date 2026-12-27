@@ -9,13 +9,13 @@ const list = TRACKS;
 <style>.h-n{display:inline-block;min-width:1.4em;color:var(--faint);font-variant-numeric:tabular-nums}</style>
 <Home
   title="اختار مسارك — حلّها"
-  description="اختار مسارك: علمي علوم، علمي رياضة، علمي لغات، أدبي، أو بكالوريا. المواد بتتغيّر حسب مسارك وتقدر تغيّره في أي وقت."
+  description="اختار مسارك: علمي علوم، علمي رياضة، أو أدبي. المواد بتتغيّر حسب مسارك، وجوّه المسارين العلميين تقدر تختار عربي أو لغات."
   path="/مسارات/"
 >
 <div class="h-main">
   <section class="h-sec" style="padding-block-start:clamp(32px,7vw,72px)">
     <h1 class="h-h2" style="font-size:clamp(1.5rem,4.4vw,2.2rem);margin-bottom:6px">اختار مسارك</h1>
-    <p class="h-lede" style="margin-top:0">المواد بتتغيّر حسب مسارك. تقدر تغيّره في أي وقت.</p>
+    <p class="h-lede" style="margin-top:0">المواد بتتغيّر حسب مسارك. جوّه علمي علوم وعلمي رياضة تقدر تختار عربي أو لغات. تقدر تغيّره في أي وقت.</p>
     <div class="h-list" style="margin-top:26px">
       {list.map((t, i) => (
         <a class="h-row" href={`/المواد/?t=${t.id}`} data-track={t.id}>
