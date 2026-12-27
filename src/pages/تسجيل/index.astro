@@ -286,7 +286,7 @@ nextBtn.addEventListener('click', async () => {
     name: f.name.value.trim(),
     phone: f.phone.value.trim(),
     track: state.track || null,
-    year: Number(f.year.value) || null,
+    year: String(f.year.value || '') || null,
     explain_lang: state.lang === 'en' ? 'en' : 'ar',
   });
   if (!prof.ok) {
