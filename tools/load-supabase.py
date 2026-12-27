@@ -17,6 +17,9 @@ SUBJECTS = {
     'math': 'math', 'statistics': 'statistics', 'geology': 'geology',
     'biology_en': 'biology_en', 'chemistry_en': 'chemistry_en', 'physics_en': 'physics_en', 'math_en': 'math_en',
     'statistics_en': 'statistics_en', 'geology_en': 'geology_en',
+    # البكالوريا: مواد نزلت بعد ما اللودر اتكتب، فكانت بتتخطى كلها
+    'البرمجة والذكاء الاصطناعي': 'programming-ai', 'programming-ai': 'programming-ai',
+    'programming-ai_en': 'programming-ai_en', 'physics_bac2_en': 'physics_bac2_en',
 }
 
 META = {
@@ -33,6 +36,9 @@ META = {
     'math_en':      ('Math (English)', 'science', 'Chapter', 'Chapters'),
     'statistics_en':('Statistics (English)', 'arts', 'Chapter', 'Chapters'),
     'geology_en':   ('Geology (English)', 'science', 'Chapter', 'Chapters'),
+    'programming-ai':    ('البرمجة والذكاء الاصطناعي', 'science', 'وحدة', 'وحدات'),
+    'programming-ai_en': ('Programming and Artificial Intelligence', 'science', 'وحدة', 'وحدات'),
+    'physics_bac2_en':   ('Physics (Baccalaureate)', 'science', 'وحدة', 'وحدات'),
 }
 
 ORD = {'الأول':1,'الاول':1,'الثاني':2,'الثانى':2,'الثالث':3,'الرابع':4,'الخامس':5,'السادس':6,
@@ -157,6 +163,93 @@ def chapter_number(row, meta):
             return n
     return None
 
+# A paper with no printed scheme falls back to this one. It is in the table
+# itself, labelled "افتراض لما الدرجات مش مطبوعة", so the fallback is visible
+# in the data rather than buried in this file.
+DEFAULT_MARK_SCHEME = 'flat_1'
+
+
+def _supabase_get(key, url, path):
+    req = urllib.request.Request(f'{url}/rest/v1/{path}',
+                                 headers={'apikey': key, 'Authorization': f'Bearer {key}'})
+    with urllib.request.urlopen(req, timeout=30) as fh:
+        return json.load(fh)
+
+
+def fetch_mark_rules(path=None):
+    """The mark rules: every scheme, and which scheme each paper prints.
+
+    A mark typed into a row is a value somebody wrote once; the scheme is what
+    the paper prints ("1-32 بدرجة، 33-44 بدرجتين"). Deriving the mark here is
+    the difference between a new question arriving with its printed mark and
+    arriving with whatever the collector guessed, which nobody would notice.
+
+    Two things are read: the mark_schemes table (the rule per scheme) and the
+    papers table (which scheme each paper already prints). A bank file does not
+    carry the scheme, so without the second read every paper would silently
+    fall back to the flat default and a 47-mark ministry paper would load as 35.
+    The anon key can read neither, so this needs the service key, or a snapshot
+    taken with --dump-marks.
+    """
+    if path:
+        with open(path, encoding='utf-8') as fh:
+            blob = json.load(fh)
+        if isinstance(blob, list):  # just the table, no paper bindings
+            rows, paper_rows = blob, []
+        else:
+            rows = blob.get('schemes') or []
+            paper_rows = blob.get('papers') or {}
+            if isinstance(paper_rows, dict):
+                paper_rows = [{'slug': k, 'mark_scheme': v} for k, v in paper_rows.items()]
+    else:
+        key = os.environ.get('SUPABASE_SERVICE_KEY')
+        if not key:
+            sys.exit('mark_schemes cannot be read with the anon key: set SUPABASE_SERVICE_KEY, '
+                     'or pass --mark-schemes with a snapshot taken by --dump-marks. Without the '
+                     'scheme every question would ship with a guessed mark, which is what this replaced.')
+        url = os.environ.get('SUPABASE_URL', 'https://ylsxufyurxyfojgwywbg.supabase.co').rstrip('/')
+        try:
+            rows = _supabase_get(key, url, 'mark_schemes?select=*')
+            paper_rows = _supabase_get(key, url, 'papers?select=slug,mark_scheme')
+        except Exception as exc:
+            sys.exit(f'mark_schemes: could not read the tables ({exc})')
+    schemes = {}
+    for row in rows:
+        slug_ = str(row.get('slug') or '').strip()
+        if slug_:
+            schemes[slug_] = row
+    if not schemes:
+        sys.exit('mark_schemes came back empty: a load with no scheme has no marks at all')
+    printed = {}
+    for row in paper_rows or []:
+        slug_ = str(row.get('slug') or '').strip()
+        scheme_ = str(row.get('mark_scheme') or '').strip()
+        if slug_ and scheme_:
+            printed[slug_] = scheme_
+    return schemes, printed
+
+
+def marks_for(scheme, question_no):
+    """The mark the paper prints for this question number, or None.
+
+    None means the number is outside every section of the scheme. That is never
+    a mark to guess: the row is held and listed, because a question published
+    with the wrong mark is exactly the silent error this exists to stop.
+    """
+    try:
+        n = int(question_no)
+    except (TypeError, ValueError):
+        return None
+    for sec in scheme.get('sections') or []:
+        try:
+            lo, hi, marks = int(sec['from']), int(sec['to']), int(sec['marks'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if lo <= n <= hi:
+            return marks
+    return None
+
+
 def verify_figure_manifest(root):
     """Every committed figure must match its stamp, and nothing may sit unstamped.
 
@@ -212,8 +305,18 @@ def main():
     default_maps = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figure-maps')
     ap.add_argument('--maps', default=default_maps, help='folder with the figure agents mapping CSVs')
     ap.add_argument('--post', action='store_true')
+    ap.add_argument('--mark-schemes', default=None,
+                    help='JSON copy of the mark_schemes table, for a run without SUPABASE_SERVICE_KEY')
+    ap.add_argument('--dump-marks', default=None,
+                    help='write the mark rules to this file and stop, so a run without the service key can use them')
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
+    schemes, printed_schemes = fetch_mark_rules(args.mark_schemes)
+    if args.dump_marks:
+        with open(args.dump_marks, 'w', encoding='utf-8') as fh:
+            json.dump({'schemes': list(schemes.values()), 'papers': printed_schemes}, fh, ensure_ascii=False, indent=1)
+        print(f'wrote {len(schemes)} mark schemes and {len(printed_schemes)} paper bindings to {args.dump_marks}')
+        return
 
     files = sorted(glob.glob(os.path.join(args.banks, '*.json')))
 
@@ -234,6 +337,8 @@ def main():
                        or os.path.basename(p)[:-5] in RETIRED_BANKS)
 
     subjects, papers, chapters, questions, held = {}, {}, {}, [], []
+    # which scheme each paper prints, taken from the bank rows when they say so
+    paper_scheme = {}
     next_chapter_no = {}
     # The figure agent's mapping files are the authority for "this paper has a
     # drawing for this question". A row that refers to a figure and is not in
@@ -415,6 +520,23 @@ def main():
                 figures.add(os.path.basename(img))
             row_paper = paper_of_row.get(str(r.get('paper', '')).strip(), slug(base))
             qid = f'{row_paper}-{r.get("question_no")}'
+            declared = str(r.get('mark_scheme') or '').strip()
+            if declared and not paper_scheme.get(row_paper):
+                paper_scheme[row_paper] = declared
+            scheme_slug = paper_scheme.get(row_paper) or printed_schemes.get(row_paper) or DEFAULT_MARK_SCHEME
+            scheme = schemes.get(scheme_slug)
+            if scheme is None:
+                sys.exit(f'{row_paper} prints mark scheme {scheme_slug!r}, which is not in mark_schemes '
+                         f'({", ".join(sorted(schemes))}). A paper whose scheme is unknown cannot load: '
+                         'every mark in it would be a guess.')
+            marks = marks_for(scheme, r.get('question_no'))
+            if marks is None:
+                held.append({'file': base, 'subject': sid, 'paper': label,
+                             'question_no': r.get('question_no'),
+                             'reason': f'السؤال {r.get("question_no")} مش داخل في أي شريحة من {scheme_slug}',
+                             'flag_reason': r.get('flag_reason'),
+                             'question_text': str(r.get('question_text') or '')[:160]})
+                continue
             questions.append({
                 'external_id': qid,
                 'subject_slug': sid,
@@ -438,6 +560,9 @@ def main():
                 'flagged': False,
                 'flag_reason': ('الشكل غير موجود في الورقة الأصلية'
                                 if (FIGURE_REF.search(str(r.get('question_text') or '')) and not img) else None),
+                # مش مكتوبة في الداتا: محسوبة من mark_schemes بالشريحة اللي السؤال واقع فيها
+                'marks': marks,
+                'mark_scheme': scheme_slug,
             })
 
     # two papers in the same subject cannot share a display name: the site builds
@@ -477,6 +602,18 @@ def main():
     used_chapters = {(q['subject_slug'], q['chapter_name']) for q in questions}
     papers = {k: v for k, v in papers.items() if v['slug'] in used_papers}
     chapters = {k: v for k, v in chapters.items() if (v['subject_slug'], v['name_ar']) in used_chapters}
+
+    # الورقة: مجموع أسئلتها من نفس الشرائح، مش رقم مكتوب في الداتا. ورقة من غير
+    # أسئلة مالهاش مجموع خالص، وده مقصود: الأوراق التلاتة اللي مجموعها فاضي
+    # بتفضل فاضية.
+    total_of = {}
+    for q in questions:
+        total_of[q['paper_slug']] = total_of.get(q['paper_slug'], 0) + q['marks']
+    for pv in papers.values():
+        pv['mark_scheme'] = paper_scheme.get(pv['slug']) or printed_schemes.get(pv['slug']) or DEFAULT_MARK_SCHEME
+        pv['marks_source'] = schemes[pv['mark_scheme']].get('marks_source') or ''
+        pv['total_marks'] = total_of.get(pv['slug'])
+
     def dump(name, data):
         with open(os.path.join(args.out, name), 'w', encoding='utf-8') as fh:
             json.dump(data, fh, ensure_ascii=False, indent=1)
@@ -509,6 +646,16 @@ def main():
         print('unused (first 8):', unused_figs[:8])
     print(f'essay questions without key_terms: {no_terms}')
     print(f'duplicate (paper, question_no) rows dropped: {dupes}')
+    per_mark = {}
+    for q in questions:
+        per_mark[q['marks']] = per_mark.get(q['marks'], 0) + 1
+    no_total = sorted(pv['slug'] for pv in papers.values() if pv['total_marks'] is None)
+    on_default = sorted(pv['slug'] for pv in papers.values() if pv['mark_scheme'] == DEFAULT_MARK_SCHEME)
+    print(f'\nmarks from mark_schemes ({", ".join(sorted(schemes))}): {len(questions)} questions -> '
+          + ', '.join(f'{m} mark(s) x{n}' for m, n in sorted(per_mark.items())))
+    print(f'paper totals computed from those marks: {len(papers) - len(no_total)}'
+          f' | left empty, no questions: {len(no_total)}' + (f' {no_total}' if no_total else ''))
+    print(f'papers on the {DEFAULT_MARK_SCHEME} fallback (no scheme printed): {len(on_default)}')
 
     if args.post:
         key = os.environ.get('SUPABASE_SERVICE_KEY')
