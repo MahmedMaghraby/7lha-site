@@ -466,7 +466,7 @@ function showCrowd(){
       ]);
     })
     .then(function(res){
-      if(!res)return;
+      if(!res){if(crowdEl){crowdEl.classList.remove('is-loading');crowdEl.hidden=true;}return;}
       var st=res[0][0]||null,shares=res[1]||[];
       var attempts=st?Number(st.attempts||0):0;
       var pct=attempts?Number(st.correct_pct!=null?st.correct_pct:(st.correct/attempts*100)):0;
