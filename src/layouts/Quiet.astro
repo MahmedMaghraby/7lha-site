@@ -100,5 +100,52 @@ const shareImage = new URL(ogImage, site).href;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
   })();
 </script>
+
+<script is:inline>
+// ضغط مطوّل للحاجات اللي بتمسح بس. أي حركة أو رفع الإيد قبل المدة = إلغاء.
+(function () {
+  var els = document.querySelectorAll('[data-hold]');
+  if (!els.length) return;
+  [].forEach.call(els, function (el) {
+    var need = Number(el.getAttribute('data-hold')) || 700;
+    var timer = null, raf = null, start = 0;
+    function stop(ok) {
+      if (raf) cancelAnimationFrame(raf);
+      if (timer) clearTimeout(timer);
+      raf = timer = null;
+      el.classList.remove('is-holding');
+      el.style.removeProperty('--hold-p');
+      if (!ok) el.dataset.holding = '';
+    }
+    function begin(e) {
+      if (el.dataset.holding === '1') return;
+      el.dataset.holding = '1';
+      start = performance.now();
+      el.classList.add('is-holding');
+      var tick = function (t) {
+        var p = Math.min(1, (t - start) / need);
+        el.style.setProperty('--hold-p', String(p));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      timer = setTimeout(function () {
+        stop(true);
+        el.dataset.holding = '';
+        el.dataset.armed = '1';
+        el.click();
+        el.dataset.armed = '';
+      }, need);
+    }
+    // الضغط العادي ميمسحش: بنمنع أي click مش جاي من الضغط المطوّل.
+    el.addEventListener('click', function (e) {
+      if (el.dataset.armed !== '1') { e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+    el.addEventListener('pointerdown', begin);
+    el.addEventListener('pointerup', function () { stop(false); });
+    el.addEventListener('pointerleave', function () { stop(false); });
+    el.addEventListener('pointercancel', function () { stop(false); });
+  });
+})();
+</script>
 </body>
 </html>

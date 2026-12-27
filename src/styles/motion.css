@@ -102,6 +102,16 @@
   .navdrop[hidden] { display: none; }
 }
 
+
+/* الضغط المطوّل: حلقة بتتملي، ومفيش أي تغيير في المقاس */
+[data-hold] { position: relative; overflow: hidden; }
+[data-hold]::after {
+  content: "";
+  position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; width: calc(var(--hold-p, 0) * 100%);
+  background: currentColor; opacity: .55; pointer-events: none;
+}
+[data-hold].is-holding { opacity: .85; }
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
