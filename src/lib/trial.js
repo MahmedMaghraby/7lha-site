@@ -71,14 +71,15 @@ export const trialSet = (trackId, lang) => {
   const track = TRACKS.find((t) => t.id === trackId);
   if (!track) return { questions: [], key: {} };
   const want = lang === 'en' ? 'en' : 'ar';
-  const sids = (track.withShared || track.subjects || []).filter((sid) => (want === 'en' ? isEnSubject(sid) : !isEnSubject(sid)));
+  const rawSids = track.withShared || track.subjects || [];
+  const sids = (Array.isArray(rawSids) ? rawSids : []).filter((sid) => (want === 'en' ? isEnSubject(sid) : !isEnSubject(sid)));
   for (const sid of sids) {
     const chs = (_chaptersOf(sid) || []).slice().sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
     for (const ch of chs) {
       const qs = _allQ().filter(
         (q) =>
           q.subject === sid &&
-          q.chapter === ch.id &&
+          q.ch === ch.id &&
           q.type !== 'essay' &&
           (q.choices || []).filter(Boolean).length >= 3 &&
           (q.steps || []).length &&
