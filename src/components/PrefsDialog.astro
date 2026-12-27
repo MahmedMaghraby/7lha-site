@@ -1,0 +1,46 @@
+---
+import PrefsForm from './PrefsForm.astro';
+const { autoOpen = false, after = '/' } = Astro.props;
+---
+<dialog class="prefs-dlg" id="prefsDlg" data-auto={autoOpen ? '1' : '0'} aria-labelledby="prefsDlgTitle">
+  <div class="prefs-dlg-in">
+    <button class="prefs-x" type="button" data-prefs-close aria-label="اقفل">×</button>
+    <p class="kicker">خطوة أخيرة</p>
+    <h2 id="prefsDlgTitle">ظبّط تجربتك</h2>
+    <p class="prefs-lead">اختار مسارك والسنة، والمواد اللي بتذاكرها. الاختيار بيتحفظ على جهازك، وتقدر تغيّره في أي وقت.</p>
+    <PrefsForm after={after} />
+  </div>
+</dialog>
+
+<style>
+.prefs-dlg{border:0;padding:0;margin:auto;background:transparent;width:min(680px,calc(100% - 24px));color:var(--ink);max-height:calc(100vh - 32px)}
+.prefs-dlg::backdrop{background:rgba(20,17,12,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.prefs-dlg[open]{animation:pd-pop 200ms cubic-bezier(.22,1,.36,1) both}
+@keyframes pd-pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.prefs-dlg[open]{animation:none}}
+.prefs-dlg-in{position:relative;background:var(--surface,#fffefa);border:1px solid var(--line,#d7cdbb);border-radius:22px;padding:26px 24px 22px;box-shadow:0 30px 70px -40px rgba(50,43,31,.6);max-height:calc(100vh - 32px);overflow:auto}
+.prefs-x{position:absolute;inset-block-start:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:999px;border:1px solid var(--line,#d7cdbb);background:transparent;color:var(--ink2,#6f685e);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.prefs-x:hover{color:var(--ink,#15120e);border-color:var(--gold,#c99b3d)}
+.prefs-dlg h2{font-family:var(--serif,Amiri,Georgia,serif);font-size:26px;font-weight:700;margin:2px 0 6px}
+.prefs-lead{font-size:14.5px;line-height:1.65;color:var(--ink2,#6f685e);margin:0 0 4px;max-width:52ch}
+@media (max-width:600px){.prefs-dlg-in{padding:22px 16px 18px;border-radius:18px}.prefs-dlg h2{font-size:22px}}
+</style>
+
+<script is:inline>
+(function () {
+  var dlg = document.getElementById('prefsDlg');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  function mark() { try { localStorage.setItem('halha:prefsSeen', '1'); } catch (e) {} }
+  function open() { if (!dlg.open) { dlg.showModal(); mark(); } }
+  function close() { if (dlg.open) dlg.close(); mark(); }
+  document.querySelectorAll('[data-prefs-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
+  dlg.querySelectorAll('[data-prefs-close]').forEach(function (b) { b.addEventListener('click', close); });
+  dlg.addEventListener('cancel', mark);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  if (dlg.dataset.auto === '1') {
+    var seen = null, track = null;
+    try { seen = localStorage.getItem('halha:prefsSeen'); track = localStorage.getItem('halha:track2'); } catch (e) {}
+    if (!seen && !track) setTimeout(open, 900);
+  }
+})();
+</script>

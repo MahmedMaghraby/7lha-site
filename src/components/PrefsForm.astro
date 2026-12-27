@@ -1,13 +1,11 @@
 ---
 import { allSubjects } from '../data/index.js';
+import { TRACKS } from '../lib/tracks.js';
 // نفس الاختيارات في مكانين: مرة عند التسجيل، ومرة من الإعدادات في أي وقت.
 // الصفحة دي هي المصدر الوحيد للفورم، عشان مايبقاش فيه نسختين يختلفوا.
 const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLabel, stream: s.stream }));
-const tracks = [
-  ['science-bio', 'علمي علوم'],
-  ['science-math', 'علمي رياضة'],
-  ['arts', 'أدبي'],
-];
+// المسارات من مصدر واحد (lib/tracks.js): نفس اللي بيستخدمه فهرس المواد والرئيسية.
+const tracks = TRACKS.map((t) => ({ id: t.id, label: t.label, lang: t.lang, subjects: t.subjects }));
 const { after = '/' } = Astro.props;
 ---
 <form class="prefs" id="prefs" data-after={after}>
@@ -18,7 +16,7 @@ const { after = '/' } = Astro.props;
 
   <fieldset>
     <legend>الشعبة</legend>
-    {tracks.map(([v, l]) => (<label class="inline"><input type="radio" name="track" value={v} checked={v === 'science-bio'} /> {l}</label>))}
+    {tracks.map((t) => (<label class="inline"><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} checked={t.id === 'sci-bio'} /> {t.label} <span class="muted">— {t.lang}</span></label>))}
   </fieldset>
 
   <fieldset>
@@ -94,14 +92,25 @@ if (currentUser()) {
   })();
 }
 
+// اختيار المسار بيحدد مواده تلقائيًا، والطالب يقدر يعدّل بعدها.
+form.querySelectorAll('input[name=track]').forEach((r) => {
+  r.addEventListener('change', () => {
+    const ids = (r.dataset.subs || '').split(',').filter(Boolean);
+    form.querySelectorAll('input[name=subject]').forEach((i) => { i.checked = ids.includes(i.value); });
+  });
+});
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = form.elements;
-  const track = (f.track.value || 'science-bio');
+  const track = (f.track.value || 'sci-bio');
   const layout = f.layout.value || 'one';
   const mode = f.mode.value || 'training';
   const explain = f.explain && (f.explain.value === 'ar' || f.explain.value === 'en') ? f.explain.value : 'auto';
   try {
+    // المسار نفسه بيتحفظ للزائر كمان: فهرس المواد والرئيسية بيقروا من هنا.
+    localStorage.setItem('halha:track2', JSON.stringify({ id: track }));
+    localStorage.setItem('halha:prefsSeen', '1');
     localStorage.setItem('halha:layout', layout);
     localStorage.setItem('halha:mode', mode);
     // صفحة السؤال بتقرا ده فورًا من غير ما تنتظر الشبكة.
@@ -134,6 +143,7 @@ form.addEventListener('submit', async (e) => {
 .prefs fieldset{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .prefs legend{font-size:14px;color:var(--ink2);padding:0 6px}
 .prefs .inline{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.prefs input[type=radio],.prefs input[type=checkbox]{accent-color:var(--gold,#c99b3d);width:18px;height:18px;flex:0 0 18px}
 .prefs .muted{opacity:.6}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}
 .prow{display:flex;align-items:center;gap:12px}

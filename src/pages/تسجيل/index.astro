@@ -67,7 +67,11 @@ form.addEventListener('submit', async (e) => {
     btn.disabled = false;
     return;
   }
-  const prof = await saveProfile({ name: f.name.value.trim(), phone: f.phone.value.trim() });
+  // المسار اللي الطالب اختاره قبل التسجيل بيتحفظ مع الحساب، وبعدها يدخل على لوحته
+  // على طول بدل ما يعدّي على صفحة التفضيلات تاني.
+  let track = null;
+  try { const v = JSON.parse(localStorage.getItem('halha:track2') || 'null'); track = v && v.id ? v.id : null; } catch (err) {}
+  const prof = await saveProfile({ name: f.name.value.trim(), phone: f.phone.value.trim(), ...(track ? { track } : {}) });
   if (!prof.ok) {
     // الحساب اتعمل بس البروفايل ما اتكتبش: القاعدة لسه مش جاهزة. نقول الحقيقة
     // بدل ما نقول «تمام» ونخلي الطالب يفتح الموقع ويلاقي صفر.
@@ -77,6 +81,6 @@ form.addEventListener('submit', async (e) => {
   }
   const moved = await claimLocalAttempts();
   say(moved > 0 ? `تمام. نقلنا ${moved} إجابة من الجهاز لحسابك.` : 'تمام، حسابك جاهز.');
-  setTimeout(() => { location.href = '/تفضيلات/'; }, 1200);
+  setTimeout(() => { location.href = track ? '/لوحتي/' : '/تفضيلات/'; }, 1200);
 });
 </script>

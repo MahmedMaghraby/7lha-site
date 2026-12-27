@@ -1,5 +1,6 @@
 ---
 import Home from '../layouts/Home.astro';
+import PrefsDialog from '../components/PrefsDialog.astro';
 import { allSubjects, subjectInfo, ar } from '../data/index.js';
 import '../styles/sirius.css';
 
@@ -37,6 +38,7 @@ const GREET = ['جاهز؟', 'أهلاً بيك', 'مساء الخير', 'يلا
           <b>ابدأ سلسلتك</b>
           <span class="sx-s" data-sx-streak>جاوب ٥ أسئلة النهاردة وابدأ سلسلتك</span>
         </span>
+        <button type="button" class="sx-prefs" data-prefs-open>مسارك <b data-track-label>اختار مسارك</b></button>
       </div>
     </div>
   </section>
@@ -94,6 +96,7 @@ const GREET = ['جاهز؟', 'أهلاً بيك', 'مساء الخير', 'يلا
   </section>
 
   <a class="sx-ask" href="/تواصل/" aria-label="اسألني">اسألني <b>✨</b></a>
+  <PrefsDialog autoOpen after="/" />
 
 </div>
 </Home>
