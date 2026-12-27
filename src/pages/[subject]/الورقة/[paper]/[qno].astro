@@ -360,6 +360,11 @@ a.qc-chip:hover{color:var(--gold-text)}
   place();
   setTimeout(place, 60);
   setTimeout(place, 400);
+  // الشرح مخفي لحد ما الطالب يجاوب، فبنعيد القياس أول ما يظهر.
+  var sol = document.getElementById('sol');
+  if (sol && window.MutationObserver) {
+    new MutationObserver(place).observe(sol, { attributes: true, attributeFilter: ['hidden'] });
+  }
 })();
 </script>
 
