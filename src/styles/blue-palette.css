@@ -7,11 +7,11 @@
   --field:#7A8BA5;         /* حدود الحقول (3.26:1) */
   --ink:#0B1730;           /* النص الأساسي (16.75:1) */
   --muted:#5B6B85;         /* نص ثانوي (5.08:1) */
-  --primary:#1F5BE6;       /* الأزرق: أزرار ولينكات (5.34:1 كنص) */
-  --primary-press:#1A4FCC;
+  --primary:#1543B0;       /* الأزرق: أزرار ولينكات (5.34:1 كنص) */
+  --primary-press:#113590;
   --on-primary:#FFFFFF;    /* أبيض على --primary = 5.68:1 */
-  --accent:#E7EEFF;        /* خلفية أيقونات/شرائح */
-  --accent-ink:#1740A8;    /* نص على --accent (7.74:1) */
+  --accent:#E9EFFC;        /* خلفية أيقونات/شرائح */
+  --accent-ink:#12389A;    /* نص على --accent (7.74:1) */
   --ok:#0E7A4F;            /* صح (5.04:1) */
   --ok-bg:#E7F4EC;
   --bad:#C42B1F;           /* غلط (5.32:1) */
@@ -27,11 +27,11 @@ html[data-theme="dark"]{
   --field:#586B94;         /* 3.67:1 */
   --ink:#E9EFFB;           /* 16.94:1 */
   --muted:#9AA9C2;         /* 8.21:1 */
-  --primary:#6D9BFF;       /* 7.24:1 كنص */
-  --primary-press:#5A8AF0;
+  --primary:#7FA6FF;       /* 7.24:1 كنص */
+  --primary-press:#6B93F5;
   --on-primary:#08111F;    /* على الأزرق الفاتح */
-  --accent:#16244A;
-  --accent-ink:#9CC0FF;    /* 8.23:1 */
+  --accent:#132A5E;
+  --accent-ink:#A9C4FF;    /* 8.23:1 */
   --ok:#4ADE9B;            /* 10.58:1 */
   --ok-bg:#0C2A22;
   --bad:#FF8A80;           /* 7.97:1 */

@@ -281,3 +281,21 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
    جوه إطاره، بدل ما يتصغّر لشريط مش مقروء على الموبايل. */
 .q-fig.is-wide{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:6px;direction:ltr}
 .q-fig.is-wide img{max-width:none;max-height:none;height:132px;width:auto;cursor:zoom-in}
+
+/* --- الهيدر مبيغطيش المحتوى على الموبايل --- */
+@media (max-width:899px){.q-hd{position:static;top:auto;inset-block-start:auto;margin-block-start:10px}}
+#sol,.qc,h1,h2,.q-qt{scroll-margin-block-start:96px}
+/* --- زرار «شوف الشرح» بيفتح ويقفل --- */
+.q-solbar{margin:20px 0 0;display:flex}
+.q-solbar .q-solbtn{min-height:46px;padding:0 22px;border-radius:12px;font-family:inherit;font-weight:600;font-size:15px;border:1px solid var(--hair);background:var(--card,#fff);color:var(--ink);cursor:pointer;transition:background .16s,transform .06s}
+.q-solbar .q-solbtn:active{transform:translateY(1px)}
+:root[data-theme="night"] .q-solbar .q-solbtn{background:rgba(255,255,255,.06)}
+/* --- سويتش الليلي/النهاري: شمس وقمر بأنيميشن --- */
+.q-theme,#themeBtn{position:relative}
+.q-theme svg,#themeBtn svg{position:absolute;inset:0;margin:auto;transition:transform .34s cubic-bezier(.34,1.32,.5,1),opacity .22s ease}
+.q-theme .i-sun,.q-theme .i-moon,#themeBtn .i-sun,#themeBtn .i-moon{display:block;opacity:0;transform:rotate(-80deg) scale(.45)}
+:root:not([data-theme="night"]):not([data-theme="dark"]) .q-theme .i-moon,
+:root:not([data-theme="night"]):not([data-theme="dark"]) #themeBtn .i-moon{opacity:1;transform:none}
+:root[data-theme="night"] .q-theme .i-sun,:root[data-theme="dark"] .q-theme .i-sun,
+:root[data-theme="night"] #themeBtn .i-sun,:root[data-theme="dark"] #themeBtn .i-sun{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.q-theme svg,#themeBtn svg{transition:none}}

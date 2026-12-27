@@ -135,6 +135,9 @@ const jsonld = singleQuestionLd(q, {
 
 </article>
 {(solBlocks.length > 0 || isEssay) ? (
+  <div class="q-solbar"><button class="q-solbtn" id="solBtn" type="button" aria-expanded="false" aria-controls="sol">شوف الشرح</button></div>
+) : null}
+{(solBlocks.length > 0 || isEssay) ? (
   <section class="qc qc-exp" id="sol" hidden>
     <div class="qc-exphead">
       <h2 id="solTitle">{solTitle}</h2>
@@ -325,12 +328,15 @@ a.qc-chip:hover{color:var(--gold-text)}
 <script is:inline set:html={`(function(){
 var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};
 var solEl=document.getElementById('sol');
+var solBtn=document.getElementById('solBtn');
+function syncSolBtn(open){if(!solBtn)return;solBtn.setAttribute('aria-expanded',open?'true':'false');solBtn.textContent=open?'اقفل الشرح':'شوف الشرح';}
+if(solBtn){solBtn.addEventListener('click',function(){if(!solEl)return;var open=solEl.hidden;solEl.hidden=!open;syncSolBtn(open);});}
 var verdictEl=document.getElementById('verdict');
 var okLetter=${JSON.stringify(okIdx >= 0 && choices[okIdx] !== undefined ? letters[okIdx] : '')};
 var okText=${JSON.stringify(okIdx >= 0 && choices[okIdx] !== undefined ? clean(choices[okIdx]) : '')};
 // الشرح بيظهر في مكانه في الصفحة تحت الكارت، أول ما الطالب يختار.
 function showSol(right){
-  if(solEl)solEl.hidden=false;
+  if(solEl){solEl.hidden=false;syncSolBtn(true);}
   if(!verdictEl)return;
   if(right===true){
     // اختار صح: علامة ✓ والشرح كفاية، مفيش شريط كلام.
