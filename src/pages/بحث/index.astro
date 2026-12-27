@@ -46,8 +46,18 @@ const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label
   .search-page .searchblock .sbtn:hover{background:#2b2b2b;border-color:#2b2b2b}
 
   /* المواد: سطر واحد بيتسحب أفقيًا بدل خمسة صفوف بتاكل الشاشة */
-  .search-page .sr-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:8px;margin-top:18px;padding-bottom:6px;scrollbar-width:none}
+  .search-page .sr-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:8px;margin-top:18px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .search-page .sr-chips::-webkit-scrollbar{display:none}
+  /* على الموبايل الشريط بيمتد لحرف الشاشة، والشيبس بتقف على نفس مسافة الصفحة،
+     والحافتين بيدوبوا عشان يبان إن فيه كمان بيتسحب. */
+  @media (max-width:760px){
+    .search-page .sr-chips{
+      margin-inline:calc(-1 * var(--g,12px));
+      padding-inline:var(--g,12px);
+      -webkit-mask-image:linear-gradient(to left,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);
+      mask-image:linear-gradient(to left,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);
+    }
+  }
   .search-page .sr-chips .chip{flex:0 0 auto;height:38px;font-size:13.5px}
   .search-page .sr-chips .lbl{flex:0 0 auto;align-self:center;padding-inline-end:2px}
 
