@@ -70,7 +70,7 @@ html.sx[data-theme="night"] body{
   --gold:#1543B0;
   --gold-text:#113590;
   --gold-fill:#113590;
-  --btn:#0B1730;               /* 16.31 مع --btn-text */
+  --btn:#1543B0;               /* 16.31 مع --btn-text */
   --btn-text:#FFFFFF;
   --bad:#a02c22;               /* 6.68 على --page */
   --bad-soft:#f7ebe6;

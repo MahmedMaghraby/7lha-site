@@ -9,7 +9,7 @@
 
 :root{
   --bg:#F6F8FC;--surface:#FFFFFF;--text:#0B1730;--muted:#5B6B85;--faint:#78826f;--line:#DDE4EF;
-  --accent:#113590;--accent-soft:#E9EFFC;--on-accent:#FFFFFF;--btn:#0B1730;--btn-text:#FFFFFF;--gold:#1543B0;
+  --accent:#113590;--accent-soft:#E9EFFC;--on-accent:#FFFFFF;--btn:#1543B0;--btn-text:#FFFFFF;--gold:#1543B0;
   --display:Amiri,Georgia,serif;
   --body:"Plex Arabic","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
   --w:600px;--g:16px;

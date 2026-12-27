@@ -10,7 +10,7 @@
 :root{
   --ink:#0B1730;--ink2:#5B6B85;--ink3:#78826f;
   --line:#DDE4EF;--fill:#EDF2FB;
-  --accent:#113590;--accent-soft:#E9EFFC;--btn:#0B1730;--btn-text:#FFFFFF;--gold:#1543B0;--gold-text:#113590;--gold-fill:#113590;
+  --accent:#113590;--accent-soft:#E9EFFC;--btn:#1543B0;--btn-text:#FFFFFF;--gold:#1543B0;--gold-text:#113590;--gold-fill:#113590;
   --bad:#B3261E;--bad-soft:#FBEBE9;
   --page:#F6F8FC;--surface:#FFFFFF;--surface-soft:#EDF2FB;--surface-strong:#DCE5F5;--warm:#4B5B78;
   --hair:rgba(21,40,80,.11);
@@ -299,3 +299,5 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 :root[data-theme="night"] .q-theme .i-sun,:root[data-theme="dark"] .q-theme .i-sun,
 :root[data-theme="night"] #themeBtn .i-sun,:root[data-theme="dark"] #themeBtn .i-sun{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.q-theme svg,#themeBtn svg{transition:none}}
+
+@media (max-width:899px){.q-hd a.q-link{display:none!important}}
