@@ -98,5 +98,17 @@ const canonical = new URL(path, site).href;
   paint();
 })();
 </script>
+<script is:inline>
+  // لينك استعادة كلمة السر بيرجّع توكن في الـhash. لو سوبابيز رجّعه على أي
+  // صفحة (مش /إعادة-تعيين/ بالظبط)، بنوديه هناك بنفس التوكن.
+  (function () {
+    try {
+      var h = String(location.hash || '');
+      if (h.indexOf('access_token=') === -1 || h.indexOf('type=recovery') === -1) return;
+      if (location.pathname.indexOf('%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9') !== -1) return;
+      location.replace('/إعادة-تعيين/' + h);
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
