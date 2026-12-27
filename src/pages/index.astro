@@ -4,6 +4,7 @@ import PrefsDialog from '../components/PrefsDialog.astro';
 import { allSubjects, subjectInfo, ar } from '../data/index.js';
 import '../styles/sirius.css';
 import '../styles/palette.css';
+import '../styles/landing.css';
 
 const subs = allSubjects();
 const questions = subs.reduce((n, s) => n + s.count, 0);
@@ -25,78 +26,46 @@ const GREET = ['جاهز؟', 'أهلاً بيك', 'مساء الخير', 'يلا
 >
 <div class="sx-page">
 
-  <section class="sx-hello sx-rv">
-    <div class="sx-av" data-sx-initial>ح</div>
-    <div>
-      <p class="sx-eyebrow" data-sx-greet>{GREET[0]}</p>
-      <h1 class="sx-name" data-sx-name>أهلاً</h1>
-      <p class="sx-meta" data-sx-meta>ثانوية عامة · مسارك الدراسي</p>
-      <div class="sx-streak">
-        <span class="sx-fire" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2c.6 3.2 2.6 4.6 4.1 6.4A6.9 6.9 0 0 1 18 13a6 6 0 0 1-12 0c0-2.2.9-3.7 2-5 .2 1.4.9 2.2 1.8 2.5C9.6 8.4 10.8 5.6 12 2Z"/></svg>
-        </span>
-        <span>
-          <b>ابدأ سلسلتك</b>
-          <span class="sx-s" data-sx-streak>جاوب ٥ أسئلة النهاردة وابدأ سلسلتك</span>
-        </span>
-        <button type="button" class="sx-prefs" data-prefs-open>مسارك <b data-track-label>اختار مسارك</b></button>
-      </div>
-    </div>
-  </section>
+  <div class="lp">
+  <section class="lp-hero">
+    <p class="lp-eyebrow">نماذج الوزارة · تالتة ثانوي</p>
+    <h1 class="lp-h1">كل سؤال في المنهج، محلول <em>خطوة بخطوة</em>.</h1>
+    <p class="lp-lede">تختار إجابتك، الصح بينوّر في مكانه، والشرح يظهر جنبه.</p>
+    <a class="lp-cta" href="/مسارات/">ابدأ بسؤال</a>
+    <p class="lp-note">مجاني، ومن غير تسجيل.</p>
 
-  <section class="sx-hero sx-rv">
-    <div class="sx-orbits" aria-hidden="true">
-      <svg viewBox="0 0 1160 500" preserveAspectRatio="xMidYMid meet">
-        <g transform="rotate(-16 580 250)">
-          <ellipse cx="580" cy="250" rx="475" ry="214"></ellipse>
-          <ellipse cx="580" cy="250" rx="356.5" ry="160.5"></ellipse>
-          <ellipse class="o3" cx="580" cy="250" rx="237.5" ry="107"></ellipse>
-        </g>
-      </svg>
-      <span class="sx-mark">٣</span>
-      <span class="sx-star s1">✦</span>
-      <span class="sx-star s2">✧</span>
-      <span class="sx-star s3">·</span>
-      <div class="sx-moon-wrap"><span class="sx-moon m1"></span></div>
-      <div class="sx-moon-wrap w2"><span class="sx-moon m2"></span><span class="sx-moon m4"></span></div>
-      <div class="sx-moon-wrap w3"><span class="sx-moon m3"></span><span class="sx-moon m5"></span></div>
-    </div>
-    <h2 class="sx-h2">لاقي إيقاعك. <em>وابقى أبعد.</em></h2>
-    <p class="sx-lede">جرّب اللي تعرفه، واكتشف اللي لسه.</p>
-  </section>
-
-  <div class="sx-acts sx-rv">
-    <a class="sx-act gold" href="/مسارات/">
-      <span class="sx-act-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
-      <span class="sx-act-t"><i>بداية جديدة</i><b>ابدأ جلسة</b><u>اختار مواضيعك، وامشي على سرعتك.</u></span>
-      <span class="sx-act-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg></span>
-    </a>
-    <a class="sx-act plain" href="/لوحتي/">
-      <span class="sx-act-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg></span>
-      <span class="sx-act-t"><i>من آخر نقطة</i><b>كمّل جلستك</b><u>افتح من السؤال اللي وقفت عنده.</u></span>
-      <span class="sx-act-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg></span>
-    </a>
-  </div>
-
-  <section class="sx-stats sx-rv">
-    <p class="sx-eyebrow">اللي على الموقع</p>
-    <h2>عالم كامل تذاكره لوحدك.</h2>
-    <div class="sx-grid">
+    <div class="lp-cards" data-lp-float>
       {stats.map((s) => (
-        <div class="sx-cell"><b data-count={s.n}>{ar(s.n)}</b><span>{s.label}</span></div>
+        <div class="lp-card"><b>{ar(s.n)}</b><span>{s.label}</span></div>
       ))}
     </div>
   </section>
 
-  <section class="sx-target sx-rv">
-    <div class="sx-target-top">
-      <h2>هدفك الجاي</h2>
-      <a class="sx-target-btn" href="/مسارات/">＋ ضيف هدف</a>
-    </div>
-    <p>مفيش خطة قريبة لسه. اختار مادتك وامتحانك، والخطة هتظهر هنا أول ما تبدأ.</p>
+  <section class="lp-rows">
+    <h2>ابدأ من مادتك</h2>
+    {subs.slice(0, 6).map((s) => (
+      <a class="lp-row" href={`/${encodeURIComponent(s.name)}/`}>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg></i>
+        <span><b>{s.name}</b><u>{ar(s.chapterCount)} فصل</u></span>
+        <span class="lp-row-n"><b>{ar(s.count)}</b><u>سؤال</u></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+      </a>
+    ))}
   </section>
+  </div>
 
   <a class="sx-ask" href="/تواصل/" aria-label="اسألني">اسألني <b>✨</b></a>
+  <script>
+    const el = document.querySelector('[data-lp-float]');
+    if (el) { const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.2 }); io.observe(el); }
+    // زرار «اسألني» العايم: بيختفي أول ما نسيب الهيرو، عشان ميقاطعش كارت ولا صف.
+    const ask = document.querySelector('.sx-ask');
+    const hero = document.querySelector('.lp-hero');
+    if (ask && hero) {
+      const set = () => document.documentElement.classList.toggle('lp-ask-off', window.scrollY > hero.offsetHeight - 160);
+      set(); window.addEventListener('scroll', set, { passive: true });
+    }
+  </script>
   <PrefsDialog autoOpen after="/" />
 
 </div>
