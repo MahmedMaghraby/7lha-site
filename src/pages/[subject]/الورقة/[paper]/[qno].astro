@@ -58,7 +58,8 @@ const jsonld = {
   },
 };
 ---
-<Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow>
+<Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow
+  ogType="article" ogImage={img || undefined}>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 <div class="qc-head" dir={isEn ? 'ltr' : 'rtl'}>
   <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>

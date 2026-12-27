@@ -4,9 +4,12 @@ import '../styles/motion.css';
 import '../styles/theme.css';
 import { SITE_URL } from '../data/index.js';
 
-const { title, description = '', path = '/', noindex = false, narrow = false } = Astro.props;
+const { title, description = '', path = '/', noindex = false, narrow = false,
+        ogImage = '/share-card.png', ogType = 'website' } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
+// صورة المشاركة: صورة السؤال نفسها لو له شكل، وإلا كارت الموقع
+const shareImage = new URL(ogImage, site).href;
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -17,7 +20,12 @@ const canonical = new URL(path, site).href;
 {description && <meta name="description" content={description} />}
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, follow" />}
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+<meta property="og:image" content={shareImage} />
+{ogImage === '/share-card.png' && <meta property="og:image:width" content="1200" />}
+{ogImage === '/share-card.png' && <meta property="og:image:height" content="630" />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={shareImage} />
 <meta property="og:site_name" content="حلّها" />
 <meta property="og:locale" content="ar_EG" />
 <meta property="og:title" content={title} />
