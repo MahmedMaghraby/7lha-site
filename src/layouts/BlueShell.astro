@@ -1,0 +1,76 @@
+---
+// الهيكل الموحّد للتصميم الجديد: هيدر + بار سفلي على الموبايل.
+// كل صفحة بتمرر المحتوى في slot، والبار بيحدد العنصر النشط بـ active.
+const { title, description = '', active = '', noindex = false, canonical = '' } = Astro.props;
+const tabs = [
+  { id: 'home', href: '/', label: 'الرئيسية', path: 'M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z' },
+  { id: 'subjects', href: '/المواد/', label: 'المواد', path: 'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z M4 17.5h16' },
+  { id: 'search', href: '/بحث/', label: 'بحث', path: 'M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M20 20l-3.6-3.6' },
+  { id: 'progress', href: '/لوحتي/', label: 'تقدمي', path: 'M4 20V11M10 20V4M16 20v-6M22 20H2' },
+];
+const site = 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
+---
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{canonical && <link rel="canonical" href={site + canonical} />}
+{noindex && <meta name="robots" content="noindex, follow" />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="حلّها" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+{canonical && <meta property="og:url" content={site + canonical} />}
+<meta property="og:image" content={site + '/share-card.png'} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={site + '/share-card.png'} />
+<meta name="theme-color" content="#F6F8FC" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+  <a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"></path></svg></span>حلّها</a>
+  <nav class="pill">
+    <a class={active === 'home' ? 'on' : ''} href="/">الرئيسية</a>
+    <a class={active === 'subjects' ? 'on' : ''} href="/المواد/">المواد</a>
+    <a class={active === 'search' ? 'on' : ''} href="/بحث/">بحث</a>
+    <a class={active === 'progress' ? 'on' : ''} href="/لوحتي/">تقدمي</a>
+  </nav>
+  <div class="hd-act">
+    <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg></button>
+    <a class="btn btn-sm" href="/تجربة/">جرّب</a>
+  </div>
+</div></header>
+
+<main>
+<slot />
+</main>
+
+<nav class="tabbar" aria-label="تنقل">
+  {tabs.map((t) => (
+    <a class={active === t.id ? 'on' : ''} href={t.href}>
+      <span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={t.path}></path></svg></span>{t.label}
+    </a>
+  ))}
+</nav>
+<script is:inline>
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('halha:theme'); } catch (e) {}
+    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+    var btn = document.getElementById('themeBtn');
+    if (btn) btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('halha:theme', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

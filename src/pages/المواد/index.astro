@@ -1,105 +1,34 @@
 ---
-import Quiet from '../../layouts/Quiet.astro';
-import { allSubjects, subjectList, subjectUrl, ar, num } from '../../data/index.js';
-import { TRACKS, LANGS, SYSTEMS } from '../../lib/tracks.js';
+import BlueShell from '../../layouts/BlueShell.astro';
+import '../../styles/blue-palette.css';
+import '../../styles/blue-base.css';
+import { allSubjects, subjectInfo, subjectUrl, ar, unitWord } from '../../data/index.js';
 
 const subs = allSubjects();
-// المواد المشتركة بتتبع النظام مش المسار (عربي بكالوريا غير عربي ثانوية)،
-// فكل مسار بيجيب مشتركه هو. اللي منها لسه من غير محتوى بيظهر «قريبًا»
-// وبيتخفي زي أي مادة مش في المسار.
-const all = subjectList();
-const soon = all.filter((s) => !subs.some((r) => r.id === s.id)).map((s) => ({ id: s.id, name: s.name }));
-const sysLabel = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.label]));
-const map = Object.fromEntries(TRACKS.map((t) => [t.id, {
-  label: t.label,
-  system: t.system,
-  systemLabel: sysLabel[t.system] || '',
-  hasLang: !!t.hasLang,
-  byLang: t.subjectsByLang || { ar: t.subjects || [] },
-  subjects: t.subjects || [],
-  shared: t.shared || [],
-}]));
+const isEn = (s) => /_en$/.test(String(s.id));
+const total = subs.reduce((n, s) => n + s.count, 0);
+const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
 ---
-<Quiet title="موادك — حلّها" description="مواد مسارك، مقسمة على أبواب كتاب الوزارة." path="/المواد/">
-<p class="q-crumb"><a href="/">المسار</a></p>
-<h1 class="q-h1" id="tname">موادك</h1>
-<div class="q-seg" id="lseg" hidden>
-  {LANGS.map((l) => (
-    <button type="button" data-lang={l.id} aria-selected={l.id === 'ar' ? 'true' : 'false'}>{l.label}</button>
-  ))}
-</div>
-<div class="q-list" id="subs">
-{subs.map((s) => (
-  <a class="q-row" href={subjectUrl(s.id)} data-s={s.id}>
-    <span class="q-t">{s.name}</span>
-    <span class="q-m" dir={/_en$/.test(s.id) ? 'ltr' : 'rtl'}>{num(s.chapterCount, s.id)} {s.unitPlural} · {num(s.count, s.id)} {/_en$/.test(s.id) ? 'questions' : 'سؤالًا'}</span>
-    <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-  </a>
-))}
-{soon.map((s) => (
-  <div class="q-row is-soon" data-s={s.id} aria-disabled="true">
-    <span class="q-t">{s.name}</span>
-    <span class="q-m">قريبًا</span>
+<BlueShell title="المواد — حلّها" description="اختار مادتك، وهتلاقي الأبواب والأسئلة محلولة خطوة بخطوة." active="subjects" canonical="/المواد/">
+  <div class="wrap">
+    <div class="page-h">
+      <h1>اختار مادتك</h1>
+      <p>{ar(subs.length)} مواد، {ar(total)} سؤال محلول، {ar(totalCh)} باب. اختار واحدة وهتلاقي الأبواب والأسئلة جاهزة.</p>
+    </div>
+    <div class="rows">
+      {subs.map((s) => (
+        <a class="row" href={subjectUrl(s.id)}>
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"></path><path d="M4 17.5h16"></path></svg></span>
+          <span><span class="nm">{s.name}</span><span class="meta">{isEn(s) ? 'English' : 'ثالثة ثانوي'} · {ar(s.chapterCount)} {unitWord(s.id, true)}</span></span>
+          <span class="cnt"><b>{ar(s.count)}</b><span>سؤال</span></span>
+        </a>
+      ))}
+    </div>
   </div>
-))}
-</div>
-<p class="q-note"><a href="/لوحتي/">لوحتك</a> · <a href="/">غيّر المسار</a></p>
-</Quiet>
-<script is:inline set:html={`window.__S=${JSON.stringify(map)};`}></script>
-<script is:inline>
-(function () {
-  var KEY = 'halha:track2';
-  var LKEY = 'halha:lang';
-  var map = window.__S || {};
-  var id = null;
-  // ?t= هو اللي الرئيسية بتبعته. كان بيتجاهله تماماً، فلينك /المواد/?t=bac
-  // كان بيرجع للرئيسية. بنكتبه في المتصفح الأول وبعدين نستخدمه.
-  var fromUrl = '';
-  try { fromUrl = new URLSearchParams(location.search).get('t') || ''; } catch (e) {}
-  if (fromUrl && map[fromUrl]) {
-    id = fromUrl;
-    try {
-      var o = { system: map[id].system, track: id, id: id };
-      if (o.system === 'bac') o.bac = id;
-      localStorage.setItem(KEY, JSON.stringify(o));
-    } catch (e) {}
-  }
-  if (!id) {
-    try {
-      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-      // القديم: {id:'bac', bac:'bac-eng'} أو {id:'sci-bio'} — بنقرا الاتنين.
-      if (v) {
-        id = v.track || v.id || null;
-        if (id === 'bac') id = v.bac || 'bac-eng';
-      }
-    } catch (e) {}
-  }
-  // مفيش مسار لا في الرابط ولا في المتصفح: الرئيسية هي اللي بتختار.
-  if (!id || !map[id]) { location.replace('/'); return; }
-  var keep = map[id];
-  document.getElementById('tname').textContent = keep.systemLabel ? `${keep.label} · ${keep.systemLabel}` : keep.label;
-
-  var seg = document.getElementById('lseg');
-  var rows = [].slice.call(document.querySelectorAll('#subs .q-row'));
-  var lang = 'ar';
-  try { lang = localStorage.getItem(LKEY) || 'ar'; } catch (e) {}
-  if (!keep.hasLang) lang = 'ar';
-  if (keep.hasLang) seg.hidden = false;
-
-  function paint() {
-    var list = ((keep.byLang && (keep.byLang[lang] || keep.byLang.ar)) || keep.subjects || []).concat(keep.shared || []);
-    rows.forEach(function (r) { r.hidden = list.indexOf(r.getAttribute('data-s')) === -1; });
-    [].slice.call(seg.querySelectorAll('button')).forEach(function (b) {
-      b.setAttribute('aria-selected', b.getAttribute('data-lang') === lang ? 'true' : 'false');
-    });
-  }
-  seg.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-lang]');
-    if (!b) return;
-    lang = b.getAttribute('data-lang');
-    try { localStorage.setItem(LKEY, lang); } catch (err) {}
-    paint();
-  });
-  paint();
-})();
-</script>
+</BlueShell>
+<style>
+.page-h{padding:28px 0 18px}
+.page-h h1{font-size:32px;margin:0}
+.page-h p{color:var(--muted);margin:8px 0 0;font-size:15px}
+@media(min-width:900px){.page-h h1{font-size:38px}}
+</style>
