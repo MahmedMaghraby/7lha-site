@@ -95,6 +95,9 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   };
 
   const score = items.filter((q) => q.answer !== undefined && q.answer !== null && state.a[q.id] !== undefined && String(state.a[q.id]) === String(q.answer)).length;
+  // الأسئلة المقالية مش داخلة في النتيجة: النتيجة على أسئلة الاختيار بس.
+  const essayCount = items.filter((q) => !q.choices || q.choices.length === 0).length;
+  const graded = Math.max(0, total - essayCount);
   const done = Object.keys(state.a).length;
   const idx = Math.min(Math.max(state.pos || 0, 0), total - 1);
 
@@ -238,12 +241,14 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       {state.fin && (
         <section className="presult">
           <div className="kicker">{mode === 'exam' ? 'نتيجة الامتحان' : 'نتيجة التدريب'}</div>
-          <p className="big"><b>{ar(score)}</b> صح من <span>{ar(total)}</span></p>
+          <p className="big"><b>{ar(score)}</b> صح من <span>{ar(graded)}</span></p>
           <p className="sm">
-            {`صح ${ar(score)} · غلط ${ar(wrong.length)} · مش متجاوب ${ar(Math.max(0, total - done))}`}
+            {`صح ${ar(score)} · غلط ${ar(wrong.length)} · مش متجاوب ${ar(Math.max(0, graded - done))}`}
           </p>
-          <p className="sm">{done < total ? `النتيجة على أسئلة الاختيار من متعدد. في الباب ${ar(total)} أسئلة، ${ar(total - done)} منها مقالي مش داخلين في النتيجة.` : score === total ? 'كله صح. الباب ده خلص.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>
-          {done < total && <p className="sm">{score === done ? 'كل اللي حليته صح.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>}
+          {essayCount > 0 && (
+            <p className="sm">{`النتيجة على أسئلة الاختيار من متعدد (${ar(graded)} سؤال). فيه ${ar(essayCount)} سؤال مقالي في الورقة مش داخل في النتيجة.`}</p>
+          )}
+          <p className="sm">{wrong.length > 0 ? 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته بالحل.' : done === 0 ? 'لسه ما جاوبتش أي سؤال.' : 'كل اللي جاوبته صح.'}</p>
           <div className="pbtns">
             {nextChapter ? <a className="btn" href={nextChapter.href}>الباب اللي بعده — {nextChapter.name}</a> : <a className="btn" href={chapterHref}>رجوع للباب</a>}
             <button className="btn ghost2" type="button" onClick={restart}>ابدأ من جديد</button>
