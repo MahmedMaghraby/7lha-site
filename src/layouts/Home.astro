@@ -12,6 +12,7 @@ const { title, description = '', path = '/', sirius = false } = Astro.props;
 if (sirius) await import('../styles/sirius.css');
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
+import TabBar from '../components/TabBar.astro';
 ---
 <!doctype html>
 <html lang="ar" dir="rtl" class={sirius ? 'sx' : undefined}>
@@ -133,5 +134,6 @@ const canonical = new URL(path, site).href;
   } catch (e) {}
 })();
 </script>
+  <TabBar />
 </body>
 </html>
