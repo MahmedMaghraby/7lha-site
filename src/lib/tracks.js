@@ -55,6 +55,14 @@ export const LANGS = [
 // والكارت بيعرض نسخة لغة الشعبة بس — مفيش سويتش ولا ترجمة من عندنا.
 const LANGS_OF_TRACK = ['ar', 'en'];
 
+// أسماء قصيرة لشريحة الهيدر (المساحة على الموبايل ضيقة والاسم الكامل بيتقطع).
+const SHORT = {
+  'sci-bio': 'علمي علوم', 'sci-math': 'علمي رياضة', arts: 'أدبي',
+  'bac-life': 'الطب', 'bac-eng': 'الهندسة', 'bac-biz': 'الأعمال', 'bac-arts': 'الآداب',
+  'bac3-life': 'الطب', 'bac3-eng': 'الهندسة', 'bac3-biz': 'الأعمال', 'bac3-arts': 'الآداب',
+  'old-sci-bio': 'علمي علوم', 'old-sci-math': 'علمي رياضة', 'old-arts': 'أدبي',
+};
+
 const branch = (id, label, system, core, elective = []) => ({ id, label, system, core, elective });
 
 const BRANCHES = [
@@ -106,6 +114,8 @@ const buildTrack = (b, lang) => {
     baseId: b.id,
     lang,
     label: lang === 'ar' ? b.label : `${b.label} (لغات)`,
+    // الاسم القصير للشريحة: «الهندسة» بدل «الهندسة وعلوم الحاسب»
+    short: (SHORT[b.id] || b.label) + (lang === 'en' ? ' (لغات)' : ''),
     system: b.system,
     core: b.core,
     elective: b.elective,

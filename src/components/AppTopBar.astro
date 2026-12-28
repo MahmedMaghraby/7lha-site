@@ -1,7 +1,8 @@
 ---
 // الهيدر العلوي الرفيع: البراند (موبايل) + شريحة النظام والمسار + البحث + الوضع الليلي + الدخول.
 import { TRACKS, SYSTEMS } from '../lib/tracks.js';
-const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
+const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.short || t.label]));
+const trackFull = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
 const systemLabels = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.label]));
 const { searchIcon = true } = Astro.props;
 ---
@@ -12,7 +13,7 @@ const { searchIcon = true } = Astro.props;
       <span>حلّها</span>
     </a>
     <button class="app-track-chip" type="button" id="trackChip" title="تغيير النظام والمسار">
-      <span id="trackChipText">ثالثة ثانوي</span>
+      <span id="trackChipText">اختار شعبتك</span>
       <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
     </button>
   </div>
@@ -31,20 +32,24 @@ const { searchIcon = true } = Astro.props;
   </div>
 </header>
 
-<script is:inline define:vars={{ trackLabels, systemLabels }}>
+<script is:inline define:vars={{ trackLabels, trackFull, systemLabels }}>
 (function () {
-  // شريحة المسار بتقرا الاختيار المحفوظ بتاع الطالب (halha:track2 / halha:lang).
+  // شريحة المسار بتقرا الاختيار المحفوظ بتاع الطالب (halha:track2).
+  // بتعرض الاسم القصير عشان ما يتقطعش على الموبايل، والاسم الكامل في الـ title.
   var el = document.getElementById('trackChipText');
+  var chip = document.getElementById('trackChip');
   if (!el) return;
   try {
     var saved = JSON.parse(localStorage.getItem('halha:track2') || 'null');
     var id = saved && (saved.track || saved.id);
+    if (id === 'bac') id = saved.bac || 'bac-eng';
     if (id && trackLabels[id]) {
-      var sys = systemLabels[(saved && saved.system) || ''];
-      var lang = localStorage.getItem('halha:lang');
-      var parts = [sys, trackLabels[id]];
-      if (lang === 'en') parts.push('لغات');
-      el.textContent = parts.filter(Boolean).join(' · ');
+      var sys = systemLabels[(saved && saved.system) || ''] || '';
+      el.textContent = trackLabels[id];
+      if (chip) {
+        chip.setAttribute('title', [sys, trackFull[id]].filter(Boolean).join(' · ') + ' — غيّر شعبتك');
+        chip.setAttribute('aria-label', 'شعبتك: ' + trackLabels[id] + ' — غيّر شعبتك');
+      }
     }
   } catch (e) {}
 })();
