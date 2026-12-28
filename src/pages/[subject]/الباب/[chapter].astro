@@ -42,8 +42,9 @@ const lessonGroups = [];
 const descLine = (() => {
   const titles = lessonGroups.map((l) => String(l.title || '').trim()).filter(Boolean);
   if (!titles.length) return '';
-  const head = titles.slice(0, 3).join(' · ');
-  return titles.length > 3 ? `${head} …` : head;
+  // عدد الدروس + أول ٣ أسماء: من غير قطع بـ«…» في نص كلمة.
+  const head = titles.slice(0, 3).join('، ');
+  return isEn ? `${lessonGroups.length} lessons · ${head}` : `${num(lessonGroups.length, sid)} دروس · ${head}`;
 })();
 ---
 <Quiet
@@ -96,6 +97,8 @@ const descLine = (() => {
 )}
 </Quiet>
 <style>
+.q-chaphead{text-align:start}
+.q-chaphead .q-h1,.q-chaphead .q-sub{text-align:start}
 .q-chapdesc{margin-top:10px;max-width:52ch}
 .q-lessonlist{margin-top:18px}
 .q-lessonlist .q-row{min-height:56px;text-decoration:none}
