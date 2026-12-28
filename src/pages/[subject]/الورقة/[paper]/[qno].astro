@@ -337,6 +337,25 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-exphead .q-skip:hover{background:var(--surface-soft);color:var(--ink)}
 :root[data-theme="night"] .qc-exphead .q-solbtn,:root[data-theme="dark"] .qc-exphead .q-solbtn{background:rgba(255,255,255,.06);border-color:var(--hair)}
 :root[data-theme="night"] .qc-exphead .q-skip,:root[data-theme="dark"] .qc-exphead .q-skip{background:transparent;border-color:transparent}
+
+/* ── دفعة التصميم: صفحة السؤال ─────────────────────────────────────────
+   الكارت بياخد توكنز اللاندنج بالظبط: أبيض، حد 1px #DDE4EF، راديوس 18،
+   ظل ناعم. المسافات إيقاع 16-24، ومفيش غير زرار أزرق ممتلئ واحد في الشاشة. */
+.qc-card{border-radius:18px;border-color:#DDE4EF;box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
+:root[data-theme="night"] .qc-card,:root[data-theme="dark"] .qc-card{border-color:var(--line);box-shadow:0 1px 2px rgba(0,0,0,.5),0 16px 34px -26px rgba(0,0,0,.9)}
+@media (min-width:760px){.qc-card{padding:26px 28px 24px}}
+.qc-meta{gap:8px;margin:0 0 12px}
+.qc-q{margin:0 0 18px}
+.qc-opts{gap:10px;margin-top:0}
+.qc-opt{border-color:#DDE4EF;border-radius:14px}
+.qc-opt:hover:not(:disabled){border-color:#C3D0E6}
+:root[data-theme="night"] .qc-opt,:root[data-theme="dark"] .qc-opt{border-color:var(--line)}
+.qc-actions{gap:10px;margin:18px 0 0}
+/* زرار واحد ممتلئ في الشاشة: «التالي» تحت. اللي جوه كارت الحل بيبقى شفاف. */
+.qc-next{background:transparent;color:var(--gold-text,var(--primary));border:1px solid #DDE4EF;box-shadow:none}
+:root[data-theme="night"] #solNext,:root[data-theme="dark"] .qc-next{border-color:var(--line);color:var(--ink)}
+.qc-next:active{transform:translateY(1px)}
+.q-nav{margin-top:22px}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
