@@ -34,6 +34,11 @@ const trackMap = Object.fromEntries(
 </div>
 <div class="q-prog" aria-hidden="true"><i id="bar"></i></div>
 <p class="q-note" id="tot">…</p>
+<div class="startcard" id="start" hidden>
+  <b>اختار مادة وابدأ أول سؤال</b>
+  <span>أول ما تحل سؤال، الأرقام هنا هتبدأ تتحرك: اللي حليته، ونسبة الصح، وأيام متابعتك.</span>
+  <button type="button" class="startbtn" id="startbtn">اختار مادة</button>
+</div>
 
 <div class="dash">
   <div class="dash-col">
@@ -217,6 +222,12 @@ if (!keep) {
           if (n) cell.style.color = 'var(--accent)';
           if (n === list.length && list.length) r.setAttribute('data-done', '1');
         });
+        // حالة أول استخدام: صفر في كل حاجة → دعوة واحدة واضحة بدل أربع كروت فاضية.
+        const isNew = done === 0;
+        const bentoBox = document.getElementById('bento');
+        const startBox = document.getElementById('start');
+        if (bentoBox) bentoBox.hidden = isNew;
+        if (startBox) startBox.hidden = !isNew;
         tot.textContent = done
           ? `حليت ${ar(done)} من ${ar(total)} سؤالًا في موادك.`
           : 'لسه ما حليتش حاجة. اختار مادة وابدأ.';
@@ -274,6 +285,13 @@ if (!keep) {
         tot.textContent = 'مقدرناش نقرا تقدمك دلوقتي. جرّب تحديث الصفحة.';
       });
 
+    // زر الدعوة في حالة أول استخدام: بينزّل الطالب على قايمة المواد.
+    const startBtn = document.getElementById('startbtn');
+    if (startBtn) startBtn.addEventListener('click', () => {
+      const box = document.getElementById('subs');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     // أول مادة بتتفتح على طول، عشان اللوحة ماتبقاش فاضية.
     if (shown.length) openSubject(shown[0]);
   }
@@ -281,7 +299,12 @@ if (!keep) {
 </script>
 
 <style is:global>
-.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:6px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:6px;padding-bottom:84px}
+.startcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0 8px;box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
+.startcard b{font-size:19px;line-height:1.4}
+.startcard span{color:var(--ink2);font-size:15px;line-height:1.8}
+.startbtn{font-family:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--btn,#1543B0);border:0;border-radius:12px;padding:11px 18px;margin-top:6px;cursor:pointer}
+.startbtn:hover{background:var(--primary-press,#113590)}
 .dash-col{min-width:0}
 @media (max-width:900px){.dash{grid-template-columns:1fr}}
 #subs .q-row[aria-current="true"]{border-color:var(--gold,#1543B0);box-shadow:0 0 0 1px var(--gold,#1543B0) inset}

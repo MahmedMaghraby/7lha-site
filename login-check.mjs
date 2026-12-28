@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+import fs from 'node:fs';
+const {email,password}=JSON.parse(fs.readFileSync('/tmp/testcreds.json','utf8'));
+const L='https://7lha-site.mahmedmostafa970-9ab.workers.dev';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage();
+p.on('console',m=>{const t=m.text(); if(/auth|error|خطأ|دخول/i.test(t)) console.log('CONSOLE:',t.slice(0,200));});
+await p.goto(`${L}/${encodeURI('دخول')}/`,{waitUntil:'networkidle0'});
+await p.type('input[name=email]',email); await p.type('input[name=password]',password);
+await p.keyboard.press('Enter');
+await new Promise(r=>setTimeout(r,5000));
+const info=await p.evaluate(()=>({url:location.href, ls:Object.keys(localStorage), body:document.body.innerText.slice(0,200)}));
+console.log(JSON.stringify(info,null,1).slice(0,1200));
+await b.close();
