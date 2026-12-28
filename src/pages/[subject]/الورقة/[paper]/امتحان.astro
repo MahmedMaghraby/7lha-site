@@ -1,0 +1,58 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PracticeApp from '../../../../components/PracticeApp.jsx';
+import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperUrl, subjectUrl, questionUrl, num, ar, figureExists, gradeShort, subjectPath } from '../../../../data/index.js';
+
+export function getStaticPaths() {
+  return allSubjects().flatMap((s) => papersOf(s.id)
+    .filter((pid) => paperQuestions(pid).length > 0)
+    .map((pid) => ({ params: { subject: subjectPath(s.id), paper: paperOf(pid).id }, props: { sid: s.id, pid } })));
+}
+const { sid, pid } = Astro.props;
+const isEn = /_en$/.test(String(sid || ''));
+const info = subjectInfo(sid);
+const label = paperCleanLabel(pid);
+const list = paperQuestions(pid);
+const marks = list.reduce((n, q) => n + (Number(q.marks) || 0), 0);
+const gradeTxt = gradeShort(sid) || '';
+// نفس شكل الأسئلة اللي صفحة التدريب بتبعته للمكوّن التفاعلي.
+const questions = list.map((q) => ({
+  id: q.id, qno: q.qno, text: q.text, type: q.type,
+  lesson: q.lesson && q.lesson.number != null ? String(q.lesson.number) : '',
+  lessonTitle: q.lesson && q.lesson.title ? String(q.lesson.title) : '',
+  choices: q.choices || null,
+  answer: typeof q.answer === 'number' ? q.answer : null,
+  steps: q.steps, final: q.final, hint: q.hint || '', img: figureExists(q.img) ? q.img : null, imgAlt: q.imgAlt || '',
+  paperLabel: q.paper ? paperOf(q.paper).label : '',
+  href: questionUrl(q),
+}));
+---
+<Base
+  title={`امتحان ${label} — ${info.name}`}
+  description={`امتحان كامل على ${label} في ${info.name}: ${num(list.length, sid)} سؤالًا، الإجابات بتتصحح مرة واحدة عند التسليم.`}
+  path={`${paperUrl(sid, pid)}امتحان/`}
+  noindex
+  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: paperUrl(sid, pid), label }, { label: 'امتحان كامل' }]}
+>
+<div class="prac" id="prac">
+  <div class="hd">
+    <div class="kicker">امتحان كامل · {info.name}{gradeTxt ? ` · ${gradeTxt}` : ''}</div>
+    <h1>{label}</h1>
+    <p class="sub">
+      {num(list.length, sid)} سؤالًا{marks > 0 ? ` · ${num(marks, sid)} درجة` : ''} · الإجابات مش بتتصحح غير لما تسلّم، وبعد التسليم مفيش تغيير.
+    </p>
+    <p class="sub" style="margin-top:8px">
+      <a href={paperUrl(sid, pid)}>تدريب على نفس الورقة سؤال ورا سؤال ←</a>
+    </p>
+  </div>
+  <PracticeApp
+    client:load
+    questions={questions}
+    storageKey={`halha:ex:${sid}:${pid}`}
+    lang={isEn ? 'en' : 'ar'}
+    chapterHref={paperUrl(sid, pid)}
+    initialMode="exam"
+    showTimer
+  />
+</div>
+</Base>

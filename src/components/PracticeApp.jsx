@@ -6,7 +6,7 @@ const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 
-export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null, lang = 'ar' }) {
+export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null, lang = 'ar', initialMode = null, showTimer = false }) {
   // اللوحة بتفتح مجموعة محددة: درس معيّن، وعدد أسئلة تحدده هي (?lesson=&n=).
   // التصفية بتحصل بعد التحميل، مش في الرسم الأول، عشان الصفحة تفضل زي ما
   // اتبنت على السيرفر ومايحصلش تعارض في الترطيب (hydration).
@@ -19,6 +19,9 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   const [layout, setLayout] = useState('one');
   // الوضع: تدريب (تصحيح فوري) أو امتحان (الإجابات بتتجمع وبتتبعت عند التسليم).
   const [mode, setMode] = useState('training');
+  // عدّاد وقت بيعدّ لفوق في صفحة الامتحان: مفيش مدة رسمية في الداتا، فبنقول
+  // الوقت اللي الطالب قعد فيه بدل ما نخترع مدة للورقة.
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
     try {
@@ -31,6 +34,8 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       if (lay === 'stacked' || lay === 'one') setLayout(lay);
       const md = localStorage.getItem('halha:mode');
       if (md === 'exam' || md === 'training') setMode(md);
+      // صفحة الامتحان الكامل بتفتح على وضع الامتحان مهما كان آخر وضع للطالب.
+      if (initialMode === 'exam' || initialMode === 'training') setMode(initialMode);
       const params = new URLSearchParams(window.location.search);
       const wantLesson = params.get('lesson');
       const wantN = parseInt(params.get('n') || '', 10);
@@ -56,6 +61,19 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       }
     } catch (e) {}
   }, [items, lang]);
+
+  useEffect(() => {
+    if (!showTimer || state.fin) return undefined;
+    const id = setInterval(() => setElapsed((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, [showTimer, state.fin]);
+
+  const clock = (() => {
+    const m = Math.floor(elapsed / 60);
+    const sec = elapsed % 60;
+    const two = (n) => String(n).padStart(2, '0');
+    return lang === 'ar' ? `${ar(m)}:${ar(two(sec))}` : `${two(m)}:${two(sec)}`;
+  })();
 
   const chooseMode = (next) => {
     setMode(next);
@@ -150,7 +168,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       <div className="track"><i style={{ width: Math.round((done / total) * 100) + '%' }} /></div>
       {mode === 'exam' && !state.fin && (
         <div className="exambar">
-          <span className="sm">جاوبت {ar(done)} من {ar(total)}. الإجابات مش بتتبعت غير لما تسلّم.</span>
+          <span className="sm">{showTimer ? `الوقت ${clock} · ` : ''}جاوبت {ar(done)} من {ar(total)}. الإجابات مش بتتبعت غير لما تسلّم.</span>
           <button className="btn-sm" type="button" onClick={() => { const left = total - done; if (left > 0 && !window.confirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`)) return; submitExam(); }}>سلّم الامتحان</button>
         </div>
       )}
