@@ -175,7 +175,9 @@ const main = async () => {
       // the build drops them from the pages. Clearing a flag shows the row
       // again on the next build without re-fetching.
       flagged: q.flagged === true || q.flagged === 'true',
-      flag_reason: q.flag_reason || '',
+      // has_dispute: العمود الجديد اللي بيقول «السؤال ده فيه خلاف» من غير نص
+      // المراجعة الداخلي (الملاحظات اتنقلت لجدول question_notes مقفول).
+      has_dispute: q.has_dispute === true || q.has_dispute === 'true',
       // نوت للطالب (اتنين صح / تصحيح اختيارات): بيتخزن في answer_provenance
       // بالشكل «note: …» عشان مايتلخبطش مع الـprovenance العادي.
       answer_provenance: q.answer_provenance || '',

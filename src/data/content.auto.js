@@ -430,7 +430,10 @@ export function buildFromSnapshot(snap) {
     // السؤال اللي عليه خلاف بيتعرض عادي، ومعاه علامة صغيرة وسبب الخلاف في
     // التولتيب. الحجب (الاختفاء) بقى للحالات اللي السؤال فيها مش قابل للإجابة.
     const isFlagged = q.flagged === true || q.flagged === 'true';
-    const flagReason = isFlagged ? String(q.flag_reason || '').trim() : '';
+    // علامة «فيه خلاف» بقت من has_dispute (بوليان)، والنص التفصيلي مش بيخرج
+    // من الداتابيز خلاص. لو العمود لسه مش موجود بنرجع للنص القديم مؤقتًا.
+    const disputed = q.has_dispute === true || q.has_dispute === 'true' || isFlagged;
+    const flagReason = disputed ? (String(q.flag_reason || '').trim() || 'السؤال ده فيه خلاف') : '';
     const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
     const choices = type === 'mcq'
       ? (() => {
