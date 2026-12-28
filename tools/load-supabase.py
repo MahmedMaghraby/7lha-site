@@ -18,6 +18,7 @@ SUBJECTS = {
     'biology_en': 'biology_en', 'chemistry_en': 'chemistry_en', 'physics_en': 'physics_en', 'math_en': 'math_en',
     'statistics_en': 'statistics_en', 'geology_en': 'geology_en',
     # البكالوريا: مواد نزلت بعد ما اللودر اتكتب، فكانت بتتخطى كلها
+    'اللغة العربية': 'arabic', 'arabic': 'arabic',
     'الجغرافيا': 'geography', 'geography': 'geography',
     'البرمجة والذكاء الاصطناعي': 'programming-ai', 'programming-ai': 'programming-ai',
     'programming-ai_en': 'programming-ai_en', 'physics_bac2_en': 'physics_bac2_en',
@@ -32,6 +33,7 @@ META = {
     'geology':      ('الجيولوجيا', 'science', 'باب', 'أبواب'),
     'history':      ('التاريخ', 'arts', 'فصل', 'فصول'),
     'geography':    ('الجغرافيا', 'arts', 'وحدة', 'وحدات'),
+    'arabic':       ('اللغة العربية', 'arts', 'باب', 'أبواب'),
     'biology_en':   ('Biology (English)', 'science', 'Chapter', 'Chapters'),
     'chemistry_en': ('Chemistry (English)', 'science', 'Chapter', 'Chapters'),
     'physics_en':   ('Physics (English)', 'science', 'Chapter', 'Chapters'),

@@ -78,6 +78,10 @@ const SUBJECT_META = {
     name: 'Math', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
     title: 'Math — 3rd secondary (English medium)', bookTitle: 'Ministry book — Math', bookUrl: '',
   },
+  arabic: {
+    name: 'اللغة العربية', stream: 'arts', unitName: 'باب', unitPlural: 'أبواب',
+    title: 'اللغة العربية — الصف الثالث الثانوي', bookTitle: 'كتاب الوزارة — اللغة العربية', bookUrl: '',
+  },
   geography: {
     name: 'الجغرافيا', stream: 'arts', unitName: 'وحدة', unitPlural: 'وحدات',
     title: 'الجغرافيا — الصف الثالث الثانوي (أدبي)', bookTitle: 'كتاب الوزارة — الجغرافيا', bookUrl: '',
