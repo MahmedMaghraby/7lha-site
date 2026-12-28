@@ -1,6 +1,6 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
-import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
+import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
@@ -92,13 +92,16 @@ const lessonsOf = (list) => {
 
 <section class="q-panel" id="panel-ex" role="tabpanel" hidden>
   <div class="q-list">
-{papers.map((pid) => (
+{papers.map((pid) => {
+  const n = paperQuestions(pid).length;
+  return (
   <a class="q-row" href={paperUrl(sid, pid)}>
     <span class="q-t">{paperCleanLabel(pid)}</span>
-    <span class="q-m">{num(paperQuestions(pid).length, sid)}</span>
+    <span class="q-m">{n > 0 ? num(n, sid) : (paperOf(pid) || {}).pdf_url ? 'PDF' : num(0, sid)}</span>
     <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
   </a>
-))}
+  );
+})}
   </div>
 </section>
 </Quiet>

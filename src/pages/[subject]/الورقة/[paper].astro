@@ -32,6 +32,9 @@ const gradeTxt = gradeShort(sid)
 const marksDerived = /مستنتجة|لا يوجد نموذج|derived|no ministry answer model/i.test(String((paperOf(pid) || {}).marks_source || ''));
 // الورقة الأصلية: بتظهر بس لو لينك الـPDF متسجّل على الورقة في الداتابيز.
 const pdf = (paperOf(pid) || {}).pdf_url || '';
+// ورقة عندها PDF بس لسه مفيش أسئلة متحوّلة: بتفضل ظاهرة عشان الـPDF،
+// بس من غير زرار بدء ومن غير «٠ سؤال» كأنها ورقة فاضية.
+const empty = list.length === 0;
 // Quiz للورقة: كل أسئلتها اللي بتتعرض فعلًا، مبني من نفس الداتا
 const ld = quizLd({
   name: `${label} — ${info.name}`,
@@ -58,15 +61,18 @@ const HELD_WHY = isEn
     : `${label}: ${num(list.length, sid)} سؤالًا محلولًا في ${info.name}. ابدأ التدريب وسؤال واحد في الشاشة.`}
   path={paperUrl(sid, pid)}
 >
-<Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} /></Fragment>
+{!empty && <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} /></Fragment>}
 {/* العنوان هنا للتعريف بالورقة قبل ما الطالب يبدأ بس. أول ما يبدأ الحل،
     العنوان بيتشال والسؤال يبقى أول حاجة تحت شريط رفيع — عشان على الموبايل
     السؤال مايتدفعش تحت نص الشاشة. */}
 <div id="paperHead">
   <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
   <h1 class="q-h1">{label}</h1>
-  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
+  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{empty ? 'PDF' : `${num(list.length, sid)} ${qWord(sid)}`}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
   {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
+  {empty && (
+    <p class="q-sub" style="margin-top:10px">{isEn ? 'This paper is not available for practice yet — the PDF is below.' : 'الورقة دي لسه مش متاحة للتمرين — الـPDF متاح تحت.'}</p>
+  )}
   {pdf && (
     <p style="margin-top:12px">
       <a class="q-btn ghost" href={pdf} target="_blank" rel="noopener noreferrer">
@@ -75,7 +81,7 @@ const HELD_WHY = isEn
     </p>
   )}
 </div>
-<Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
+{!empty && <Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />}
 <script is:inline>
   // أول ما الحل يبدأ (البوابة تختفي ويظهر .q-prac) بنشيل عنوان الورقة من فوق.
   (function () {
