@@ -550,7 +550,15 @@ const main = async () => {
   // و count() على كل سؤال هتبطّح الموقع. المفتاح external_id عشان الصفحات
   // بتتكلم بنفس الـid اللي في الـsnapshot.
   const uuidToExt = new Map(questionsRaw.map((q) => [q.id, q.external_id]).filter((x) => x[0] && x[1]));
-  const attempts = await get('attempts', 'select=question_id,user_key,chosen_choice,is_correct,answered_at&order=answered_at.asc');
+  // القراءة بصلاحية anon، والمراجعة الأمنية سحبت صلاحية attempts. لو الرفض حصل
+  // البناء بيكمّل من غير نسب — الأرقام هتظهر تاني أول ما يبقى فيه قراءة مسموحة
+  // (RPC مجمّع)، ومش صح إن الموقع كله يقع عشان إحصائية.
+  let attempts = [];
+  try {
+    attempts = await get('attempts', 'select=question_id,user_key,chosen_choice,is_correct,answered_at&order=answered_at.asc');
+  } catch (e) {
+    console.warn(`[content] stats skipped: ${String(e && e.message || e).slice(0, 160)}`);
+  }
   const LETTERS = { a: 0, b: 1, c: 2, d: 3, e: 4 };
   const byQ = new Map();
   const seenFirst = new Set();
