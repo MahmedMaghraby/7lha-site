@@ -155,7 +155,8 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     <div className="prac" data-ready={ready ? '1' : '0'}>
       <div className="pbar">
         <span id="pcount">{state.fin ? 'خلصت الباب' : `سؤال ${ar(idx + 1)} من ${ar(total)}`}</span>
-        <span id="pscore">{mode === 'exam' ? `جاوبت ${ar(done)}` : `${ar(score)} صح`}</span>
+        {/* في وضع الامتحان شريط الامتحان تحت هو اللي بيقول جاوبت كام — الشيب هنا كان بيكرر الرقم */}
+        {mode !== 'exam' && <span id="pscore">{ar(score)} صح</span>}
         <span className="layouttoggle" role="group" aria-label="طريقة العرض">
           <button type="button" className={layout === 'one' ? 'on' : ''} onClick={() => chooseLayout('one')}>سؤال واحد</button>
           <button type="button" className={layout === 'stacked' ? 'on' : ''} onClick={() => chooseLayout('stacked')}>تحت بعض</button>
@@ -236,8 +237,11 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
 
       {state.fin && (
         <section className="presult">
-          <div className="kicker">نتيجة التدريب</div>
-          <p className="big"><b>{ar(score)}</b> صح من <span>{ar(done || total)}</span></p>
+          <div className="kicker">{mode === 'exam' ? 'نتيجة الامتحان' : 'نتيجة التدريب'}</div>
+          <p className="big"><b>{ar(score)}</b> صح من <span>{ar(total)}</span></p>
+          <p className="sm">
+            {`صح ${ar(score)} · غلط ${ar(wrong.length)} · مش متجاوب ${ar(Math.max(0, total - done))}`}
+          </p>
           <p className="sm">{done < total ? `النتيجة على أسئلة الاختيار من متعدد. في الباب ${ar(total)} أسئلة، ${ar(total - done)} منها مقالي مش داخلين في النتيجة.` : score === total ? 'كله صح. الباب ده خلص.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>
           {done < total && <p className="sm">{score === done ? 'كل اللي حليته صح.' : 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته.'}</p>}
           <div className="pbtns">
