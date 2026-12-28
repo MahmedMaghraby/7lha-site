@@ -250,17 +250,20 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
           )}
           <p className="sm">{wrong.length > 0 ? 'راجع الأسئلة اللي غلطت فيها تحت، كل واحد بيفتح صفحته بالحل.' : done === 0 ? 'لسه ما جاوبتش أي سؤال.' : 'كل اللي جاوبته صح.'}</p>
           <div className="pbtns">
-            {nextChapter ? <a className="btn" href={nextChapter.href}>الباب اللي بعده — {nextChapter.name}</a> : <a className="btn" href={chapterHref}>رجوع للباب</a>}
-            <button className="btn ghost2" type="button" onClick={restart}>ابدأ من جديد</button>
-            <a className="btn ghost2" href={chapterHref}>رجوع للباب</a>
+            <button className="btn" type="button" onClick={restart}>ابدأ من جديد</button>
             <a className="btn ghost2" href="/أخطائي/">أخطائي</a>
+            {nextChapter
+              ? <a className="btn ghost2" href={nextChapter.href}>الباب اللي بعده — {nextChapter.name}</a>
+              : <a className="btn ghost2" href={chapterHref}>رجوع للباب</a>}
           </div>
-          {wrong.length > 0 && (
+          {wrong.length > 0 ? (
             <>
               <div className="sect"><b>الأسئلة اللي غلطت فيها</b><span className="sm">كل واحد بيفتح صفحته</span></div>
               {wrong.map((q) => (<a className="res" href={q.href} key={q.id}><span className="qt">{q.text}</span><span className="rm">سؤال {ar(q.qno)} · {q.paperLabel}</span></a>))}
             </>
-          )}
+          ) : done > 0 ? (
+            <p className="sm" style="margin-top:14px">مفيش غلط — تمام!</p>
+          ) : null}
         </section>
       )}
     </div>
