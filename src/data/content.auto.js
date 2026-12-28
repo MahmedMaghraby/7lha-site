@@ -351,6 +351,13 @@ export function buildFromSnapshot(snap) {
   const heldBySubject = {};
   const heldByPaper = {};
   const yearOf = (y) => toAr(String(y || '').replace(/[^0-9]/g, '') || '٢٠٢٦');
+  // الأوراق اللي ليها أسئلة فعلًا. لابل «الإجابة من إعدادنا» مالوش معنى على ورقة
+  // PDF فاضية: مفيش إجابة على الصفحة عشان تبقى إجابتنا.
+  const papersWithQs = new Set();
+  for (const q of snap.questions || []) {
+    const ans = String(q.correct_choice ?? '').trim();
+    if (q.paper_slug && (String(q.type || '').trim() === 'essay' || ans)) papersWithQs.add(q.paper_slug);
+  }
 
   for (const p of snap.papers || []) {
     if (!p.subject_slug) continue;
@@ -367,7 +374,7 @@ export function buildFromSnapshot(snap) {
     // يشوفها في القايمة وعلى صفحة الورقة من غير ما يدوّر.
     const PUBLISHED_KEY = /^(printed|printed_on_paper|printed_marks_derived_scheme|transcribed_from:\s*published|https?:\/\/bablsheet)/i;
     const ownAnswer = !PUBLISHED_KEY.test(String(p.marks_source || '').trim());
-    const ownSuffix = ownAnswer && !/إعدادنا|our own|answers? (are )?ours/i.test(clean) ? ' — الإجابة من إعدادنا' : '';
+    const ownSuffix = ownAnswer && papersWithQs.has(p.slug) && !/إعدادنا|our own|answers? (are )?ours/i.test(clean) ? ' — الإجابة من إعدادنا' : '';
     papers[p.slug] = {
       id: p.slug,
       year: yearOf(p.year),
