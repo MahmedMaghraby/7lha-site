@@ -1,0 +1,20 @@
+{
+ "paper": "chem_2025_first_session",
+ "paper_name": "دور أول 2025",
+ "source_pdf": "https://thanawiya-archive.com/solve/chem/past-exams/2025/first-session/chem-2025-first-session.pdf",
+ "source_html": "https://thanawiya-archive.com/solve/chem/past-exams/2025/first-session",
+ "note": "السؤالان ٧ و٣٧ ليسا اختياريين: مفتاح الوزارة يعطيهما إجابة نموذجية بلا حرف اختيار. حوّلناهما إلى type=essay ونص النموذج الرسمي في final_answer حرفيًا، والشرح تُرك فارغًا لأن النموذج مختصر ولا يجوز تأليف شرح.",
+ "converted_to_essay": [
+  {
+   "question_no": 7,
+   "external_id": "chem_2025_first_session-7",
+   "model_answer": "A : FeCO₃  •  B : FeO  •  C : Fe₂O₃  •  D : Fe₂(SO₄)₃"
+  },
+  {
+   "question_no": 37,
+   "external_id": "chem_2025_first_session-37",
+   "model_answer": "A : بروبين  •  B : بروبانون  •  C : 2,2-ثنائي كلوروبروبان  •  العملية (1) : تحلل مائي قلوي"
+  }
+ ],
+ "excluded": []
+}
