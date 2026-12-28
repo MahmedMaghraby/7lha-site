@@ -1,0 +1,403 @@
+/* ==========================================================================
+   shell.css — هيكل التطبيق: سايدبار (≥960px) + هيدر علوي + نافبار سفلي للموبايل.
+   كل القيم من tokens.css، مفيش hex هنا.
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* ------------------------------------------------ السايدبار (ديسكتوب) */
+.app-sidebar {
+  display: none;
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-inline-end: 1px solid var(--border);
+  padding: var(--s-5) var(--s-4);
+  flex-direction: column;
+  z-index: 40;
+  transition: background var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
+}
+
+.app-side-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--s-4);
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.app-side-brand img { border-radius: var(--r-sm); }
+
+.app-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  flex: 1;
+}
+
+.app-side-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.app-side-link:hover { background: var(--surface-subtle); color: var(--text); }
+.app-side-link:active { transform: scale(0.98); }
+.app-side-link[aria-current='page'] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.app-side-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+}
+
+/* ------------------------------------------------ الهيدر العلوي */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  height: var(--header-h);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s-4);
+  gap: var(--s-2);
+}
+
+.app-top-group {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--text);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.app-track-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 195px;
+  padding: 6px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.app-track-chip:hover { border-color: var(--primary); }
+.app-track-chip:active { transform: scale(0.97); }
+.app-track-chip > span { overflow: hidden; text-overflow: ellipsis; }
+
+.app-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.app-icon-btn:hover { border-color: var(--border-strong); background: var(--surface); }
+.app-icon-btn:active { transform: scale(0.92); }
+.app-icon-btn[aria-pressed='true'] {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.app-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.app-login:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ------------------------------------------------ المحتوى */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-4) calc(var(--bottom-nav-h) + 36px);
+}
+.app-main-inner { max-width: 920px; margin: 0 auto; }
+
+/* وضع التركيز: الهيكل كله يختفي (شاشة السؤال) */
+body.focus-mode .app-bottomnav,
+body.focus-mode .app-sidebar,
+body.focus-mode .app-topbar { display: none !important; }
+body.focus-mode .app-main {
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+  max-width: var(--content-w);
+  padding: 0 0 92px;
+}
+
+/* ------------------------------------------------ النافبار السفلي (موبايل) */
+.app-bottomnav {
+  position: fixed;
+  bottom: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  height: var(--bottom-nav-h);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  z-index: 40;
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-bnav-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  align-items: center;
+}
+.app-bnav-pill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  inset-inline-start: 0;
+  width: 25%;
+  background: var(--primary-soft);
+  border-radius: var(--r-md);
+  transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease);
+  z-index: 0;
+  pointer-events: none;
+}
+.app-bnav-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.app-bnav-btn:active { transform: scale(0.94); }
+.app-bnav-btn[aria-current='page'] { color: var(--primary); font-weight: 700; }
+
+/* ------------------------------------------------ موبايل ضيّق: الهيدر مايزحمش */
+@media (max-width: 640px) {
+  .app-topbar { padding: 0 var(--s-2); }
+  .app-brand span { display: none; }
+  .app-track-chip { max-width: 132px; padding: 5px 9px; font-size: 0.72rem; }
+  .app-topbar .app-icon-btn { width: 34px; height: 34px; }
+  .app-login { padding: 0 10px; height: 34px; font-size: 0.78rem; }
+}
+
+/* ------------------------------------------------ ديسكتوب */
+@media (min-width: 960px) {
+  .app-sidebar { display: flex; }
+  .app-bottomnav { display: none; }
+  .app-topbar {
+    margin-inline-start: var(--sidebar-w);
+    padding: 0 var(--s-6);
+  }
+  .app-topbar .app-brand { display: none; }
+  .app-main {
+    margin-inline-start: var(--sidebar-w);
+    max-width: calc(100% - var(--sidebar-w));
+    padding: var(--s-6) var(--s-8) 56px;
+  }
+}
+
+/* ==========================================================================
+   بدائيات واجهة مشتركة (بتستخدمها الصفحات المنقولة للتصميم الجديد)
+   ========================================================================== */
+.ui-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--t-fast) var(--ease), background var(--t-med) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.ui-card-lg { padding: var(--s-5); border-radius: var(--r-xl); }
+.ui-card-interactive:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.ui-card-interactive:active { transform: scale(0.99); }
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: var(--r-md);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.ui-btn:active:not(:disabled) { transform: scale(0.97); }
+.ui-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ui-btn svg.nudge { transition: transform var(--t-fast) var(--ease); }
+.ui-btn:hover:not(:disabled) svg.nudge { transform: translateX(-3px); }
+.ui-btn-primary { background: var(--primary); color: var(--primary-contrast); box-shadow: 0 3px 10px var(--primary-ring); }
+.ui-btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.ui-btn-secondary { background: var(--surface-subtle); color: var(--text); border: 1px solid var(--border); }
+.ui-btn-secondary:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface); }
+.ui-btn-soft { background: var(--primary-soft); color: var(--primary); }
+.ui-btn-sky { background: var(--sky-soft); color: var(--sky-text); }
+.ui-btn-sm { padding: 8px 13px; font-size: 0.82rem; border-radius: var(--r-sm); }
+.ui-btn-block { width: 100%; }
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ui-chip:hover { border-color: var(--border-strong); color: var(--text); }
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ui-badge-primary { background: var(--primary-soft); color: var(--primary); }
+.ui-badge-sky { background: var(--sky-soft); color: var(--sky-text); }
+.ui-badge-green { background: var(--success-soft); color: var(--success-text); }
+.ui-badge-amber { background: var(--warning-soft); color: var(--warning-text); }
+.ui-badge-red { background: var(--danger-soft); color: var(--danger-text); }
+.ui-badge-gray { background: var(--surface-subtle); color: var(--text-muted); }
+
+.ui-progress {
+  width: 100%;
+  height: 7px;
+  background: var(--surface-subtle);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.ui-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--r-full);
+  transition: width 360ms var(--ease);
+}
+
+.ui-stack { display: flex; flex-direction: column; gap: var(--s-4); }
+.ui-stack-sm { display: flex; flex-direction: column; gap: var(--s-2); }
+.ui-row { display: flex; align-items: center; gap: var(--s-3); }
+.ui-row-sm { display: flex; align-items: center; gap: var(--s-2); }
+.ui-row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.ui-wrap { flex-wrap: wrap; }
+.ui-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3); }
+@media (max-width: 600px) { .ui-grid-2 { grid-template-columns: 1fr; } }
+
+/* الأيقونات */
+svg.ic {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg.ic-sm { width: 15px; height: 15px; }
+svg.ic-lg { width: 22px; height: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

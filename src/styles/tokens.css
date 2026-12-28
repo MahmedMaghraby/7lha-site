@@ -1,97 +1,229 @@
 /* ==========================================================================
    tokens.css — المصدر الوحيد للقيم البصرية في الموقع.
-   مفيش صفحة تكتب قيمة بنفسها: كل حاجة بترجع هنا.
+   نسخة v2: توكنز التصميم النهائي (أزرق 1D5FD6 + سماوي 0EA5E9، لايت/دارك،
+   IBM Plex Sans Arabic، مقياس قراءة متغيّر). مفيش hex في أي كومبوننت.
+   الأسماء القديمة (--ink/--accent/--line...) موجودة كـaliases عشان الصفحات
+   اللي لسه مااتنقلتش تفضل شغالة.
    ========================================================================== */
 :root {
-  --font: 'Plex Arabic', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  /* الخط */
+  --font-sans: 'IBM Plex Sans Arabic', 'Plex Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font: var(--font-sans);
+  --sans: var(--font-sans);
+  --display: var(--font-sans);
+  --serif: var(--font-sans);
   --fw-regular: 400;
   --fw-semibold: 600;
+  --fw-bold: 700;
 
-  --c-ink: #0B1730;
-  --c-ink2: #5B6B85;
-  --c-ink3: #8695AC;
-  --c-line: #DDE4EF;
-  --c-fill: #F6F8FC;
-  --c-fill2: #EDF2FB;
-  --c-accent: #1543B0;
-  --c-accent-dark: #113590;
-  --c-accent-soft: #E9EFFC;
-  --c-white: #FFFFFF;
-  --c-danger: #C0392B;
+  /* ألوان: لايت */
+  --bg: #F4F8FD;
+  --surface: #FFFFFF;
+  --surface-2: #ECF3FC;
+  --surface-hover: #E3EEFA;
+  --surface-subtle: var(--surface-2);
+  --surface-glass: rgba(255, 255, 255, 0.90);
+  --border: #DCE7F5;
+  --border-strong: #C2D4EC;
 
-  --fs-hero: 44px;
-  --fs-h1: 32px;
-  --fs-h2: 24px;
-  --fs-h3: 18px;
-  --fs-body: 15px;
-  --fs-secondary: 13px;
-  --fs-caption: 11px;
-  --lh-heading: 1.25;
-  --lh-body: 1.7;
-  --lh-secondary: 1.6;
+  --text: #0F2544;
+  --text-muted: #4C6382;
+  --text-subtle: #6D82A0;
+  --text-faint: var(--text-subtle);
 
-  --r-card: 18px;
-  --r-btn: 12px;
-  --r-chip: 10px;
-  --r-pill: 999px;
-  --r-badge: 8px;
+  --primary: #1D5FD6;
+  --primary-hover: #174DB0;
+  --primary-soft: #E8F1FD;
+  --primary-soft-2: #D4E4FC;
+  --primary-contrast: #FFFFFF;
+  --primary-ring: rgba(29, 95, 214, 0.32);
+  --ring: rgba(29, 95, 214, 0.32);
 
-  --shadow-sm: 0 1px 2px rgba(11, 23, 48, .06);
-  --shadow-card: 0 1px 3px rgba(11, 23, 48, .06), 0 8px 24px rgba(11, 23, 48, .04);
-  --shadow-lift: 0 12px 32px rgba(11, 23, 48, .14);
+  /* السماوي: لون مميّز للتلميح والهدوء، مش لون أساسي.
+     (--accent القديم كان لون البراند في الصفحات القديمة، فبيفضل أزرق) */
+  --sky: #0EA5E9;
+  --sky-text: #0369A1;
+  --sky-soft: #E0F2FE;
+  --accent: var(--primary);
+  --accent-text: var(--primary-hover);
+  --accent-soft: var(--primary-soft);
 
-  --dur-fast: 160ms;
-  --dur-base: 220ms;
-  --ease: cubic-bezier(.2, .7, .3, 1);
+  --success: #16A34A;
+  --success-soft: #E7F7EE;
+  --success-text: #15803D;
+  --success-ring: rgba(22, 163, 74, 0.22);
 
+  --danger: #DC2626;
+  --danger-soft: #FDECEC;
+  --danger-text: #B91C1C;
+
+  --warning: #D97706;
+  --warning-soft: #FEF4E4;
+  --warning-text: #B45309;
+
+  /* مقاسات ومسافات */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius-md);
+  --r-lg: var(--radius-lg);
+  --r-xl: 22px;
+  --r-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 37, 68, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 37, 68, 0.09);
+  --shadow-lg: 0 16px 36px rgba(15, 37, 68, 0.12);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 160ms;
+  --t-med: 220ms;
+  --dur-fast: var(--t-fast);
+  --dur-base: var(--t-med);
+
+  /* الهيكل */
+  --header-h: 60px;
+  --bottom-nav-h: 68px;
+  --sidebar-w: 252px;
+  --content-w: 960px;
+  /* مقياس قراءة: A+/A− بيغيّروه، وكل نص قراءة بيتضرب فيه */
+  --reading-scale: 1;
+
+  /* مسافات ومقاسات قديمة */
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
   --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-14: 56px; --sp-18: 72px;
+  --fs-hero: 44px; --fs-h1: 32px; --fs-h2: 24px; --fs-h3: 18px;
+  --fs-body: 15px; --fs-secondary: 13px; --fs-caption: 11px;
+  --lh-heading: 1.25; --lh-body: 1.7; --lh-secondary: 1.6;
+  --r-card: var(--radius-lg); --r-btn: var(--radius-md); --r-chip: var(--radius-sm); --r-pill: var(--r-full); --r-badge: 8px;
+  --q-font-size: calc(1.06rem * var(--reading-scale));
 
-  --ink: var(--c-ink);
-  --ink2: var(--c-ink2);
-  --ink3: var(--c-ink3);
-  --line: var(--c-line);
-  --line2: var(--c-line);
-  --border: var(--c-line);
-  --fill: var(--c-fill2);
-  --surface: var(--c-white);
-  --surface-soft: var(--c-fill2);
-  --accent: var(--c-accent);
-  --gold: var(--c-accent);
-  --gold-text: var(--c-accent-dark);
-  --btn: var(--c-accent);
-  --primary: var(--c-accent);
-  --sans: var(--font);
-  --serif: var(--font);
-  --display: var(--font);
-  --bad: var(--c-danger);
-  --danger: var(--c-danger);
-  --warm: var(--c-ink2);
+  /* Aliases للصفحات القديمة */
+  --c-ink: var(--text);
+  --c-ink2: var(--text-muted);
+  --c-ink3: var(--text-subtle);
+  --c-line: var(--border);
+  --c-fill: var(--bg);
+  --c-fill2: var(--surface-2);
+  --c-accent: var(--primary);
+  --c-accent-dark: var(--primary-hover);
+  --c-accent-soft: var(--primary-soft);
+  --c-white: var(--surface);
+  --c-danger: var(--danger);
+
+  --ink: var(--text);
+  --ink2: var(--text-muted);
+  --ink3: var(--text-subtle);
+  --line: var(--border);
+  --line2: var(--border-strong);
+  --fill: var(--surface-2);
+  --page: var(--bg);
+  --hair: var(--border);
+  --surface-soft: var(--surface-2);
+  --surface-strong: var(--border-strong);
+  --warm: var(--text-muted);
+  --muted: var(--text-muted);
+  --muted-2: var(--text-subtle);
+  --faint: var(--text-subtle);
+  --field: var(--text-subtle);
+  --gold: var(--primary);
+  --gold-text: var(--primary-hover);
+  --gold-fill: var(--primary);
+  --btn: var(--primary);
+  --btn-text: var(--primary-contrast);
+  --on-primary: var(--primary-contrast);
+  --primary-press: var(--primary-hover);
+  --accent-d: var(--primary-hover);
+  --accent-x: var(--primary-hover);
+  --accent-ink: var(--primary);
+  --bad: var(--danger);
+  --bad-soft: var(--danger-soft);
+  --bad-bg: var(--danger-soft);
+  --ok: var(--success);
+  --ok-bg: var(--success-soft);
+  --shadow: var(--shadow-md);
+  --shadow-card: var(--shadow-sm);
+  --shadow-lift: var(--shadow-md);
+  --frame: 1180px;
+  --g: 24px;
+  --ease-1: var(--ease);
 }
-:root[data-theme="night"], :root[data-theme="dark"] {
-  --c-ink: #E9EFFB;
-  --c-ink2: #9AA9C2;
-  --c-ink3: #7E8CA6;
-  --c-line: #1E2B45;
-  --c-fill: #070C18;
-  --c-fill2: #0E1526;
-  --c-accent: #7FA6FF;
-  --c-accent-dark: #6B93F5;
-  --c-accent-soft: #132A5E;
-  --c-white: #0E1526;
-  --c-danger: #FF8A80;
+
+/* الوضع الليلي: نفس اسم السمة اللي الموقع بيستخدمها (night) + dark للاحتياط */
+:root[data-theme='night'],
+:root[data-theme='dark'] {
+  --bg: #0B1528;
+  --surface: #162645;
+  --surface-2: #1B2F54;
+  --surface-hover: #213863;
+  --surface-subtle: var(--surface-2);
+  --surface-glass: rgba(22, 38, 69, 0.90);
+  --border: #243B64;
+  --border-strong: #325082;
+
+  --text: #F0F6FC;
+  --text-muted: #A4B8D4;
+  --text-subtle: #7D95B8;
+  --text-faint: var(--text-subtle);
+
+  --primary: #3B82F6;
+  --primary-hover: #60A5FA;
+  --primary-soft: rgba(59, 130, 246, 0.18);
+  --primary-soft-2: rgba(59, 130, 246, 0.26);
+  --primary-contrast: #FFFFFF;
+  --primary-ring: rgba(59, 130, 246, 0.34);
+  --ring: rgba(59, 130, 246, 0.34);
+
+  --sky: #38BDF8;
+  --sky-text: #7DD3FC;
+  --sky-soft: rgba(56, 189, 248, 0.16);
+  --accent: var(--primary);
+  --accent-text: var(--primary-hover);
+  --accent-soft: var(--primary-soft);
+
+  --success: #22C55E;
+  --success-soft: rgba(34, 197, 94, 0.16);
+  --success-text: #4ADE80;
+  --success-ring: rgba(34, 197, 94, 0.26);
+
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --danger-text: #FCA5A5;
+
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+  --warning-text: #FCD34D;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.52);
 }
+
 body {
-  font-family: var(--font);
+  font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  color: var(--c-ink);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font);
-  font-weight: var(--fw-semibold);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
+  color: var(--text);
 }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
+a { color: inherit; }
+.tabular { font-variant-numeric: tabular-nums; }

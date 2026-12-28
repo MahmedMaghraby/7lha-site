@@ -1,98 +1,84 @@
 ---
-import '../styles/blue-palette.css';
-import '../styles/blue-base.css';
-import '../styles/tokens.css';
+import Home from '../layouts/Home.astro';
+import '../styles/home-landing.css';
 import PrefsDialog from '../components/PrefsDialog.astro';
-import { allSubjects, subjectInfo, subjectUrl, paperQuestions, papersOf, ar } from '../data/index.js';
+import SubjectCard from '../components/SubjectCard.astro';
+import TrialBanner from '../components/TrialBanner.astro';
+import { allSubjects, subjectUrl, papersOf, ar } from '../data/index.js';
 
 const subs = allSubjects();
 const questions = subs.reduce((n, s) => n + s.count, 0);
 const chapters = subs.reduce((n, s) => n + s.chapterCount, 0);
-// العدّاد بيحسب الورق اللي فيه أسئلة متحوّلة بس — ورقة عندها PDF من غير
-// أسئلة بتفضل على الموقع، بس مش محتوى يتمرن عليه فمش بتتحسب.
-// عدّاد الورق = الأوراق اللي ليها صفحة فعلية (أسئلة أو PDF) — نفس اللي
-// الطالب بيشوفه في قايمة المادة. قبل كده كان بيحسب ورق مخفي فبيطلع رقم أكبر.
+// عدّاد الورق = الأوراق اللي ليها صفحة فعلية (أسئلة أو PDF).
 const papers = subs.reduce((n, s) => n + papersOf(s.id).length, 0);
 const isEn = (s) => /_en$/.test(String(s.id));
-// المواد اللي على الموقع، أول ستة: المادة بمسارها الحقيقي.
 const top = subs.slice(0, 6);
-import TabBar from '../components/TabBar.astro';
 ---
-<!doctype html>
-<html lang="ar" dir="rtl" data-theme="light">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>حلّها — ذاكرت؟ حلّها.</title>
-<meta name="description" content="كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة. جرّب خمس أسئلة مجانًا." />
-<link rel="canonical" href="https://7lha-site.mahmedmostafa970-9ab.workers.dev/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="حلّها" />
-<meta property="og:locale" content="ar_EG" />
-<meta property="og:title" content="حلّها — ذاكرت؟ حلّها." />
-<meta property="og:description" content="كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة." />
-<meta property="og:image" content="https://7lha-site.mahmedmostafa970-9ab.workers.dev/share-card.png" />
-<meta name="theme-color" content="#F6F8FC" />
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="manifest" href="/manifest.json" />
-</head>
-<body>
-<header class="hd"><div class="hd-in">
-  <a class="brand" href="/"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"></path></svg></span>حلّها</a>
-  <nav class="pill"><a class="on" href="/">الرئيسية</a><a href="/المواد/">المواد</a><a href="/بحث/">بحث</a><a href="/لوحتي/">تقدمي</a></nav>
-  <div class="hd-act">
-    <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg></button>
-    <a class="btn btn-sm" href="/تجربة/">جرّب</a>
-  </div>
-</div></header>
-
-<main>
-<div class="wrap">
-  <section class="hero">
-    <p class="eyebrow">ثانوية عامة · بكالوريا · ٢٠٢٦</p>
-    <h1>ذاكرت؟ <em>حلّها.</em></h1>
-    <p class="sub">كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة.</p>
-    <div class="cta">
-      <a class="btn" href="/تجربة/">جرّب سؤال</a>
-      <a class="quiet" href="/المواد/">اختار مادتك <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"></path></svg></a>
+<Home
+  title="حلّها — ذاكرت؟ حلّها."
+  description="كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة. جرّب خمس أسئلة مجانًا."
+  path="/"
+>
+  <section class="hl-hero ui-card ui-card-lg">
+    <p class="hl-eyebrow">ثانوية عامة · بكالوريا · ٢٠٢٦</p>
+    <h1 class="hl-h1">ذاكرت؟ <span>حلّها.</span></h1>
+    <p class="hl-sub">كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة.</p>
+    <div class="hl-cta">
+      <a class="ui-btn ui-btn-primary" href="/تجربة/">
+        <span>جرّب سؤال</span>
+        <svg class="ic nudge" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6" /></svg>
+      </a>
+      <a class="ui-btn ui-btn-secondary" href="/المواد/">اختار مادتك</a>
     </div>
-    <div class="stats">
-      <span><b>{ar(questions)}</b> سؤال</span><span class="dot"></span>
-      <span><b>{ar(papers)}</b> ورقة</span><span class="dot"></span>
-      <span><b>{ar(chapters)}</b> باب</span>
+    <div class="hl-stats">
+      <div class="hl-stat"><b class="tabular">{ar(questions)}</b><span>سؤال</span></div>
+      <div class="hl-stat"><b class="tabular">{ar(papers)}</b><span>ورقة</span></div>
+      <div class="hl-stat"><b class="tabular">{ar(chapters)}</b><span>باب</span></div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><h2>موادك</h2><a href="/المواد/">كل المواد</a></div>
-    <div class="rows">
+  <TrialBanner />
+
+  <section class="hl-sec">
+    <div class="ui-row-between">
+      <h2 class="hl-sec-h">موادك</h2>
+      <a class="hl-more" href="/المواد/">كل المواد
+        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+      </a>
+    </div>
+    <div class="hl-subjects">
       {top.map((s) => (
-        <a class="row" href={subjectUrl(s.id)}>
-          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"></path><path d="M4 17.5h16"></path></svg></span>
-          <span><span class="nm">{s.name}</span><span class="meta">{isEn(s) ? 'English' : 'ثالثة ثانوي'}</span></span>
-          <span class="cnt"><b>{ar(s.count)}</b><span>سؤال</span></span>
-        </a>
+        <SubjectCard
+          href={subjectUrl(s.id)}
+          name={s.name}
+          meta={isEn(s) ? 'English' : 'ثالثة ثانوي'}
+          count={ar(s.count)}
+          en={isEn(s)}
+        />
       ))}
     </div>
   </section>
-</div>
-</main>
 
-<PrefsDialog autoOpen={false} after="/" />
-<script is:inline>
-  (function () {
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem('halha:theme'); } catch (e) {}
-    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
-    var btn = document.getElementById('themeBtn');
-    if (btn) btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('halha:theme', next); } catch (e) {}
-    });
-  })();
-</script>
-  <TabBar />
-</body>
-</html>
+  <section class="hl-sec">
+    <h2 class="hl-sec-h">إزاي حلّها بتشتغل</h2>
+    <div class="hl-steps">
+      <div class="ui-card hl-step">
+        <span class="hl-step-n tabular">١</span>
+        <b>اختار مادتك والباب</b>
+        <span>موادك مرتبة باب باب، وكل باب دروسه.</span>
+      </div>
+      <div class="ui-card hl-step">
+        <span class="hl-step-n tabular">٢</span>
+        <b>حلّ سؤال بسؤال</b>
+        <span>اختار إجابتك وشوف صح ولا غلط على طول.</span>
+      </div>
+      <div class="ui-card hl-step">
+        <span class="hl-step-n tabular">٣</span>
+        <b>شوف الشرح خطوة بخطوة</b>
+        <span>كل خطوة في الحل مكتوبة، مش إجابة بس.</span>
+      </div>
+    </div>
+  </section>
+
+  <PrefsDialog autoOpen={false} after="/" />
+</Home>

@@ -1,0 +1,28 @@
+---
+// النافبار السفلي للموبايل (<960px): أربعة عناصر + مؤشر بيتزحلق على النشط.
+import { bottomNav, activeId } from '../lib/nav.js';
+const items = bottomNav();
+const current = activeId(Astro.url.pathname);
+const activeIndex = Math.max(0, items.findIndex((i) => i.id === current));
+---
+<nav class="app-bottomnav" aria-label="التنقل السفلي">
+  <div class="app-bnav-inner">
+    <span class="app-bnav-pill" id="bnavPill" style={`transform:translateX(${-100 * activeIndex}%)`} aria-hidden="true"></span>
+    {items.map((item) => (
+      <a class="app-bnav-btn" href={item.href} aria-current={current === item.id ? 'page' : undefined}>
+        <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
+        <span>{item.label}</span>
+      </a>
+    ))}
+  </div>
+</nav>
+<script is:inline>
+(function () {
+  var nav = document.querySelector('.app-bottomnav');
+  var pill = document.getElementById('bnavPill');
+  if (!nav || !pill) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.app-bnav-btn'));
+  var i = links.findIndex(function (a) { return a.getAttribute('aria-current') === 'page'; });
+  pill.style.opacity = i === -1 ? '0' : '1';
+})();
+</script>

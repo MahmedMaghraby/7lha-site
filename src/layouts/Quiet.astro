@@ -14,7 +14,7 @@ const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
 // صورة المشاركة: صورة السؤال نفسها لو له شكل، وإلا كارت الموقع
 const shareImage = new URL(ogImage, site).href;
-import TabBar from '../components/TabBar.astro';
+import AppShell from './AppShell.astro';
 
 ---
 <!doctype html>
@@ -51,38 +51,11 @@ import TabBar from '../components/TabBar.astro';
 </head>
 <body>
 <a class="q-skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="q-hd"><div class="q-hd-in">
-  <a class="q-brand" href="/"><img src="/logo-32.png" width="32" height="32" alt="" class="q-brandmark" />حلّها <span>٣ث</span></a>
-  <span class="q-grow"></span>
-  <a class="q-link" href="/المواد/">المواد</a>
-  <a class="q-link" href="/بحث/">بحث</a>
-  <button class="q-theme" id="qTheme" type="button" aria-label="الوضع الليلي" aria-pressed="false">
-    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
-  </button>
-  <a class="q-link q-login" href="/دخول/">دخول</a>
-</div></header>
-<main class:list={["q-main", narrow && "q-narrow"]} id="main"><slot /></main>
+<AppShell>
+<div class:list={["q-main", narrow && "q-narrow"]}><slot /></div>
+</AppShell>
 <style>.q-skip{position:absolute;top:0;inset-inline-start:0;transform:translateY(-150%);background:#fff;padding:8px 16px;border:1px solid var(--line);border-radius:10px;z-index:50}.q-skip:focus{transform:none}</style>
-<script is:inline>
-(function () {
-  var btn = document.getElementById('qTheme');
-  if (!btn) return;
-  var root = document.documentElement;
-  function paint() {
-    var night = root.getAttribute('data-theme') === 'night';
-    btn.setAttribute('aria-pressed', night ? 'true' : 'false');
-    btn.setAttribute('aria-label', night ? 'الوضع النهاري' : 'الوضع الليلي');
-  }
-  btn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'night' ? 'light' : 'night';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('halha:theme', next); } catch (e) {}
-    paint();
-  });
-  paint();
-})();
-</script>
+
 <script is:inline>
   // الشكل اللي نسبة عرضه لطوله كبيرة (شريط) بيتعرض بحجم مقروء وبيتسحب أفقيًا.
   (function () {
@@ -183,6 +156,5 @@ import TabBar from '../components/TabBar.astro';
   });
 })();
 </script>
-  <TabBar />
 </body>
 </html>

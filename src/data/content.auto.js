@@ -430,13 +430,9 @@ export function buildFromSnapshot(snap) {
   for (const q of snap.questions || []) {
     const sid = q.subject_slug;
     if (!sid || !papers[q.paper_slug]) continue;
-    // السؤال اللي عليه خلاف بيتعرض عادي، ومعاه علامة صغيرة وسبب الخلاف في
-    // التولتيب. الحجب (الاختفاء) بقى للحالات اللي السؤال فيها مش قابل للإجابة.
+    // الحجب (الاختفاء) للحالات اللي السؤال فيها مش قابل للإجابة.
+    // علامة «فيه خلاف» اتشالت من البيانات خالص: الطالب مش بيشوف أي أثر ليها.
     const isFlagged = q.flagged === true || q.flagged === 'true';
-    // علامة «فيه خلاف» بقت من has_dispute (بوليان)، والنص التفصيلي مش بيخرج
-    // من الداتابيز خلاص. لو العمود لسه مش موجود بنرجع للنص القديم مؤقتًا.
-    const disputed = q.has_dispute === true || q.has_dispute === 'true' || isFlagged;
-    const flagReason = disputed ? (String(q.flag_reason || '').trim() || 'السؤال ده فيه خلاف') : '';
     const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
     const choices = type === 'mcq'
       ? (() => {
@@ -491,7 +487,6 @@ export function buildFromSnapshot(snap) {
       imgAlt: String(q.image_alt || '').trim() || `شكل سؤال ${q.question_no}`,
       figNote: FIGURE.test(text) && !img,
       // سبب الخلاف: فاضي = سؤال عادي.
-      flag: flagReason,
       // نسب الطلاب على السؤال (n محاولات، ok صح من أول مرة، ch عدّ كل اختيار).
       stats: SNAP_STATS[q.external_id] || null,
       // نوت الطالب: «نوت: …» في provenance، وبيفتحه زرار جنب الشرح.
