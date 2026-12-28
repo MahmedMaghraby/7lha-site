@@ -15,7 +15,6 @@ const papers = subs.reduce((n, s) => n + papersOf(s.id).length, 0);
 const isEn = (s) => /_en$/.test(String(s.id));
 // المواد اللي على الموقع، أول ستة: المادة بمسارها الحقيقي.
 const top = subs.slice(0, 6);
-import TabBar from '../components/TabBar.astro';
 ---
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
@@ -92,6 +91,5 @@ import TabBar from '../components/TabBar.astro';
     });
   })();
 </script>
-  <TabBar />
 </body>
 </html>
