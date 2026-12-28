@@ -309,6 +309,15 @@ export function buildAuto() {
     chapters[sid] = [...chapterIds[sid].values()].sort((a, b) => a.id - b.id);
   }
 
+  // ورقة من غير ولا سؤال مش ورقة: بتختفي من كل مادة لحد ما محتواها ييجي.
+  // القاعدة عامة عشان محدش يحتاج يفتكر يمسحها من الداتابيز يدويًا.
+  const withQuestions = new Set(questions.map((q) => q.paper));
+  for (const slug of Object.keys(papers)) {
+    if (withQuestions.has(slug)) continue;
+    delete papers[slug];
+    for (const sid of Object.keys(order)) order[sid] = order[sid].filter((x) => (typeof x === 'string' ? x : x.pid) !== slug);
+  }
+
   const rank = {};
   for (const sid of Object.keys(order)) order[sid].forEach((o, i) => { rank[o.pid] = i; });
   questions.sort((a, b) => (rank[a.paper] - rank[b.paper]) || (a.qno - b.qno));
@@ -464,6 +473,15 @@ export function buildFromSnapshot(snap) {
   }
   if (dropped.length) {
     console.warn(`[content] ${dropped.length} سؤال مش هيظهر على الموقع: إجابة مش مقروءة أو اختيار فاضي — ${dropped.slice(0, 20).join(', ')}${dropped.length > 20 ? ' …' : ''}`);
+  }
+
+  // ورقة من غير ولا سؤال مش ورقة: بتختفي من كل مادة لحد ما محتواها ييجي.
+  // القاعدة عامة عشان محدش يحتاج يفتكر يمسحها من الداتابيز يدويًا.
+  const withQuestions = new Set(questions.map((q) => q.paper));
+  for (const slug of Object.keys(papers)) {
+    if (withQuestions.has(slug)) continue;
+    delete papers[slug];
+    for (const sid of Object.keys(order)) order[sid] = order[sid].filter((x) => (typeof x === 'string' ? x : x.pid) !== slug);
   }
 
   const rank = {};
