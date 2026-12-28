@@ -36,7 +36,7 @@ a{color:inherit}
 @media(min-width:900px){.hd-act{margin-inline-start:0}}
 .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);display:grid;place-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:14px;background:var(--primary);color:var(--on-primary,#fff);font-family:inherit;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .06s}
-html[data-theme="dark"] .btn{color:#08111F}
+html[data-theme="dark"] .btn,html[data-theme="night"] .btn{color:#08111F}
 .btn:active{background:var(--primary-press);transform:translateY(1px)}
 .btn-sm{height:40px;padding:0 16px;font-size:14px;border-radius:12px}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--border);height:52px;padding:0 20px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;text-decoration:none}
