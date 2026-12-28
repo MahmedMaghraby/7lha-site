@@ -167,6 +167,12 @@ const jsonld = singleQuestionLd(q, {
         {otherBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span><Fragment set:html={texHtml(clean(st))} /></p>)}
       </div>
     )}
+    {isEssay && String(q.final || '').trim() && (
+      <div class="qc-final">
+        <b>{isEn ? 'Final answer' : 'الإجابة النهائية'}</b>
+        <span><Fragment set:html={texHtml(clean(q.final))} /></span>
+      </div>
+    )}
     <p class="q-note" id="solNote" hidden></p>
     {nb.next && <a class="qc-next" href={questionUrl(nb.next)}>{isEn ? 'Next question' : 'السؤال اللي بعده'}</a>}
   </section>
@@ -222,7 +228,7 @@ const jsonld = singleQuestionLd(q, {
 @media (min-width:760px){.qc-card{padding:24px 26px 22px}}
 .qc-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px;max-width:760px}
 .qc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.qc-chip{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface-soft);color:var(--ink2);text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.qc-chip{font-size:12px;padding:5px 10px;border-radius:10px;border:1px solid #DDE4EF;background:var(--surface);color:var(--ink2);text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 a.qc-chip:hover{color:var(--gold-text)}
 .qc-meta .qc-tools{margin-inline-start:auto}
 .qc-prog{flex:1;min-width:40px;height:4px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
@@ -356,6 +362,15 @@ a.qc-chip:hover{color:var(--gold-text)}
 :root[data-theme="night"] #solNext,:root[data-theme="dark"] .qc-next{border-color:var(--line);color:var(--ink)}
 .qc-next:active{transform:translateY(1px)}
 .q-nav{margin-top:22px}
+
+/* الشيبس flat بحد ١px بدل الـpill */
+:root[data-theme="night"] .qc-chip,:root[data-theme="dark"] .qc-chip{border-color:var(--line);background:var(--surface)}
+/* الإجابة النهائية للمقالي: بلوك منفصل تحت الحل، أوضح من خطوات الشرح */
+.qc-final{margin:18px 0 0;padding:14px 16px;border:1px solid #DDE4EF;border-radius:14px;background:var(--surface-soft);display:flex;flex-direction:column;gap:4px}
+.qc-final b{font-size:13px;color:var(--ink2);font-weight:600}
+.qc-final span{font-size:18px;font-weight:700;color:var(--ink)}
+:root[data-theme="night"] .qc-final,:root[data-theme="dark"] .qc-final{border-color:var(--line)}
+.tabbar a{font-size:12px}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
