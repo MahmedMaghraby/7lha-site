@@ -30,7 +30,7 @@ const gradeTxt = gradeShort(sid)
   ? (isEn ? (gradeShort(sid) === '٢ث' ? '2nd secondary' : '3rd secondary') : gradeShort(sid))
   : '';
 const marksDerived = /مستنتجة|لا يوجد نموذج|derived|no ministry answer model/i.test(String((paperOf(pid) || {}).marks_source || ''));
-// الورقة الأصلية: بتظهر بس لو لينك الـPDF متسجّل على الورقة في الداتابيز.
+// الورقة (PDF): بتظهر بس لو لينك الـPDF متسجّل على الورقة في الداتابيز.
 const pdf = (paperOf(pid) || {}).pdf_url || '';
 // ورقة عندها PDF بس لسه مفيش أسئلة متحوّلة: بتفضل ظاهرة عشان الـPDF،
 // بس من غير زرار بدء ومن غير «٠ سؤال» كأنها ورقة فاضية.
@@ -57,7 +57,7 @@ const ld = quizLd({
 });
 const HELD_WHY = isEn
   ? 'The printed paper has missing characters at this spot, so the question stays hidden until a clean copy arrives.'
-  : 'الورقة الأصلية المطبوعة فيها حروف ناقصة في المكان ده — السؤال محجوب لحد ما تيجي نسخة نضيفة.';
+  : 'الورقة المطبوعة فيها حروف ناقصة في المكان ده — السؤال محجوب لحد ما تيجي نسخة نضيفة.';
 ---
 <Quiet
   title={`${label} — ${info.name} — حلّها`}
@@ -83,7 +83,7 @@ const HELD_WHY = isEn
   {!empty && pdf && (
     <p style="margin-top:12px">
       <a class="q-btn ghost" href={pdf} target="_blank" rel="noopener noreferrer">
-        {isEn ? 'Original paper (PDF)' : 'الورقة الأصلية'}
+        {isEn ? 'Paper (PDF)' : 'الورقة'}
       </a>
     </p>
   )}
@@ -95,7 +95,7 @@ const HELD_WHY = isEn
         <span class="q-pdfcard-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span>
         <span class="q-pdfcard-t">
           <b>{label}</b>
-          <small>{info.name}{gradeTxt ? ` · ${gradeTxt}` : ''} · {isEn ? 'Original paper, PDF' : 'الورقة الأصلية، PDF'}</small>
+          <small>{info.name}{gradeTxt ? ` · ${gradeTxt}` : ''} · {isEn ? 'Paper, PDF' : 'الورقة، PDF'}</small>
         </span>
         <span class="q-pdfcard-go">{isEn ? 'Open' : 'افتح'}</span>
       </a>
