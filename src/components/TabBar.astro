@@ -1,0 +1,44 @@
+---
+// البار السفلي الموحّد: كومبوننت واحد بيتحط في كل اللياوتات، ومفيش نسخة محلية في أي صفحة.
+const tabs = [
+  { id: 'home', href: '/', label: 'الرئيسية', path: 'M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z' },
+  { id: 'subjects', href: '/المواد/', label: 'المواد', path: 'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z M4 17.5h16' },
+  { id: 'search', href: '/بحث/', label: 'بحث', path: 'M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M20 20l-3.6-3.6' },
+  { id: 'progress', href: '/لوحتي/', label: 'تقدمي', path: 'M4 20V11M10 20V4M16 20v-6M22 20H2' },
+];
+---
+<nav class="tabbar" aria-label="تنقل">
+  {tabs.map((t) => (
+    <a href={t.href} data-tab={t.id}>
+      <span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={t.path}></path></svg></span>{t.label}
+    </a>
+  ))}
+</nav>
+<style is:global>
+  .tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;gap:2px;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+    background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line,var(--border,#DDE4EF))}
+  .tabbar a{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;color:var(--ink2,#5B6B85);text-decoration:none;font-size:11px;font-weight:600;border-radius:12px}
+  .tabbar a .ti{width:44px;height:28px;display:grid;place-items:center;border-radius:999px}
+  .tabbar a.on{color:var(--gold,#1543B0)}
+  .tabbar a.on .ti{background:var(--fill,#EDF2FB)}
+  @media(min-width:900px){.tabbar{display:none}}
+  @media(max-width:899px){body{padding-bottom:78px}}
+</style>
+<script is:inline>
+  (function () {
+    var p = location.pathname.replace(/\/+$/, '') || '/';
+    var id = null;
+    if (p === '/') id = 'home';
+    else if (p.indexOf('/لوحتي') === 0) id = 'progress';
+    else if (p.indexOf('/بحث') === 0) id = 'search';
+    else if (p.indexOf('/المواد') === 0) id = 'subjects';
+    var links = document.querySelectorAll('.tabbar a');
+    for (var i = 0; i < links.length; i += 1) {
+      if (links[i].getAttribute('data-tab') === id) links[i].classList.add('on');
+    }
+  })();
+</script>

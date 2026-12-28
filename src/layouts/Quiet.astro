@@ -13,6 +13,8 @@ const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
 // صورة المشاركة: صورة السؤال نفسها لو له شكل، وإلا كارت الموقع
 const shareImage = new URL(ogImage, site).href;
+import TabBar from '../components/TabBar.astro';
+
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -180,5 +182,6 @@ const shareImage = new URL(ogImage, site).href;
   });
 })();
 </script>
+  <TabBar />
 </body>
 </html>

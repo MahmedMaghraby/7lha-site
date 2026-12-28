@@ -9,6 +9,8 @@ const tabs = [
   { id: 'progress', href: '/لوحتي/', label: 'تقدمي', path: 'M4 20V11M10 20V4M16 20v-6M22 20H2' },
 ];
 const site = 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
+import TabBar from '../components/TabBar.astro';
+
 ---
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
@@ -53,13 +55,6 @@ const site = 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
 <slot />
 </main>
 
-<nav class="tabbar" aria-label="تنقل">
-  {tabs.map((t) => (
-    <a class={active === t.id ? 'on' : ''} href={t.href}>
-      <span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={t.path}></path></svg></span>{t.label}
-    </a>
-  ))}
-</nav>
 <script is:inline>
   (function () {
     var root = document.documentElement, saved = null;
@@ -73,5 +68,6 @@ const site = 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
     });
   })();
 </script>
+  <TabBar />
 </body>
 </html>
