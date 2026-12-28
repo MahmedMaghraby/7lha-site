@@ -192,6 +192,8 @@ const arabicOnly = (q) => {
 export const QUESTIONS = [...QUESTIONS_MANUAL, ...autoQuestions].map(arabicOnly);
 // Held questions stay in the data and out of the site.
 export const HELD = AUTO.HELD || { bySubject: {}, byPaper: {} };
+// نسب الطلاب لكل سؤال (محسوبة وقت البناء).
+export const STATS = AUTO.STATS || {};
 
 const countOf = (sid) => AUTO.QUESTIONS.filter((q) => q.subject === sid).length;
 

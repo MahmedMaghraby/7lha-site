@@ -311,3 +311,8 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .q-notebox p{margin:0}
 :root[data-theme="night"] .q-notebtn,:root[data-theme="dark"] .q-notebtn{border-color:#6B5320;color:#E9C46A}
 :root[data-theme="night"] .q-notebox,:root[data-theme="dark"] .q-notebox{border-color:#6B5320;background:#2A2314;color:#F2E3BF}
+/* نسب الطلاب بعد الإجابة: رقم صغير جنب الاختيار وشريط رفيع تحته. */
+.q-opt{position:relative;overflow:hidden}
+.q-pct{margin-inline-start:auto;font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.q-optbar{position:absolute;inset-inline-start:0;bottom:0;height:3px;background:var(--accent-soft,#DCE6FA);border-radius:0 3px 3px 0;transition:width .4s ease;pointer-events:none}
+.q-firsttry{margin:12px 0 0;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}

@@ -332,7 +332,7 @@ export function buildAuto() {
   for (const sid of Object.keys(order)) order[sid].forEach((o, i) => { rank[o.pid] = i; });
   questions.sort((a, b) => (rank[a.paper] - rank[b.paper]) || (a.qno - b.qno));
 
-  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions, HELD: { bySubject: heldBySubject, byPaper: heldByPaper } };
+  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions, HELD: { bySubject: heldBySubject, byPaper: heldByPaper }, STATS: {} };
 }
 
 
@@ -482,6 +482,8 @@ export function buildFromSnapshot(snap) {
       figNote: FIGURE.test(text) && !img,
       // سبب الخلاف: فاضي = سؤال عادي.
       flag: flagReason,
+      // نسب الطلاب على السؤال (n محاولات، ok صح من أول مرة، ch عدّ كل اختيار).
+      stats: SNAP_STATS[q.external_id] || null,
       // نوت الطالب: «نوت: …» في provenance، وبيفتحه زرار جنب الشرح.
       note: (() => {
         const m = String(q.answer_provenance || '').trim().match(/^note:\s*([\s\S]+)$/i);
@@ -516,7 +518,7 @@ export function buildFromSnapshot(snap) {
   for (const sid of Object.keys(order)) order[sid].forEach((pid, i) => { rank[pid] = i; });
   questions.sort((a, b) => (rank[a.paper] ?? 0) - (rank[b.paper] ?? 0) || a.qno - b.qno);
 
-  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions, HELD: { bySubject: heldBySubject, byPaper: heldByPaper } };
+  return { PAPERS: papers, SUBJECT_INFO: subjectInfo, CHAPTERS: chapters, QUESTIONS: questions, HELD: { bySubject: heldBySubject, byPaper: heldByPaper }, STATS: SNAP_STATS };
 }
 
 export const AUTO = SNAPSHOT && Array.isArray(SNAPSHOT.questions) && SNAPSHOT.questions.length
