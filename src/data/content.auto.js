@@ -433,6 +433,8 @@ export function buildFromSnapshot(snap) {
     // الحجب (الاختفاء) للحالات اللي السؤال فيها مش قابل للإجابة.
     // علامة «فيه خلاف» اتشالت من البيانات خالص: الطالب مش بيشوف أي أثر ليها.
     const isFlagged = q.flagged === true || q.flagged === 'true';
+    // الصف المحجوب مايوصلش لأي صفحة: الحجب في الداتابيز لازم يبان على الموقع.
+    if (isFlagged) continue;
     const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
     const choices = type === 'mcq'
       ? (() => {
