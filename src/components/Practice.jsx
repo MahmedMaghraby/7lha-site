@@ -196,7 +196,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       {q.note ? (
         <>
           <button type="button" className="q-notebtn" aria-expanded={noteOpen} onClick={() => setNoteOpen(!noteOpen)}>نوت</button>
-          {noteOpen && <div className="q-note"><p>{q.note}</p></div>}
+          {noteOpen && <div className="q-notebox"><p>{q.note}</p></div>}
         </>
       ) : null}
       <h2 className="q-qt" dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />

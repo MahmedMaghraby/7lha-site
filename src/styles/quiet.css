@@ -305,3 +305,9 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 /* علامة السؤال اللي عليه خلاف: صغيرة وواضحة، والسبب في التولتيب. */
 .q-flag{display:inline-block;margin:10px 0 0;font-size:12px;font-weight:600;padding:4px 10px;border-radius:9px;border:1px solid #E9C46A;background:#FDF3D8;color:#8A5A00;cursor:help}
 :root[data-theme="night"] .q-flag,:root[data-theme="dark"] .q-flag{border-color:#6B5320;background:#2A2314;color:#E9C46A}
+/* نوت السؤال: زرار صغير جنب النص، وبيفتح صندوق بلون تحذيري هادي. */
+.q-notebtn{margin:10px 0 0;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #E9C46A;background:transparent;color:#8A5A00;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.q-notebox{margin:10px 0 0;padding:12px 14px;border:1px solid #E9C46A;background:#FDF3D8;border-radius:12px;color:#5C3D00;font-size:14.5px;line-height:1.7}
+.q-notebox p{margin:0}
+:root[data-theme="night"] .q-notebtn,:root[data-theme="dark"] .q-notebtn{border-color:#6B5320;color:#E9C46A}
+:root[data-theme="night"] .q-notebox,:root[data-theme="dark"] .q-notebox{border-color:#6B5320;background:#2A2314;color:#F2E3BF}
