@@ -50,7 +50,44 @@ const lessonGroups = [];
 {/* صفحة الحل بتبدأ بالسؤال. العنوان الكبير وقايمة الدروس كانوا بيدفعوا السؤال
     تحت نص الشاشة على الموبايل، فاتشالوا من فوق. العنوان لسه في <title> وفي
     صفحة المادة، والدروس في لوحة الطالب (/لوحتي/). */}
-{list.length > 0
-  ? <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} lang={/_en$/.test(sid) ? 'en' : 'ar'} backHref={subjectUrl(sid)} backLabel={info.name} />
-  : <p class="q-sub" style="margin-top:24px">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>}
+{list.length > 0 ? (
+  <>
+    <div id="chapterHead" class="q-chaphead">
+      <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
+      <h1 class="q-h1">{c.name}</h1>
+      <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)} · {unitWord(sid)} {num(c.id, sid)}{gradeShort(sid) ? ` · ${gradeShort(sid)}` : ''}</p>
+      {lessonGroups.length > 0 && (
+        <div class="q-chips q-lessonchips">
+          {lessonGroups.map((l) => (
+            <a class="q-chip q-lessonchip" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>
+              <span>{l.title || `${unitWord(sid)} ${l.key}`}</span>
+              <b>{num(l.count, sid)}</b>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+    <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
+    <script is:inline>
+      // أول ما الحل يبدأ بنشيل عنوان الباب من فوق عشان السؤال يطلع أول حاجة.
+      (function () {
+        var head = document.getElementById('chapterHead');
+        if (!head) return;
+        var hide = function () { if (document.querySelector('.q-prac')) { head.style.display = 'none'; return true; } return false; };
+        if (hide()) return;
+        var mo = new MutationObserver(function () { if (hide()) mo.disconnect(); });
+        mo.observe(document.body, { childList: true, subtree: true });
+      })();
+    </script>
+  </>
+) : (
+  <p class="q-sub" style="margin-top:24px">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>
+)}
 </Quiet>
+<style>
+.q-lessonchips{margin-top:16px;padding:0}
+.q-lessonchip{height:auto;min-height:44px;padding:9px 14px;gap:8px;font-size:13.5px;text-decoration:none;line-height:1.35;max-width:100%}
+.q-lessonchip span{white-space:normal;text-align:start}
+.q-lessonchip b{font-weight:700;color:var(--muted);font-size:12.5px}
+.q-lessonchip:hover{border-color:var(--gold-text);color:var(--gold-text)}
+</style>
