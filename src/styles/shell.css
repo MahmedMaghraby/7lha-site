@@ -10,6 +10,9 @@
   background: var(--bg);
 }
 
+/* أي عنصر عليه hidden ميبانش، على أي صفحة بتستخدم الهيكل */
+[hidden] { display: none !important; }
+
 /* ------------------------------------------------ السايدبار (ديسكتوب) */
 .app-sidebar {
   display: none;

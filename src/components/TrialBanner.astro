@@ -15,9 +15,11 @@ const { total = 5, isEn = false } = Astro.props;
   try { used = Number(localStorage.getItem('halha:trial') || 0) || 0; } catch (e) {}
   var left = Math.max(0, total - used);
   if (used <= 0) return;
+  // أرقام عربي-هندي زي باقي الموقع
+  var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   txt.textContent = left > 0
-    ? 'فاضل لك ' + left + ' أسئلة في التجربة المجانية'
-    : 'خلصت الـ' + total + ' أسئلة المجانية';
+    ? 'فاضل لك ' + ar(left) + ' أسئلة في التجربة المجانية'
+    : 'خلصت الـ' + ar(total) + ' أسئلة المجانية';
   el.hidden = false;
 })();
 </script>
