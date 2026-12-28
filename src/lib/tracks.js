@@ -17,7 +17,7 @@ const SCIENCE = {
   },
 };
 
-const ARTS = { ar: ['history', 'statistics', 'statistics_en'] };
+const ARTS = { ar: ['history', 'statistics', 'statistics_en', 'geography'] };
 
 const SHARED_THANAWEYA = ['arabic', 'lang1'];
 // عربي وإنجليزي بكالوريا مواد مستقلة في الداتا (arabic_bac / lang1_bac)،

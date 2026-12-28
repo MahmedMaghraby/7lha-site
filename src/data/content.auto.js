@@ -45,8 +45,10 @@ const SUBJECTS_BY_NAME = {
   'Applied Mathematics': 'applied-math_en',
   'الإحصاء': 'statistics',
   'الجيولوجيا': 'geology',
+  'الجغرافيا': 'geography',
   biology: 'biology', chemistry: 'chemistry', physics: 'physics', history: 'history',
   math: 'math', statistics: 'statistics', geology: 'geology',
+  geography: 'geography',
   biology_en: 'biology_en', chemistry_en: 'chemistry_en', physics_en: 'physics_en', math_en: 'math_en',
   'applied-math': 'applied-math', 'applied-math_en': 'applied-math_en',
 };
@@ -75,6 +77,10 @@ const SUBJECT_META = {
   math_en: {
     name: 'Math', stream: 'science', unitName: 'Chapter', unitPlural: 'Chapters',
     title: 'Math — 3rd secondary (English medium)', bookTitle: 'Ministry book — Math', bookUrl: '',
+  },
+  geography: {
+    name: 'الجغرافيا', stream: 'arts', unitName: 'وحدة', unitPlural: 'وحدات',
+    title: 'الجغرافيا — الصف الثالث الثانوي (أدبي)', bookTitle: 'كتاب الوزارة — الجغرافيا', bookUrl: '',
   },
   geology: {
     name: 'الجيولوجيا', stream: 'science', unitName: 'باب', unitPlural: 'أبواب',

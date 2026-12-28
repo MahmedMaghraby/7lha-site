@@ -168,6 +168,18 @@ def chapter_number(row, meta):
 # A paper with no printed scheme falls back to this one. It is in the table
 # itself, labelled "افتراض لما الدرجات مش مطبوعة", so the fallback is visible
 # in the data rather than buried in this file.
+# ترتيب الوحدات الثابت لمادة، للي كتابها مرتّب مش زي ترتيب الأسئلة في الورقة.
+# الجغرافيا: الورقة ٢٠٢٣ بتبدأ بـ«العلاقات الدولية» فلو اتقرأت الأول الوحدات
+# بتترقّم ٤،٣،٢،١. الترتيب هنا هو ترتيب كتاب الوزارة، مش ترتيب الملفات.
+CHAPTER_ORDER = {
+    'geography': [
+        'الدولة في الجغرافيا السياسية',
+        'المشكلات السياسية',
+        'التكتلات الاقتصادية والأحلاف العسكرية',
+        'العلاقات الدولية والنظام الدولي الجديد',
+    ],
+}
+
 DEFAULT_MARK_SCHEME = 'flat_1'
 
 
@@ -542,6 +554,12 @@ def main():
                              'question_text': str(r.get('question_text') or '')[:160]})
                 continue
             n = chapter_number(r, META[sid])
+            if n is None:
+                fixed = CHAPTER_ORDER.get(sid) or []
+                for i, nm in enumerate(fixed, 1):
+                    if nm.strip() == ch_name.strip():
+                        n = i
+                        break
             if n is None:
                 n = next_chapter_no.setdefault(sid, [1])[0]
                 next_chapter_no[sid][0] = n + 1

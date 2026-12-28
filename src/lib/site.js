@@ -131,6 +131,7 @@ const SUBJECT_TRACKS = {
   biology: ['science-bio'],
   biology_en: ['science-bio'],
   geology: ['science-bio'],
+  geography: ['arts'],
   math: ['science-math'],
   math_en: ['science-math'],
   'applied-math': ['science-math'],
