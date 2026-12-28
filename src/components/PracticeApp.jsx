@@ -157,9 +157,13 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   return (
     <div className="prac" data-ready={ready ? '1' : '0'}>
       <div className="pbar">
-        <span id="pcount">{state.fin ? 'خلصت الباب' : `سؤال ${ar(idx + 1)} من ${ar(total)}`}</span>
-        {/* في وضع الامتحان شريط الامتحان تحت هو اللي بيقول جاوبت كام — الشيب هنا كان بيكرر الرقم */}
-        {mode !== 'exam' && <span id="pscore">{ar(score)} صح</span>}
+        {/* العدّاد في سطر، ومفاتيح العرض تحته كمجموعة واحدة — مش مجموعتين على الطرفين */}
+        <span className="pmeta">
+          <span id="pcount">{state.fin ? 'خلصت الباب' : `سؤال ${ar(idx + 1)} من ${ar(total)}`}</span>
+          {/* في وضع الامتحان شريط الامتحان تحت هو اللي بيقول جاوبت كام — الشيب هنا كان بيكرر الرقم */}
+          {mode !== 'exam' && <span id="pscore">{ar(score)} صح</span>}
+        </span>
+        <span className="ptoggles">
         <span className="layouttoggle" role="group" aria-label="طريقة العرض">
           <button type="button" className={layout === 'one' ? 'on' : ''} onClick={() => chooseLayout('one')}>سؤال واحد</button>
           <button type="button" className={layout === 'stacked' ? 'on' : ''} onClick={() => chooseLayout('stacked')}>تحت بعض</button>
@@ -171,6 +175,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
             <button type="button" className={mode === 'exam' ? 'on' : ''} onClick={() => chooseMode('exam')}>امتحان</button>
           </span>
         )}
+        </span>
       </div>
       <div className="track"><i style={{ width: Math.round((done / total) * 100) + '%' }} /></div>
       {mode === 'exam' && !state.fin && (

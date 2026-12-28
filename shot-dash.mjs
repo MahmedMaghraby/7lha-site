@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const L='https://7lha-site.mahmedmostafa970-9ab.workers.dev';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars']});
+const p=await b.newPage();
+const url=`${L}/${encodeURI('لوحتي')}/`;
+await p.setViewport({width:390,height:1600,deviceScaleFactor:2});
+await p.goto(url,{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,1200));
+console.log(await p.evaluate(()=>document.body.innerText.slice(0,600)));
+await p.screenshot({path:'/downloads/dash-before-390.png'});
+await p.setViewport({width:1440,height:1000,deviceScaleFactor:1});
+await p.goto(url,{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,800));
+await p.screenshot({path:'/downloads/dash-before-1440.png'});
+await b.close();
