@@ -59,6 +59,8 @@ body{background:var(--bg)}
 .fig{margin-top:16px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);text-align:center}
 .fig b{display:block;font-size:14px;color:var(--ink2);margin-bottom:8px}
 .fig img,.fig svg{max-width:100%;height:auto}
+/* الصورة بتتعرض بحجمها الطبيعي: التكبير بيعملها ناعمة ومش نضيفة */
+.fig img{width:auto;margin-inline:auto}
 .fig-note{margin-top:16px;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;font-size:14px;color:var(--ink2)}
 
 /* ---------- الحل المطوي ---------- */

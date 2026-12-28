@@ -293,7 +293,7 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-act:hover{color:var(--ink);border-color:var(--primary)}
 .qc-act[aria-expanded="true"]{color:var(--primary);border-color:var(--primary)}
 /* الشكل أكبر: الصورة هي اللي الطالب بيقراها */
-.qc .q-fig img{width:100%;max-height:none;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.qc .q-fig img{width:auto;max-width:100%;margin-inline:auto;display:block;max-height:none;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 /* الاختيارات صفوف مريحة للمس */
 .qc-opt{min-height:56px;padding:12px 14px;border-radius:14px;box-shadow:var(--shadow)}
 .qc-opt.is-right{border-color:var(--ok);background:var(--ok-bg)}
@@ -454,7 +454,7 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 /* الصورة */
 .qc .q-fig{margin:0 0 var(--s-4)}
 .qc .q-fig img{
-  width:100%;max-height:none;
+  width:auto;max-width:100%;margin-inline:auto;display:block;max-height:none;
   border:1px solid var(--border);
   border-radius:var(--r-md);
   background:var(--surface);

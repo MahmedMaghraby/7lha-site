@@ -61,3 +61,31 @@ const { searchIcon = true, wide = false } = Astro.props;
   paint();
 })();
 </script>
+
+<script is:inline>
+// صور الأسئلة: بتتعرض بحجمها الطبيعي عشان تفضل حادة. الموبايل بس بيسمح
+// بتكبير لـ٢× كأقصى لو الصورة صغيرة، والسقف دايماً مقاس العمود.
+(function () {
+  function fitAll() {
+    var imgs = document.querySelectorAll('.q-fig img, .fig img');
+    var narrow = window.matchMedia('(max-width: 600px)').matches;
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        function fit() {
+          var nw = img.naturalWidth || 0;
+          if (!nw) return;
+          var box = img.parentElement ? img.parentElement.clientWidth : 0;
+          var cap = narrow ? Math.round(nw * 2) : nw;
+          if (box) cap = Math.min(cap, box);
+          img.style.maxWidth = cap + 'px';
+        }
+        if (img.complete) fit(); else img.addEventListener('load', fit);
+      })(imgs[i]);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitAll);
+  else fitAll();
+  var t = null;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fitAll, 150); });
+})();
+</script>
