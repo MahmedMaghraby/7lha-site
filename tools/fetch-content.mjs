@@ -176,6 +176,9 @@ const main = async () => {
       // again on the next build without re-fetching.
       flagged: q.flagged === true || q.flagged === 'true',
       flag_reason: q.flag_reason || '',
+      // نوت للطالب (اتنين صح / تصحيح اختيارات): بيتخزن في answer_provenance
+      // بالشكل «note: …» عشان مايتلخبطش مع الـprovenance العادي.
+      answer_provenance: q.answer_provenance || '',
     };
   });
 

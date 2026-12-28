@@ -155,6 +155,9 @@ const jsonld = singleQuestionLd(q, {
     <div class="qc-exphead">
       <h2 id="solTitle">{solTitle}</h2>
       <button class="q-solbtn" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">{isEn ? 'Close' : 'اقفل الشرح'}</button>
+      {q.note && (
+        <button class="q-solbtn q-notebtn" id="noteBtn" type="button" aria-expanded="false" aria-controls="noteBox">{isEn ? 'Note' : 'نوت'}</button>
+      )}
       {nb.next && <a class="q-solbtn q-skip" id="solSkip" href={questionUrl(nb.next)}>{isEn ? 'Skip' : 'تخطي'}</a>}
       {hasAr && hasEn && (
         <div class="qc-lang" id="solLang" role="group" aria-label="لغة الشرح">
@@ -163,6 +166,11 @@ const jsonld = singleQuestionLd(q, {
         </div>
       )}
     </div>
+    {q.note && (
+      <div class="qc-note" id="noteBox" hidden>
+        <p>{q.note}</p>
+      </div>
+    )}
     <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
       {solBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span><Fragment set:html={texHtml(clean(st))} /></p>)}
     </div>
@@ -315,6 +323,11 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-opt.is-right .qc-l{background:var(--ok);color:#fff}
 .qc-opt.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
 .qc-opt.is-wrong .qc-l{background:var(--bad);color:#fff}
+.qc-note{margin:12px 0 4px;padding:14px 16px;border:1px solid #E9C46A;background:#FDF3D8;border-radius:14px;color:#5C3D00;font-size:15px;line-height:1.7}
+.qc-note p{margin:0}
+:root[data-theme="night"] .qc-note,:root[data-theme="dark"] .qc-note{border-color:#6B5320;background:#2A2314;color:#F2E3BF}
+.q-notebtn{border-color:#E9C46A;color:#8A5A00}
+:root[data-theme="night"] .q-notebtn,:root[data-theme="dark"] .q-notebtn{border-color:#6B5320;color:#E9C46A}
 /* كارت الشرح بعد الإجابة */
 .qc-exp{border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);padding:18px;margin-top:16px}
 .qc-exp h2{font-size:18px;margin:0 0 10px}
@@ -743,4 +756,16 @@ if(rb&&dlg&&dlg.showModal){
 import { postReport } from '../../../../lib/stats.js';
 // بيرجّع النتيجة: الزرار مبيقولش «تم» غير لما السيرفر يقبل.
 window.__report = (id, reason, note = '') => Promise.resolve().then(() => postReport(id, reason, note)).catch(() => false);
+</script>
+<script is:inline>
+  // زرار «نوت»: بيفتح/يقفل النوت بتاع السؤال اللي فيه خلاف في الإجابة.
+  (function () {
+    var b = document.getElementById('noteBtn'), box = document.getElementById('noteBox');
+    if (!b || !box) return;
+    b.addEventListener('click', function () {
+      var open = box.hidden;
+      box.hidden = !open;
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
 </script>

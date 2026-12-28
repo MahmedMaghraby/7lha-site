@@ -26,6 +26,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [answers, setAnswers] = useState({});
   const [saved, setSaved] = useState([]);
   const [hintOpen, setHintOpen] = useState(false);
+  // نوت السؤال (اتنين صح / تصحيح اختيارات): بيبان بس للسؤال اللي عنده نوت.
+  const [noteOpen, setNoteOpen] = useState(false);
   const [reported, setReported] = useState('');
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
@@ -131,7 +133,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, i, String(i) === String(q.answer));
   };
 
-  const go = (p) => { setPos(p); setHintOpen(false); setReported(''); window.scrollTo(0, 0); };
+  const go = (p) => { setPos(p); setHintOpen(false); setNoteOpen(false); setReported(''); window.scrollTo(0, 0); };
 
   if (!total) return <p className="q-sub">مفيش أسئلة هنا لسه.</p>;
 
@@ -191,6 +193,12 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </button>
       </div>
       {q.flag ? <p className="q-flag" title={q.flag}>السؤال ده فيه خلاف</p> : null}
+      {q.note ? (
+        <>
+          <button type="button" className="q-notebtn" aria-expanded={noteOpen} onClick={() => setNoteOpen(!noteOpen)}>نوت</button>
+          {noteOpen && <div className="q-note"><p>{q.note}</p></div>}
+        </>
+      ) : null}
       <h2 className="q-qt" dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />
       {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
 

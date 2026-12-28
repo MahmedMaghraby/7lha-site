@@ -476,6 +476,11 @@ export function buildFromSnapshot(snap) {
       figNote: FIGURE.test(text) && !img,
       // سبب الخلاف: فاضي = سؤال عادي.
       flag: flagReason,
+      // نوت الطالب: «نوت: …» في provenance، وبيفتحه زرار جنب الشرح.
+      note: (() => {
+        const m = String(q.answer_provenance || '').trim().match(/^note:\s*([\s\S]+)$/i);
+        return m ? m[1].trim() : '';
+      })(),
     });
   }
 

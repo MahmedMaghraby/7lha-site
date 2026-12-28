@@ -21,5 +21,6 @@ export const qForClient = (q) => {
     lesson: q.lesson || null,
     // سبب الخلاف لو السؤال معلَّم — بيتعرض كعلامة صغيرة مع التولتيب.
     flag: q.flag || '',
+    note: q.note || '',
   };
 };
