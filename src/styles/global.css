@@ -97,7 +97,7 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{color:var(--ink)}
 .q-head{padding-top:16px}
-.q-text{font-size:22px;line-height:1.5;font-weight:600}
+.q-text{font-size:22px;line-height:1.5;font-weight:600;white-space:pre-wrap}
 .q-meta{font-size:14px;line-height:1.6;color:var(--ink2);margin-top:8px}
 .q-meta b{color:var(--accent)}
 /* where the paper came from, shown only when it is not the ministry's own paper */
@@ -243,7 +243,7 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .pbar #pscore{color:var(--ink);font-weight:600}
 .pq{padding-top:24px}
 .pq .qmeta{font-size:14px;line-height:1.6;color:var(--ink2)}
-.pq .qtext{font-size:22px;line-height:1.5;font-weight:600;margin-top:8px}
+.pq .qtext{font-size:22px;line-height:1.5;font-weight:600;margin-top:8px;white-space:pre-wrap}
 .pq .opt{cursor:pointer;font-family:inherit;width:100%;align-items:center}
 .pq .opt:disabled{cursor:default}
 .pq .opt:disabled:hover{border-color:var(--line2)}

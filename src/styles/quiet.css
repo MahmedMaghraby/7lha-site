@@ -104,7 +104,7 @@ button{font-family:inherit;color:inherit}
 .q-result-q{border:1px solid var(--line);background:var(--surface-soft,#EDF2FB);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
 .q-result-actions{display:flex;gap:8px;margin-top:14px}
 .q-result-actions .q-btn{flex:1;text-align:center;text-decoration:none}
-.q-qt{font-size:21px;line-height:1.7;font-weight:600;margin:22px 0 0;text-align:start;letter-spacing:normal}
+.q-qt{font-size:21px;line-height:1.7;font-weight:600;margin:22px 0 0;text-align:start;letter-spacing:normal;white-space:pre-wrap}
 .q-fig{margin:16px 0 0}
 .q-fig img{display:block;max-width:100%;height:auto;max-height:52vh;object-fit:contain;border-radius:8px;cursor:zoom-in}
 .q-fig img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
