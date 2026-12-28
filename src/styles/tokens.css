@@ -1,0 +1,97 @@
+/* ==========================================================================
+   tokens.css — المصدر الوحيد للقيم البصرية في الموقع.
+   مفيش صفحة تكتب قيمة بنفسها: كل حاجة بترجع هنا.
+   ========================================================================== */
+:root {
+  --font: 'Plex Arabic', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+
+  --c-ink: #0B1730;
+  --c-ink2: #5B6B85;
+  --c-ink3: #8695AC;
+  --c-line: #DDE4EF;
+  --c-fill: #F6F8FC;
+  --c-fill2: #EDF2FB;
+  --c-accent: #1543B0;
+  --c-accent-dark: #113590;
+  --c-accent-soft: #E9EFFC;
+  --c-white: #FFFFFF;
+  --c-danger: #C0392B;
+
+  --fs-hero: 44px;
+  --fs-h1: 32px;
+  --fs-h2: 24px;
+  --fs-h3: 18px;
+  --fs-body: 15px;
+  --fs-secondary: 13px;
+  --fs-caption: 11px;
+  --lh-heading: 1.25;
+  --lh-body: 1.7;
+  --lh-secondary: 1.6;
+
+  --r-card: 18px;
+  --r-btn: 12px;
+  --r-chip: 10px;
+  --r-pill: 999px;
+  --r-badge: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(11, 23, 48, .06);
+  --shadow-card: 0 1px 3px rgba(11, 23, 48, .06), 0 8px 24px rgba(11, 23, 48, .04);
+  --shadow-lift: 0 12px 32px rgba(11, 23, 48, .14);
+
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-14: 56px; --sp-18: 72px;
+
+  --ink: var(--c-ink);
+  --ink2: var(--c-ink2);
+  --ink3: var(--c-ink3);
+  --line: var(--c-line);
+  --line2: var(--c-line);
+  --border: var(--c-line);
+  --fill: var(--c-fill2);
+  --surface: var(--c-white);
+  --surface-soft: var(--c-fill2);
+  --accent: var(--c-accent);
+  --gold: var(--c-accent);
+  --gold-text: var(--c-accent-dark);
+  --btn: var(--c-accent);
+  --primary: var(--c-accent);
+  --sans: var(--font);
+  --serif: var(--font);
+  --display: var(--font);
+  --bad: var(--c-danger);
+  --danger: var(--c-danger);
+  --warm: var(--c-ink2);
+}
+:root[data-theme="night"], :root[data-theme="dark"] {
+  --c-ink: #E9EFFB;
+  --c-ink2: #9AA9C2;
+  --c-ink3: #7E8CA6;
+  --c-line: #1E2B45;
+  --c-fill: #070C18;
+  --c-fill2: #0E1526;
+  --c-accent: #7FA6FF;
+  --c-accent-dark: #6B93F5;
+  --c-accent-soft: #132A5E;
+  --c-white: #0E1526;
+  --c-danger: #FF8A80;
+}
+body {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-ink);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
