@@ -1,7 +1,7 @@
 external_id,filename,subject,paper_file,question_no,width,height,state
-geo_model1_2026-01,geo_model1_2026-01.webp,geography,geo_model1_2026,1,1200,478,cut
-geo_model1_2026-03,geo_model1_2026-03.webp,geography,geo_model1_2026,3,1200,501,cut
-geo_model1_2026-08,geo_model1_2026-08.webp,geography,geo_model1_2026,8,1046,853,cut
+geo_model1_2026-1,geo_model1_2026-1.webp,geography,geo_model1_2026,1,1200,478,cut
+geo_model1_2026-3,geo_model1_2026-3.webp,geography,geo_model1_2026,3,1200,501,cut
+geo_model1_2026-8,geo_model1_2026-8.webp,geography,geo_model1_2026,8,1046,853,cut
 geo_model1_2026-10,geo_model1_2026-10.webp,geography,geo_model1_2026,10,1200,705,cut
 geo_model1_2026-20,geo_model1_2026-20.webp,geography,geo_model1_2026,20,603,878,cut
 geo_model1_2026-21,geo_model1_2026-21.webp,geography,geo_model1_2026,21,1030,988,cut
@@ -9,9 +9,9 @@ geo_model1_2026-22,geo_model1_2026-22.webp,geography,geo_model1_2026,22,1200,726
 geo_model1_2026-23,geo_model1_2026-23.webp,geography,geo_model1_2026,23,1098,658,cut
 geo_model1_2026-28,geo_model1_2026-28.webp,geography,geo_model1_2026,28,859,438,cut
 geo_model1_2026-41,geo_model1_2026-41.webp,geography,geo_model1_2026,41,1119,897,cut
-geo_model2_2026-01,geo_model2_2026-01.webp,geography,geo_model2_2026,1,1200,509,cut
-geo_model2_2026-08,geo_model2_2026-08.webp,geography,geo_model2_2026,8,665,376,cut
-geo_model2_2026-09,geo_model2_2026-09.webp,geography,geo_model2_2026,9,1089,330,cut
+geo_model2_2026-1,geo_model2_2026-1.webp,geography,geo_model2_2026,1,1200,509,cut
+geo_model2_2026-8,geo_model2_2026-8.webp,geography,geo_model2_2026,8,665,376,cut
+geo_model2_2026-9,geo_model2_2026-9.webp,geography,geo_model2_2026,9,1089,330,cut
 geo_model2_2026-10,geo_model2_2026-10.webp,geography,geo_model2_2026,10,612,358,cut
 geo_model2_2026-11,geo_model2_2026-11.webp,geography,geo_model2_2026,11,665,376,cut
 geo_model2_2026-12,geo_model2_2026-12.webp,geography,geo_model2_2026,12,665,376,cut
@@ -25,3 +25,13 @@ geo_model2_2026-32,geo_model2_2026-32.webp,geography,geo_model2_2026,32,323,257,
 geo_model2_2026-33,geo_model2_2026-33.webp,geography,geo_model2_2026,33,518,315,cut
 geo_model2_2026-36,geo_model2_2026-36.webp,geography,geo_model2_2026,36,490,288,cut
 geo_model2_2026-41,geo_model2_2026-41.webp,geography,geo_model2_2026,41,642,362,cut
+geo_2023_first-2,geo_2023_first-2.webp,geography,geo_2023_first,2,1640,924,cut
+geo_2023_first-6,geo_2023_first-6.webp,geography,geo_2023_first,6,1426,1022,cut
+geo_2023_first-10,geo_2023_first-10.webp,geography,geo_2023_first,10,928,920,cut
+geo_2023_first-11,geo_2023_first-11.webp,geography,geo_2023_first,11,1550,672,cut
+geo_2023_first-12,geo_2023_first-12.webp,geography,geo_2023_first,12,1640,962,cut
+geo_2023_first-16,geo_2023_first-16.webp,geography,geo_2023_first,16,968,479,cut
+geo_2023_first-21,geo_2023_first-21.webp,geography,geo_2023_first,21,1702,976,cut
+geo_2023_first-34,geo_2023_first-34.webp,geography,geo_2023_first,34,1024,1132,cut
+geo_2023_first-37,geo_2023_first-37.webp,geography,geo_2023_first,37,920,976,cut
+geo_2023_first-38,geo_2023_first-38.webp,geography,geo_2023_first,38,1417,1849,cut
