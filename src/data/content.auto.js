@@ -15,6 +15,10 @@
 
 import SNAPSHOT from './supabase/index.js';
 
+// نسب الطلاب اللي البناء بيحسبها مرة واحدة (n = محاولات، ok = صح من أول مرة،
+// ch = عدّ كل اختيار). فاضية لو القراءة ممنوعة أو لسه مفيش محاولات كفاية.
+const SNAP_STATS = (SNAPSHOT && SNAPSHOT.stats) || {};
+
 const FILES = import.meta.glob('./questions/*.json', { eager: true, import: 'default' });
 
 const ANSWER_LETTERS = {
