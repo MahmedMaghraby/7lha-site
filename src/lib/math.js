@@ -97,7 +97,11 @@ export const mathHtml = (input) => {
     let trail = '';
     while (seg.length && /[.,:;!?،؛؟]/.test(seg[seg.length - 1])) { trail = seg[seg.length - 1] + trail; seg = seg.slice(0, -1); }
     out += esc(lead);
-    if (seg) out += LATIN_OR_DIGIT.test(seg) ? '<bdi dir="ltr">' + sup(seg) + '</bdi>' : sup(seg);
+    // عزل صريح: isolate بيمنع الرقم إنه يتزحلق جوّه السطر العربي، وltr بيمنع
+    // قلب ترتيب المعادلة. الحروف العربية المتغيرة (س، ص) بتفضل بشكلها الطبيعي.
+    if (seg) out += LATIN_OR_DIGIT.test(seg)
+      ? '<span dir="ltr" class="math" style="unicode-bidi:isolate">' + sup(seg) + '</span>'
+      : sup(seg);
     out += esc(trail);
     i = j;
   }
