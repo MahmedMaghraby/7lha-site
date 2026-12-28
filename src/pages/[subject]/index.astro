@@ -147,3 +147,17 @@ const lessonsOf = (list) => {
   });
 })();
 </script>
+<style>
+/* ── دفعة التصميم: صفحة المادة ─────────────────────────────────────────
+   نفس توكنز اللاندنج على صفوف الفصول والأوراق: حد 1px #DDE4EF، راديوس 18،
+   ظل ناعم، وإيقاع ١٢ بين الصفوف. الأخضر/الأحمر مش هنا أصلاً. */
+.q-row{border-radius:18px;border-color:#DDE4EF;padding:18px 20px;box-shadow:0 1px 2px rgba(11,23,48,.03)}
+.q-row:hover{border-color:#C3D0E6;box-shadow:0 1px 2px rgba(11,23,48,.05),0 16px 30px -26px rgba(11,23,48,.4)}
+.q-acc>.q-row{border-radius:18px}
+.q-acc-body{border-radius:0 0 18px 18px;border-color:#DDE4EF}
+.q-seg{border-radius:14px;border-color:#DDE4EF}
+.q-seg button{min-height:46px}
+:root[data-theme="night"] .q-row,:root[data-theme="dark"] .q-row{border-color:var(--line);box-shadow:none}
+:root[data-theme="night"] .q-acc-body,:root[data-theme="dark"] .q-acc-body{border-color:var(--line)}
+:root[data-theme="night"] .q-seg,:root[data-theme="dark"] .q-seg{border-color:var(--line)}
+</style>
