@@ -73,7 +73,7 @@ const jsonld = singleQuestionLd(q, {
   </a>
   <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
   <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
-  <span class="qc-time" id="qcTime" aria-hidden="true">٠:٠٠</span>
+  <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
   <button type="button" class="qc-tool qc-star" id="saveBtn" aria-pressed="false" aria-label={isEn ? 'Save question' : 'احفظ السؤال'} title={isEn ? 'Save' : 'احفظ'}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
   </button>
@@ -354,8 +354,9 @@ a.qc-chip:hover{color:var(--gold-text)}
   if(!el)return;
   var AR='٠١٢٣٤٥٦٧٨٩';
   // أرقام العدّاد تتبع لغة الصفحة، مش لغة <html>: الصفحة الإنجليزية كانت
-  // بتعرض ٠٠:٠١ لأن الـlang على المستند عربي في كل الموقع.
-  var USE_AR=${JSON.stringify(!isEn)};
+  // بتعرض ٠٠:٠١ لأن الـlang على المستند عربي في كل الموقع. السكريبت is:inline
+  // فمفيش interpolation — اللغة بتوصل من data-ar على العنصر نفسه.
+  var USE_AR=el.getAttribute('data-ar')==='1';
   var t=0;
   function pad(n){return (n<10?'0':'')+n}
   function show(){
