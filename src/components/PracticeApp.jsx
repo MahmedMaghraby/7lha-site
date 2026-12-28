@@ -155,15 +155,18 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     <div className="prac" data-ready={ready ? '1' : '0'}>
       <div className="pbar">
         <span id="pcount">{state.fin ? 'خلصت الباب' : `سؤال ${ar(idx + 1)} من ${ar(total)}`}</span>
-        <span id="pscore">{ar(score)} صح</span>
+        <span id="pscore">{mode === 'exam' ? `جاوبت ${ar(done)}` : `${ar(score)} صح`}</span>
         <span className="layouttoggle" role="group" aria-label="طريقة العرض">
           <button type="button" className={layout === 'one' ? 'on' : ''} onClick={() => chooseLayout('one')}>سؤال واحد</button>
           <button type="button" className={layout === 'stacked' ? 'on' : ''} onClick={() => chooseLayout('stacked')}>تحت بعض</button>
         </span>
-        <span className="layouttoggle" role="group" aria-label="الوضع">
-          <button type="button" className={mode === 'training' ? 'on' : ''} onClick={() => chooseMode('training')}>تدريب</button>
-          <button type="button" className={mode === 'exam' ? 'on' : ''} onClick={() => chooseMode('exam')}>امتحان</button>
-        </span>
+        {/* صفحة الامتحان الكامل بتقفل الوضع، فمفيش مبدّل هنا — التدريب مكانه صفحة الورقة */}
+        {!initialMode && (
+          <span className="layouttoggle" role="group" aria-label="الوضع">
+            <button type="button" className={mode === 'training' ? 'on' : ''} onClick={() => chooseMode('training')}>تدريب</button>
+            <button type="button" className={mode === 'exam' ? 'on' : ''} onClick={() => chooseMode('exam')}>امتحان</button>
+          </span>
+        )}
       </div>
       <div className="track"><i style={{ width: Math.round((done / total) * 100) + '%' }} /></div>
       {mode === 'exam' && !state.fin && (

@@ -181,6 +181,6 @@ body{background:radial-gradient(circle at top left,rgba(21,67,176,.16),transpare
 body{min-height:100vh}
 /* مفتاح طريقة العرض في التدريب: نفس لغة الشيبس */
 .layouttoggle{gap:6px}
-.layouttoggle button{height:38px;min-height:38px;padding:0 16px;font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--ink2);border-radius:999px}
+.layouttoggle button{height:38px;min-height:38px;padding:0 12px;font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--ink2);border-radius:999px;white-space:nowrap}
 .layouttoggle button:hover{border-color:var(--gold);color:var(--ink)}
 .layouttoggle button.on{background:var(--surface-soft);border-color:var(--gold);color:var(--gold-text)}
