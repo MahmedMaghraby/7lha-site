@@ -84,9 +84,6 @@ const jsonld = singleQuestionLd(q, {
     {ch && <a class="qc-chip" href={chapterUrl(q.subject, ch)}>{ch.name}</a>}
     {q.paper && <span class="qc-chip">{paperOf(q.paper).label}</span>}
     <span class="qc-chip">{isEn ? `Q${nb.index}` : `س ${num(nb.index, q.subject)}`}</span>
-    {q.flag && (
-      <span class="qc-chip qc-flag" title={q.flag}>{isEn ? 'Under review' : 'السؤال ده فيه خلاف'}</span>
-    )}
     {Number(q.marks) > 0 && (
       <span class="qc-chip qc-marks">{isEn ? `${q.marks} mark${Number(q.marks) > 1 ? 's' : ''}` : (Number(q.marks) === 1 ? 'درجة' : Number(q.marks) === 2 ? 'درجتان' : `${num(q.marks, q.subject)} درجات`)}</span>
     )}
@@ -750,16 +747,4 @@ if(rb&&dlg&&dlg.showModal){
 import { postReport } from '../../../../lib/stats.js';
 // بيرجّع النتيجة: الزرار مبيقولش «تم» غير لما السيرفر يقبل.
 window.__report = (id, reason, note = '') => Promise.resolve().then(() => postReport(id, reason, note)).catch(() => false);
-</script>
-<script is:inline>
-  // زرار «نوت»: بيفتح/يقفل النوت بتاع السؤال اللي فيه خلاف في الإجابة.
-  (function () {
-    var b = document.getElementById('noteBtn'), box = document.getElementById('noteBox');
-    if (!b || !box) return;
-    b.addEventListener('click', function () {
-      var open = box.hidden;
-      box.hidden = !open;
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  })();
 </script>

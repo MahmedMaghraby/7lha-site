@@ -201,7 +201,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
         </button>
       </div>
-      {q.flag ? <p className="q-flag" title={q.flag}>السؤال ده فيه خلاف</p> : null}
       {q.note ? (
         <>
           <button type="button" className="q-notebtn" aria-expanded={noteOpen} onClick={() => setNoteOpen(!noteOpen)}>نوت</button>
