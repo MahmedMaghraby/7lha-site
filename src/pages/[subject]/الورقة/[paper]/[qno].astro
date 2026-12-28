@@ -353,12 +353,15 @@ a.qc-chip:hover{color:var(--gold-text)}
   var el=document.getElementById('qcTime');
   if(!el)return;
   var AR='٠١٢٣٤٥٦٧٨٩';
+  // أرقام العدّاد تتبع لغة الصفحة، مش لغة <html>: الصفحة الإنجليزية كانت
+  // بتعرض ٠٠:٠١ لأن الـlang على المستند عربي في كل الموقع.
+  var USE_AR=${JSON.stringify(!isEn)};
   var t=0;
   function pad(n){return (n<10?'0':'')+n}
   function show(){
     var m=Math.floor(t/60), s=t%60;
     var txt=pad(m)+':'+pad(s);
-    el.textContent = document.documentElement.lang==='ar' ? txt.replace(/[0-9]/g,function(d){return AR[+d]}) : txt;
+    el.textContent = USE_AR ? txt.replace(/[0-9]/g,function(d){return AR[+d]}) : txt;
   }
   show();
   setInterval(function(){t+=1;show();},1000);

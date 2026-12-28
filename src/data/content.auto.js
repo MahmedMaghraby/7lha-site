@@ -341,7 +341,12 @@ export function buildFromSnapshot(snap) {
   for (const p of snap.papers || []) {
     if (!p.subject_slug) continue;
     const meta = SUBJECT_META[p.subject_slug] || {};
-    const clean = String(p.name_ar || p.label || p.slug).trim();
+    // اسم الورقة في مادة عربي بيتعرض بأرقام عربي-هندية زي باقي الواجهة:
+    // «النموذج الاسترشادي ٢٠٢٦» مش «2026». في مسار اللغات الأرقام لاتينية.
+    const rawName = String(p.name_ar || p.label || p.slug).trim();
+    const clean = /_en$/.test(String(p.subject_slug || ''))
+      ? rawName
+      : rawName.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
     const provenance = String(p.label || '').trim();
     papers[p.slug] = {
       id: p.slug,
