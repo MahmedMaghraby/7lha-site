@@ -168,3 +168,15 @@
   border: 1px solid var(--sky);
   margin-bottom: var(--s-4);
 }
+
+/* سطر التشجيع: هادي تحت الهيرو، مش بيزحمه */
+.hl-motiv {
+  margin: 4px 2px 2px;
+  padding: 0 4px;
+  font-size: var(--fs-sm, 14px);
+  line-height: 1.7;
+  color: var(--fg-muted, #5B6B84);
+  text-align: center;
+}
+.hl-motiv::before { content: '— '; opacity: .45; }
+.hl-motiv::after { content: ' —'; opacity: .45; }

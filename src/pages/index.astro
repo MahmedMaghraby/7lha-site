@@ -5,6 +5,7 @@ import PrefsDialog from '../components/PrefsDialog.astro';
 import SubjectCard from '../components/SubjectCard.astro';
 import TrialBanner from '../components/TrialBanner.astro';
 import { allSubjects, subjectUrl, papersOf, ar } from '../data/index.js';
+import { MOTIVATION_TEXTS } from '../data/motivation.js';
 
 const subs = allSubjects();
 const questions = subs.reduce((n, s) => n + s.count, 0);
@@ -36,6 +37,17 @@ const top = subs.slice(0, 6);
       <div class="hl-stat"><b class="tabular">{ar(chapters)}</b><span>باب</span></div>
     </div>
   </section>
+
+  <p class="hl-motiv" id="hlMotiv" aria-live="polite">{MOTIVATION_TEXTS[0]}</p>
+  <script define:vars={{ motiv: MOTIVATION_TEXTS }}>
+    (function () {
+      var el = document.getElementById('hlMotiv');
+      if (!el || !motiv || !motiv.length) return;
+      var pick = function () { el.textContent = motiv[Math.floor(Math.random() * motiv.length)]; };
+      pick();
+      setInterval(pick, 60000);
+    })();
+  </script>
 
   <TrialBanner />
 
