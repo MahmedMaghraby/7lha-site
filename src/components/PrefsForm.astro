@@ -39,8 +39,8 @@ const { after = '/' } = Astro.props;
 
   <fieldset>
     <legend>عرض الأسئلة</legend>
-    <label class="inline"><input type="radio" name="layout" value="one" checked /> سؤال واحد في الشاشة</label>
-    <label class="inline"><input type="radio" name="layout" value="stacked" /> تحت بعض في صفحة واحدة</label>
+    <label class="inline"><input type="radio" name="layout" value="one" /> سؤال واحد في الشاشة</label>
+    <label class="inline"><input type="radio" name="layout" value="stacked" checked /> تحت بعض في صفحة واحدة</label>
   </fieldset>
 
   <fieldset>
@@ -168,7 +168,7 @@ form.addEventListener('submit', async (e) => {
   const track = trackEl ? trackEl.value : 'sci-bio';
   const systemEl = form.querySelector('input[name=system]:checked');
   const system = systemEl ? systemEl.value : 'thanaweya';
-  const layout = f.layout.value || 'one';
+  const layout = f.layout.value || 'stacked';
   const mode = f.mode.value || 'training';
   const explain = f.explain && (f.explain.value === 'ar' || f.explain.value === 'en') ? f.explain.value : 'auto';
   const font = f.font ? f.font.value : '1';

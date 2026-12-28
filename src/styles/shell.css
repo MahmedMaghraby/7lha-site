@@ -299,6 +299,69 @@ body.focus-mode .app-main {
 /* ==========================================================================
    بدائيات واجهة مشتركة (بتستخدمها الصفحات المنقولة للتصميم الجديد)
    ========================================================================== */
+
+/* أقسام وكروت المواد — مشتركة بين الرئيسية و«موادك» */
+.hl-sec { margin-top: var(--s-6); }
+.hl-sec-h { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.hl-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.hl-subjects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+@media (min-width: 720px) {
+  .hl-subjects { grid-template-columns: repeat(2, 1fr); }
+}
+
+.hl-subject {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text);
+}
+.hl-subject-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.hl-subject-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.hl-subject-txt b { font-size: 0.95rem; font-weight: 700; }
+.hl-subject-txt span { font-size: 0.76rem; color: var(--text-muted); }
+.hl-subject-cnt {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.hl-subject-cnt b { font-size: 0.95rem; color: var(--primary); }
+.hl-chev { color: var(--text-faint); flex-shrink: 0; }
+
+
 .ui-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -419,3 +482,21 @@ svg.ic-lg { width: 22px; height: 22px; }
     scroll-behavior: auto !important;
   }
 }
+
+/* الفوتر القديم اللي لسه بيتحط في الهيكل — لغة التصميم الجديدة */
+.h-foot { border-top: 1px solid var(--border); margin-top: var(--s-8); background: var(--surface); }
+.h-foot-in {
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: var(--s-5) var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+.h-foot-in a { color: var(--text-muted); text-decoration: none; }
+.h-foot-in a:hover { color: var(--primary); }
+.h-foot-brand { font-weight: 700; color: var(--text) !important; }
+.h-foot .sp { flex: 1; }

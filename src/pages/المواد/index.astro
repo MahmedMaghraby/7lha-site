@@ -1,34 +1,103 @@
 ---
-import BlueShell from '../../layouts/BlueShell.astro';
-import '../../styles/blue-palette.css';
-import '../../styles/blue-base.css';
-import { allSubjects, subjectInfo, subjectUrl, ar, unitWord } from '../../data/index.js';
+// موادك: مواد الشعبة اللي الطالب اختارها الأول، وتحتها «كل المواد» مطوية فيها
+// أي مادة مش في خريطة الشعبة. كده مفيش مادة تختفي لو الخريطة ناقصة.
+import Base from '../../layouts/Base.astro';
+import SubjectCard from '../../components/SubjectCard.astro';
+import { allSubjects, ar, unitWord } from '../../data/index.js';
+import { TRACKS, subjectsOfTrack } from '../../lib/tracks.js';
 
 const subs = allSubjects();
 const isEn = (s) => /_en$/.test(String(s.id));
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
+
+// خريطة الشعبة → موادها، بتتبعت للمتصفح عشان الترتيب يحصل بعد ما نعرف اختيار الطالب.
+const trackSlugs = Object.fromEntries(
+  TRACKS.map((t) => [t.id, [...new Set([...subjectsOfTrack(t.id, 'ar'), ...subjectsOfTrack(t.id, 'en'), ...(t.shared || [])])]])
+);
+const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
 ---
-<BlueShell title="المواد — حلّها" description="اختار مادتك، وهتلاقي الأبواب والأسئلة محلولة خطوة بخطوة." active="subjects" canonical="/المواد/">
-  <div class="wrap">
-    <div class="page-h">
-      <h1>اختار مادتك</h1>
-      <p>{ar(subs.length)} مواد، {ar(total)} سؤال محلول، {ar(totalCh)} باب. اختار واحدة وهتلاقي الأبواب والأسئلة جاهزة.</p>
+<Base
+  title="موادك — حلّها"
+  description="اختار مادتك، وهتلاقي الأبواب والأسئلة محلولة خطوة بخطوة."
+  path="/المواد/"
+  crumbs={[{ href: '/', label: 'الرئيسية' }, { label: 'موادك' }]}
+>
+  <section class="sb-hero">
+    <h1 class="sb-h1">موادك</h1>
+    <p class="sb-sub" id="sbSub">{ar(subs.length)} مواد، {ar(total)} سؤال محلول، {ar(totalCh)} باب.</p>
+  </section>
+
+  <section class="hl-sec">
+    <div class="ui-row-between">
+      <h2 class="hl-sec-h" id="sbTrackTitle">مواد شعبتك</h2>
+      <a class="hl-more" href="/إعدادات/">غيّر شعبتك
+        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+      </a>
     </div>
-    <div class="rows">
+    <div class="hl-subjects" id="sbTrackList">
       {subs.map((s) => (
-        <a class="row" href={subjectUrl(s.id)}>
-          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"></path><path d="M4 17.5h16"></path></svg></span>
-          <span><span class="nm">{s.name}</span><span class="meta">{isEn(s) ? 'English' : 'ثالثة ثانوي'} · {ar(s.chapterCount)} {unitWord(s.id, true)}</span></span>
-          <span class="cnt"><b>{ar(s.count)}</b><span>سؤال</span></span>
-        </a>
+        <SubjectCard
+          href={`/${s.name}/`}
+          name={s.name}
+          meta={`${isEn(s) ? 'ثالثة ثانوي · إنجليزي' : 'ثالثة ثانوي'} · ${ar(s.chapterCount)} ${unitWord(s.id, true)}`}
+          count={ar(s.count)}
+          en={isEn(s)}
+          slug={s.id}
+        />
       ))}
     </div>
-  </div>
-</BlueShell>
+  </section>
+
+  <details class="sb-others" id="sbOthers" hidden>
+    <summary class="sb-sum">كل المواد <span id="sbOthersCount"></span></summary>
+    <div class="hl-subjects" id="sbOthersList"></div>
+  </details>
+</Base>
+
+<script is:inline define:vars={{ trackSlugs, trackLabels }}>
+(function () {
+  // الشعبة محفوظة في المتصفح (halha:track2)، فالتقسيم بيحصل هنا.
+  var list = document.getElementById('sbTrackList');
+  var others = document.getElementById('sbOthers');
+  var othersList = document.getElementById('sbOthersList');
+  var title = document.getElementById('sbTrackTitle');
+  var count = document.getElementById('sbOthersCount');
+  if (!list || !others || !othersList) return;
+
+  var id = null;
+  try {
+    var saved = JSON.parse(localStorage.getItem('halha:track2') || 'null');
+    if (saved) id = saved.track || saved.id || null;
+    if (id === 'bac') id = saved && saved.bac ? saved.bac : null;
+  } catch (e) {}
+  if (!id || !trackSlugs[id]) return; // مفيش شعبة محفوظة: كل المواد زي ما هي
+
+  var mine = trackSlugs[id];
+  var cards = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'));
+  var moved = 0;
+  cards.forEach(function (card) {
+    if (mine.indexOf(card.getAttribute('data-slug')) === -1) {
+      othersList.appendChild(card);
+      moved++;
+    }
+  });
+  if (title && trackLabels[id]) title.textContent = 'مواد ' + trackLabels[id];
+  if (moved > 0) {
+    others.hidden = false;
+    if (count) count.textContent = '(' + moved + ')';
+  }
+})();
+</script>
+
 <style>
-.page-h{padding:28px 0 18px}
-.page-h h1{font-size:32px;margin:0}
-.page-h p{color:var(--muted);margin:8px 0 0;font-size:15px}
-@media(min-width:900px){.page-h h1{font-size:38px}}
+  .sb-hero { margin-bottom: var(--s-4); }
+  .sb-h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+  .sb-sub { margin: 4px 0 0; font-size: .88rem; color: var(--text-muted); }
+  .sb-others { margin-top: var(--s-5); border-top: 1px solid var(--border); padding-top: var(--s-4); }
+  .sb-sum { cursor: pointer; font-weight: 700; font-size: .95rem; color: var(--text); list-style: none; }
+  .sb-sum::-webkit-details-marker { display: none; }
+  .sb-sum::after { content: '▾'; margin-inline-start: 6px; color: var(--text-subtle); }
+  .sb-others[open] .sb-sum::after { content: '▴'; }
+  .sb-sum span { color: var(--text-muted); font-weight: 600; font-size: .82rem; }
 </style>

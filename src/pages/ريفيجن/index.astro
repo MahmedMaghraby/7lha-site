@@ -1,0 +1,53 @@
+---
+// ريفيجن: مركز لينكات للمراجعة — البحث والأخطاء والمحفوظات والكويزات.
+// مش شاشة كويز جديدة: كل حاجة بتودّي على صفحة موجودة بمسارها.
+import Base from '../../layouts/Base.astro';
+
+const cards = [
+  { href: '/بحث/', title: 'ابحث في الأسئلة', desc: 'اكتب كلمة أو قانون وتلاقي السؤال وشرحه.', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-3.6-3.6' },
+  { href: '/أخطائي/', title: 'أخطائي', desc: 'كل سؤال غلطت فيه، مجمّع في مكان واحد.', icon: 'M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' },
+  { href: '/المحفوظات/', title: 'المحفوظات', desc: 'الأسئلة اللي حفظتها عشان ترجع لها.', icon: 'M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z' },
+  { href: '/حل/شابتر/', title: 'كويز باب', desc: 'اختار المادة والباب وحل أسئلته.', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z' },
+  { href: '/حل/امتحان/', title: 'امتحان كامل', desc: 'امتحان ورقة كاملة وتسليم في الآخر.', icon: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11' },
+];
+---
+<Base
+  title="ريفيجن — حلّها"
+  description="مراجعة سريعة: ابحث في الأسئلة، راجع أخطاءك ومحفوظاتك، وحل كويز باب أو امتحان كامل."
+  path="/ريفيجن/"
+  crumbs={[{ href: '/', label: 'الرئيسية' }, { label: 'ريفيجن' }]}
+>
+  <section class="rv-hero">
+    <h1 class="rv-h1">ريفيجن</h1>
+    <p class="rv-sub">كل حاجة محتاجها قبل الامتحان في مكان واحد.</p>
+  </section>
+
+  <div class="rv-grid">
+    {cards.map((c) => (
+      <a class="ui-card ui-card-interactive rv-card" href={c.href}>
+        <span class="rv-ic">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={c.icon} /></svg>
+        </span>
+        <span class="rv-txt">
+          <b>{c.title}</b>
+          <span>{c.desc}</span>
+        </span>
+        <svg class="ic rv-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+      </a>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .rv-hero { margin-bottom: var(--s-4); }
+  .rv-h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+  .rv-sub { margin: 4px 0 0; font-size: .88rem; color: var(--text-muted); }
+  .rv-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-2); }
+  @media (min-width: 720px) { .rv-grid { grid-template-columns: repeat(2, 1fr); } }
+  .rv-card { display: flex; align-items: center; gap: var(--s-3); padding: 14px; text-decoration: none; color: var(--text); }
+  .rv-ic { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+  .rv-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .rv-txt b { font-size: .95rem; font-weight: 700; }
+  .rv-txt span { font-size: .78rem; color: var(--text-muted); line-height: 1.6; }
+  .rv-chev { color: var(--text-subtle); flex-shrink: 0; }
+</style>

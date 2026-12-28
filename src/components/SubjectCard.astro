@@ -1,8 +1,8 @@
 ---
 // كارت مادة في الرئيسية وقوايم المواد.
-const { href, name, meta, count, countLabel = 'سؤال', en = false } = Astro.props;
+const { href, name, meta, count, countLabel = 'سؤال', en = false, slug = '' } = Astro.props;
 ---
-<a class="ui-card ui-card-interactive hl-subject" href={href}>
+<a class="ui-card ui-card-interactive hl-subject" href={href} data-slug={slug}>
   <span class="hl-subject-ic">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z" /><path d="M4 17.5h16" /></svg>
   </span>

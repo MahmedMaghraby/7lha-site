@@ -41,6 +41,14 @@
   .hl-cta .ui-btn { flex: 0 0 auto; }
 }
 
+.hl-motiv {
+  margin: var(--s-3) 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sky-text);
+}
+.hl-motiv:empty { display: none; }
+
 .hl-stats {
   display: flex;
   gap: var(--s-5);
@@ -51,66 +59,6 @@
 .hl-stat { display: flex; flex-direction: column; gap: 2px; }
 .hl-stat b { font-size: 1.1rem; font-weight: 700; color: var(--text); }
 .hl-stat span { font-size: 0.76rem; color: var(--text-muted); }
-
-.hl-sec { margin-top: var(--s-6); }
-.hl-sec-h { margin: 0; font-size: 1.05rem; font-weight: 700; }
-.hl-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.hl-subjects {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-2);
-  margin-top: var(--s-3);
-}
-@media (min-width: 720px) {
-  .hl-subjects { grid-template-columns: repeat(2, 1fr); }
-}
-
-.hl-subject {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  padding: 12px 14px;
-  text-decoration: none;
-  color: var(--text);
-}
-.hl-subject-ic {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--r-md);
-  background: var(--primary-soft);
-  color: var(--primary);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.hl-subject-txt {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-.hl-subject-txt b { font-size: 0.95rem; font-weight: 700; }
-.hl-subject-txt span { font-size: 0.76rem; color: var(--text-muted); }
-.hl-subject-cnt {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.hl-subject-cnt b { font-size: 0.95rem; color: var(--primary); }
-.hl-chev { color: var(--text-faint); flex-shrink: 0; }
 
 .hl-steps {
   display: grid;
@@ -168,15 +116,3 @@
   border: 1px solid var(--sky);
   margin-bottom: var(--s-4);
 }
-
-/* سطر التشجيع: هادي تحت الهيرو، مش بيزحمه */
-.hl-motiv {
-  margin: 4px 2px 2px;
-  padding: 0 4px;
-  font-size: var(--fs-sm, 14px);
-  line-height: 1.7;
-  color: var(--fg-muted, #5B6B84);
-  text-align: center;
-}
-.hl-motiv::before { content: '— '; opacity: .45; }
-.hl-motiv::after { content: ' —'; opacity: .45; }

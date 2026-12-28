@@ -3,9 +3,9 @@ import Home from '../layouts/Home.astro';
 import '../styles/home-landing.css';
 import PrefsDialog from '../components/PrefsDialog.astro';
 import SubjectCard from '../components/SubjectCard.astro';
+import motivation from '../data/motivation.json';
 import TrialBanner from '../components/TrialBanner.astro';
 import { allSubjects, subjectUrl, papersOf, ar } from '../data/index.js';
-import { MOTIVATION_TEXTS } from '../data/motivation.js';
 
 const subs = allSubjects();
 const questions = subs.reduce((n, s) => n + s.count, 0);
@@ -31,23 +31,13 @@ const top = subs.slice(0, 6);
       </a>
       <a class="ui-btn ui-btn-secondary" href="/المواد/">اختار مادتك</a>
     </div>
+    <p class="hl-motiv" id="hlMotiv" aria-live="polite"></p>
     <div class="hl-stats">
       <div class="hl-stat"><b class="tabular">{ar(questions)}</b><span>سؤال</span></div>
       <div class="hl-stat"><b class="tabular">{ar(papers)}</b><span>ورقة</span></div>
       <div class="hl-stat"><b class="tabular">{ar(chapters)}</b><span>باب</span></div>
     </div>
   </section>
-
-  <p class="hl-motiv" id="hlMotiv" aria-live="polite">{MOTIVATION_TEXTS[0]}</p>
-  <script define:vars={{ motiv: MOTIVATION_TEXTS }}>
-    (function () {
-      var el = document.getElementById('hlMotiv');
-      if (!el || !motiv || !motiv.length) return;
-      var pick = function () { el.textContent = motiv[Math.floor(Math.random() * motiv.length)]; };
-      pick();
-      setInterval(pick, 60000);
-    })();
-  </script>
 
   <TrialBanner />
 
@@ -66,6 +56,7 @@ const top = subs.slice(0, 6);
           meta={isEn(s) ? 'ثالثة ثانوي · إنجليزي' : 'ثالثة ثانوي'}
           count={ar(s.count)}
           en={isEn(s)}
+          slug={s.id}
         />
       ))}
     </div>
@@ -92,5 +83,13 @@ const top = subs.slice(0, 6);
     </div>
   </section>
 
-  <PrefsDialog autoOpen={false} after="/" />
+  <script is:inline define:vars={{ lines: motivation.map((m) => m.text) }}>
+    (function () {
+      var el = document.getElementById('hlMotiv');
+      if (!el || !lines || !lines.length) return;
+      el.textContent = lines[Math.floor(Math.random() * lines.length)];
+    })();
+  </script>
+
+  <PrefsDialog autoOpen={true} after="/" />
 </Home>

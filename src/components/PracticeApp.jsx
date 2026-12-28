@@ -14,9 +14,9 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   const total = items.length;
   const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
-  // إعداد العرض: سؤال واحد في الشاشة (الافتراضي) أو الأسئلة تحت بعض. الإعداد
+  // إعداد العرض: «تحت بعض» هو الافتراضي، والتبديل بقى من الإعدادات مش من هنا.
   // للجهاز، ومش بيغيّر أي حاجة في الحفظ: الإجابة بتتحفظ زي ما هي في الحالتين.
-  const [layout, setLayout] = useState('one');
+  const [layout, setLayout] = useState('stacked');
   // الوضع: تدريب (تصحيح فوري) أو امتحان (الإجابات بتتجمع وبتتبعت عند التسليم).
   const [mode, setMode] = useState('training');
   // عدّاد وقت بيعدّ لفوق في صفحة الامتحان: مفيش مدة رسمية في الداتا، فبنقول
@@ -164,10 +164,6 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
           {mode !== 'exam' && <span id="pscore">{ar(score)} صح</span>}
         </span>
         <span className="ptoggles">
-        <span className="layouttoggle" role="group" aria-label="طريقة العرض">
-          <button type="button" className={layout === 'one' ? 'on' : ''} onClick={() => chooseLayout('one')}>سؤال واحد</button>
-          <button type="button" className={layout === 'stacked' ? 'on' : ''} onClick={() => chooseLayout('stacked')}>تحت بعض</button>
-        </span>
         {/* صفحة الامتحان الكامل بتقفل الوضع، فمفيش مبدّل هنا — التدريب مكانه صفحة الورقة */}
         {!initialMode && (
           <span className="layouttoggle" role="group" aria-label="الوضع">
