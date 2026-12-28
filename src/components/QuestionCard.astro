@@ -1,0 +1,19 @@
+---
+// كارت السؤال: شيبس التعريف + نص السؤال، وبعده الشكل والاختيارات والأفعال
+// كـslots. نفس الـclass names القديمة عشان سكربت الصفحة يفضل شغال.
+const { chips = [], questionHtml, isEn = false } = Astro.props;
+---
+<article class="qc qc-card" dir={isEn ? 'ltr' : 'rtl'}>
+  <div class="qc-meta">
+    {chips.map((c) => (
+      c.href
+        ? <a class="qc-chip" href={c.href}>{c.label}</a>
+        : <span class:list={['qc-chip', c.cls]} title={c.title}>{c.label}</span>
+    ))}
+  </div>
+  <h1 class="qc-q"><span><Fragment set:html={questionHtml} /></span></h1>
+  <slot name="figure" />
+  <slot name="options" />
+  <slot name="actions" />
+  <slot />
+</article>

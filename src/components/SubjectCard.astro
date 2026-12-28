@@ -1,8 +1,15 @@
 ---
-const { name, meta, label, href } = Astro.props;
+// كارت مادة في الرئيسية وقوايم المواد.
+const { href, name, meta, count, countLabel = 'سؤال', en = false } = Astro.props;
 ---
-<div class="card" data-tilt>
-<span class="ct">{name}</span>
-<span class="cm">{meta}</span>
-<a class="btn-sm" href={href}>{label}</a>
-</div>
+<a class="ui-card ui-card-interactive hl-subject" href={href}>
+  <span class="hl-subject-ic">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z" /><path d="M4 17.5h16" /></svg>
+  </span>
+  <span class="hl-subject-txt">
+    <b>{name}</b>
+    <span>{meta}</span>
+  </span>
+  <span class="hl-subject-cnt tabular"><b>{count}</b><span>{countLabel}</span></span>
+  <svg class="ic hl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+</a>

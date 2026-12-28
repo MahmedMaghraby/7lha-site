@@ -5,8 +5,8 @@ import '../styles/app.css';
 import '../styles/theme.css';
 import '../styles/palette.css';
 import '../styles/tokens.css';
-import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import AppShell from './AppShell.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE_URL } from '../data/index.js';
 
@@ -25,7 +25,6 @@ const {
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
 const ogImage = new URL('/share-card.png', site).href;
-import TabBar from '../components/TabBar.astro';
 
 ---
 <!doctype html>
@@ -66,12 +65,11 @@ import TabBar from '../components/TabBar.astro';
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<Header searchIcon={searchIcon} />
+<AppShell searchIcon={searchIcon} wide={wide}>
 {crumbs && <Breadcrumbs items={crumbs} />}
-<main id="main" class={wide ? 'wrap wrap-wide' : 'wrap'}>
 <slot />
-</main>
 <Footer footNote={footNote} />
+</AppShell>
 <script is:inline>
 (function(){
   var btn=document.getElementById('solveBtn'),menu=document.getElementById('solveMenu');
@@ -86,15 +84,6 @@ import TabBar from '../components/TabBar.astro';
       if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;btn.setAttribute('aria-expanded','false')}
     });
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});
-  }
-  var tbtn=document.getElementById('themeBtn');
-  if(tbtn){
-    tbtn.addEventListener('click',function(){
-      var cur=document.documentElement.getAttribute('data-theme');
-      var next=(cur==='night'||cur==='dark')?'light':'night';
-      document.documentElement.setAttribute('data-theme',next);
-      try{localStorage.setItem('halha:theme',next)}catch(e){}
-    });
   }
 })();
 </script>
@@ -113,6 +102,5 @@ import { flushPendingAttempts, pendingAttemptCount } from '../lib/stats.js';
 </script>
 <style>.skip{position:absolute;right:0;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:var(--bg);color:var(--ink);border:0;border-radius:10px;z-index:50}.skip:focus{width:auto;height:auto;padding:8px 16px;overflow:visible;clip-path:none;right:16px;top:8px;border:1px solid var(--line2)}
 .pendingbar{position:fixed;right:12px;left:12px;bottom:12px;max-width:520px;margin:0 auto;padding:10px 14px;border:1px solid var(--accent);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:40}</style>
-  <TabBar />
 </body>
 </html>

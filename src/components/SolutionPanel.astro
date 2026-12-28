@@ -1,0 +1,36 @@
+---
+// صندوق الحل: عنوان + خطوات مرقّمة (عربي/إنجليزي) + الإجابة النهائية + «بعده».
+const {
+  title, closeLabel = 'اقفل الشرح', noteLabel = 'نوت', skipLabel = 'تخطي',
+  skipHref = '', note = '', steps = [], otherSteps = [], isEn = false,
+  hasOther = false, finalHtml = '', nextHref = '', nextLabel = '',
+} = Astro.props;
+---
+<section class="qc qc-exp" id="sol" hidden>
+  <div class="qc-exphead">
+    <h2 id="solTitle">{title}</h2>
+    <button class="q-solbtn" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">{closeLabel}</button>
+    {note && <button class="q-solbtn q-notebtn" id="noteBtn" type="button" aria-expanded="false" aria-controls="noteBox">{noteLabel}</button>}
+    {skipHref && <a class="q-solbtn q-skip" id="solSkip" href={skipHref}>{skipLabel}</a>}
+    {hasOther && (
+      <div class="qc-lang" id="solLang" role="group" aria-label="لغة الشرح">
+        <button type="button" data-sol-lang="ar" aria-pressed={isEn ? 'false' : 'true'}>عربي</button>
+        <button type="button" data-sol-lang="en" aria-pressed={isEn ? 'true' : 'false'}>English</button>
+      </div>
+    )}
+  </div>
+  {note && <div class="qc-note" id="noteBox" hidden><p>{note}</p></div>}
+  <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
+    {steps.map((st, i) => <p class="q-p"><span class="q-n">{st.n}</span><Fragment set:html={st.html} /></p>)}
+  </div>
+  {otherSteps.length > 0 && (
+    <div class="q-solset qc-steps" data-lang={isEn ? 'ar' : 'en'} hidden>
+      {otherSteps.map((st, i) => <p class="q-p"><span class="q-n">{st.n}</span><Fragment set:html={st.html} /></p>)}
+    </div>
+  )}
+  {finalHtml && (
+    <div class="qc-final"><b>{isEn ? 'Final answer' : 'الإجابة النهائية'}</b><span><Fragment set:html={finalHtml} /></span></div>
+  )}
+  <p class="q-note" id="solNote" hidden></p>
+  {nextHref && <a class="qc-next" href={nextHref}>{nextLabel}</a>}
+</section>

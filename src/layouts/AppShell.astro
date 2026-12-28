@@ -1,0 +1,53 @@
+---
+// الهيكل الموحّد لكل الصفحات: سايدبار (RTL) + هيدر علوي + محتوى + نافبار سفلي.
+// الصفحات بتحط محتواها في <slot />، واللياوتات (Base/Home/Quiet) بتلفّه بالهيكل ده.
+import '../styles/shell.css';
+import AppSidebar from '../components/AppSidebar.astro';
+import AppTopBar from '../components/AppTopBar.astro';
+import AppBottomNav from '../components/AppBottomNav.astro';
+
+const { searchIcon = true, wide = false } = Astro.props;
+---
+<div class="app-shell">
+  <AppSidebar />
+  <AppTopBar searchIcon={searchIcon} />
+  <main id="main" class="app-main">
+    <div class={wide ? 'app-main-inner app-main-wide' : 'app-main-inner'}>
+      <slot />
+    </div>
+  </main>
+  <AppBottomNav />
+</div>
+
+<script is:inline>
+(function () {
+  // الوضع الليلي: نفس المفتاح اللي الموقع بيستخدمه من الأول (halha:theme)،
+  // ونفس قيم السمة (night/light) — عشان اختيار الطالب المحفوظ ميتلغيش.
+  var root = document.documentElement;
+  var KEY = 'halha:theme';
+  function night() { return root.getAttribute('data-theme') === 'night'; }
+  function paint() {
+    var isNight = night();
+    ['themeBtn', 'sideThemeBtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      b.setAttribute('aria-pressed', isNight ? 'true' : 'false');
+      b.setAttribute('aria-label', isNight ? 'الوضع النهاري' : 'الوضع الليلي');
+      b.setAttribute('title', isNight ? 'الوضع النهاري' : 'الوضع الليلي');
+    });
+    var lbl = document.getElementById('sideThemeLabel');
+    if (lbl) lbl.textContent = isNight ? 'الوضع النهاري' : 'الوضع الليلي';
+  }
+  function toggle() {
+    var next = night() ? 'light' : 'night';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    paint();
+  }
+  ['themeBtn', 'sideThemeBtn'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', toggle);
+  });
+  paint();
+})();
+</script>

@@ -1,5 +1,10 @@
 ---
 import Quiet from '../../../../layouts/Quiet.astro';
+import QuestionCard from '../../../../components/QuestionCard.astro';
+import OptionRow from '../../../../components/OptionRow.astro';
+import FigureBlock from '../../../../components/FigureBlock.astro';
+import SolutionPanel from '../../../../components/SolutionPanel.astro';
+import StatsPanel from '../../../../components/StatsPanel.astro';
 import { maybeSample } from '../../../../lib/preview.js';
 import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, subjectPath, figureExists, figureDims } from '../../../../data/index.js';
 import { splitSteps } from '../../../../data/content.auto.js';
@@ -50,6 +55,19 @@ const okIdx = typeof q.answer === 'number' ? q.answer : -1;
 const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذجية') : (isEn ? 'Explanation' : 'الشرح');
 // الصفحة اللي فيها معادلة LaTeX بتجيب ستايل KaTeX، وغيرها مابيحمّلهوش أصلاً.
 const needsTex = hasTex(q.text) || choices.some(hasTex) || solBlocks.concat(otherBlocks).some(hasTex) || hasTex(hintTxt);
+const chips = [
+  ch ? { label: ch.name, href: chapterUrl(q.subject, ch) } : null,
+  q.paper ? { label: p ? p.label : '' } : null,
+  { label: isEn ? `Q${nb.index}` : `س ${num(nb.index, q.subject)}` },
+  q.flag ? { label: isEn ? 'Under review' : 'السؤال ده فيه خلاف', cls: 'qc-flag', title: q.flag } : null,
+  Number(q.marks) > 0 ? {
+    label: isEn
+      ? `${q.marks} mark${Number(q.marks) > 1 ? 's' : ''}`
+      : (Number(q.marks) === 1 ? 'درجة' : Number(q.marks) === 2 ? 'درجتان' : `${num(q.marks, q.subject)} درجات`),
+    cls: 'qc-marks',
+  } : null,
+].filter(Boolean);
+const stepList = (blocks) => blocks.map((st, i) => ({ n: num(i + 1, q.subject), html: texHtml(clean(st)) }));
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const dims = img ? figureDims(img) : null;
 // Quiz + Question + Answer مبنيين من نفس الداتا اللي الصفحة بتعرضها.
@@ -79,38 +97,23 @@ const jsonld = singleQuestionLd(q, {
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
   </button>
 </div>
-<article class="qc qc-card" dir={isEn ? 'ltr' : 'rtl'}>
-  <div class="qc-meta">
-    {ch && <a class="qc-chip" href={chapterUrl(q.subject, ch)}>{ch.name}</a>}
-    {q.paper && <span class="qc-chip">{paperOf(q.paper).label}</span>}
-    <span class="qc-chip">{isEn ? `Q${nb.index}` : `س ${num(nb.index, q.subject)}`}</span>
-    {q.flag && (
-      <span class="qc-chip qc-flag" title={q.flag}>{isEn ? 'Under review' : 'السؤال ده فيه خلاف'}</span>
-    )}
-    {Number(q.marks) > 0 && (
-      <span class="qc-chip qc-marks">{isEn ? `${q.marks} mark${Number(q.marks) > 1 ? 's' : ''}` : (Number(q.marks) === 1 ? 'درجة' : Number(q.marks) === 2 ? 'درجتان' : `${num(q.marks, q.subject)} درجات`)}</span>
-    )}
-  </div>
-  <h1 class="qc-q"><span><Fragment set:html={texHtml(clean(q.text))} /></span></h1>
-{img && (
-  <figure class="q-fig">
-    <img src={img} alt={q.image_alt || `شكل سؤال ${num(q.qno, q.subject)}`} loading="lazy" decoding="async" width={dims ? dims.w : undefined} height={dims ? dims.h : undefined} />
-    <button type="button" class="q-zoomhint" id="figZoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5M11 8.5v5M8.5 11h5"></path></svg>دوس على الصورة تكبّرها</button>
-  </figure>
-)}
-{choices.length > 0 && (
-  <div class="q-opts qc-opts" id="opts" role="group" aria-label={isEn ? 'Choices' : 'الاختيارات'}>
-    {choices.map((c, i) => (
-      <button class="q-opt qc-opt" type="button" data-i={i} data-ok={String(i) === String(q.answer) ? '1' : '0'}>
-        <span class="q-l qc-l">{letters[i]}</span>
-        <span class="q-c qc-c"><Fragment set:html={texHtml(clean(c))} /></span>
-        <span class="q-pc" data-pc={i} aria-hidden="true"></span>
-        <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>
-        <svg class="q-mark bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-      </button>
-    ))}
-  </div>
-)}
+<QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}>
+  {img && (
+    <Fragment slot="figure">
+      <FigureBlock src={img} alt={q.image_alt || `شكل سؤال ${num(q.qno, q.subject)}`}
+        width={dims ? dims.w : undefined} height={dims ? dims.h : undefined}
+        zoomLabel={isEn ? 'Tap the figure to enlarge' : 'دوس على الصورة تكبّرها'} />
+    </Fragment>
+  )}
+  {choices.length > 0 && (
+    <Fragment slot="options">
+      <div class="q-opts qc-opts" id="opts" role="group" aria-label={isEn ? 'Choices' : 'الاختيارات'}>
+        {choices.map((c, i) => (
+          <OptionRow i={i} letter={letters[i]} html={texHtml(clean(c))} correct={String(i) === String(q.answer)} />
+        ))}
+      </div>
+    </Fragment>
+  )}
 <div class="qc-actions">
   <button type="button" class="qc-act" id="audioBtn" hidden>{isEn ? 'Read aloud' : 'اسمع السؤال'}</button>
   {showHint && <button type="button" class="qc-act" id="hintBtn" aria-expanded="false">{isEn ? 'Hint' : 'تلميح'}</button>}
@@ -130,7 +133,7 @@ const jsonld = singleQuestionLd(q, {
   <div class="q-wall-a"><a class="q-btn" href="/تسجيل/">{isEn ? 'Sign up' : 'سجّل وكمّل'}</a><a class="q-btn ghost" href="/دخول/">{isEn ? 'I have an account' : 'عندي حساب'}</a></div>
 </div>
 <p class="qc-verdict" id="verdict" hidden role="status"></p>
-<div class="qc-crowd" id="crowd" hidden></div>
+<StatsPanel isEn={isEn} />
 <dialog class="q-modal" id="reportDlg" aria-labelledby="reportTitle">
   <div class="q-card">
     <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
@@ -149,45 +152,23 @@ const jsonld = singleQuestionLd(q, {
   </div>
 </dialog>
 
-</article>
+</QuestionCard>
 {(solBlocks.length > 0 || isEssay) ? (
-  <section class="qc qc-exp" id="sol" hidden>
-    <div class="qc-exphead">
-      <h2 id="solTitle">{solTitle}</h2>
-      <button class="q-solbtn" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">{isEn ? 'Close' : 'اقفل الشرح'}</button>
-      {q.note && (
-        <button class="q-solbtn q-notebtn" id="noteBtn" type="button" aria-expanded="false" aria-controls="noteBox">{isEn ? 'Note' : 'نوت'}</button>
-      )}
-      {nb.next && <a class="q-solbtn q-skip" id="solSkip" href={questionUrl(nb.next)}>{isEn ? 'Skip' : 'تخطي'}</a>}
-      {hasAr && hasEn && (
-        <div class="qc-lang" id="solLang" role="group" aria-label="لغة الشرح">
-          <button type="button" data-sol-lang="ar" aria-pressed={isEn ? 'false' : 'true'}>عربي</button>
-          <button type="button" data-sol-lang="en" aria-pressed={isEn ? 'true' : 'false'}>English</button>
-        </div>
-      )}
-    </div>
-    {q.note && (
-      <div class="qc-note" id="noteBox" hidden>
-        <p>{q.note}</p>
-      </div>
-    )}
-    <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
-      {solBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span><Fragment set:html={texHtml(clean(st))} /></p>)}
-    </div>
-    {otherBlocks.length > 0 && (
-      <div class="q-solset qc-steps" data-lang={isEn ? 'ar' : 'en'} hidden>
-        {otherBlocks.map((st, i) => <p class="q-p"><span class="q-n">{num(i + 1, q.subject)}</span><Fragment set:html={texHtml(clean(st))} /></p>)}
-      </div>
-    )}
-    {isEssay && String(q.final || '').trim() && (
-      <div class="qc-final">
-        <b>{isEn ? 'Final answer' : 'الإجابة النهائية'}</b>
-        <span><Fragment set:html={texHtml(clean(q.final))} /></span>
-      </div>
-    )}
-    <p class="q-note" id="solNote" hidden></p>
-    {nb.next && <a class="qc-next" href={questionUrl(nb.next)}>{isEn ? 'Next question' : 'السؤال اللي بعده'}</a>}
-  </section>
+  <SolutionPanel
+    title={solTitle}
+    closeLabel={isEn ? 'Close' : 'اقفل الشرح'}
+    noteLabel={isEn ? 'Note' : 'نوت'}
+    skipLabel={isEn ? 'Skip' : 'تخطي'}
+    skipHref={nb.next ? questionUrl(nb.next) : ''}
+    note={q.note || ''}
+    steps={stepList(solBlocks)}
+    otherSteps={stepList(otherBlocks)}
+    hasOther={hasAr && hasEn}
+    isEn={isEn}
+    finalHtml={isEssay && String(q.final || '').trim() ? texHtml(clean(q.final)) : ''}
+    nextHref={nb.next ? questionUrl(nb.next) : ''}
+    nextLabel={isEn ? 'Next question' : 'السؤال اللي بعده'}
+  />
 ) : null}
 {img && (
   <div class="q-lb" id="figLb" hidden role="dialog" aria-modal="true" aria-label="الصورة كاملة">
@@ -232,7 +213,7 @@ const jsonld = singleQuestionLd(q, {
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
 })();
 </script>
-<style>
+<style is:global>
 
 .qc{max-width:760px;margin:0 auto}
 .qc-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:0 30px 60px -46px rgba(50,43,31,.55)}
