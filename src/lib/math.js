@@ -58,13 +58,24 @@ export const mathHtml = (input) => {
   let out = '';
   let i = 0;
   while (i < s.length) {
-    if (!CORE.test(s[i]) && !(s[i] === '^' && readExp(s, i))) { out += esc(s[i]); i++; continue; }
+    // مقطع رياضي بيبدأ كمان بحرف عربي متغير ملزوق في رقم/أس («س²»، «٣س»).
+    const startsVar = AR_LETTER.test(s[i]) && !AR_LETTER.test(s[i + 1] || '') && (CORE.test(s[i + 1] || '') || s[i + 1] === '^');
+    if (!CORE.test(s[i]) && !(s[i] === '^' && readExp(s, i)) && !startsVar) { out += esc(s[i]); i++; continue; }
     let j = i;
     let buf = '';
     while (j < s.length) {
       if (s[j] === '^') {
         const e = readExp(s, j);
         if (e) { buf += s.slice(j, e.end); j = e.end; continue; }
+        buf += s[j]; j++; continue;
+      }
+      // حرف عربي واحد بين أرقام/رموز هو متغير رياضي (س، ص، ع…): بيدخل جوه
+      // المقطع عشان «30 - 11س» تفضل مقطع واحد LTR ومتتقلبش. الكلمة العربية
+      // الكاملة (حرفين ورا بعض) مابتتحطش جوه المقطع.
+      if (AR_LETTER.test(s[j]) && !AR_LETTER.test(s[j + 1] || '') && (
+        (buf.length && /[0-9\u0660-\u0669+\-*/=^()<>·×÷±−≈≤≥\s]/.test(buf[buf.length - 1]))
+        || (!buf.length && (CORE.test(s[j + 1] || '') || s[j + 1] === '^'))
+      )) {
         buf += s[j]; j++; continue;
       }
       if (CORE.test(s[j]) || SOFT.test(s[j])) { buf += s[j]; j++; continue; }
