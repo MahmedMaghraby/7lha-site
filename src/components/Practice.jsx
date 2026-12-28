@@ -7,6 +7,15 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 const AR_LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const EN_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+// نسب الطلاب: أقل من ٢٠ محاولة مفيش رقم خالص (١٠٠٪ من شخصين بتكدب).
+// من ٢٠ لـ٥٠ الرقم من غير شريط، وفوق ٥٠ الرقم + الشريط.
+const MIN_SAMPLE = 20;
+const BAR_SAMPLE = 50;
+const pctOf = (st, i) => {
+  if (!st || st.n < MIN_SAMPLE) return null;
+  const c = (st.ch && st.ch[i]) || 0;
+  return Math.round((c / st.n) * 100);
+};
 // «·» بين أرقام عربية بيتقري «٠» في بعض الخطوط، فالفاصل بقى شرطة.
 const clean = (t) => String(t == null ? '' : t).replace(/\s*—\s*/g, ' — ');
 const BM = 'halha:bm';
@@ -221,14 +230,21 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
               <button key={i} type="button" className={cls} data-ok={String(i) === String(q.answer) ? '1' : '0'} onClick={() => pick(i)} disabled={has} aria-pressed={isPicked}>
                 <span className="q-l">{LETTERS[i]}</span>
                 <span className="q-c" dangerouslySetInnerHTML={{ __html: mathHtml(clean(c)) }} />
+                {has && pctOf(q.stats, i) !== null && <span className="q-pct">{pctOf(q.stats, i)}٪</span>}
                 {isRight && <IconCheck />}
                 {isPicked && !isRight && <IconX />}
+                {has && q.stats && q.stats.n > BAR_SAMPLE && pctOf(q.stats, i) !== null && (
+                  <i className="q-optbar" style={{ width: pctOf(q.stats, i) + '%' }} aria-hidden="true" />
+                )}
               </button>
             );
           })}
         </div>
       )}
 
+      {has && q.stats && q.stats.n >= MIN_SAMPLE && (
+        <p className="q-firsttry">{`${Math.round((q.stats.ok / q.stats.n) * 100)}٪ حلّوه صح من أول مرة · ${q.stats.n} محاولة`}</p>
+      )}
       {hintOpen && <p className="q-hint">{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
       {hintOpen && hintFallback && <p className="q-note">التلميح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
       <dialog className="q-modal" ref={dlgRef} aria-labelledby="reportTitle" onClick={(e) => { if (e.target === dlgRef.current) closeReport(); }}>
