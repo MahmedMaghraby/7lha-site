@@ -37,6 +37,14 @@ const lessonGroups = [];
     return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0) || String(a.key).localeCompare(String(b.key));
   });
 }
+// سطر وصف قصير تحت العنوان: مفيش عمود وصف للأبواب في الداتابيز، فبيتبني من
+// أسماء أول دروس الباب — بيخلي الصفحة تبان مقصودة مش قالب فاضي.
+const descLine = (() => {
+  const titles = lessonGroups.map((l) => String(l.title || '').trim()).filter(Boolean);
+  if (!titles.length) return '';
+  const head = titles.slice(0, 3).join(' · ');
+  return titles.length > 3 ? `${head} …` : head;
+})();
 ---
 <Quiet
   title={isEn
@@ -56,12 +64,15 @@ const lessonGroups = [];
       <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
       <h1 class="q-h1">{c.name}</h1>
       <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(list.length, sid)} {qWord(sid)} · {unitWord(sid)} {num(c.id, sid)}{gradeShort(sid) ? ` · ${gradeShort(sid)}` : ''}</p>
+      {descLine && <p class="q-sub q-chapdesc">{descLine}</p>}
       {lessonGroups.length > 0 && (
-        <div class="q-chips q-lessonchips">
-          {lessonGroups.map((l) => (
-            <a class="q-chip q-lessonchip" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>
-              <span>{l.title || `${unitWord(sid)} ${l.key}`}</span>
-              <b>{num(l.count, sid)}</b>
+        <div class="q-list q-lessonlist">
+          {lessonGroups.map((l, i) => (
+            <a class="q-row" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>
+              <span class="q-n">{num(i + 1, sid)}</span>
+              <span class="q-t">{l.title || `${unitWord(sid)} ${l.key}`}</span>
+              <span class="q-m">{num(l.count, sid)}</span>
+              <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
             </a>
           ))}
         </div>
@@ -85,9 +96,9 @@ const lessonGroups = [];
 )}
 </Quiet>
 <style>
-.q-lessonchips{margin-top:16px;padding:0}
-.q-lessonchip{height:auto;min-height:44px;padding:9px 14px;gap:8px;font-size:13.5px;text-decoration:none;line-height:1.35;max-width:100%}
-.q-lessonchip span{white-space:normal;text-align:start}
-.q-lessonchip b{font-weight:700;color:var(--muted);font-size:12.5px}
-.q-lessonchip:hover{border-color:var(--gold-text);color:var(--gold-text)}
+.q-chapdesc{margin-top:10px;max-width:52ch}
+.q-lessonlist{margin-top:18px}
+.q-lessonlist .q-row{min-height:56px;text-decoration:none}
+.q-lessonlist .q-n{flex:0 0 26px;font-weight:700;color:var(--gold-text);font-size:13px}
+.q-lessonlist .q-m{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
 </style>
