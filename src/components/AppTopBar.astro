@@ -1,0 +1,70 @@
+---
+// الهيدر العلوي الرفيع: البراند (موبايل) + شريحة النظام والمسار + البحث + الوضع الليلي + الدخول.
+import { TRACKS, SYSTEMS } from '../lib/tracks.js';
+const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
+const systemLabels = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.label]));
+const { searchIcon = true } = Astro.props;
+---
+<header class="app-topbar">
+  <div class="app-top-group">
+    <a class="app-brand" href="/">
+      <img src="/logo-32.png" width="28" height="28" alt="" />
+      <span>حلّها</span>
+    </a>
+    <button class="app-track-chip" type="button" id="trackChip" title="تغيير النظام والمسار">
+      <span id="trackChipText">ثالثة ثانوي</span>
+      <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </button>
+  </div>
+
+  <div class="app-top-group">
+    {searchIcon && (
+      <a class="app-icon-btn" href="/بحث/" aria-label="ابحث في نص الأسئلة" title="بحث">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.6-3.6" /></svg>
+      </a>
+    )}
+    <button class="app-icon-btn app-font-btn" type="button" id="fontDecBtn" title="تصغير خط القراءة" aria-label="تصغير خط القراءة">A−</button>
+    <button class="app-icon-btn app-font-btn" type="button" id="fontIncBtn" title="تكبير خط القراءة" aria-label="تكبير خط القراءة">A+</button>
+    <button class="app-icon-btn" type="button" id="themeBtn" aria-label="الوضع الليلي" aria-pressed="false" title="الوضع الليلي">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+    </button>
+    <a class="app-login" href="/دخول/" data-auth-link>دخول</a>
+  </div>
+</header>
+<script is:inline>
+// مقياس قراءة: A−/A+ بيغيّروا --reading-scale وبيتحفظوا في halha:font.
+(function () {
+  var KEY = 'halha:font';
+  var root = document.documentElement;
+  function apply(v) {
+    var scale = Math.min(1.4, Math.max(0.85, v));
+    root.style.setProperty('--reading-scale', String(Math.round(scale * 100) / 100));
+    try { localStorage.setItem(KEY, String(scale)); } catch (e) {}
+  }
+  var saved = 1;
+  try { saved = Number(localStorage.getItem(KEY) || 1) || 1; } catch (e) {}
+  root.style.setProperty('--reading-scale', String(saved));
+  var dec = document.getElementById('fontDecBtn');
+  var inc = document.getElementById('fontIncBtn');
+  if (dec) dec.addEventListener('click', function () { apply(saved - 0.1); saved = Math.max(0.85, saved - 0.1); });
+  if (inc) inc.addEventListener('click', function () { apply(saved + 0.1); saved = Math.min(1.4, saved + 0.1); });
+})();
+</script>
+<script is:inline define:vars={{ trackLabels, systemLabels }}>
+(function () {
+  // شريحة المسار بتقرا الاختيار المحفوظ بتاع الطالب (halha:track2 / halha:lang).
+  var el = document.getElementById('trackChipText');
+  if (!el) return;
+  try {
+    var saved = JSON.parse(localStorage.getItem('halha:track2') || 'null');
+    var id = saved && (saved.track || saved.id);
+    if (id && trackLabels[id]) {
+      var sys = systemLabels[(saved && saved.system) || ''];
+      var lang = localStorage.getItem('halha:lang');
+      var parts = [sys, trackLabels[id]];
+      if (lang === 'en') parts.push('لغات');
+      el.textContent = parts.filter(Boolean).join(' · ');
+    }
+  } catch (e) {}
+})();
+</script>

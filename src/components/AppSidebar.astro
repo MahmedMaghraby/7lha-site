@@ -1,0 +1,35 @@
+---
+// السايدبار (RTL) — ديسكتوب ≥960px. نفس عناصر النافبار السفلي + أدوات الحساب.
+import { NAV, activeId } from '../lib/nav.js';
+const current = activeId(Astro.url.pathname);
+---
+<aside class="app-sidebar" aria-label="التنقل الجانبي">
+  <a class="app-side-brand" href="/">
+    <img src="/logo-32.png" width="30" height="30" alt="" />
+    <span>حلّها</span>
+  </a>
+
+  <nav class="app-side-nav">
+    {NAV.map((item) => (
+      <a class="app-side-link" href={item.href} aria-current={current === item.id ? 'page' : undefined}>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
+        <span>{item.label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="app-side-foot">
+    <a class="app-side-link" href="/إعدادات/">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z" /></svg>
+      <span>الإعدادات</span>
+    </a>
+    <a class="app-side-link" href="/دخول/" data-auth-link>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" /></svg>
+      <span>حسابي</span>
+    </a>
+    <button class="app-side-link" type="button" id="sideThemeBtn" aria-pressed="false">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+      <span id="sideThemeLabel">الوضع الليلي</span>
+    </button>
+  </div>
+</aside>

@@ -1,0 +1,23 @@
+---
+// بانر التجربة / حائط الاشتراك: بيقرا حالة التجربة من halha:trial في المتصفح.
+const { total = 5, isEn = false } = Astro.props;
+---
+<div class="ui-banner tb-banner" id="trialBanner" hidden>
+  <span id="trialBannerText"></span>
+  <a class="ui-badge ui-badge-green" href="/تسجيل/">{isEn ? 'Sign up' : 'سجّل'}</a>
+</div>
+<script is:inline define:vars={{ total }}>
+(function () {
+  var el = document.getElementById('trialBanner');
+  var txt = document.getElementById('trialBannerText');
+  if (!el || !txt) return;
+  var used = 0;
+  try { used = Number(localStorage.getItem('halha:trial') || 0) || 0; } catch (e) {}
+  var left = Math.max(0, total - used);
+  if (used <= 0) return;
+  txt.textContent = left > 0
+    ? 'فاضل لك ' + left + ' أسئلة في التجربة المجانية'
+    : 'خلصت الـ' + total + ' أسئلة المجانية';
+  el.hidden = false;
+})();
+</script>
