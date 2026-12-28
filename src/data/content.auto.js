@@ -358,15 +358,21 @@ export function buildFromSnapshot(snap) {
       ? rawName
       : rawName.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
     const provenance = String(p.label || '').trim();
+    // مفتاح الإجابة: الوزارة مش بتنشر مفاتيح للنماذج الاسترشادية، فإجابة أي ورقة
+    // مالهاش مفتاح منشور هي إجابتنا. بنقولها في اسم الورقة نفسه عشان الطالب
+    // يشوفها في القايمة وعلى صفحة الورقة من غير ما يدوّر.
+    const PUBLISHED_KEY = /^(printed|printed_on_paper|printed_marks_derived_scheme|transcribed_from:\s*published|https?:\/\/bablsheet)/i;
+    const ownAnswer = !PUBLISHED_KEY.test(String(p.marks_source || '').trim());
+    const ownSuffix = ownAnswer && !/إعدادنا|our own|answers? (are )?ours/i.test(clean) ? ' — الإجابة من إعدادنا' : '';
     papers[p.slug] = {
       id: p.slug,
       year: yearOf(p.year),
       subject: p.subject_slug,
-      label: clean,
+      label: clean + ownSuffix,
       provenance,
       badge: badgeOf(provenance),
-      short: `${meta.name || p.subject_slug} — ${clean}`,
-      full: `${clean} — ${meta.name || p.subject_slug} — ${yearOf(p.year)}`,
+      short: `${meta.name || p.subject_slug} — ${clean}${ownSuffix}`,
+      full: `${clean}${ownSuffix} — ${meta.name || p.subject_slug} — ${yearOf(p.year)}`,
       url: p.url || '',
       kind: p.kind || 'model',
       marks_source: p.marks_source || 'unknown',
