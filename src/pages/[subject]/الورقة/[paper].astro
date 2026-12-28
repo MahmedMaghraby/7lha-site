@@ -35,6 +35,11 @@ const pdf = (paperOf(pid) || {}).pdf_url || '';
 // ورقة عندها PDF بس لسه مفيش أسئلة متحوّلة: بتفضل ظاهرة عشان الـPDF،
 // بس من غير زرار بدء ومن غير «٠ سؤال» كأنها ورقة فاضية.
 const empty = list.length === 0;
+// ورقة لسه من غير أسئلة: صفحة فيها عنوان وسطر وزرار وبعدهم فراغ بتخلي الطالب
+// يفتكر الموقع بايظ. بنعرض كارت الـPDF وبعده أوراق تانية من نفس المادة فيها أسئلة.
+const siblings = empty
+  ? papersOf(sid).filter((x) => x !== pid && paperQuestions(x).length > 0).slice(0, 3)
+  : [];
 // Quiz للورقة: كل أسئلتها اللي بتتعرض فعلًا، مبني من نفس الداتا
 const ld = quizLd({
   name: `${label} — ${info.name}`,
@@ -70,10 +75,7 @@ const HELD_WHY = isEn
   <h1 class="q-h1">{label}</h1>
   <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{empty ? 'PDF' : `${num(list.length, sid)} ${qWord(sid)}`}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
   {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
-  {empty && (
-    <p class="q-sub" style="margin-top:10px">{isEn ? 'This paper is not available for practice yet — the PDF is below.' : 'الورقة دي لسه مش متاحة للتمرين — الـPDF متاح تحت.'}</p>
-  )}
-  {pdf && (
+  {!empty && pdf && (
     <p style="margin-top:12px">
       <a class="q-btn ghost" href={pdf} target="_blank" rel="noopener noreferrer">
         {isEn ? 'Original paper (PDF)' : 'الورقة الأصلية'}
@@ -81,6 +83,32 @@ const HELD_WHY = isEn
     </p>
   )}
 </div>
+{empty && (
+  <section class="q-pdfwrap">
+    {pdf && (
+      <a class="q-pdfcard" href={pdf} target="_blank" rel="noopener noreferrer">
+        <span class="q-pdfcard-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span>
+        <span class="q-pdfcard-t">
+          <b>{label}</b>
+          <small>{info.name}{gradeTxt ? ` · ${gradeTxt}` : ''} · {isEn ? 'Original paper, PDF' : 'الورقة الأصلية، PDF'}</small>
+        </span>
+        <span class="q-pdfcard-go">{isEn ? 'Open' : 'افتح'}</span>
+      </a>
+    )}
+    <p class="q-sub q-emptyline">{isEn ? 'The questions for this paper are being added. Until then you can practise other exams in the same subject.' : 'أسئلة الورقة دي بتتضاف على الموقع — لحد ساعتها تقدر تتدرّب على امتحانات تانية في نفس المادة.'}</p>
+    {siblings.length > 0 && (
+      <div class="q-list">
+        {siblings.map((sp) => (
+          <a class="q-row" href={paperUrl(sid, sp)}>
+            <span class="q-t">{paperCleanLabel(sp)}</span>
+            <span class="q-m">{num(paperQuestions(sp).length, sid)}</span>
+            <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+)}
 {!empty && <Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />}
 <script is:inline>
   // أول ما الحل يبدأ (البوابة تختفي ويظهر .q-prac) بنشيل عنوان الورقة من فوق.
@@ -99,4 +127,16 @@ const HELD_WHY = isEn
   <a href="/بحث/"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg></span>بحث</a>
   <a href="/لوحتي/"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"></path></svg></span>تقدمي</a>
 </nav>
+
+<style>
+.q-pdfwrap{margin-top:18px}
+.q-pdfcard{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
+.q-pdfcard:hover{border-color:var(--surface-strong);box-shadow:0 10px 26px -20px rgba(50,43,31,.55);transform:translateY(-1px)}
+.q-pdfcard-ic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:rgba(229,83,75,.12);color:#E5534B;display:grid;place-items:center}
+.q-pdfcard-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.q-pdfcard-t b{font-size:16px;line-height:1.4}
+.q-pdfcard-t small{font-size:13px;color:var(--muted)}
+.q-pdfcard-go{font-size:14px;font-weight:600;color:#1543B0}
+.q-emptyline{margin-top:16px;max-width:46ch}
+</style>
 </Quiet>
