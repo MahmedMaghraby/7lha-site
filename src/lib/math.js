@@ -7,7 +7,7 @@ const esc = (c) => ESC[c] || c;
 // حروف/رموز بتبدأ المقطع الرياضي وتكمّله
 const CORE = /[0-9A-Za-z\u0660-\u0669\u00b2\u00b3\u00b9\u2070-\u209f+\-*/=^()[\]{}<>·×÷±−≈≤≥∫√∑∏∞πθωΩΔαβγλμσφτν°′″]/;
 // علامات بتكمّل المقطع بس مابتبدأهوش (`.` في «4.0»، `:` بعد كلمة عربي)
-const SOFT = /[.,:;!%|_&$#@~'’"“”]/;
+const SOFT = /[.,:;!%|_&$#@~'’"“”،؛]/;
 const SPACE = /[ \t\u00a0]/;
 const AR_LETTER = /[\u0621-\u064a]/;
 const LATIN_OR_DIGIT = /[A-Za-z0-9]/;
@@ -57,6 +57,9 @@ export const mathHtml = (input) => {
   const s = String(input == null ? '' : input);
   let out = '';
   let i = 0;
+  // لو المقطع اللي قبله كان عربي (فيه س/ص أو فاصلة عربية) بنكمّل هندي عشان
+  // المعادلة الواحدة متبقاش نصها هندي ونصها لاتيني.
+  let prevArabic = false;
   while (i < s.length) {
     const startsVar = AR_LETTER.test(s[i]) && !AR_LETTER.test(s[i + 1] || '') && (CORE.test(s[i + 1] || '') || s[i + 1] === '^');
     if (!CORE.test(s[i]) && !(s[i] === '^' && readExp(s, i)) && !startsVar) { out += esc(s[i]); i++; continue; }
@@ -89,7 +92,7 @@ export const mathHtml = (input) => {
     // السياق العربي: تحويلها لاتيني جوه عزل LTR بيقلب ترتيب «٦س − ٣» لـ«63 - س»
     // (شوفناها على اللايف). المعادلة اللاتينية الخالصة بتتحول لاتيني وتتعزل LTR.
     // فاصلة عربية («٢ ، ٢») أو أي حرف عربي = المقطع يفضل في السياق العربي.
-    const hasArabic = AR_LETTER.test(buf) || /[،؛؟]/.test(buf);
+    const hasArabic = AR_LETTER.test(buf) || /[،؛؟]/.test(buf) || prevArabic;
     // حارس ضد حلقة لا نهائية: لو المقطع طلع فاضي (بداية بحرف عربي مفرد)
     // بنطبع الحرف ونتقدّم.
     if (!buf) { out += esc(s[i]); i++; continue; }
@@ -99,6 +102,7 @@ export const mathHtml = (input) => {
     // وعلامة الترقيم آخر المعادلة مابتكونش جزء منها: بتطلع بره العزل
     let trail = '';
     while (seg.length && /[.,:;!?،؛؟]/.test(seg[seg.length - 1])) { trail = seg[seg.length - 1] + trail; seg = seg.slice(0, -1); }
+    prevArabic = hasArabic;
     out += esc(lead);
     // عزل صريح: isolate بيمنع الرقم إنه يتزحلق جوّه السطر العربي، وltr بيمنع
     // قلب ترتيب المعادلة. الحروف العربية المتغيرة (س، ص) بتفضل بشكلها الطبيعي.
