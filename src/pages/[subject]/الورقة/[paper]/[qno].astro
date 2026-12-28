@@ -73,6 +73,7 @@ const jsonld = singleQuestionLd(q, {
   </a>
   <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
   <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
+  <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
   <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
   <button type="button" class="qc-tool qc-star" id="saveBtn" aria-pressed="false" aria-label={isEn ? 'Save question' : 'احفظ السؤال'} title={isEn ? 'Save' : 'احفظ'}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
@@ -371,6 +372,10 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-final span{font-size:18px;font-weight:700;color:var(--ink)}
 :root[data-theme="night"] .qc-final,:root[data-theme="dark"] .qc-final{border-color:var(--line)}
 .tabbar a{font-size:12px}
+
+/* أيقونة ساعة قبل العدّاد: الصفر العربي-هندي بيتكلم نقطة، فالشكل لوحده
+   كان بيبان زي «...». الأيقونة بتقول إن ده وقت، والأرقام تفضل عربي-هندي. */
+.qc-clock{display:inline-flex;align-items:center;color:var(--ink2);flex:0 0 auto;margin-inline-end:-4px}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
