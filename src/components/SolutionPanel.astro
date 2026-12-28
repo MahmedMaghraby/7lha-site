@@ -11,12 +11,6 @@ const {
     <h2 id="solTitle">{title}</h2>
     <button class="q-solbtn" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">{closeLabel}</button>
     {skipHref && <a class="q-solbtn q-skip" id="solSkip" href={skipHref}>{skipLabel}</a>}
-    {hasOther && (
-      <div class="qc-lang" id="solLang" role="group" aria-label="لغة الشرح">
-        <button type="button" data-sol-lang="ar" aria-pressed={isEn ? 'false' : 'true'}>عربي</button>
-        <button type="button" data-sol-lang="en" aria-pressed={isEn ? 'true' : 'false'}>English</button>
-      </div>
-    )}
   </div>
   <div class="q-solset qc-steps" data-lang={isEn ? 'en' : 'ar'}>
     {steps.map((st, i) => <p class="q-p"><span class="q-n">{st.n}</span><Fragment set:html={st.html} /></p>)}

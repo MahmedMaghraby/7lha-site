@@ -1,17 +1,19 @@
 ---
 import { allSubjects } from '../data/index.js';
-import { TRACKS, SYSTEMS } from '../lib/tracks.js';
+import { TRACKS, visibleSystems, electivesOfTrack } from '../lib/tracks.js';
 // نفس الاختيارات في مكانين: مرة عند التسجيل، ومرة من الإعدادات في أي وقت.
 // الصفحة دي هي المصدر الوحيد للفورم، عشان مايبقاش فيه نسختين يختلفوا.
 const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLabel, stream: s.stream }));
 const nameOf = (id) => (subs.find((s) => s.id === id) || {}).name || id;
 // خطوتين: النظام الأول، وبعدها مساراته. المواد المشتركة بتبع النظام.
-const systems = SYSTEMS;
+const systems = visibleSystems();
 const tracks = TRACKS.map((t) => ({
   id: t.id,
   label: t.label,
   system: t.system,
   hasLang: t.hasLang,
+  lang: t.lang,
+  elective: t.elective || [],
   subjects: t.withShared,
   subjNames: t.subjects.map(nameOf).join(' + '),
   missing: t.missing || [],
@@ -26,15 +28,23 @@ const { after = '/' } = Astro.props;
 
   <fieldset>
     <legend>الشعبة</legend>
-    {tracks.map((t) => (<label class="inline" data-sys-track={t.system} hidden={t.system !== 'thanaweya'}><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} data-missing={t.missing.join('|')} checked={t.id === 'sci-bio'} /> {t.label}{t.hasLang && <span class="muted"> — عربي / لغات</span>}{t.system === 'bac' && <span class="muted"> — {t.subjNames}{t.missing.length ? ` (+ ${t.missing.join('، ')})` : ''}</span>}</label>))}
+    {tracks.map((t) => (<label class="inline" data-sys-track={t.system} hidden={t.system !== 'thanaweya'}><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} data-missing={t.missing.join('|')}
+           data-electives={JSON.stringify(electivesOfTrack(t.id))} checked={t.id === 'sci-bio'} /> {t.label}{t.missing.length > 0 && <span class="muted"> — فيه مواد لسه «قريبًا»</span>}</label>))}
     <p class="muted" id="bacnote" hidden style="font-size:13px;margin:4px 0 0"></p>
   </fieldset>
 
+  <fieldset id="electiveField" hidden>
+    <legend>مادة تخصصك</legend>
+    <div id="electiveOptions"></div>
+    <p class="muted" id="electiveHint" style="font-size:13px;margin:4px 0 0">بتختار واحدة، وهي اللي بتتضاف لموادك.</p>
+  </fieldset>
+
   <fieldset>
-    <legend>المواد</legend>
-    <div class="subgrid">
-      {subs.map((s) => (<label class="inline"><input type="checkbox" name="subject" value={s.id} checked={s.lang === 'عربي'} /> {s.name} — {s.lang}</label>))}
-    </div>
+    <legend>حجم خط القراءة</legend>
+    <label class="inline"><input type="radio" name="font" value="0.9" /> صغير</label>
+    <label class="inline"><input type="radio" name="font" value="1" checked /> عادي</label>
+    <label class="inline"><input type="radio" name="font" value="1.15" /> كبير</label>
+    <p class="sm">بيأثر على نص السؤال وخطوات الشرح بس، مش على القوايم.</p>
   </fieldset>
 
   <fieldset>
@@ -51,19 +61,10 @@ const { after = '/' } = Astro.props;
   </fieldset>
 
   <fieldset>
-    <legend>حجم خط القراءة</legend>
-    <label class="inline"><input type="radio" name="font" value="0.9" /> صغير</label>
-    <label class="inline"><input type="radio" name="font" value="1" checked /> عادي</label>
-    <label class="inline"><input type="radio" name="font" value="1.15" /> كبير</label>
-    <p class="sm">بيأثر على نص السؤال وخطوات الشرح بس، مش على القوايم.</p>
-  </fieldset>
-
-  <fieldset>
-    <legend>لغة الشرح</legend>
-    <label class="inline"><input type="radio" name="explain" value="auto" checked /> لغة المادة</label>
-    <label class="inline"><input type="radio" name="explain" value="ar" /> عربي دايماً</label>
-    <label class="inline"><input type="radio" name="explain" value="en" /> إنجليزي دايماً</label>
-    <p class="sm" id="explainNote">«لغة المادة» معناها إن الفيزياء شرحها عربي، وفيزياء لغات شرحها إنجليزي. لو اخترت لغة مش موجودة لسؤال معيّن، بنعرض المتاح وبنقول لك السبب.</p>
+    <legend>موادك (تقدر تعدّل)</legend>
+    <div class="subgrid">
+      {subs.map((s) => (<label class="inline"><input type="checkbox" name="subject" value={s.id} checked={s.lang === 'عربي'} /> {s.name} — {s.lang}</label>))}
+    </div>
   </fieldset>
 
   <div class="prow"><button class="btn" type="submit" id="psave" disabled>تمام</button><span class="amsg" id="pmsg" aria-live="polite"></span></div>
@@ -94,7 +95,6 @@ if (currentUser()) {
       setRadio('year', prof.year);
       // بروفايل قديم ممكن يكون فيه 'bac' لوحده: نودّيه على مسار بكالوريا.
       setRadio('track', prof.track === 'bac' ? 'bac-eng' : prof.track);
-      setRadio('explain', prof.explain_lang || 'auto');
     }
     if (saved && saved.length) {
       // لو الطالب مختار مواد، دي اختياره: نشيل الافتراضي ونحط اللي اتحفظ.
@@ -104,25 +104,7 @@ if (currentUser()) {
         if (el) el.checked = true;
       });
     }
-    try {
-      const layout = localStorage.getItem('halha:layout');
-      const mode = localStorage.getItem('halha:mode');
-      if (layout) setRadio('layout', layout);
-      if (mode) setRadio('mode', mode);
-      const font = localStorage.getItem('halha:font');
-      if (font) setRadio('font', font);
-    } catch (err) {}
-    // الاختيار المحفوظ في المتصفح: الشكل الجديد {system, track} أو القديم {id, bac}.
-    try {
-      const savedTrack = JSON.parse(localStorage.getItem('halha:track2') || 'null');
-      if (savedTrack) {
-        let id = savedTrack.track || savedTrack.id || null;
-        if (id === 'bac') id = savedTrack.bac || 'bac-eng';
-        const el = id ? form.querySelector(`input[name=track][value="${id}"]`) : null;
-        if (el) { el.checked = true; }
-      }
-    } catch (err) {}
-    showTracks((form.querySelector('input[name=system]:checked') || {}).value || 'thanaweya');
+
   })();
 }
 
@@ -144,6 +126,7 @@ const showTracks = (sys) => {
   }
   const now = form.querySelector('input[name=track]:checked');
   if (now) checkSubjects((now.dataset.subs || '').split(',').filter(Boolean));
+  if (typeof paintElectives === 'function') paintElectives();
 };
 const noteFor = (radio) => {
   if (!bacNote) return;
@@ -158,8 +141,57 @@ form.querySelectorAll('input[name=track]').forEach((r) => {
   r.addEventListener('change', () => {
     checkSubjects((r.dataset.subs || '').split(',').filter(Boolean));
     noteFor(r);
+    paintElectives();
   });
 });
+
+// مادة التخصص: بتظهر بس للشعبة اللي فيها اختيار من اتنين (بكالوريا ٢)
+const electiveField = document.getElementById('electiveField');
+const electiveBox = document.getElementById('electiveOptions');
+function paintElectives() {
+  if (!electiveField || !electiveBox) return;
+  const el = form.querySelector('input[name=track]:checked');
+  let list = [];
+  try { list = JSON.parse((el && el.getAttribute('data-electives')) || '[]'); } catch (e) {}
+  if (!list.length) { electiveField.hidden = true; electiveBox.innerHTML = ''; return; }
+  let savedEl = null;
+  try { savedEl = (JSON.parse(localStorage.getItem('halha:track2') || 'null') || {}).elective || null; } catch (e) {}
+  // لو فيه خيار واحد بس بلغة الشعبة، هو اختيارها: نعلّمه بدل ما نسيبها فاضية.
+  const ready = list.filter(function (o) { return o.slug; });
+  const only = ready.length === 1 ? ready[0].key : null;
+  electiveBox.innerHTML = list.map(function (o) {
+    const on = (savedEl ? savedEl === o.key : only === o.key) ? ' checked' : '';
+    const soon = o.slug ? '' : ' <span class="muted">(قريبًا)</span>';
+    return '<label class="inline"><input type="radio" name="elective" value="' + o.key + '"' + on + ' /> ' + o.label + soon + '</label>';
+  }).join('');
+  const hint = document.getElementById('electiveHint');
+  if (hint) hint.hidden = list.length < 2;
+  electiveField.hidden = false;
+}
+form.addEventListener('change', function (e) {
+  if (e.target && e.target.name === 'track') paintElectives();
+});
+// الزائر كمان: اختياره المحفوظ في المتصفح هو اللي بيتعرض (شكل جديد {system,track} أو قديم {id,bac}).
+try {
+  const layout = localStorage.getItem('halha:layout');
+  const mode = localStorage.getItem('halha:mode');
+  const font = localStorage.getItem('halha:font');
+  if (layout) setRadio('layout', layout);
+  if (mode) setRadio('mode', mode);
+  if (font) setRadio('font', font);
+  const savedTrack = JSON.parse(localStorage.getItem('halha:track2') || 'null');
+  if (savedTrack) {
+    let id = savedTrack.track || savedTrack.id || null;
+    if (id === 'bac') id = savedTrack.bac || 'bac-eng';
+    const el = id ? form.querySelector(`input[name=track][value="${id}"]`) : null;
+    if (el) el.checked = true;
+    const sys = savedTrack.system || (el && el.closest('[data-sys-track]').getAttribute('data-sys-track'));
+    if (sys) setRadio('system', sys);
+  }
+} catch (err) {}
+showTracks((form.querySelector('input[name=system]:checked') || {}).value || 'thanaweya');
+noteFor(form.querySelector('input[name=track]:checked'));
+paintElectives();
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -170,12 +202,15 @@ form.addEventListener('submit', async (e) => {
   const system = systemEl ? systemEl.value : 'thanaweya';
   const layout = f.layout.value || 'stacked';
   const mode = f.mode.value || 'training';
-  const explain = f.explain && (f.explain.value === 'ar' || f.explain.value === 'en') ? f.explain.value : 'auto';
+  // لغة الشرح = لغة المادة دايماً: مفيش اختيار ولا سويتش.
+  const explain = 'auto';
   const font = f.font ? f.font.value : '1';
+  const electiveEl = form.querySelector('input[name=elective]:checked');
+  const elective = electiveEl ? electiveEl.value : null;
   try {
     // المسار نفسه بيتحفظ للزائر كمان: فهرس المواد والرئيسية بيقروا من هنا.
     // بنكتب الشكل الجديد ومعه id، عشان أي كود لسه بيقرا id يشتغل زي الأول.
-    localStorage.setItem('halha:track2', JSON.stringify({ system, track, id: track, ...(system === 'bac' ? { bac: track } : {}) }));
+    localStorage.setItem('halha:track2', JSON.stringify({ system, track, id: track, ...(elective ? { elective } : {}) }));
     localStorage.setItem('halha:system', system);
     localStorage.setItem('halha:prefsSeen', '1');
     localStorage.setItem('halha:layout', layout);

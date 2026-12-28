@@ -4,18 +4,26 @@
 import Base from '../../layouts/Base.astro';
 import SubjectCard from '../../components/SubjectCard.astro';
 import { allSubjects, ar, unitWord } from '../../data/index.js';
-import { TRACKS, subjectsOfTrack } from '../../lib/tracks.js';
+import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../../lib/tracks.js';
 
 const subs = allSubjects();
 const isEn = (s) => /_en$/.test(String(s.id));
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
 
-// خريطة الشعبة → موادها، بتتبعت للمتصفح عشان الترتيب يحصل بعد ما نعرف اختيار الطالب.
-const trackSlugs = Object.fromEntries(
-  TRACKS.map((t) => [t.id, [...new Set([...subjectsOfTrack(t.id, 'ar'), ...subjectsOfTrack(t.id, 'en'), ...(t.shared || [])])]])
+// خريطة الشعبة → موادها بلغتها هي، ومواد التخصص اللي جواها.
+// بتتبعت للمتصفح عشان الترتيب يحصل بعد ما نعرف اختيار الطالب المحفوظ.
+const trackData = Object.fromEntries(
+  TRACKS.map((t) => {
+    const core = subjectsOfTrack(t.id);
+    const electives = Object.fromEntries(
+      electivesOfTrack(t.id)
+        .map((o) => [o.key, subjectsOfTrack(t.id, null, o.key).filter((sl) => !core.includes(sl))])
+        .filter(([, extra]) => extra.length > 0)
+    );
+    return [t.id, { label: t.label, core, electives, pending: pendingOfTrack(t.id).map((x) => x.labelAr) }];
+  })
 );
-const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
 ---
 <Base
   title="موادك — حلّها"
@@ -35,6 +43,7 @@ const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
         <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
       </a>
     </div>
+    <p class="sb-note" id="sbNote" hidden></p>
     <div class="hl-subjects" id="sbTrackList">
       {subs.map((s) => (
         <SubjectCard
@@ -55,34 +64,68 @@ const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
   </details>
 </Base>
 
-<script is:inline define:vars={{ trackSlugs, trackLabels }}>
+<script is:inline define:vars={{ trackData }}>
 (function () {
-  // الشعبة محفوظة في المتصفح (halha:track2)، فالتقسيم بيحصل هنا.
+  // الشعبة محفوظة في المتصفح (halha:track2): مواد الشعبة بلغتها هي الأول،
+  // والباقي كله (بما فيه أي مادة مش في الخريطة) في «كل المواد» المطوية.
   var list = document.getElementById('sbTrackList');
   var others = document.getElementById('sbOthers');
   var othersList = document.getElementById('sbOthersList');
   var title = document.getElementById('sbTrackTitle');
   var count = document.getElementById('sbOthersCount');
+  var note = document.getElementById('sbNote');
   if (!list || !others || !othersList) return;
 
-  var id = null;
-  try {
-    var saved = JSON.parse(localStorage.getItem('halha:track2') || 'null');
-    if (saved) id = saved.track || saved.id || null;
-    if (id === 'bac') id = saved && saved.bac ? saved.bac : null;
-  } catch (e) {}
-  if (!id || !trackSlugs[id]) return; // مفيش شعبة محفوظة: كل المواد زي ما هي
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) {}
+  if (!saved) return;
+  var id = saved.track || saved.id || null;
+  if (id === 'bac') id = saved.bac || null;
+  var data = id ? trackData[id] : null;
+  if (!data) return;
 
-  var mine = trackSlugs[id];
+  // مواد الشعبة + مادة التخصص اللي اختارها
+  var mine = (data.core || []).slice();
+  var chosen = saved.elective;
+  if (chosen && data.electives && data.electives[chosen]) mine = mine.concat(data.electives[chosen]);
+  if (!mine.length) return;
+
+  var isMine = {};
+  mine.forEach(function (slug) { isMine[slug] = true; });
+
   var cards = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'));
-  var moved = 0;
-  cards.forEach(function (card) {
-    if (mine.indexOf(card.getAttribute('data-slug')) === -1) {
-      othersList.appendChild(card);
-      moved++;
-    }
+  var bySlug = {};
+  cards.forEach(function (c) { bySlug[c.getAttribute('data-slug')] = c; });
+
+  // مفيش ولا مادة من الشعبة على الصفحة؟ نسيبها زي ما هي بدل ما تفضل فاضية.
+  var any = mine.some(function (slug) { return !!bySlug[slug]; });
+  if (!any) return;
+
+  // النسخة التانية من نفس المادة (نفس المادة بلغة تانية) مش بتظهر خالص.
+  cards.forEach(function (c) {
+    var slug = c.getAttribute('data-slug');
+    if (isMine[slug]) return;
+    var twin = /_en$/.test(slug) ? slug.replace(/_en$/, '') : slug + '_en';
+    if (isMine[twin]) c.parentNode.removeChild(c);
   });
-  if (title && trackLabels[id]) title.textContent = 'مواد ' + trackLabels[id];
+
+  // ترتيب كروت الشعبة زي الخريطة (أساسي، وبعده التخصص)
+  mine.forEach(function (slug) {
+    var c = bySlug[slug];
+    if (c && c.parentNode) list.appendChild(c);
+  });
+
+  // الباقي لـ«كل المواد»
+  var moved = 0;
+  Array.prototype.slice.call(list.querySelectorAll('[data-slug]')).forEach(function (c) {
+    if (!isMine[c.getAttribute('data-slug')]) { othersList.appendChild(c); moved++; }
+  });
+
+  if (title && data.label) title.textContent = 'مواد ' + data.label;
+  if (note && data.pending && data.pending.length) {
+    note.textContent = 'لسه بنجهّز: ' + data.pending.join('، ') + ' — هتلاقيها هنا أول ما تنزل.';
+    note.hidden = false;
+  }
   if (moved > 0) {
     others.hidden = false;
     if (count) count.textContent = '(' + moved + ')';
@@ -100,4 +143,5 @@ const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
   .sb-sum::after { content: '▾'; margin-inline-start: 6px; color: var(--text-subtle); }
   .sb-others[open] .sb-sum::after { content: '▴'; }
   .sb-sum span { color: var(--text-muted); font-weight: 600; font-size: .82rem; }
+  .sb-note { margin: 6px 0 0; font-size: .84rem; color: var(--text-muted); }
 </style>

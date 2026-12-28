@@ -26,7 +26,7 @@ export const SUBJECTS = {
 
   // بكالوريا ٢ — العربي موجود، الباقي لسه
   'arabic-bac2': S('arabic-bac2', 'arabic_bac2', null, 'اللغة العربية'),
-  'lang1-bac2': S('lang1-bac2', null, null, 'اللغة الأجنبية الأولى'),
+  'lang1-bac2': S('lang1-bac2', 'english_l1_bac2', null, 'اللغة الأجنبية الأولى'),
   'history-bac2': S('history-bac2', null, null, 'التاريخ المصري'),
   'physics-bac2': S('physics-bac2', 'physics_bac2', 'physics_bac2_en', 'الفيزياء'),
   'math-bac2': S('math-bac2', 'math_bac2', null, 'الرياضيات'),
@@ -51,70 +51,81 @@ export const LANGS = [
   { id: 'en', label: 'English' },
 ];
 
-const track = (id, label, system, core, elective = []) => {
-  const all = [...core, ...elective];
+// الشعبة = مسار + لغة. «علمي علوم» و«علمي علوم (لغات)» اختيارين مختلفين،
+// والكارت بيعرض نسخة لغة الشعبة بس — مفيش سويتش ولا ترجمة من عندنا.
+const LANGS_OF_TRACK = ['ar', 'en'];
+
+const branch = (id, label, system, core, elective = []) => ({ id, label, system, core, elective });
+
+const BRANCHES = [
+  branch('sci-bio', 'علمي علوم', 'thanaweya',
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics]),
+  branch('sci-math', 'علمي رياضة', 'thanaweya',
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS.chemistry, SUBJECTS.physics]),
+  branch('arts', 'أدبي', 'thanaweya',
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics]),
+  branch('bac-life', 'الطب وعلوم الحياة', 'bac2',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
+    [SUBJECTS['physics-bac2'], SUBJECTS['math-bac2']]),
+  branch('bac-eng', 'الهندسة وعلوم الحاسب', 'bac2',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
+    [SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
+  branch('bac-biz', 'الأعمال', 'bac2',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
+    [SUBJECTS.accounting, SUBJECTS['business-admin']]),
+  branch('bac-arts', 'الآداب والفنون', 'bac2',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
+    [SUBJECTS.psychology, SUBJECTS.lang2]),
+  branch('bac3-life', 'الطب وعلوم الحياة', 'bac3',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
+    [S('biology-bac3', null, null, 'الأحياء (متقدم)'), S('chemistry-bac3', null, null, 'الكيمياء (متقدم)')]),
+  branch('bac3-eng', 'الهندسة وعلوم الحاسب', 'bac3',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
+    [S('math-bac3', null, null, 'الرياضيات (متقدم)'), S('physics-bac3', null, null, 'الفيزياء (متقدم)')]),
+  branch('bac3-biz', 'الأعمال', 'bac3',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
+    [S('econ-bac3', null, null, 'الاقتصاد'), S('accounting-bac3', null, null, 'المحاسبة')]),
+  branch('bac3-arts', 'الآداب والفنون', 'bac3',
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
+    [S('psych-bac3', null, null, 'علم النفس'), S('geo-bac3', null, null, 'الجغرافيا')]),
+  branch('old-sci-bio', 'علمي علوم (قديم)', 'legacy',
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics, SUBJECTS.geology]),
+  branch('old-sci-math', 'علمي رياضة (قديم)', 'legacy',
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS['applied-math'], SUBJECTS.chemistry, SUBJECTS.physics]),
+  branch('old-arts', 'أدبي (قديم)', 'legacy',
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.psychology, SUBJECTS.philosophy]),
+];
+
+const buildTrack = (b, lang) => {
+  const all = [...b.core, ...b.elective];
+  const slugOf = (s) => (lang === 'en' ? s.en : s.ar);
   const ar = [...new Set(all.map((s) => s.ar).filter(Boolean))];
   const en = [...new Set(all.map((s) => s.en).filter(Boolean))];
   return {
-    id, label, system, core, elective,
-    visible: (SYSTEMS.find((s) => s.id === system) || {}).visible !== false,
-    // حقول متوافقة مع الصفحات القديمة اللي لسه بتقرا الشكل الأول
-    subjects: ar,
-    withShared: ar,
-    subjectsByLang: { ar, en },
-    shared: [...new Set(core.map((s) => s.ar).filter(Boolean))],
-    hasLang: en.length > 0,
-    subjNames: core.map((s) => s.labelAr).join(' · '),
-    missing: all.filter((s) => !s.ar && !s.en).map((s) => s.labelAr),
+    id: lang === 'ar' ? b.id : `${b.id}-en`,
+    baseId: b.id,
+    lang,
+    label: lang === 'ar' ? b.label : `${b.label} (لغات)`,
+    system: b.system,
+    core: b.core,
+    elective: b.elective,
+    visible: (SYSTEMS.find((x) => x.id === b.system) || {}).visible !== false,
+    subjects: all.map(slugOf).filter(Boolean),
+    withShared: all.map(slugOf).filter(Boolean),
+    subjectsByLang: { ar: lang === 'ar' ? ar : [], en: lang === 'en' ? en : [] },
+    shared: b.core.map(slugOf).filter(Boolean),
+    hasLang: lang === 'en',
+    subjNames: b.core.map((s) => s.labelAr).join(' · '),
+    // الناقص = مواد أساسية في الشعبة ملهاش نسخة باللغة دي (الاختياري بيتحسب لوحده)
+    missing: b.core.filter((s) => !slugOf(s)).map((s) => s.labelAr),
   };
 };
 
-export const TRACKS = [
-  // ── ثانوية عامة ────────────────────────────────────────────────
-  track('sci-bio', 'علمي علوم', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics]),
-  track('sci-math', 'علمي رياضة', 'thanaweya',
-    // «الرياضيات» باسمها الجديد لسه قرار مفتوح: مؤقتًا محتوى math (البحتة).
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS.chemistry, SUBJECTS.physics]),
-  track('arts', 'أدبي', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics]),
-
-  // ── بكالوريا ٢: مشترك + مادة تخصص واحدة من اتنين ────────────────
-  track('bac-life', 'الطب وعلوم الحياة', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS['physics-bac2'], SUBJECTS['math-bac2']]),
-  track('bac-eng', 'الهندسة وعلوم الحاسب', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
-  track('bac-biz', 'الأعمال', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS.accounting, SUBJECTS['business-admin']]),
-  track('bac-arts', 'الآداب والفنون', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS.psychology, SUBJECTS.lang2]),
-
-  // ── بكالوريا ٣ (مخفية): المنهج متسجّل، مفيش محتوى ولا دفعة ──────
-  track('bac3-life', 'الطب وعلوم الحياة', 'bac3',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
-    [S('biology-bac3', null, null, 'الأحياء (متقدم)'), S('chemistry-bac3', null, null, 'الكيمياء (متقدم)')]),
-  track('bac3-eng', 'الهندسة وعلوم الحاسب', 'bac3',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
-    [S('math-bac3', null, null, 'الرياضيات (متقدم)'), S('physics-bac3', null, null, 'الفيزياء (متقدم)')]),
-  track('bac3-biz', 'الأعمال', 'bac3',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
-    [S('econ-bac3', null, null, 'الاقتصاد'), S('accounting-bac3', null, null, 'المحاسبة')]),
-  track('bac3-arts', 'الآداب والفنون', 'bac3',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
-    [S('psych-bac3', null, null, 'علم النفس'), S('geo-bac3', null, null, 'الجغرافيا')]),
-
-  // ── نظام قديم: نفس محتوى ٣ث اللي عندنا ─────────────────────────
-  track('old-sci-bio', 'علمي علوم (قديم)', 'legacy',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics, SUBJECTS.geology]),
-  track('old-sci-math', 'علمي رياضة (قديم)', 'legacy',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS['applied-math'], SUBJECTS.chemistry, SUBJECTS.physics]),
-  track('old-arts', 'أدبي (قديم)', 'legacy',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.psychology, SUBJECTS.philosophy]),
-];
+export const TRACKS = BRANCHES.flatMap((b) =>
+  LANGS_OF_TRACK
+    .filter((lang) => lang === 'ar' || [...b.core, ...b.elective].some((s) => s.en))
+    .map((lang) => buildTrack(b, lang))
+);
 
 // ── مفاتيح التخزين (متغيّرش: اختيارات الطلبة محفوظة بيها) ──────────
 export const TRACK_KEY = 'halha:track2';
@@ -144,13 +155,28 @@ const entriesOf = (id, electiveKey = null) => {
 export const subjectEntriesOfTrack = (id, electiveKey = null) => entriesOf(id, electiveKey);
 
 // سلاجات المسار بلغة معيّنة — الشكل القديم اللي صفحات كتير بتقراه
-export const subjectsOfTrack = (id, lang = 'ar', electiveKey = null) => {
+// سلاجات مواد الشعبة — بلغة الشعبة نفسها. مفيش سقوط على اللغة التانية:
+// طالب لغات مش هيشوف نسخة عربي، ومادة مش مترجمة بتظهر «قريبًا».
+export const subjectsOfTrack = (id, _lang = null, electiveKey = null) => {
+  const t = trackById(id);
+  const lang = t ? t.lang : 'ar';
   const out = [];
   for (const s of entriesOf(id, electiveKey)) {
-    const slug = lang === 'en' ? (s.en || s.ar) : s.ar;
+    const slug = lang === 'en' ? s.en : s.ar;
     if (slug) out.push(slug);
   }
   return [...new Set(out)];
+};
+
+// خيارات مادة التخصص اللي ليها نسخة بلغة الشعبة نفسها — مفيش خيار بلغة تانية.
+export const electivesOfTrack = (id) => {
+  const t = trackById(id);
+  if (!t) return [];
+  // بتظهر لو ليها نسخة باللغة دي، أو لو محتواها لسه مش مكتوب خالص (تظهر «قريبًا»).
+  // اللي بتستبعد: مادة موجودة باللغة التانية بس — دي مش بتتكتب لطالب اللغة دي.
+  return (t.elective || [])
+    .filter((s) => (t.lang === 'en' ? s.en : s.ar) || (!s.ar && !s.en))
+    .map((s) => ({ key: s.key, label: s.labelAr, slug: t.lang === 'en' ? s.en : s.ar }));
 };
 
 // مواد المسار اللي لسه محتواها مش مكتوب (بتظهر «قريبًا»)
@@ -170,8 +196,7 @@ export const migrateTrack = (saved) => {
   if (id === 'bac') id = saved.bac && trackById(saved.bac) ? saved.bac : 'bac-eng';
   const t = trackById(id);
   if (!t) return null;
-  const system = saved.system === 'bac' ? 'bac2' : (saved.system || t.system);
-  return { system: t.system || system, track: t.id, elective: saved.elective || null, lang: saved.lang || null };
+  return { system: t.system, track: t.id, lang: t.lang, elective: saved.elective || null };
 };
 
 export const choiceOf = (saved) => migrateTrack(saved);

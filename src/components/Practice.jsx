@@ -43,31 +43,12 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [thanks, setThanks] = useState(false);
   const dlgRef = useRef(null);
   const [ready, setReady] = useState(false);
-  // لغة الشرح تتبع لغة المادة نفسها: مادة إنجليزي (slug ينتهي بـ _en) بتعرض
-  // solution_en، ومادة عربي بتعرض solution_ar. تفضيل الطالب (halha:explain)
-  // بقى override اختياري بس: لو الطالب اختار لغة بنفسه نحترمها، ولو مختارش
-  // بنمشي على لغة المادة. قبل كده كان الافتراضي «إنجليزي» لكل المواد، فطالب
-  // علمي علوم كان يفتح فيزيا عربي ويقرأ الشرح إنجليزي.
+  // لغة الشرح = لغة المادة دايماً: مادة إنجليزي بتعرض solution_en، ومادة عربي
+  // بتعرض solution_ar. مفيش سويتش ولا تفضيل — الطالب بيشوف نسخة لغته بس.
   const subjectLang = lang === 'en' ? 'en' : 'ar';
   // حرف الاختيار بيتبع لغة السؤال، مش لغة الواجهة ولا لغة الشرح.
   const LETTERS = subjectLang === 'en' ? EN_LETTERS : AR_LETTERS;
-  const [explain, setExplain] = useState(subjectLang);
-  useEffect(() => {
-    let pref = '';
-    try { pref = localStorage.getItem('halha:explain') || ''; } catch (e) {}
-    if (pref === 'ar' || pref === 'en') { setExplain(pref); return; }
-    setExplain(subjectLang);
-    // تفضيل الطالب محفوظ في حسابه ومش على الجهاز ده: من غير القراءة دي كان
-    // السويتش بيبان في الإعدادات وبيسيب أثره على الجهاز اللي اتحفظ عليه بس.
-    let alive = true;
-    loadProfile().then((prof) => {
-      const p = prof && (prof.explain_lang || '');
-      if (!alive || (p !== 'ar' && p !== 'en')) return;
-      try { localStorage.setItem('halha:explain', p); } catch (e) {}
-      setExplain(p);
-    }).catch(() => {});
-    return () => { alive = false; };
-  }, [subjectLang]);
+  const explain = subjectLang;
 
   const questions = useMemo(() => {
     let pick = [];
