@@ -179,6 +179,21 @@
 }
 .app-login:hover { border-color: var(--primary); color: var(--primary); }
 
+/* سويتش الوضع الليلي: الشمس بتدور وتصغر والقمر بيطلع مكانها */
+.app-theme-toggle { position: relative; overflow: hidden; }
+.app-theme-toggle .ic {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: transform 460ms var(--ease-spring), opacity 260ms var(--ease);
+}
+.app-theme-toggle .th-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+.app-theme-toggle[aria-pressed='true'] .th-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+.app-theme-toggle[aria-pressed='true'] .th-moon { opacity: 1; transform: rotate(0) scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .app-theme-toggle .ic { transition: none; }
+}
+
 /* ------------------------------------------------ المحتوى */
 .app-main {
   flex: 1;

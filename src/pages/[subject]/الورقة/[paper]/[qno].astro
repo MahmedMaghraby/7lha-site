@@ -236,27 +236,28 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc .q-fig{margin:0 0 16px}
 .qc-opts{display:flex;flex-direction:column;gap:10px;margin:0}
 .qc-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .15s,transform .12s}
-.qc-opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+.qc-opt:hover:not(:disabled){border-color:var(--border-strong);transform:translateY(-1px)}
 .qc-opt:disabled{cursor:default}
 .qc-l{flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--surface-soft);font-size:14px;font-weight:600;color:var(--ink2)}
 .qc-c{flex:1;min-width:0;font-size:16px;line-height:1.55}
-.qc-opt.is-right{border-color:var(--gold);background:var(--surface-soft)}
-.qc-opt.is-right .qc-l{background:var(--gold);color:var(--surface)}
+.qc-opt.is-right{border-color:var(--success);background:var(--success-soft)}
+.qc-opt.is-right .qc-l{background:var(--success);color:var(--primary-contrast)}
 .qc-opt.is-wrong{border-color:var(--bad)}
 .qc-opt.is-wrong .qc-l{background:var(--bad-soft);color:var(--bad)}
 .qc-essay{margin-top:16px}
 .qc-verdict{margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600}
-.qc-verdict{background:var(--surface-soft);border:1px solid var(--line);border-inline-start:3px solid var(--gold);color:var(--ink)}
+.qc-verdict{background:var(--surface-soft);border:1px solid var(--line);border-inline-start:3px solid var(--border-strong);color:var(--ink)}
 /* نسبة اللي اختاروا الاختيار ده: بعد الإجابة بس، وبتقعد في آخر الصف */
 .q-pc{margin-inline-start:auto;align-self:center;font-size:13px;line-height:1;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-pc:empty{display:none}
 .qc-crowd{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);font-size:11.5px;line-height:1.4;font-weight:500;color:var(--ink2);width:fit-content}
 .qc-crowd[hidden]{display:none}
-.qc-verdict.is-ok,.qc-verdict.is-bad{background:var(--surface-soft);border-color:var(--line);border-inline-start-color:var(--gold);color:var(--ink)}
+.qc-verdict.is-ok{background:var(--success-soft);border-color:var(--success);border-inline-start-color:var(--success);color:var(--success-text)}
+.qc-verdict.is-bad{background:var(--danger-soft);border-color:var(--danger);border-inline-start-color:var(--danger);color:var(--danger-text)}
 .qc-opts.is-locked .qc-opt:not(.is-right):not(.is-wrong){opacity:.55}
 .qc-opt .q-mark{flex:0 0 auto;width:20px;height:20px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-inline-start:auto;display:none}
 .qc-opt.is-right .q-mark.ok,.qc-opt.is-wrong .q-mark.bad{display:block}
-.qc-opt.is-right .q-mark.ok{stroke:var(--gold)}
+.qc-opt.is-right .q-mark.ok{stroke:var(--success)}
 .qc-opt.is-wrong .q-mark.bad{stroke:var(--bad)}
 .qc-exp{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
 .qc-exp h2{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink2)}

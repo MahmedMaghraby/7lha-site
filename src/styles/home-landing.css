@@ -7,20 +7,7 @@
   border-inline-start: 4px solid var(--primary);
   overflow: hidden;
 }
-.hl-hero::after {
-  content: '';
-  position: absolute;
-  inset-block-start: -60px;
-  inset-inline-end: -60px;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: var(--primary-soft);
-  opacity: 0.7;
-  z-index: 0;
-  pointer-events: none;
-}
-.hl-hero > * { position: relative; z-index: 1; }
+
 
 .hl-eyebrow {
   margin: 0 0 var(--s-2);

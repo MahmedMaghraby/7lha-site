@@ -51,6 +51,14 @@ const { after = '/' } = Astro.props;
   </fieldset>
 
   <fieldset>
+    <legend>حجم خط القراءة</legend>
+    <label class="inline"><input type="radio" name="font" value="0.9" /> صغير</label>
+    <label class="inline"><input type="radio" name="font" value="1" checked /> عادي</label>
+    <label class="inline"><input type="radio" name="font" value="1.15" /> كبير</label>
+    <p class="sm">بيأثر على نص السؤال وخطوات الشرح بس، مش على القوايم.</p>
+  </fieldset>
+
+  <fieldset>
     <legend>لغة الشرح</legend>
     <label class="inline"><input type="radio" name="explain" value="auto" checked /> لغة المادة</label>
     <label class="inline"><input type="radio" name="explain" value="ar" /> عربي دايماً</label>
@@ -101,6 +109,8 @@ if (currentUser()) {
       const mode = localStorage.getItem('halha:mode');
       if (layout) setRadio('layout', layout);
       if (mode) setRadio('mode', mode);
+      const font = localStorage.getItem('halha:font');
+      if (font) setRadio('font', font);
     } catch (err) {}
     // الاختيار المحفوظ في المتصفح: الشكل الجديد {system, track} أو القديم {id, bac}.
     try {
@@ -161,6 +171,7 @@ form.addEventListener('submit', async (e) => {
   const layout = f.layout.value || 'one';
   const mode = f.mode.value || 'training';
   const explain = f.explain && (f.explain.value === 'ar' || f.explain.value === 'en') ? f.explain.value : 'auto';
+  const font = f.font ? f.font.value : '1';
   try {
     // المسار نفسه بيتحفظ للزائر كمان: فهرس المواد والرئيسية بيقروا من هنا.
     // بنكتب الشكل الجديد ومعه id، عشان أي كود لسه بيقرا id يشتغل زي الأول.
@@ -171,6 +182,8 @@ form.addEventListener('submit', async (e) => {
     localStorage.setItem('halha:mode', mode);
     // صفحة السؤال بتقرا ده فورًا من غير ما تنتظر الشبكة.
     localStorage.setItem('halha:explain', explain);
+    localStorage.setItem('halha:font', font);
+    document.documentElement.style.setProperty('--reading-scale', String(font));
   } catch (err) {}
   if (currentUser()) {
     msg.textContent = 'بنحفظ…';
