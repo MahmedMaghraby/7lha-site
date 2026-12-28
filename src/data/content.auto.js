@@ -369,12 +369,8 @@ export function buildFromSnapshot(snap) {
       ? rawName
       : rawName.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
     const provenance = String(p.label || '').trim();
-    // مفتاح الإجابة: الوزارة مش بتنشر مفاتيح للنماذج الاسترشادية، فإجابة أي ورقة
-    // مالهاش مفتاح منشور هي إجابتنا. بنقولها في اسم الورقة نفسه عشان الطالب
-    // يشوفها في القايمة وعلى صفحة الورقة من غير ما يدوّر.
-    const PUBLISHED_KEY = /^(printed|printed_on_paper|printed_marks_derived_scheme|transcribed_from:\s*published|https?:\/\/bablsheet)/i;
-    const ownAnswer = !PUBLISHED_KEY.test(String(p.marks_source || '').trim());
-    const ownSuffix = ownAnswer && papersWithQs.has(p.slug) && !/إعدادنا|our own|answers? (are )?ours/i.test(clean) ? ' — الإجابة من إعدادنا' : '';
+    // لابل «الإجابة من إعدادنا» اتشال: كلام داخلي بينا ومينفعش يظهر للطالب.
+    const ownSuffix = '';
     papers[p.slug] = {
       id: p.slug,
       year: yearOf(p.year),
