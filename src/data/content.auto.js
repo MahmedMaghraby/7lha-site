@@ -495,6 +495,9 @@ export function buildFromSnapshot(snap) {
   const withQuestions = new Set(questions.map((q) => q.paper));
   for (const slug of Object.keys(papers)) {
     if (withQuestions.has(slug)) continue;
+    // ورقة ليها لينك PDF بتفضل ظاهرة: الورقة الأصلية فايدة لوحدها للطالب،
+    // وصفحتها بتقول إنها لسه مش متاحة للتمرين. اللي مالوش أسئلة ولا PDF بيتشال.
+    if (String(papers[slug].pdf_url || '').trim()) continue;
     delete papers[slug];
     for (const sid of Object.keys(order)) order[sid] = order[sid].filter((x) => (typeof x === 'string' ? x : x.pid) !== slug);
   }
