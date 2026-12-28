@@ -84,6 +84,9 @@ const jsonld = singleQuestionLd(q, {
     {ch && <a class="qc-chip" href={chapterUrl(q.subject, ch)}>{ch.name}</a>}
     {q.paper && <span class="qc-chip">{paperOf(q.paper).label}</span>}
     <span class="qc-chip">{isEn ? `Q${nb.index}` : `س ${num(nb.index, q.subject)}`}</span>
+    {q.flag && (
+      <span class="qc-chip qc-flag" title={q.flag}>{isEn ? 'Under review' : 'السؤال ده فيه خلاف'}</span>
+    )}
     {Number(q.marks) > 0 && (
       <span class="qc-chip qc-marks">{isEn ? `${q.marks} mark${Number(q.marks) > 1 ? 's' : ''}` : (Number(q.marks) === 1 ? 'درجة' : Number(q.marks) === 2 ? 'درجتان' : `${num(q.marks, q.subject)} درجات`)}</span>
     )}
@@ -231,6 +234,8 @@ const jsonld = singleQuestionLd(q, {
 .qc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .qc-chip{font-size:12px;padding:5px 10px;border-radius:10px;border:1px solid #DDE4EF;background:var(--surface);color:var(--ink2);text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 a.qc-chip:hover{color:var(--gold-text)}
+.qc-flag{border-color:#E9C46A;background:#FDF3D8;color:#8A5A00;font-weight:600;cursor:help}
+:root[data-theme="night"] .qc-flag,:root[data-theme="dark"] .qc-flag{border-color:#6B5320;background:#2A2314;color:#E9C46A}
 .qc-meta .qc-tools{margin-inline-start:auto}
 .qc-prog{flex:1;min-width:40px;height:4px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
 .qc-prog i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .3s ease}

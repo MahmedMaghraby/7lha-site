@@ -301,3 +301,7 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 @media (prefers-reduced-motion:reduce){.q-theme svg,#themeBtn svg{transition:none}}
 
 @media (max-width:899px){.q-hd a.q-link{display:none!important}}
+
+/* علامة السؤال اللي عليه خلاف: صغيرة وواضحة، والسبب في التولتيب. */
+.q-flag{display:inline-block;margin:10px 0 0;font-size:12px;font-weight:600;padding:4px 10px;border-radius:9px;border:1px solid #E9C46A;background:#FDF3D8;color:#8A5A00;cursor:help}
+:root[data-theme="night"] .q-flag,:root[data-theme="dark"] .q-flag{border-color:#6B5320;background:#2A2314;color:#E9C46A}

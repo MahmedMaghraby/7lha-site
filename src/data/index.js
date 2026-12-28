@@ -71,7 +71,13 @@ export const paperCleanLabel = (pid) => {
   const en = /_en$/.test(String((PAPERS[pid] || {}).subject || ''));
   return en ? (rejoined || raw) : toArabicDigits(rejoined || raw);
 };
-export const paperKind = (pid) => (PAPERS[pid] && PAPERS[pid].kind) || 'model';
+// نوع الورقة: الورق اللي إجابته من إعدادنا (marks_source = guidance) بيتعامل
+// كاسترشادي مش وزاري — عشان مايتحسبش في عدّاد امتحانات الوزارة.
+export const paperKind = (pid) => {
+  const p = PAPERS[pid] || {};
+  if (String(p.marks_source || '') === 'guidance') return 'guidance';
+  return p.kind || 'model';
+};
 export const questionYear = (q) => paperYear(q.paper);
 export const yearsIn = (list) => [...new Set(list.map(questionYear))];
 export const paperBySlug = (sid, s) => papersOf(sid).map((p) => PAPERS[p]).find((p) => S.slug(p.label) === s);

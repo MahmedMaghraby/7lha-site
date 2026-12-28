@@ -19,5 +19,7 @@ export const qForClient = (q) => {
     image: figureExists(img) ? img : '',
     imageAlt: q.imgAlt || q.image_alt || '',
     lesson: q.lesson || null,
+    // سبب الخلاف لو السؤال معلَّم — بيتعرض كعلامة صغيرة مع التولتيب.
+    flag: q.flag || '',
   };
 };

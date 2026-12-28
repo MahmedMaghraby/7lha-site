@@ -417,13 +417,10 @@ export function buildFromSnapshot(snap) {
   for (const q of snap.questions || []) {
     const sid = q.subject_slug;
     if (!sid || !papers[q.paper_slug]) continue;
-    // Held rows: counted, never built into a page. Clearing the flag brings
-    // the row back on the next build with no re-fetch.
-    if (q.flagged === true || q.flagged === 'true') {
-      heldBySubject[sid] = (heldBySubject[sid] || 0) + 1;
-      heldByPaper[q.paper_slug] = (heldByPaper[q.paper_slug] || 0) + 1;
-      continue;
-    }
+    // السؤال اللي عليه خلاف بيتعرض عادي، ومعاه علامة صغيرة وسبب الخلاف في
+    // التولتيب. الحجب (الاختفاء) بقى للحالات اللي السؤال فيها مش قابل للإجابة.
+    const isFlagged = q.flagged === true || q.flagged === 'true';
+    const flagReason = isFlagged ? String(q.flag_reason || '').trim() : '';
     const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
     const choices = type === 'mcq'
       ? (() => {
@@ -477,6 +474,8 @@ export function buildFromSnapshot(snap) {
       img: img ? (img.startsWith('/') ? img : `/${img}`) : '',
       imgAlt: String(q.image_alt || '').trim() || `شكل سؤال ${q.question_no}`,
       figNote: FIGURE.test(text) && !img,
+      // سبب الخلاف: فاضي = سؤال عادي.
+      flag: flagReason,
     });
   }
 

@@ -190,6 +190,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
         </button>
       </div>
+      {q.flag ? <p className="q-flag" title={q.flag}>السؤال ده فيه خلاف</p> : null}
       <h2 className="q-qt" dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />
       {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
 

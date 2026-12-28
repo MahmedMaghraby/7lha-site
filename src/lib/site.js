@@ -287,6 +287,10 @@ export const relatedInChapter = (q, limit = 4) =>
 export const answerLetter = (q) => ['أ', 'ب', 'ج', 'د', 'هـ'][q.answer] || '';
 
 /* الورقة: نوعها وسنتها */
-export const paperKind = (pid) => (paperOf(pid) && paperOf(pid).kind) || 'model';
+export const paperKind = (pid) => {
+  const p = paperOf(pid) || {};
+  if (String(p.marks_source || '') === 'guidance') return 'guidance';
+  return p.kind || 'model';
+};
 export const paperYear = (pid) => (paperOf(pid) && paperOf(pid).year) || '٢٠٢٦';
 export const paperLabel = (pid) => (paperOf(pid) && (paperOf(pid).label || paperOf(pid).short)) || '';
