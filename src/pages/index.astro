@@ -2,14 +2,16 @@
 import '../styles/blue-palette.css';
 import '../styles/blue-base.css';
 import PrefsDialog from '../components/PrefsDialog.astro';
-import { allSubjects, subjectInfo, subjectUrl, paperQuestions, ar } from '../data/index.js';
+import { allSubjects, subjectInfo, subjectUrl, paperQuestions, papersOf, ar } from '../data/index.js';
 
 const subs = allSubjects();
 const questions = subs.reduce((n, s) => n + s.count, 0);
 const chapters = subs.reduce((n, s) => n + s.chapterCount, 0);
 // العدّاد بيحسب الورق اللي فيه أسئلة متحوّلة بس — ورقة عندها PDF من غير
 // أسئلة بتفضل على الموقع، بس مش محتوى يتمرن عليه فمش بتتحسب.
-const papers = subs.reduce((n, s) => n + (subjectInfo(s.id).papers || []).filter((pid) => paperQuestions(pid).length > 0).length, 0);
+// عدّاد الورق = الأوراق اللي ليها صفحة فعلية (أسئلة أو PDF) — نفس اللي
+// الطالب بيشوفه في قايمة المادة. قبل كده كان بيحسب ورق مخفي فبيطلع رقم أكبر.
+const papers = subs.reduce((n, s) => n + papersOf(s.id).length, 0);
 const isEn = (s) => /_en$/.test(String(s.id));
 // المواد اللي على الموقع، أول ستة: المادة بمسارها الحقيقي.
 const top = subs.slice(0, 6);
