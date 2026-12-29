@@ -176,7 +176,9 @@ export const subjectsOfTrack = (id, _lang = null, electiveKey = null) => {
   const lang = t ? t.lang : 'ar';
   const out = [];
   for (const s of entriesOf(id, electiveKey)) {
-    const slug = lang === 'en' ? s.en : s.ar;
+    // نفس قاعدة buildTrack: مادة أساسية مالهاش نسخة إنجليزي بتتدرّس بالعربي
+    // للاتنين، فمسار اللغات بياخد نسختها العربية بدل ما تختفي.
+    const slug = lang === 'en' ? (s.en || s.ar) : s.ar;
     if (slug) out.push(slug);
   }
   return [...new Set(out)];
