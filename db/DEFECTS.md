@@ -49,3 +49,10 @@ rather than assuming letters.
 `src/components/RevisionQuestionItem.jsx` parses `options` as an A-D table for `mcq_table`. A
 `bank_selection` question reaching the revision page renders no options there: not broken, but
 empty. Handle it before bank questions reach revision.
+
+## A figure file is owned by one question, not by whichever row names it (2026-12-29)
+`bio_2021_june_trial-12.webp` belongs to `bio_2021_june_trial` q12 (the figure map names that
+paper and that part). `bio_earth_science_collection` q53 — a hand specimen of cemented grains —
+also carried the same `image`, so it showed a plant-reproduction figure. The link was removed and
+`needs_figure` set to true: the question does need a figure, it just has not been cut yet.
+Before binding a file, check `tools/figure-maps/` for the paper and part it was cut for.
