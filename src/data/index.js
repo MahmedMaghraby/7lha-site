@@ -76,6 +76,34 @@ export const paperCleanLabel = (pid) => {
   const en = S.isEnglishSubject((PAPERS[pid] || {}).subject);
   return en ? (rejoined || raw) : toArabicDigits(rejoined || raw);
 };
+// سطر فوق السؤال: رقم السؤال ونوع الورقة وبس. اسم المادة موجود في العنوان
+// والـbreadcrumb، وجمل المصدر والتوثيق («نسخة من ورقة الوزارة…»، «تجميع معلم»)
+// مكانها مش في وش الطالب.
+const ORD_WORDS = {
+  'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثانى': 2, 'الثالث': 3, 'الرابع': 4,
+  'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10,
+};
+const AR_DIGITS_S = '٠١٢٣٤٥٦٧٨٩';
+const toArDigits = (v) => String(v).replace(/[0-9]/g, (d) => AR_DIGITS_S[+d]);
+
+export const paperShortLabel = (pid) => {
+  const p = PAPERS[pid] || {};
+  const raw = String(p.label || '');
+  const y = paperExamYear(pid) || '';
+  if (/دور\s*(?:أول|اول)|first session/i.test(raw)) return `الدور الأول ${y}`.trim();
+  if (/دور\s*(?:ثاني|ثان|تاني)|second session/i.test(raw)) return `الدور الثاني ${y}`.trim();
+  if (/استرشادي/.test(raw)) {
+    const paren = raw.match(/\((\d{1,2})\)/);
+    const word = raw.match(/الاسترشادي\s+(?:ال)?([\u0600-\u06FF]+)/);
+    let n = '';
+    if (paren) n = paren[1];
+    else if (word && ORD_WORDS[word[1]]) n = ORD_WORDS[word[1]];
+    return `استرشادي${n ? ' نموذج ' + toArDigits(n) : ''} ${y}`.trim();
+  }
+  if (/تدريب/.test(raw)) return `اختبار تدريبي ${y}`.trim();
+  return paperCleanLabel(pid);
+};
+
 // نوع الورقة: الورق اللي إجابته من إعدادنا (marks_source = guidance) بيتعامل
 // كاسترشادي مش وزاري — عشان مايتحسبش في عدّاد امتحانات الوزارة.
 export const paperKind = (pid) => {

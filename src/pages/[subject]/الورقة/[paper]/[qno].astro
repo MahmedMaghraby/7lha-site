@@ -7,7 +7,7 @@ import FigureBlock from '../../../../components/FigureBlock.astro';
 import SolutionPanel from '../../../../components/SolutionPanel.astro';
 import StatsPanel from '../../../../components/StatsPanel.astro';
 import { maybeSample } from '../../../../lib/preview.js';
-import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, subjectPath, figureExists, figureDims } from '../../../../data/index.js';
+import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, subjectPath, figureExists, figureDims, paperShortLabel } from '../../../../data/index.js';
 import { splitSteps } from '../../../../data/content.auto.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../../lib/supabase-public.js';
 import { singleQuestionLd } from '../../../../lib/schema.js';
@@ -60,7 +60,7 @@ const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذ
 const needsTex = hasTex(q.text) || choices.some(hasTex) || solBlocks.concat(otherBlocks).some(hasTex) || hasTex(hintTxt);
 const chips = [
   ch ? { label: ch.name, href: chapterUrl(q.subject, ch) } : null,
-  q.paper ? { label: p ? p.label : '' } : null,
+  q.paper ? { label: paperShortLabel(q.paper) } : null,
   { label: isEn ? `Q${nb.index}` : `س ${num(nb.index, q.subject)}` },
   Number(q.marks) > 0 ? {
     label: isEn

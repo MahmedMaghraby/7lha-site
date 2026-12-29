@@ -190,7 +190,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
             const right = picked !== null && String(picked) === String(q.answer);
             return (
               <section className="pq" data-id={q.id} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
-                <div className="qmeta">سؤال {ar(q.qno)} · {q.paperLabel} · {q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'}</div>
+                <div className="qmeta">سؤال {ar(q.qno)}{q.paperLabel ? ' · ' + q.paperLabel : ''}</div>
                 <h2 className="qtext">{q.text}</h2>
                 {q.img && (
                   <figure className="fig">

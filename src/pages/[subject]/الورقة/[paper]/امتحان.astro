@@ -2,7 +2,7 @@
 import { isEnglishSubject } from '../../../../lib/subject-lang.js';
 import Base from '../../../../layouts/Base.astro';
 import PracticeApp from '../../../../components/PracticeApp.jsx';
-import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperUrl, subjectUrl, questionUrl, num, ar, figureExists, gradeShort, subjectPath } from '../../../../data/index.js';
+import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperShortLabel, paperUrl, subjectUrl, questionUrl, num, ar, figureExists, gradeShort, subjectPath } from '../../../../data/index.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => papersOf(s.id)
@@ -24,7 +24,7 @@ const questions = list.map((q) => ({
   choices: q.choices || null,
   answer: typeof q.answer === 'number' ? q.answer : null,
   steps: q.steps, final: q.final, hint: q.hint || '', img: figureExists(q.img) ? q.img : null, imgAlt: q.imgAlt || '',
-  paperLabel: q.paper ? paperOf(q.paper).label : '',
+  paperLabel: q.paper ? paperShortLabel(q.paper) : '',
   href: questionUrl(q),
 }));
 ---
