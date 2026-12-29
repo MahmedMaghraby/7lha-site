@@ -56,3 +56,20 @@ paper and that part). `bio_earth_science_collection` q53 — a hand specimen of 
 also carried the same `image`, so it showed a plant-reproduction figure. The link was removed and
 `needs_figure` set to true: the question does need a figure, it just has not been cut yet.
 Before binding a file, check `tools/figure-maps/` for the paper and part it was cut for.
+
+## `image = ''` is not the same as `image is null` (2026-12-29)
+675 rows carry an empty string, not null. `image is not null` counts them and overstates how many
+figures the site has. Count with `coalesce(nullif(image,''), null) is not null`.
+
+## Curriculum gaps found by sampling (2026-12-29)
+- English (lang1): grammar units have no lesson for conditionals (if-clauses), yet they are
+  tested; conditional items are currently parked under 2-1 reading comprehension.
+- History: no lesson for French colonisation of Morocco (Algeria 5-1, Tunisia 5-2, Libya 5-3,
+  Gulf 5-4); a 1906 Algeciras/Tangier item sits under 5-3.
+- applied-math: "resultant of forces in space" had no lesson; 6-2 was created by hand.
+- Geology: 16 geology lessons (س-1..س-16) and 197 questions live under `biology`, while the
+  `geology` subject has no chapters/lessons and 23 unplaced questions.
+- Lesson numbers/slugs are coupled (slug embeds the number), so new lessons go at the end of
+  their chapter and are positioned by sort_order only.
+- `papers` had no `updated_at`; its audit trigger failed every papers update (42703) until
+  2026-12-29.
