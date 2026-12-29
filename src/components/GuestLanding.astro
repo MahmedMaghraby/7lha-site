@@ -7,7 +7,9 @@ import { TRACKS, SYSTEMS } from '../lib/tracks.js';
 const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
 
 const systems = SYSTEMS.filter((s) => s.visible).map((s) => ({ id: s.id, label: s.label }));
-const tracks = TRACKS.filter((t) => t.visible).map((t) => ({ id: t.id, label: t.label, system: t.system, lang: t.lang }));
+// شعبة نظامها مخفي متعرضش خالص — اللي الطالب بيشوفه لازم يشتغل.
+const visSystems = new Set(systems.map((s) => s.id));
+const tracks = TRACKS.filter((t) => t.visible && visSystems.has(t.system)).map((t) => ({ id: t.id, label: t.label, system: t.system, lang: t.lang }));
 ---
 <section class="lp">
   <header class="lp-head">
