@@ -1,56 +1,73 @@
 ---
-// الهيدر العلوي الرفيع: البراند (موبايل) + شريحة النظام والمسار + البحث + الوضع الليلي + الدخول.
-import { TRACKS, SYSTEMS } from '../lib/tracks.js';
-const trackLabels = Object.fromEntries(TRACKS.map((t) => [t.id, t.short || t.label]));
-const trackFull = Object.fromEntries(TRACKS.map((t) => [t.id, t.label]));
-const systemLabels = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.label]));
+// الهيدر العلوي الرفيع: البراند + اسم الطالب (لو مسجل) + البحث + أخطائي + الوضع الليلي.
+// شريحة الشعبة اتشالت من هنا: محمد اختارها وهو بيسجل، مش محتاج يشوفها كل مرة.
+// «دخول / سجّل» للزائر بس.
 const { searchIcon = true } = Astro.props;
 ---
-<header class="app-topbar">
+<header class="app-topbar" id="appTop">
   <div class="app-top-group">
     <a class="app-brand" href="/">
       <img src="/logo-32.png" width="28" height="28" alt="" />
       <span>حلّها</span>
     </a>
-    <button class="app-track-chip" type="button" id="trackChip" title="تغيير النظام والمسار">
-      <span id="trackChipText">اختار شعبتك</span>
-      <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-    </button>
+    <span class="app-user" id="appUser" hidden></span>
   </div>
 
-  <div class="app-top-group">
+  <div class="app-top-group app-member-only" id="appMemberTools" hidden>
     {searchIcon && (
       <a class="app-icon-btn" href="/بحث/" aria-label="ابحث في نص الأسئلة" title="بحث">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.6-3.6" /></svg>
       </a>
     )}
+    <a class="app-icon-btn" href="/أخطائي/" aria-label="أخطائي" title="أخطائي">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01" /><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /></svg>
+    </a>
     <button class="app-icon-btn app-theme-toggle" type="button" id="themeBtn" aria-label="الوضع الليلي" aria-pressed="false" title="الوضع الليلي">
       <svg class="ic th-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.4v2.2M12 19.4v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
       <svg class="ic th-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
     </button>
-    <a class="app-login" href="/دخول/" data-auth-link>دخول</a>
+  </div>
+
+  <div class="app-top-group app-guest-only" id="appGuestTools">
+    <a class="app-login" href="/دخول/">دخول</a>
+    <a class="app-signup" href="/تسجيل/">سجّل</a>
   </div>
 </header>
 
-<script is:inline define:vars={{ trackLabels, trackFull, systemLabels }}>
+<script is:inline>
 (function () {
-  // شريحة المسار بتقرا الاختيار المحفوظ بتاع الطالب (halha:track2).
-  // بتعرض الاسم القصير عشان ما يتقطعش على الموبايل، والاسم الكامل في الـ title.
-  var el = document.getElementById('trackChipText');
-  var chip = document.getElementById('trackChip');
-  if (!el) return;
-  try {
-    var saved = JSON.parse(localStorage.getItem('halha:track2') || 'null');
-    var id = saved && (saved.track || saved.id);
-    if (id === 'bac') id = saved.bac || 'bac-eng';
-    if (id && trackLabels[id]) {
-      var sys = systemLabels[(saved && saved.system) || ''] || '';
-      el.textContent = trackLabels[id];
-      if (chip) {
-        chip.setAttribute('title', [sys, trackFull[id]].filter(Boolean).join(' · ') + ' — غيّر شعبتك');
-        chip.setAttribute('aria-label', 'شعبتك: ' + trackLabels[id] + ' — غيّر شعبتك');
-      }
+  // الحالة بتتحسب قبل أول رسم عشان مفيش وميض: الزائر بيشوف دخول/سجّل،
+  // والمسجّل بيشوف اسمه وأدواته. الاسم الكامل بييجي بعدها من البروفايل.
+  var session = null;
+  try { session = JSON.parse(localStorage.getItem('halha:session') || 'null'); } catch (e) {}
+  var user = session && session.access_token ? session.user || null : null;
+  var top = document.getElementById('appTop');
+  var nameEl = document.getElementById('appUser');
+  var memberTools = document.getElementById('appMemberTools');
+  var guestTools = document.getElementById('appGuestTools');
+  if (!top) return;
+  if (user) {
+    top.setAttribute('data-auth', 'in');
+    if (guestTools) guestTools.hidden = true;
+    if (memberTools) memberTools.hidden = false;
+    if (nameEl) {
+      var n = (user.user_metadata && (user.user_metadata.name || user.user_metadata.full_name)) || '';
+      if (!n && user.email) n = String(user.email).split('@')[0];
+      nameEl.textContent = n;
+      nameEl.hidden = !n;
     }
-  } catch (e) {}
+  } else {
+    top.setAttribute('data-auth', 'out');
+  }
 })();
+</script>
+<script>
+// الاسم الحقيقي من جدول البروفايل، بعد ما الصفحة ترسم (مش بنستنى الرد عشان الرسم).
+import { currentUser, loadProfile } from '../lib/auth.js';
+const el = document.getElementById('appUser');
+if (el && currentUser()) {
+  loadProfile().then((p) => {
+    if (p && p.name) { el.textContent = p.name; el.hidden = false; }
+  }).catch(() => {});
+}
 </script>

@@ -15,6 +15,10 @@ const tracks = TRACKS.filter((t) => t.visible).map((t) => ({ id: t.id, label: t.
       <img src="/logo-32.png" width="30" height="30" alt="" />
       <span>حلّها</span>
     </a>
+    <div class="lp-head-links">
+      <a class="lp-head-login" href="/دخول/">دخول</a>
+      <a class="lp-head-signup" href="/تسجيل/">سجّل</a>
+    </div>
   </header>
 
   <div class="lp-hero">
@@ -196,7 +200,20 @@ const tracks = TRACKS.filter((t) => t.visible).map((t) => ({ id: t.id, label: t.
     padding: var(--s-4) var(--s-4) var(--s-6);
   }
   .lp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
-  .lp-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.05rem; }
+  .lp-head-links { display: flex; align-items: center; gap: 8px; }
+.lp-head-login {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 14px;
+  border-radius: var(--r-full); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  font-size: .84rem; font-weight: 700; text-decoration: none;
+}
+.lp-head-signup {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px;
+  border-radius: var(--r-full); border: 1px solid var(--primary);
+  background: var(--primary); color: var(--primary-contrast);
+  font-size: .84rem; font-weight: 700; text-decoration: none;
+}
+.lp-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.05rem; }
   .lp-brand img { border-radius: var(--r-sm); }
 
   .lp-btn {

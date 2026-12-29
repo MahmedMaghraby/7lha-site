@@ -201,6 +201,32 @@ html[data-auth="signed"] .guest-only { display: none !important; }
 }
 .app-login:hover { border-color: var(--primary); color: var(--primary); }
 
+/* اسم الطالب جنب اللوجو (مسجّل بس) — سطر واحد وبقص لو طويل */
+.app-user {
+  max-width: 40vw;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-signup {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border: 1px solid var(--primary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.app-signup:hover { filter: brightness(1.05); }
+
 /* سويتش الوضع الليلي: الشمس بتدور وتصغر والقمر بيطلع مكانها */
 .app-theme-toggle { position: relative; overflow: hidden; }
 .app-theme-toggle .ic {
@@ -297,7 +323,8 @@ body.focus-mode .app-main {
 @media (max-width: 640px) {
   .app-topbar { padding: 0 var(--s-2); }
   .app-brand span { display: none; }
-  .app-track-chip { max-width: 132px; padding: 5px 9px; font-size: 0.72rem; }
+  .app-user { max-width: 34vw; font-size: 0.78rem; }
+  .app-signup { height: 34px; padding: 0 10px; font-size: 0.78rem; }
   .app-topbar .app-icon-btn { width: 34px; height: 34px; }
   .app-login { padding: 0 10px; height: 34px; font-size: 0.78rem; }
 }
