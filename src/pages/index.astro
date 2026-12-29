@@ -2,19 +2,15 @@
 import Home from '../layouts/Home.astro';
 import '../styles/home-landing.css';
 import PrefsDialog from '../components/PrefsDialog.astro';
-import SubjectCard from '../components/SubjectCard.astro';
-import motivation from '../data/motivation.json';
-import TrialBanner from '../components/TrialBanner.astro';
 import GuestLanding from '../components/GuestLanding.astro';
-import { allSubjects, subjectUrl, papersOf, ar } from '../data/index.js';
+import HomeDash from '../components/HomeDash.astro';
+import { allSubjects, papersOf } from '../data/index.js';
 
 const subs = allSubjects();
 const questions = subs.reduce((n, s) => n + s.count, 0);
 const chapters = subs.reduce((n, s) => n + s.chapterCount, 0);
 // عدّاد الورق = الأوراق اللي ليها صفحة فعلية (أسئلة أو PDF).
 const papers = subs.reduce((n, s) => n + papersOf(s.id).length, 0);
-const isEn = (s) => /_en$/.test(String(s.id));
-const top = subs.slice(0, 6);
 ---
 <Home
   title="حلّها — ذاكرت؟ حلّها."
@@ -22,78 +18,8 @@ const top = subs.slice(0, 6);
   path="/"
 >
   <div class="app-only">
-  <section class="hl-hero ui-card ui-card-lg">
-    <p class="hl-eyebrow">ثانوية عامة · بكالوريا · ٢٠٢٦</p>
-    <h1 class="hl-h1">ذاكرت؟ <span>حلّها.</span></h1>
-    <p class="hl-sub">كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة.</p>
-    <div class="hl-cta">
-      <a class="ui-btn ui-btn-primary" href="/تجربة/">
-        <span>جرّب سؤال</span>
-        <svg class="ic nudge" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6" /></svg>
-      </a>
-      <a class="ui-btn ui-btn-secondary" href="/المواد/">اختار مادتك</a>
-    </div>
-    <p class="hl-motiv" id="hlMotiv" aria-live="polite"></p>
-    <div class="hl-stats">
-      <div class="hl-stat"><b class="tabular">{ar(questions)}</b><span>سؤال</span></div>
-      <div class="hl-stat"><b class="tabular">{ar(papers)}</b><span>ورقة</span></div>
-      <div class="hl-stat"><b class="tabular">{ar(chapters)}</b><span>باب</span></div>
-    </div>
-  </section>
-
-  <TrialBanner />
-
-  <section class="hl-sec">
-    <div class="ui-row-between">
-      <h2 class="hl-sec-h">موادك</h2>
-      <a class="hl-more" href="/المواد/">كل المواد
-        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-      </a>
-    </div>
-    <div class="hl-subjects">
-      {top.map((s) => (
-        <SubjectCard
-          href={subjectUrl(s.id)}
-          name={s.name}
-          meta={isEn(s) ? 'ثالثة ثانوي · إنجليزي' : 'ثالثة ثانوي'}
-          count={ar(s.count)}
-          en={isEn(s)}
-          slug={s.id}
-        />
-      ))}
-    </div>
-  </section>
-
-  <section class="hl-sec">
-    <h2 class="hl-sec-h">إزاي حلّها بتشتغل</h2>
-    <div class="hl-steps">
-      <div class="ui-card hl-step">
-        <span class="hl-step-n tabular">١</span>
-        <b>اختار مادتك والباب</b>
-        <span>موادك مرتبة باب باب، وكل باب دروسه.</span>
-      </div>
-      <div class="ui-card hl-step">
-        <span class="hl-step-n tabular">٢</span>
-        <b>حلّ سؤال بسؤال</b>
-        <span>اختار إجابتك وشوف صح ولا غلط على طول.</span>
-      </div>
-      <div class="ui-card hl-step">
-        <span class="hl-step-n tabular">٣</span>
-        <b>شوف الشرح خطوة بخطوة</b>
-        <span>كل خطوة في الحل مكتوبة، مش إجابة بس.</span>
-      </div>
-    </div>
-  </section>
-
-  <script is:inline define:vars={{ lines: motivation.map((m) => m.text) }}>
-    (function () {
-      var el = document.getElementById('hlMotiv');
-      if (!el || !lines || !lines.length) return;
-      el.textContent = lines[Math.floor(Math.random() * lines.length)];
-    })();
-  </script>
-
-  <PrefsDialog autoOpen={true} after="/" />
+    <HomeDash />
+    <PrefsDialog autoOpen={true} after="/" />
   </div>
 
   <div class="guest-only">

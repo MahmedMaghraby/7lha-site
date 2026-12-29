@@ -1,0 +1,239 @@
+---
+// الرئيسية للمسجل: أربع بلوكات — كمّل من حيث ما وقفت، كويز، خطة النهاردة، الجدول.
+// كروت المواد مكانها صفحة «موادك»، مش هنا.
+import { allSubjects, papersOf, paperQuestions, paperCleanLabel, paperUrl, questionUrl, subjectUrl } from '../data/index.js';
+import { TRACKS, subjectsOfTrack } from '../lib/tracks.js';
+import motivation from '../data/motivation.json';
+
+const subs = allSubjects();
+const nameOf = Object.fromEntries(subs.map((s) => [s.id, s.name]));
+
+// كل ورقة فيها أسئلة: عشان «كمّل من حيث ما وقفت» يعرف اسم المادة والورقة من الكود المحفوظ.
+const papers = {};
+for (const s of subs) {
+  for (const pid of papersOf(s.id)) {
+    const n = paperQuestions(pid).length;
+    if (!n) continue;
+    papers[pid] = { s: s.id, l: paperCleanLabel(pid), n, u: paperUrl(s.id, pid) };
+  }
+}
+
+// سؤال واحد جاهز لكل مادة — الكويز السريع بيختار منه على حسب شعبة الطالب.
+const samples = {};
+for (const s of subs) {
+  const pid = papersOf(s.id).find((p) => paperQuestions(p).length);
+  if (!pid) continue;
+  const q = paperQuestions(pid)[0];
+  samples[s.id] = { u: questionUrl(q), l: paperCleanLabel(pid) };
+}
+
+// مواد كل شعبة بلغتها (مع مواد التخصص) — عشان الكويز ما يجيبش سؤال من مادة مش بتاعته.
+const trackSubjects = Object.fromEntries(
+  TRACKS.map((t) => [
+    t.id,
+    [...subjectsOfTrack(t.id), ...(t.elective || []).map((e) => (t.lang === 'en' ? e.en : e.ar))]
+      .filter(Boolean)
+      .filter((sl) => samples[sl]),
+  ])
+);
+
+// روابط المواد بتحسب على السيرفر (الاسم العربي هو جزء اللينك)
+const subjectUrls = Object.fromEntries(subs.map((s) => [s.id, subjectUrl(s.id)]));
+
+const lines = motivation.map((m) => m.text);
+const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+---
+<section class="hd">
+  <header class="hd-head">
+    <p class="hd-eyebrow" id="hdToday"></p>
+    <h1 class="hd-h1">أهلاً بيك</h1>
+    <p class="hd-motiv" id="hdMotiv"></p>
+  </header>
+
+  <div class="hd-grid">
+    <section class="hd-card hd-continue" id="hdContinue">
+      <h2 class="hd-h2">كمّل من حيث ما وقفت</h2>
+      <p class="hd-empty" id="hdContinueEmpty">لسه مابدأتش حل. اختار مادتك وابدأ أول سؤال.</p>
+      <div id="hdContinueBody" hidden>
+        <p class="hd-line"><b id="hdContinuePaper"></b></p>
+        <p class="hd-meta" id="hdContinueMeta"></p>
+        <a class="hd-btn" id="hdContinueLink" href="/المواد/">كمّل</a>
+      </div>
+      <a class="hd-btn hd-btn-ghost" id="hdContinueStart" href="/المواد/">اختار مادة</a>
+    </section>
+
+    <section class="hd-card hd-quiz">
+      <h2 class="hd-h2">كويز</h2>
+      <p class="hd-empty">سؤال واحد سريع من موادك، على طول.</p>
+      <a class="hd-btn" id="hdQuizLink" href="/المواد/">ابدأ سؤال</a>
+    </section>
+
+    <section class="hd-card hd-plan">
+      <h2 class="hd-h2">خطة النهاردة <span class="hd-count" id="hdPlanCount"></span></h2>
+      <ul class="hd-tasks" id="hdTasks">
+        <li><label><input type="checkbox" data-task="mistakes" /> راجع الأسئلة اللي غلطت فيها</label></li>
+        <li><label><input type="checkbox" data-task="quiz" /> حل كويز سريع</label></li>
+        <li><label><input type="checkbox" data-task="subject" /> ذاكر درس من مادة من موادك</label></li>
+      </ul>
+      <p class="hd-meta">بتتحفظ على جهازك، وبتتصفّر كل يوم.</p>
+    </section>
+
+    <section class="hd-card hd-week">
+      <h2 class="hd-h2">الجدول</h2>
+      <p class="hd-meta">جدول مراجعة مقترح على موادك.</p>
+      <ul class="hd-week-list" id="hdWeek"></ul>
+    </section>
+  </div>
+</section>
+
+<script is:inline define:vars={{ papers, samples, trackSubjects, subjectUrls, nameOf, days, lines }}>
+(function () {
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); };
+
+  // مواد الطالب من شعبة محفوظة (أو كل المواد لو مفيش شعبة)
+  var mySubjects = null;
+  try {
+    var t = JSON.parse(localStorage.getItem('halha:track2') || 'null');
+    var tid = t && (t.track || t.id);
+    if (tid === 'bac') tid = t.bac || 'bac-eng';
+    if (tid && trackSubjects[tid] && trackSubjects[tid].length) mySubjects = trackSubjects[tid];
+  } catch (e) {}
+  if (!mySubjects) mySubjects = Object.keys(samples);
+
+  // التاريخ بالعربي
+  var el = document.getElementById('hdToday');
+  if (el) {
+    var d = new Date();
+    el.textContent = days[d.getDay()] + ' · ' + ar(d.getDate()) + '/' + ar(d.getMonth() + 1);
+  }
+  var mot = document.getElementById('hdMotiv');
+  if (mot && lines && lines.length) mot.textContent = lines[Math.floor(Math.random() * lines.length)];
+
+  // ١) كمّل من حيث ما وقفت: أحدث جلسة محفوظة على الجهاز
+  var last = null;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k || k.indexOf('halha:p:') !== 0) continue;
+      var pid = k.slice(8);
+      if (!papers[pid]) continue;
+      var v = JSON.parse(localStorage.getItem(k) || 'null');
+      if (!v || !v.t) continue;
+      if (!last || v.t > last.t) last = { t: v.t, pos: v.pos || 0, pid: pid, answered: v.a ? Object.keys(v.a).length : 0 };
+    }
+  } catch (e) {}
+
+  var body = document.getElementById('hdContinueBody');
+  var empty = document.getElementById('hdContinueEmpty');
+  var start = document.getElementById('hdContinueStart');
+  if (last) {
+    var p = papers[last.pid];
+    var paper = document.getElementById('hdContinuePaper');
+    var meta = document.getElementById('hdContinueMeta');
+    var link = document.getElementById('hdContinueLink');
+    if (paper) paper.textContent = (nameOf[p.s] || p.s) + ' — ' + p.l;
+    if (meta) meta.textContent = 'جاوبت ' + ar(last.answered) + ' من ' + ar(p.n) + ' سؤال';
+    if (link) link.setAttribute('href', p.u);
+    if (body) body.hidden = false;
+    if (empty) empty.hidden = true;
+    if (start) start.hidden = true;
+  }
+
+  // ٢) كويز: سؤال من مادة عشوائية من مواد الطالب
+  var quiz = document.getElementById('hdQuizLink');
+  if (quiz && mySubjects.length) {
+    var pick = mySubjects[Math.floor(Math.random() * mySubjects.length)];
+    if (samples[pick]) quiz.setAttribute('href', samples[pick].u);
+  }
+
+  // ٣) خطة النهاردة: ٣ مهام بتتحفظ لليوم وبس
+  var key = 'halha:plan:' + new Date().toISOString().slice(0, 10);
+  var plan = {};
+  try { plan = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
+  var boxes = document.querySelectorAll('#hdTasks input[data-task]');
+  var count = document.getElementById('hdPlanCount');
+  function paintPlan() {
+    var done = 0;
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) done++;
+    if (count) count.textContent = ar(done) + ' من ' + ar(boxes.length);
+  }
+  for (var b = 0; b < boxes.length; b++) {
+    (function (box) {
+      box.checked = !!plan[box.getAttribute('data-task')];
+      box.addEventListener('change', function () {
+        plan[box.getAttribute('data-task')] = box.checked;
+        try { localStorage.setItem(key, JSON.stringify(plan)); } catch (e) {}
+        paintPlan();
+      });
+    })(boxes[b]);
+  }
+  paintPlan();
+
+  // ٤) الجدول: مادة لكل يوم من مواد الطالب، وبيتكرر لو المواد أقل من ٧
+  var week = document.getElementById('hdWeek');
+  if (week && mySubjects.length) {
+    var today = new Date().getDay();
+    var html = '';
+    for (var n = 0; n < 7; n++) {
+      var slug = mySubjects[n % mySubjects.length];
+      var isToday = n === today;
+      html += '<li class="' + (isToday ? 'is-today' : '') + '">'
+        + '<span class="hd-day">' + days[n] + '</span>'
+        + '<a href="' + subjectUrlOf(slug) + '">' + (nameOf[slug] || slug) + '</a>'
+        + '</li>';
+    }
+    week.innerHTML = html;
+  }
+  function subjectUrlOf(slug) {
+    return subjectUrls[slug] || '/المواد/';
+  }
+})();
+</script>
+
+<style is:global>
+  .hd { display: flex; flex-direction: column; gap: var(--s-4); }
+  .hd-head { display: flex; flex-direction: column; gap: 4px; }
+  .hd-eyebrow { margin: 0; font-size: .8rem; font-weight: 600; color: var(--text-muted); }
+  .hd-h1 { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--text); }
+  .hd-motiv { margin: 2px 0 0; font-size: .92rem; color: var(--text-muted); }
+
+  .hd-grid { display: grid; gap: var(--s-3); grid-template-columns: 1fr; align-items: start; }
+  .hd-card {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 18px; border: 1px solid var(--border); border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .hd-h2 { margin: 0; font-size: 1.02rem; font-weight: 700; color: var(--text); display: flex; gap: 8px; align-items: baseline; }
+  .hd-count { font-size: .8rem; font-weight: 600; color: var(--text-muted); }
+  .hd-empty { margin: 0; font-size: .9rem; line-height: 1.7; color: var(--text-muted); }
+  .hd-line { margin: 0; font-size: .98rem; color: var(--text); }
+  .hd-meta { margin: 0; font-size: .82rem; color: var(--text-muted); }
+
+  .hd-btn {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 20px; border-radius: var(--r-full);
+    background: var(--primary); color: var(--primary-contrast);
+    font: inherit; font-weight: 700; font-size: .9rem; text-decoration: none;
+    border: 1px solid var(--primary);
+  }
+  .hd-btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+
+  .hd-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .hd-tasks label { display: flex; align-items: center; gap: 10px; font-size: .92rem; color: var(--text); min-height: 36px; }
+  .hd-tasks input { width: 20px; height: 20px; accent-color: var(--primary); }
+  .hd-tasks input:checked + * , .hd-tasks input:checked { }
+  .hd-tasks label:has(input:checked) { color: var(--text-muted); text-decoration: line-through; }
+
+  .hd-week-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .hd-week-list li { display: flex; gap: 10px; align-items: center; padding: 7px 8px; border-radius: var(--r-sm); font-size: .9rem; }
+  .hd-week-list li.is-today { background: var(--surface-subtle); font-weight: 700; }
+  .hd-day { min-width: 62px; color: var(--text-muted); font-size: .82rem; }
+  .hd-week-list a { color: var(--text); text-decoration: none; }
+
+  @media (min-width: 760px) {
+    .hd-grid { grid-template-columns: 1fr 1fr; }
+    .hd-continue, .hd-plan { grid-column: span 1; }
+  }
+</style>
