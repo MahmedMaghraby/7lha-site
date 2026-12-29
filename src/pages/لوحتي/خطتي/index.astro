@@ -1,0 +1,232 @@
+---
+import BoxPage from '../../../components/BoxPage.astro';
+import { boxById } from '../../../lib/support.js';
+import { trackMap, subjectNames } from '../../../lib/support-data.js';
+const b = boxById('my-plan');
+---
+<BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
+  <form class="mp-add" id="mpAdd" autocomplete="off">
+    <input id="mpText" type="text" maxlength="140" placeholder="اكتب مهمة… مثال: أراجع باب الحركة" aria-label="مهمة جديدة" />
+    <button type="submit" class="mp-addbtn">أضف</button>
+  </form>
+  <p class="mp-hint" id="mpHint" hidden></p>
+
+  <section class="mp-sec" id="mpTodaySec">
+    <h2 class="mp-h2">النهاردة</h2>
+    <ul class="mp-list" id="mpToday"></ul>
+    <p class="mp-empty" id="mpEmpty" hidden>لسه مفيش مهام. اكتب أول واحدة فوق.</p>
+  </section>
+
+  <section class="mp-sec" id="mpNextSec" hidden>
+    <h2 class="mp-h2">بكرة واللي بعده</h2>
+    <ul class="mp-list" id="mpNext"></ul>
+  </section>
+
+  <p class="mp-note">نفس القايمة دي بتظهر في «خطة النهاردة» في الرئيسية، والتشيك متزامن في الاتنين. كلها بتتحفظ على جهازك.</p>
+  <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
+</BoxPage>
+
+<script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};window.__SN=${JSON.stringify(subjectNames)};`}></script>
+<script>
+import { ar } from '../../../lib/dash.client.js';
+import {
+  readTodos, addTodo, patchTodo, removeTodo, toggleTodo, todayTasks,
+  dayKey, readStudy, planAuto, mergeAuto,
+} from '../../../lib/tasks.js';
+
+const $ = (id) => document.getElementById(id);
+const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const today = dayKey();
+
+const map = window.__M || {};
+const SN = window.__SN || {};
+const saved = (() => { try { return JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) { return null; } })();
+let tid = saved ? (saved.track || saved.id || null) : null;
+if (tid === 'bac') tid = saved.bac || 'bac-eng';
+const track = tid ? map[tid] : null;
+const mySubjects = (track ? track.subjects : Object.keys(SN)).map((id) => ({ id, name: SN[id] || id }));
+
+// علامة صغيرة بشعار «حلّها» على المهام اللي مولّدها الموقع.
+const LOGO = '<span class="mp-logo" aria-label="من حلّها"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><text x="32" y="45" font-size="38" font-weight="600" fill="#fff" text-anchor="middle">٣</text></svg></span>';
+
+const dateLabel = (k) => {
+  if (!k) return '';
+  const d = new Date(`${k}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return '';
+  if (k === today) return 'النهاردة';
+  return `${DAYS[d.getDay()]} ${ar(d.getDate())}/${ar(d.getMonth() + 1)}`;
+};
+
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+let editing = null;
+
+const row = (t) => {
+  const li = el('li', 'mp-row');
+  li.dataset.id = t.id;
+  if (t.src === 'auto') li.dataset.src = 'auto';
+  if (t.done) li.dataset.done = '1';
+
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.className = 'mp-cb';
+  cb.checked = !!t.done;
+  cb.setAttribute('aria-label', t.text);
+  cb.addEventListener('change', () => { toggleTodo(t.id); render(); });
+  li.append(cb);
+
+  const body = el('div', 'mp-body');
+  if (editing === t.id) {
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'mp-edit';
+    inp.maxLength = 140;
+    inp.value = t.text;
+    const save = () => {
+      const v = inp.value.trim();
+      if (v) patchTodo(t.id, { text: v });
+      editing = null;
+      render();
+    };
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); save(); }
+      if (e.key === 'Escape') { editing = null; render(); }
+    });
+    inp.addEventListener('blur', save);
+    body.append(inp);
+    setTimeout(() => { inp.focus(); inp.select(); }, 0);
+  } else {
+    const line = el('div', 'mp-line');
+    if (t.src === 'auto') line.insertAdjacentHTML('afterbegin', LOGO);
+    line.append(el('span', 'mp-t', t.text));
+    body.append(line);
+    if (t.src === 'auto' && t.due) body.append(el('span', 'mp-due', dateLabel(t.due)));
+    else if (t.due) body.append(el('span', 'mp-due', dateLabel(t.due)));
+  }
+  li.append(body);
+
+  const acts = el('div', 'mp-acts');
+  if (t.href) {
+    const go = el('a', 'mp-go', 'افتح');
+    go.href = t.href;
+    acts.append(go);
+  }
+  const ed = el('button', 'mp-ico', '');
+  ed.type = 'button';
+  ed.title = 'عدّل';
+  ed.setAttribute('aria-label', 'عدّل المهمة');
+  ed.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
+  ed.addEventListener('click', () => { editing = t.id; render(); });
+  acts.append(ed);
+
+  const del = el('button', 'mp-ico mp-del', '');
+  del.type = 'button';
+  del.title = 'امسح';
+  del.setAttribute('aria-label', 'امسح المهمة');
+  del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>';
+  del.addEventListener('click', () => { removeTodo(t.id); render(); });
+  acts.append(del);
+  li.append(acts);
+
+  return li;
+};
+
+function render() {
+  const all = readTodos();
+  const now = todayTasks(all, today);
+  const later = all.filter((t) => t.due && t.due > today).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
+
+  const boxToday = $('mpToday');
+  const boxNext = $('mpNext');
+  boxToday.textContent = '';
+  now
+    .slice()
+    .sort((a, b) => Number(a.done) - Number(b.done) || (a.at || 0) - (b.at || 0))
+    .forEach((t) => boxToday.append(row(t)));
+
+  boxNext.textContent = '';
+  later.forEach((t) => boxNext.append(row(t)));
+  $('mpNextSec').hidden = later.length === 0;
+  $('mpEmpty').hidden = all.length !== 0;
+
+  const done = now.filter((t) => t.done).length;
+  const hint = $('mpHint');
+  if (now.length) {
+    hint.hidden = false;
+    hint.textContent = `${ar(done)} من ${ar(now.length)} خلصت النهاردة.`;
+  } else {
+    hint.hidden = true;
+  }
+}
+
+$('mpAdd').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const inp = $('mpText');
+  const v = inp.value.trim();
+  if (!v) { inp.focus(); return; }
+  addTodo(v);
+  inp.value = '';
+  render();
+});
+
+// الخطة الأوتوماتيكية بتتولّد من «دروسي» — بنعيد التوليد هنا كمان عشان
+// الطالب يلاقي مهام بكرة حتى لو ما فتحش «دروسي» النهاردة.
+fetch('/dash-tree.json')
+  .then((r) => r.json())
+  .then((tree) => {
+    const study = readStudy();
+    if (!Object.keys(study.days || {}).length) return;
+    const items = planAuto({ study, tree, subjects: mySubjects });
+    const added = mergeAuto(items);
+    if (added) render();
+  })
+  .catch(() => { /* من غير شجرة الدروس بنكمل بالقايمة المحفوظة */ })
+  .then(() => render());
+
+render();
+</script>
+
+<style is:global>
+.mp-add{display:flex;gap:8px;margin:20px 0 6px}
+.mp-add input{flex:1;min-width:0;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink)}
+.mp-add input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.mp-addbtn{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--btn);border:0;border-radius:12px;padding:0 20px;cursor:pointer}
+.mp-addbtn:hover{background:var(--primary-press,#113590)}
+.mp-hint{margin:2px 2px 0;font-size:13px;color:var(--ink2)}
+
+.mp-sec{margin-top:18px}
+.mp-h2{font-size:15px;font-weight:700;color:var(--ink);margin:0 2px 8px}
+.mp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mp-row{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.mp-row[data-src="auto"]{border-color:rgba(21,67,176,.34);background:linear-gradient(180deg,rgba(21,67,176,.055),rgba(21,67,176,.015))}
+.mp-row[data-done="1"]{opacity:.62}
+.mp-cb{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--gold);cursor:pointer}
+.mp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mp-line{display:flex;align-items:center;gap:7px;min-width:0}
+.mp-t{font-size:15px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.mp-row[data-done="1"] .mp-t{text-decoration:line-through}
+.mp-due{font-size:12px;color:var(--ink2)}
+.mp-row[data-src="auto"] .mp-due{color:var(--gold-text);font-weight:600}
+.mp-logo{flex:none;display:inline-flex;width:18px;height:18px;color:var(--gold)}
+.mp-logo svg{width:18px;height:18px;border-radius:5px}
+.mp-edit{width:100%;font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--gold);border-radius:9px;background:var(--surface);color:var(--ink)}
+.mp-acts{flex:none;display:flex;align-items:center;gap:2px}
+.mp-go{font-size:12.5px;font-weight:600;color:var(--gold-text);text-decoration:none;padding:6px 8px;border-radius:8px}
+.mp-go:hover{background:var(--surface-2)}
+.mp-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:var(--ink2);cursor:pointer}
+.mp-ico svg{width:17px;height:17px}
+.mp-ico:hover{background:var(--surface-2);color:var(--ink)}
+.mp-del:hover{color:#B42318}
+.mp-empty{margin:8px 2px 0;font-size:14px;color:var(--ink2)}
+.mp-note{margin:24px 0 0;font-size:13px;line-height:1.8;color:var(--ink2)}
+@media (max-width:520px){
+  .mp-row{padding:12px 11px;gap:9px}
+  .mp-t{font-size:14px}
+  .mp-ico{width:30px;height:30px}
+}
+</style>
