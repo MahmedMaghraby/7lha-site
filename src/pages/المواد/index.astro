@@ -40,19 +40,12 @@ const trackData = Object.fromEntries(
   title="موادي — حلّها"
   description="اختار مادتك، وهتلاقي الأبواب والأسئلة محلولة خطوة بخطوة."
   path="/المواد/"
-  crumbs={[{ href: '/', label: 'الرئيسية' }, { label: 'موادي' }]}
 >
   <section class="sb-hero">
-    <h1 class="sb-h1">موادي</h1>
-    <p class="sb-sub" id="sbSub">{subLine} · {countText('سؤال', total)} · {countText('باب', totalCh)}.</p>
+    <h1 class="sb-h1" id="sbTrackName">موادي</h1>
   </section>
 
-  <div class="sb-lang" id="sbLangSwitch" hidden></div>
-
   <section class="hl-sec">
-    <div class="ui-row-between">
-      <h2 class="hl-sec-h" id="sbTrackTitle">مواد شعبتك</h2>
-    </div>
     <p class="sb-note" id="sbNote" hidden></p>
     <div class="hl-subjects" id="sbTrackList">
       {subs.map((s) => (
@@ -82,7 +75,6 @@ const { trackData, subStats } = JSON.parse(document.getElementById('sbData').tex
   // والباقي كله (بما فيه أي مادة مش في الخريطة) في «كل المواد» المطوية.
   var list = document.getElementById('sbTrackList');
 
-  var title = document.getElementById('sbTrackTitle');
   var count = document.getElementById('sbOthersCount');
   var note = document.getElementById('sbNote');
   if (!list) return;
@@ -113,35 +105,6 @@ const { trackData, subStats } = JSON.parse(document.getElementById('sbData').tex
   if (id === 'bac') id = saved.bac || null;
   var data = id ? trackData[id] : null;
   if (!data) { renderCount(); return; }
-
-  // سويتش عربي/لغات — لبكالوريا ٢ بس. ثانوية عامة زي ما هي.
-  // بيغيّر لغة الشعبة المحفوظة وبيعيد تحميل الصفحة، فالفلتر بيشتغل من جديد.
-  var langHost = document.getElementById('sbLangSwitch');
-  if (langHost && data.lang) {
-    var altId = data.lang === 'en' ? data.baseId : data.baseId + '-en';
-    var altData = trackData[altId];
-    if (altData) {
-      var mk = function (on, label, targetId, targetLang) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'sb-lang-b' + (on ? ' is-on' : '');
-        b.textContent = label;
-        if (!on) {
-          b.addEventListener('click', function () {
-            var s2 = saved || {};
-            s2.track = targetId;
-            s2.lang = targetLang;
-            try { localStorage.setItem('halha:track2', JSON.stringify(s2)); localStorage.setItem('halha:lang', targetLang); } catch (e) {}
-            location.reload();
-          });
-        }
-        return b;
-      };
-      langHost.appendChild(mk(data.lang === 'ar', 'عربي', data.baseId, 'ar'));
-      langHost.appendChild(mk(data.lang === 'en', 'لغات', altId, 'en'));
-      langHost.hidden = false;
-    }
-  }
 
   // مواد الشعبة + مادة التخصص اللي اختارها
   var mine = (data.core || []).slice();
@@ -192,7 +155,8 @@ const { trackData, subStats } = JSON.parse(document.getElementById('sbData').tex
   // العدّاد بيتحسب في الآخر دايمًا، بعد كل الفلترة — مش من إجمالي الموقع.
   renderCount();
 
-  if (title && data.label) title.textContent = 'مواد ' + data.label;
+  var nameEl = document.getElementById('sbTrackName');
+  if (nameEl && data.label) nameEl.textContent = 'مواد ' + data.label;
   if (note && data.pending && data.pending.length) {
     note.textContent = 'لسه بنجهّز: ' + data.pending.join('، ') + ' — هتلاقيها هنا أول ما تنزل.';
     note.hidden = false;
@@ -211,8 +175,4 @@ const { trackData, subStats } = JSON.parse(document.getElementById('sbData').tex
   .sb-others[open] .sb-sum::after { content: '▴'; }
   .sb-sum span { color: var(--text-muted); font-weight: 600; font-size: .82rem; }
   .sb-note { margin: 6px 0 0; font-size: .84rem; color: var(--text-muted); }
-  /* سويتش عربي/لغات — بكالوريا ٢ بس */
-  .sb-lang { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 var(--s-4); border: 1px solid var(--border); border-radius: 999px; background: var(--surface, #fff); }
-  .sb-lang-b { border: 0; background: transparent; padding: 7px 18px; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 600; color: var(--text-muted); cursor: pointer; }
-  .sb-lang-b.is-on { background: var(--accent, #113590); color: #fff; cursor: default; }
 </style>
