@@ -1,0 +1,44 @@
+---
+// صفحة نصائح: أقسام، وكل قسم فيه بنود قصيرة عملية. بتتستخدم في «نصائح المراجعة»
+// و«نصائح المراكم» عشان الشكل يبقى واحد.
+import BoxPage from './BoxPage.astro';
+const { box, parts = [], last = null } = Astro.props;
+---
+<BoxPage title={box.title} lead={box.lead} icon={box.icon} path={box.href}>
+  {parts.map((p) => (
+    <section class="tp-sec">
+      <h2 class="tp-h">{p.t}</h2>
+      {p.intro && <p class="tp-intro">{p.intro}</p>}
+      <ul class="tp-list">
+        {p.items.map((it) => (<li class="tp-item">{it}</li>))}
+      </ul>
+    </section>
+  ))}
+
+  {last && (
+    <div class="tp-last">
+      <b>{last.b}</b>
+      <p>{last.p}</p>
+      {last.href && <a class="tp-go" href={last.href}>{last.label}</a>}
+    </div>
+  )}
+
+  <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
+</BoxPage>
+
+<style is:global>
+.tp-sec{margin-top:22px}
+.tp-h{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 6px}
+.tp-intro{margin:0 0 10px;font-size:13.5px;line-height:1.85;color:var(--ink2)}
+.tp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tp-item{position:relative;padding:13px 40px 13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:14.5px;line-height:1.85;color:var(--ink)}
+.tp-item::before{content:"";position:absolute;inset-inline-start:15px;top:19px;width:8px;height:8px;border-radius:999px;background:var(--gold);opacity:.7}
+.tp-last{margin-top:26px;padding:18px;border:1px dashed var(--line2);border-radius:16px;background:var(--surface)}
+.tp-last b{font-size:16px;color:var(--ink)}
+.tp-last p{margin:6px 0 14px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.tp-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--btn);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.tp-go:hover{background:var(--primary-press,#113590)}
+@media (max-width:520px){
+  .tp-item{font-size:13.5px;line-height:1.8;padding:12px 34px 12px 14px}
+}
+</style>
