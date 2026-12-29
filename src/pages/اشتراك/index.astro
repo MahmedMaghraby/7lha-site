@@ -1,0 +1,147 @@
+---
+import Home from '../../layouts/Home.astro';
+import '../../styles/auth.css';
+import { payReady, WALLET, PRICES } from '../../lib/payments.js';
+import { allSubjects } from '../../data/index.js';
+
+// مسار الدفع اليدوي: تحويل على المحفظة، وإحنا بنفتح الاشتراك من /admin/.
+// مفيش بوابة دفع ولا رسوم.
+//
+// مفيش سعر ولا رقم محفظة ولا فورم على الصفحة طول ما السويتش في lib/payments.js
+// مقفول — محمد قال متعرضش سعر ولا تطلب دفع قبل ما رقم المحفظة يوصل.
+const ready = payReady();
+const subjects = allSubjects().map((s) => ({ id: s.id, name: s.name }));
+const ar = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+---
+<Home sirius title="الاشتراك — حلّها" description="افتح المواد كلها بتحويل على المحفظة، وإحنا بنفتح الاشتراك بإيدينا." path="/اشتراك/" noindex>
+<div class="sx-auth">
+
+  <section class="sx-auth-card">
+    <span class="sx-auth-mark" aria-hidden="true">٣</span>
+
+    {!ready && (
+      <>
+        <h1 class="sx-auth-h1" style="margin-top:10px">الاشتراك <em>قريب.</em></h1>
+        <p class="sg-note" style="font-size:14px">
+          بنجهّز طريقة فتح المواد. الحل والتصفح شغالين عادي من غير اشتراك لحد ما نعلن.
+        </p>
+        <a class="sx-auth-btn" href="/المواد/" style="margin-top:14px">روح لموادك</a>
+      </>
+    )}
+
+    {ready && (
+      <>
+        <h1 class="sx-auth-h1">افتح <em>موادك.</em></h1>
+        <p class="sg-note">الأسعار:</p>
+        <ul class="pay-prices">
+          {PRICES.map((p) => (
+            <li><span>{p.title}</span><b>{ar(p.amount)} جنيه</b></li>
+          ))}
+        </ul>
+
+        <p class="sg-q">حوّل على المحفظة</p>
+        <div class="pay-wallet">
+          <b>{WALLET.provider}</b>
+          <span class="pay-num" dir="ltr">{WALLET.number}</span>
+          {WALLET.name && <span class="sg-note">باسم {WALLET.name}</span>}
+        </div>
+
+        <p class="sg-q">وبعد التحويل</p>
+        <ol class="pay-steps">
+          <li>اكتب بياناتك تحت وابعت رقم عملية التحويل (أو صورة الإثبات).</li>
+          <li>بنراجع التحويل، وبنفتح المواد اللي دفعت عليها.</li>
+          <li>هتلاقي المواد مفتوحة على حسابك في نفس اليوم إن شاء الله.</li>
+        </ol>
+
+        <form class="sx-auth-form" id="pay" novalidate>
+          <label>الاسم <input name="name" autocomplete="name" required /></label>
+          <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
+          <fieldset class="pay-subjects">
+            <legend class="sg-q">المواد اللي حوّلت عليها</legend>
+            {subjects.map((s) => (
+              <label class="sg-opt"><input type="checkbox" name="subjects" value={s.id} /> <span>{s.name}</span></label>
+            ))}
+          </fieldset>
+          <label>المبلغ اللي حوّلته <input name="amount" inputmode="numeric" placeholder="٥٠" /></label>
+          <label>رقم عملية التحويل <input name="ref" autocomplete="off" placeholder="من رسالة المحفظة" /></label>
+          <label>لينك صورة الإثبات <span class="sg-opt">(اختياري)</span> <input name="proof" type="url" placeholder="https://" /></label>
+          <p class="sg-err" id="err" aria-live="polite"></p>
+          <button class="sx-auth-btn" type="submit">ابعت الطلب</button>
+          <p class="sx-auth-msg" id="msg" aria-live="polite"></p>
+        </form>
+      </>
+    )}
+  </section>
+
+  <section class="sx-auth-txt">
+    <p class="sx-auth-tag">الاشتراك</p>
+    <h1 class="sx-auth-h1">تحويل <em>وبس.</em></h1>
+    <p class="sx-auth-lede">
+      مفيش كارت ولا بوابة دفع. بتحوّل على المحفظة، وبنفتح الاشتراك بإيدينا على حسابك.
+    </p>
+  </section>
+
+</div>
+</Home>
+
+<style is:global>
+  .pay-prices{list-style:none;margin:8px 0 16px;padding:0}
+  .pay-prices li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line,#DDE4EF);font-size:15px;color:var(--ink,#0B1730)}
+  .pay-prices li b{color:var(--accent,#113590)}
+  .pay-wallet{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line,#DDE4EF);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--surface,#FFFFFF)}
+  .pay-num{font-size:20px;font-weight:700;letter-spacing:.5px;color:var(--ink,#0B1730)}
+  .pay-steps{margin:0 0 14px;padding-inline-start:20px;font-size:14px;line-height:1.7;color:var(--ink2,#5B6B85)}
+  .pay-subjects{border:0;margin:0;padding:0;min-width:0}
+</style>
+
+<script>
+  const URLB = 'https://ylsxufyurxyfojgwywbg.supabase.co';
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlsc3h1Znl1cnh5Zm9qZ3d5d2JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMDM5NTksImV4cCI6MjExMzc3OTk1OX0.tPqv3C4A2rwX0SSIDOURtAlfeXHLMFMJFzmIpkilviQ';
+  const form = document.getElementById('pay');
+  if (form) {
+    const err = document.getElementById('err');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = ''; msg.textContent = '';
+      let session = null;
+      try { session = JSON.parse(localStorage.getItem('halha:session') || 'null'); } catch (x) { session = null; }
+      if (!session || !session.access_token) { err.textContent = 'سجّل دخول الأول عشان نربط الطلب بحسابك.'; return; }
+      const f = new FormData(form);
+      const subjects = f.getAll('subjects');
+      if (!subjects.length) { err.textContent = 'اختار المادة أو المواد اللي حوّلت عليها.'; return; }
+      const body = {
+        user_id: (session.user || {}).id,
+        name: String(f.get('name') || '').trim(),
+        phone: String(f.get('phone') || '').trim(),
+        subjects,
+        amount: Number(String(f.get('amount') || '').replace(/[^0-9]/g, '')) || null,
+        transfer_ref: String(f.get('ref') || '').trim() || null,
+        proof_url: String(f.get('proof') || '').trim() || null,
+      };
+      if (!body.name || !body.phone) { err.textContent = 'الاسم والموبايل مطلوبين.'; return; }
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        const res = await fetch(URLB + '/rest/v1/payment_requests', {
+          method: 'POST',
+          headers: {
+            apikey: KEY,
+            Authorization: 'Bearer ' + session.access_token,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error((await res.text()).slice(0, 160));
+        form.reset();
+        msg.textContent = 'وصلنا طلبك. هنراجع التحويل ونفتحلك المواد.';
+      } catch (ex) {
+        err.textContent = 'الطلب ما اتبعتش. جرّب تاني أو كلّمنا.';
+        console.error('payment request failed', ex);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+</script>

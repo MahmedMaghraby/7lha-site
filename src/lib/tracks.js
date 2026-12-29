@@ -43,7 +43,8 @@ export const SYSTEMS = [
   { id: 'thanaweya', label: 'ثانوية عامة', visible: true },
   { id: 'bac2', label: 'بكالوريا ٢', visible: true },
   { id: 'bac3', label: 'بكالوريا ٣', visible: false },
-  { id: 'legacy', label: 'نظام قديم', visible: true },
+  // نظام قديم اتشال (٢٩ ديسمبر ٢٠٢٦).
+  { id: 'legacy', label: 'نظام قديم', visible: false },
 ];
 
 export const LANGS = [
@@ -67,8 +68,8 @@ const branch = (id, label, system, core, elective = []) => ({ id, label, system,
 
 const BRANCHES = [
   // الجيولوجيا مش مادة في منهج ٢٠٢٦/٢٠٢٧ (قرار ٢٣٤/٢٠٢٥ ومفيش كتاب جيولوجيا على
-  // سيرفر الوزارة للسنة دي). اللي فضل منها بقي باب جوه كتاب الأحياء. فمينفعش
-  // تظهر لطالب ثانوية عامة — بتظهر بس للي بيختار «نظام قديم».
+  // سيرفر الوزارة للسنة دي). اللي فضل منها بقي باب جوه كتاب الأحياء. فمش في
+  // أي مسار على الموقع لحد ما أسئلتها تتنقل للدروس الصح.
   branch('sci-bio', 'علمي علوم', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics]),
   branch('sci-math', 'علمي رياضة', 'thanaweya',
@@ -99,12 +100,9 @@ const BRANCHES = [
   branch('bac3-arts', 'الآداب والفنون', 'bac3',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
     [S('psych-bac3', null, null, 'علم النفس'), S('geo-bac3', null, null, 'الجغرافيا')]),
-  branch('old-sci-bio', 'علمي علوم (قديم)', 'legacy',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics, SUBJECTS.geology]),
-  branch('old-sci-math', 'علمي رياضة (قديم)', 'legacy',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS['applied-math'], SUBJECTS.chemistry, SUBJECTS.physics]),
-  branch('old-arts', 'أدبي (قديم)', 'legacy',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.psychology, SUBJECTS.philosophy]),
+  // مفيش «نظام قديم» خلاص (قرار محمد ٢٩ ديسمبر): كل الأسئلة بقت في دروس المنهج
+  // الجديد. المسارات القديمة اتشالت من هنا مش اتخفت، عشان أي حد لسه مخزّن اختيار
+  // قديم يرجع للاندنج بدل ما يشوف مواد مش في منهجه.
 ];
 
 const buildTrack = (b, lang) => {
