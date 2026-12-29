@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
 import { isEnglishSubject } from './subject-lang.js';
+export { isEnglishSubject };
 
 /* مقاس الشكل الحقيقي من الهيدر بتاع ملف WebP. الصفحة كانت بتحجز ١٢٠٠×٦٧٥
    لكل صورة، وده مش مقاس أغلبهم، فالصورة بتزيح المحتوى لما تحمل. */
