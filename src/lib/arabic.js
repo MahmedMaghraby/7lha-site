@@ -35,3 +35,20 @@ export const stripEnglishGloss = (text) =>
     /(?<=[\u0600-\u06FF])\s*\(([^()]{1,80})\)/g,
     (m, inner) => (isEnglishGloss(inner) ? '' : m)
   );
+
+// صيغة العدد بالعربي — دالة واحدة لكل عدّاد في الموقع.
+// 1: «سؤال واحد» · 2: مثنى («سؤالان») · 3-10: جمع («6 أسئلة») · 11+: مفرد منصوب («1668 سؤالًا»).
+// نفس القاعدة للمادة والباب، والكلمات هي اللي بتتغيّر.
+const COUNT_FORMS = {
+  'مادة': { one: 'مادة واحدة', two: 'مادتان', few: 'مواد', many: 'مادة' },
+  'سؤال': { one: 'سؤال واحد', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا' },
+  'باب': { one: 'باب واحد', two: 'بابان', few: 'أبواب', many: 'بابًا' },
+};
+export const countText = (noun, n) => {
+  const f = COUNT_FORMS[noun] || COUNT_FORMS['مادة'];
+  const k = Number(n) || 0;
+  if (k === 1) return f.one;
+  if (k === 2) return f.two;
+  if (k >= 3 && k <= 10) return k + ' ' + f.few;
+  return k + ' ' + f.many;
+};

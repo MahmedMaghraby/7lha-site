@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import SubjectCard from '../../components/SubjectCard.astro';
 import { allSubjects, ar, unitWord, gradeShort } from '../../data/index.js';
+import { countText } from '../../lib/arabic.js';
 import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../../lib/tracks.js';
 
 const subs = allSubjects();
@@ -13,8 +14,7 @@ const isEn = (s) => s.lang === 'en';
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
 // صيغة العدد: «مادة واحدة» · «مادتين» · «6 مواد» · «27 مادة».
-const countWord = (n) => (n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتين' : n >= 3 && n <= 10 ? n + ' مواد' : n + ' مادة');
-const subLine = 'عندك ' + countWord(subs.length);
+const subLine = 'عندك ' + countText('مادة', subs.length);
 
 // خريطة الشعبة → موادها بلغتها هي، ومواد التخصص اللي جواها.
 // بتتبعت للمتصفح عشان الترتيب يحصل بعد ما نعرف اختيار الطالب المحفوظ.
@@ -38,7 +38,7 @@ const trackData = Object.fromEntries(
 >
   <section class="sb-hero">
     <h1 class="sb-h1">موادي</h1>
-    <p class="sb-sub" id="sbSub">{subLine} · {total} سؤال · {totalCh} باب.</p>
+    <p class="sb-sub" id="sbSub">{subLine} · {countText('سؤال', total)} · {countText('باب', totalCh)}.</p>
   </section>
 
   <div class="sb-lang" id="sbLangSwitch" hidden></div>
@@ -65,7 +65,10 @@ const trackData = Object.fromEntries(
 
 </Base>
 
-<script is:inline define:vars={{ trackData, subStats }}>
+<script type="application/json" id="sbData" set:html={JSON.stringify({ trackData, subStats })}></script>
+<script>
+import { countText } from '../../lib/arabic.js';
+const { trackData, subStats } = JSON.parse(document.getElementById('sbData').textContent);
 (function () {
   // الشعبة محفوظة في المتصفح (halha:track2): مواد الشعبة بلغتها هي الأول،
   // والباقي كله (بما فيه أي مادة مش في الخريطة) في «كل المواد» المطوية.
@@ -90,10 +93,8 @@ const trackData = Object.fromEntries(
       var st = subStats[c.getAttribute('data-slug')];
       if (st) { qn += st.q || 0; chn += st.ch || 0; }
     });
-    // المفرد والجمع: «عندك 6 مواد» غلط، و«عندك 1 مواد» أوحش.
-    var n = shown.length;
-    var word = n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتين' : (n >= 3 && n <= 10) ? arNum(n) + ' مواد' : arNum(n) + ' مادة';
-    sub.textContent = 'عندك ' + word + ' · ' + arNum(qn) + ' سؤال · ' + arNum(chn) + ' باب.';
+    // المفرد والجمع من نفس دالة الموقع (countText)، مش من سطر محلي.
+    sub.textContent = 'عندك ' + countText('مادة', shown.length) + ' · ' + countText('سؤال', qn) + ' · ' + countText('باب', chn) + '.';
   };
 
 
@@ -181,9 +182,6 @@ const trackData = Object.fromEntries(
     if (!isMine[c.getAttribute('data-slug')]) c.parentNode.removeChild(c);
   });
   // العدّاد بيتحسب في الآخر دايمًا، بعد كل الفلترة — مش من إجمالي الموقع.
-  renderCount();
-
-  // العدّاد فوق بيتحسب من نفس الكروت اللي على الصفحة، مفيش مصدر تاني للرقم.
   renderCount();
 
   if (title && data.label) title.textContent = 'مواد ' + data.label;
