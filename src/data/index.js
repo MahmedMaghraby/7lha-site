@@ -91,8 +91,11 @@ export const subjectBySlug = (name) => Object.values(SUBJECT_INFO).find((s) => s
 export const questionByNo = (sid, pid, qno) => QUESTIONS.find((q) => q.subject === sid && q.paper === pid && String(q.qno) === String(qno));
 
 // أوراق المادة مجمّعة بالشكل اللي صفحة الامتحانات محتاجاه: سنة → نماذج
+// ورقة من غير ولا سؤال مش بتظهر في القايمة: صف بـ«٠ سؤالًا» بيوهم الطالب إن
+// الموقع ناقص. صفحة الورقة نفسها بتفضل موجودة لو ليها PDF، عشان اللينك القديم
+// والملف الأصلي ما يضيعوش.
 export const paperTree = (sid) =>
-  papersOf(sid).reduce((years, pid) => {
+  papersOf(sid).filter((pid) => paperQuestions(pid).length > 0).reduce((years, pid) => {
     const y = paperYear(pid);
     const bucket = years.find((x) => x.year === y);
     const entry = { pid, label: paperOf(pid).label, unofficial: S.paperIsUnofficial(pid), official: S.paperIsOfficial(pid), guidance: S.paperIsGuidanceModel(pid), kind: paperKind(pid), count: paperQuestions(pid).length, url: S.paperUrl(sid, pid) };
