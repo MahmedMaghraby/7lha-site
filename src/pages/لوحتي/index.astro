@@ -100,7 +100,7 @@ const trackMap = Object.fromEntries(
 <script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};`}></script>
 <script>
 import { ar, solved } from '../../lib/dash.client.js';
-import { userKey } from '../../lib/stats.js';
+import { userKey, userId } from '../../lib/stats.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../lib/supabase-public.js';
 
 const $ = (id) => document.getElementById(id);
@@ -182,7 +182,13 @@ if (!keep) {
     days.forEach((d) => { counts[dayKey(d)] = Number(local[dayKey(d)]) || 0; });
     drawWeek(days, counts);
     const since = new Date(days[0].getTime());
-    const qs = `attempts?select=answered_at&user_key=eq.${encodeURIComponent(userKey())}`
+    // المسجّل بيتقرأ بحسابه (يفتح من أي جهاز يلاقي أرقامه)، والزائر بمفتاح
+    // جهازه — مفيش خلط بين الاتنين.
+    const me = userId();
+    const who = me
+      ? `user_id=eq.${encodeURIComponent(me)}`
+      : `user_key=eq.${encodeURIComponent(userKey())}`;
+    const qs = `attempts?select=answered_at&${who}`
       + `&answered_at=gte.${encodeURIComponent(since.toISOString())}&limit=2000`;
     fetch(`${SUPABASE_URL}/rest/v1/${qs}`, {
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },

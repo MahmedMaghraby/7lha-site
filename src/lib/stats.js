@@ -86,6 +86,17 @@ export const bumpDay = () => {
   } catch (e) { /* مقفول */ }
 };
 
+// صاحب الحساب (لو داخل). بنقراه من الجلسة المحفوظة بدل ما نستورد auth هنا
+// عشان مفيش دورة استيراد بين الملفين.
+export const userId = () => {
+  try {
+    const s = JSON.parse(localStorage.getItem('halha:session') || 'null');
+    return (s && s.user && s.user.id) || null;
+  } catch (e) {
+    return null;
+  }
+};
+
 export const userKey = () => {
   try {
     let k = localStorage.getItem('halha:user');
@@ -132,7 +143,7 @@ const queueAttempt = (externalId, chosen, isCorrect) => {
 };
 
 const sendAttempt = async (id, chosen, isCorrect) => {
-  const payload = { question_id: id, user_key: userKey(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect, referral_code: readRef() };
+  const payload = { question_id: id, user_key: userKey(), user_id: userId(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect, referral_code: readRef() };
   try {
     const res = await fetch(`${URL_BASE}/rest/v1/attempts`, {
       method: 'POST',
@@ -149,7 +160,7 @@ const sendAttempt = async (id, chosen, isCorrect) => {
     // for the whole row and the student's answer is lost. So a rejected write is
     // retried without the column: a lost attribution is a missing number, a lost
     // attempt is a broken site.
-    const { referral_code: _drop, ...base } = payload;
+    const { referral_code: _drop, user_id: _dropOwner, ...base } = payload;
     const retry = await fetch(`${URL_BASE}/rest/v1/attempts`, {
       method: 'POST',
       headers: headers({ Prefer: 'return=minimal' }),
