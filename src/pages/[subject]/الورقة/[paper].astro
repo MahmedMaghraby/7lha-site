@@ -2,7 +2,7 @@
 import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort, questionUrl, chapterById } from '../../../data/index.js';
+import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperIsOfficial, paperIsGuidanceModel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort, questionUrl, chapterById } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 import { quizLd, questionLd } from '../../../lib/schema.js';
 
@@ -74,6 +74,8 @@ const HELD_WHY = isEn
 <div id="paperHead">
   <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
   <h1 class="q-h1">{label}</h1>
+  {paperIsOfficial(pid) && <p class="q-sub"><span class="p-tag p-tag-off">{isEn ? 'Ministry paper' : 'ورقة وزارة'}</span></p>}
+  {!paperIsOfficial(pid) && paperIsGuidanceModel(pid) && <p class="q-sub"><span class="p-tag">{isEn ? 'Guidance model' : 'نموذج استرشادي'}</span></p>}
   <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{empty ? 'PDF' : `${num(list.length, sid)} ${qWord(sid)}`}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
   {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
   {!empty && (
@@ -138,5 +140,7 @@ const HELD_WHY = isEn
 .q-pdfcard-t small{font-size:13px;color:var(--muted)}
 .q-pdfcard-go{font-size:14px;font-weight:600;color:#1543B0}
 .q-emptyline{margin-top:16px;max-width:46ch}
+  .p-tag{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;border:1px solid var(--line,#DDE4EF);font-size:.78rem;font-weight:700;color:var(--ink2)}
+  .p-tag-off{background:var(--primary,#2563EB);border-color:transparent;color:#fff}
 </style>
 </Quiet>

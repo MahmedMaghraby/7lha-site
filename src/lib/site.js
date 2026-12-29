@@ -105,6 +105,18 @@ export const cleanPaperLabel = (raw) =>
     .replace(/\s*[—–-]\s*$/, '')
     .trim();
 
+// ورقة وزارة حقيقية؟ العمود بييجي من الداتابيز (is_official_paper). غيابه = لأ.
+export const paperIsOfficial = (pid) => (PAPERS[pid] || {}).is_official_paper === true;
+
+// «نموذج استرشادي» = ورقة مش وزارية واسمها نفسه بيقول إنها نموذج/استرشادي.
+// باقي الأوراق (نماذج أسبوعية وأسئلة تدريب) مابتاخدش بادج عشان ما نتهمهاش إنها
+// كلام الوزارة.
+export const paperIsGuidanceModel = (pid) => {
+  const p = PAPERS[pid] || {};
+  if (p.is_official_paper === true) return false;
+  return /استرشادي|استرشادية|نموذج/.test(`${p.label || ''} ${p.full || ''}`);
+};
+
 export const paperIsUnofficial = (pid) => {
   const p = PAPERS[pid] || {};
   const t = `${p.label || ''} ${p.full || ''}`;

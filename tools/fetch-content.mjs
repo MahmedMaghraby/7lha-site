@@ -204,6 +204,8 @@ const main = async () => {
         name_ar: p.name_ar || '',
         year: p.year ? String(p.year) : '',
         kind: p.kind || 'model',
+        // ورقة وزارة حقيقية (العمود جديد في الداتابيز). غيابه = مش ورقة وزارة.
+        is_official_paper: p.is_official_paper === true || p.is_official_paper === 'true' || p.is_official_paper === 1,
         url: p.url || '',
         // Where a paper's answers come from. Only 'ministry' is ever shown to a
         // reader; every other value renders as silence, which is the design.

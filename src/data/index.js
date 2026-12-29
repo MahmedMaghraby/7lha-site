@@ -52,6 +52,9 @@ export const paperAcademicYear = (pid) => {
 };
 // الاسم اللي بيتعرض للطالب: من غير اسم ملف، ومن غير قوس جواه كلمة ملف/pdf،
 // وبأرقام عربية. الاسم الخام بيفضل زي ما هو في القاعدة والفهرس.
+export const paperIsOfficial = (pid) => S.paperIsOfficial(pid);
+export const paperIsGuidanceModel = (pid) => S.paperIsGuidanceModel(pid);
+
 export const paperCleanLabel = (pid) => {
   const raw = String((PAPERS[pid] && PAPERS[pid].label) || '');
   const cleaned = raw
@@ -92,7 +95,7 @@ export const paperTree = (sid) =>
   papersOf(sid).reduce((years, pid) => {
     const y = paperYear(pid);
     const bucket = years.find((x) => x.year === y);
-    const entry = { pid, label: paperOf(pid).label, unofficial: S.paperIsUnofficial(pid), kind: paperKind(pid), count: paperQuestions(pid).length, url: S.paperUrl(sid, pid) };
+    const entry = { pid, label: paperOf(pid).label, unofficial: S.paperIsUnofficial(pid), official: S.paperIsOfficial(pid), guidance: S.paperIsGuidanceModel(pid), kind: paperKind(pid), count: paperQuestions(pid).length, url: S.paperUrl(sid, pid) };
     if (bucket) bucket.papers.push(entry);
     else years.push({ year: y, papers: [entry] });
     return years;
