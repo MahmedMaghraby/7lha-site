@@ -237,16 +237,19 @@ if (!keep) {
 .sup-set:hover{border-color:var(--gold);color:var(--ink)}
 .sup-set:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-.sup-stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:16px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.sup-st{display:inline-flex;align-items:baseline;gap:6px;font-size:14px;color:var(--ink2);white-space:nowrap}
+/* شريط الإحصائيات: ٤ خانات في سطر واحد على الشاشة الكبيرة، و٢×٢ على الموبايل —
+   عشان «أيام متواصلة» ما ينزلش لوحده على سطر. */
+.sup-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;margin:16px 0 4px;padding:12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sup-st{display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:14px;color:var(--ink2);white-space:nowrap;padding:0 10px;min-width:0}
 .sup-st b{font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.sup-st i{font-style:normal}
-.sup-st+.sup-st{border-inline-start:1px solid var(--line);padding-inline-start:18px}
-@media (max-width:520px){
-  .sup-stats{gap:6px 12px;padding:11px 13px}
-  .sup-st{font-size:13px}
+.sup-st i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.sup-st+.sup-st{border-inline-start:1px solid var(--line)}
+@media (max-width:560px){
+  .sup-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 4px;row-gap:8px}
+  .sup-st{font-size:12.5px;padding:0 6px;gap:5px}
   .sup-st b{font-size:16px}
-  .sup-st+.sup-st{padding-inline-start:12px}
+  .sup-st:nth-child(odd){border-inline-start:0}
+  .sup-st:nth-child(n+3){border-top:1px solid var(--line);padding-top:8px}
 }
 
 .sup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 8px}

@@ -1,12 +1,157 @@
 ---
 import BoxPage from '../../../components/BoxPage.astro';
 import { boxById } from '../../../lib/support.js';
+import { trackMap, subjectNames } from '../../../lib/support-data.js';
 const b = boxById('timetable');
 ---
 <BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
-  <div class="bp-soon">
-    <b>الصندوق ده لسه بيتجهّز</b>
-    <span>هنا جدولك الأسبوعي: مادة كل يوم على قد اللي فاضل من وقتك، وبتعدّله زي ما تحب.</span>
+  <p class="tt-intro">لكل يوم مادة. غيّر أي يوم من هنا، والتغيير بيوصل على طول لصفحة «دروسي» والخطة الأوتوماتيكية — نفس الحاجة في مكانين.</p>
+
+  <div class="tt-week" id="ttWeek"></div>
+
+  <div class="tt-foot">
+    <button type="button" class="tt-auto" id="ttAuto">وزّع موادي على الأسبوع</button>
+    <span class="tt-hint">التوزيع بيحط كل مادة في يوم، ولو عندك مواد أكتر من ٧ بيتكرر بالترتيب.</span>
   </div>
+
   <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
 </BoxPage>
+
+<script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};window.__SN=${JSON.stringify(subjectNames)};`}></script>
+<script>
+import { ar } from '../../../lib/dash.client.js';
+import { readStudy, writeStudy, lessonsOf } from '../../../lib/tasks.js';
+
+const $ = (id) => document.getElementById(id);
+const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+const map = window.__M || {};
+const SN = window.__SN || {};
+const saved = (() => { try { return JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) { return null; } })();
+let tid = saved ? (saved.track || saved.id || null) : null;
+if (tid === 'bac') tid = saved.bac || 'bac-eng';
+const track = tid ? map[tid] : null;
+const mySubjects = (track ? track.subjects : Object.keys(SN)).map((id) => ({ id, name: SN[id] || id }));
+
+let tree = {};
+const study = readStudy();
+if (!study.days || typeof study.days !== 'object') study.days = {};
+if (!study.done || typeof study.done !== 'object') study.done = {};
+
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+// المادة اللي في يوم معيّن (أول مادة متعلّمة على اليوم ده).
+const subjectOfDay = (d) => mySubjects.find((s) => study.days[s.id] === d) || null;
+
+const nextLesson = (sid) => {
+  const lessons = lessonsOf(tree, sid);
+  const done = new Set(study.done[sid] || []);
+  return lessons.find((l) => !done.has(l.key)) || null;
+};
+
+const setDay = (d, sid) => {
+  // مادة واحدة في اليوم: لو اخترت مادة، شيلها من أي يوم تاني.
+  Object.keys(study.days).forEach((k) => { if (study.days[k] === d) delete study.days[k]; });
+  if (sid) study.days[sid] = d;
+  writeStudy(study);
+  render();
+};
+
+const dayRow = (d) => {
+  const row = el('div', 'tt-row');
+  const today = new Date().getDay();
+  if (d === today) row.dataset.today = '1';
+
+  const head = el('div', 'tt-head');
+  head.append(el('b', 'tt-day', DAYS[d]));
+  if (d === today) head.append(el('span', 'tt-now', 'النهاردة'));
+
+  const sel = document.createElement('select');
+  sel.className = 'tt-sel';
+  sel.setAttribute('aria-label', `مادة ${DAYS[d]}`);
+  const rest = document.createElement('option');
+  rest.value = '';
+  rest.textContent = 'راحة / مفيش';
+  sel.append(rest);
+  mySubjects.forEach((s) => {
+    const o = document.createElement('option');
+    o.value = s.id;
+    o.textContent = s.name;
+    sel.append(o);
+  });
+  const cur = subjectOfDay(d);
+  sel.value = cur ? cur.id : '';
+  sel.addEventListener('change', () => setDay(d, sel.value));
+  head.append(sel);
+  row.append(head);
+
+  if (cur) {
+    const l = nextLesson(cur.id);
+    const line = el('div', 'tt-next');
+    if (l) {
+      line.append(el('span', 'tt-nl', `الجاي: ${l.title}`));
+      const go = el('a', 'tt-go', 'ابدأ');
+      go.href = `${l.href}?lesson=${encodeURIComponent(l.key)}`;
+      line.append(go);
+    } else {
+      line.append(el('span', 'tt-nl', 'خلّصت دروس المادة دي كلها.'));
+    }
+    row.append(line);
+  }
+  return row;
+};
+
+function render() {
+  const box = $('ttWeek');
+  box.textContent = '';
+  if (!mySubjects.length) {
+    box.append(el('p', 'tt-intro', 'مش عارفين موادك. اختار شعبتك من الإعدادات.'));
+    return;
+  }
+  for (let d = 0; d < 7; d += 1) box.append(dayRow(d));
+}
+
+$('ttAuto').addEventListener('click', () => {
+  // توزيع بسيط: مادة لكل يوم بالترتيب، وبيتكرر لو المواد أكتر من ٧.
+  Object.keys(study.days).forEach((k) => delete study.days[k]);
+  mySubjects.forEach((s, i) => { study.days[s.id] = i % 7; });
+  writeStudy(study);
+  render();
+});
+
+fetch('/dash-tree.json')
+  .then((r) => r.json())
+  .then((t) => { tree = t || {}; render(); })
+  .catch(() => { render(); });
+</script>
+
+<style is:global>
+.tt-intro{margin:18px 0 6px;font-size:14.5px;line-height:1.85;color:var(--ink2);max-width:64ch}
+.tt-week{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.tt-row{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px}
+.tt-row[data-today="1"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.tt-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tt-day{font-size:15px;font-weight:700;color:var(--ink);min-width:66px}
+.tt-now{font-size:11px;font-weight:700;color:var(--gold-text);background:var(--surface-2);border-radius:999px;padding:3px 9px}
+.tt-sel{margin-inline-start:auto;font:inherit;font-size:13.5px;padding:8px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;min-width:150px}
+.tt-sel:focus{outline:2px solid var(--gold);outline-offset:1px}
+.tt-next{display:flex;align-items:center;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.tt-nl{flex:1;min-width:0;font-size:13px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
+.tt-go{flex:none;font-size:12.5px;font-weight:700;color:var(--gold-text);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 13px}
+.tt-go:hover{border-color:var(--gold);background:var(--surface-2)}
+.tt-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.tt-auto{font:inherit;font-size:13.5px;font-weight:700;color:var(--gold-text);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:10px 16px;cursor:pointer}
+.tt-auto:hover{border-color:var(--gold);background:var(--surface-2)}
+.tt-hint{font-size:12.5px;line-height:1.7;color:var(--ink2);flex:1;min-width:180px}
+@media (max-width:520px){
+  .tt-row{padding:11px 12px}
+  .tt-day{min-width:auto;font-size:14px}
+  .tt-sel{width:100%;margin-inline-start:0;margin-top:8px}
+  .tt-next{flex-wrap:wrap;gap:8px}
+}
+</style>

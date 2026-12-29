@@ -1,12 +1,212 @@
 ---
 import BoxPage from '../../../components/BoxPage.astro';
 import { boxById } from '../../../lib/support.js';
+import { trackMap, subjectNames } from '../../../lib/support-data.js';
 const b = boxById('notes');
 ---
 <BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
-  <div class="bp-soon">
-    <b>الصندوق ده لسه بيتجهّز</b>
-    <span>هنا هتكتب نوتسك بنفسك، مربوطة بالمادة والدرس، وتفضل محفوظة على جهازك ترجع لها في أي وقت.</span>
+  <form class="nt-add" id="ntAdd" autocomplete="off">
+    <div class="nt-top">
+      <select id="ntSub" class="nt-sel" aria-label="المادة">
+        <option value="">من غير مادة</option>
+      </select>
+      <button type="submit" class="nt-save">احفظ النوتة</button>
+    </div>
+    <textarea id="ntText" class="nt-area" rows="3" maxlength="2000" placeholder="اكتب النوتة هنا… مثال: قانون العجلة المركزية = v²/r، وأتأكد من الوحدات." aria-label="نص النوتة"></textarea>
+  </form>
+
+  <div class="nt-bar" id="ntBar" hidden>
+    <div class="nt-chips" id="ntChips"></div>
+    <span class="nt-count" id="ntCount"></span>
   </div>
+
+  <div class="nt-list" id="ntList"></div>
+  <p class="nt-empty" id="ntEmpty" hidden>مفيش نوتس لسه. أول نوتة تكتبها هتظهر هنا وتبقى محفوظة على جهازك.</p>
+
   <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
 </BoxPage>
+
+<script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};window.__SN=${JSON.stringify(subjectNames)};`}></script>
+<script>
+import { ar } from '../../../lib/dash.client.js';
+
+const $ = (id) => document.getElementById(id);
+const KEY = 'halha:notes';
+
+const map = window.__M || {};
+const SN = window.__SN || {};
+const saved = (() => { try { return JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) { return null; } })();
+let tid = saved ? (saved.track || saved.id || null) : null;
+if (tid === 'bac') tid = saved.bac || 'bac-eng';
+const track = tid ? map[tid] : null;
+const mySubjects = (track ? track.subjects : Object.keys(SN)).map((id) => ({ id, name: SN[id] || id }));
+const nameOf = Object.fromEntries(mySubjects.map((s) => [s.id, s.name]));
+
+const read = () => {
+  try {
+    const a = JSON.parse(localStorage.getItem(KEY) || '[]');
+    return Array.isArray(a) ? a.filter((n) => n && n.id && typeof n.text === 'string') : [];
+  } catch (e) { return []; }
+};
+const write = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* مقفول */ } };
+const newId = () => `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+let filter = '';
+let editing = null;
+let notes = read();
+
+const dayLabel = (ts) => {
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return '';
+  const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  return `${days[d.getDay()]} ${ar(d.getDate())}/${ar(d.getMonth() + 1)}`;
+};
+
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+const paintSubjects = () => {
+  const sel = $('ntSub');
+  mySubjects.forEach((s) => {
+    const o = document.createElement('option');
+    o.value = s.id;
+    o.textContent = s.name;
+    sel.append(o);
+  });
+};
+
+const paintChips = () => {
+  const box = $('ntChips');
+  box.textContent = '';
+  const used = [...new Set(notes.map((n) => n.sid).filter(Boolean))];
+  const all = el('button', 'nt-chip' + (filter === '' ? ' on' : ''), 'الكل');
+  all.type = 'button';
+  all.addEventListener('click', () => { filter = ''; render(); });
+  box.append(all);
+  used.forEach((sid) => {
+    const c = el('button', 'nt-chip' + (filter === sid ? ' on' : ''), nameOf[sid] || sid);
+    c.type = 'button';
+    c.addEventListener('click', () => { filter = sid; render(); });
+    box.append(c);
+  });
+};
+
+const noteCard = (n) => {
+  const card = el('article', 'nt-card');
+  const head = el('div', 'nt-head');
+  if (n.sid) head.append(el('span', 'nt-tag', nameOf[n.sid] || n.sid));
+  head.append(el('span', 'nt-date', dayLabel(n.at)));
+  card.append(head);
+
+  if (editing === n.id) {
+    const ta = document.createElement('textarea');
+    ta.className = 'nt-area nt-area-sm';
+    ta.rows = 3;
+    ta.maxLength = 2000;
+    ta.value = n.text;
+    const row = el('div', 'nt-actions');
+    const save = el('button', 'nt-mini nt-mini-p', 'احفظ');
+    save.type = 'button';
+    const cancel = el('button', 'nt-mini', 'إلغاء');
+    cancel.type = 'button';
+    const doSave = () => {
+      const v = ta.value.trim();
+      notes = read().map((x) => (x.id === n.id ? { ...x, text: v || x.text, at: Date.now() } : x));
+      write(notes);
+      editing = null;
+      render();
+    };
+    save.addEventListener('click', doSave);
+    cancel.addEventListener('click', () => { editing = null; render(); });
+    row.append(save, cancel);
+    card.append(ta, row);
+    setTimeout(() => ta.focus(), 0);
+    return card;
+  }
+
+  card.append(el('p', 'nt-txt', n.text));
+  const acts = el('div', 'nt-actions');
+  const ed = el('button', 'nt-mini', 'عدّل');
+  ed.type = 'button';
+  ed.addEventListener('click', () => { editing = n.id; render(); });
+  const del = el('button', 'nt-mini nt-del', 'امسح');
+  del.type = 'button';
+  del.addEventListener('click', () => {
+    notes = read().filter((x) => x.id !== n.id);
+    write(notes);
+    render();
+  });
+  acts.append(ed, del);
+  card.append(acts);
+  return card;
+};
+
+function render() {
+  notes = read();
+  const list = $('ntList');
+  list.textContent = '';
+  const shown = filter ? notes.filter((n) => n.sid === filter) : notes;
+  shown.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).forEach((n) => list.append(noteCard(n)));
+  $('ntEmpty').hidden = notes.length > 0;
+  $('ntBar').hidden = notes.length === 0;
+  $('ntCount').textContent = notes.length ? `${ar(shown.length)} من ${ar(notes.length)} نوتة` : '';
+  paintChips();
+}
+
+$('ntAdd').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ta = $('ntText');
+  const v = ta.value.trim();
+  if (!v) { ta.focus(); return; }
+  const list = read();
+  list.push({ id: newId(), text: v, sid: $('ntSub').value || '', at: Date.now() });
+  write(list);
+  ta.value = '';
+  editing = null;
+  render();
+});
+
+paintSubjects();
+render();
+</script>
+
+<style is:global>
+.nt-add{margin:20px 0 6px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px}
+.nt-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.nt-sel{font:inherit;font-size:13.5px;padding:9px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;min-width:150px}
+.nt-sel:focus{outline:2px solid var(--gold);outline-offset:1px}
+.nt-save{margin-inline-start:auto;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--btn);border:0;border-radius:11px;padding:10px 18px;cursor:pointer}
+.nt-save:hover{background:var(--primary-press,#113590)}
+.nt-area{width:100%;font:inherit;font-size:15px;line-height:1.8;padding:12px 13px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink);resize:vertical;min-height:86px}
+.nt-area:focus{outline:2px solid var(--gold);outline-offset:1px}
+.nt-area-sm{font-size:14px;min-height:80px}
+
+.nt-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px;flex-wrap:wrap}
+.nt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.nt-chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+.nt-chip.on{border-color:var(--gold);color:var(--gold-text);background:var(--surface-2)}
+.nt-count{font-size:12.5px;color:var(--ink2)}
+
+.nt-list{display:flex;flex-direction:column;gap:10px}
+.nt-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:13px 15px}
+.nt-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.nt-tag{font-size:11.5px;font-weight:700;color:var(--gold-text);background:var(--surface-2);border-radius:999px;padding:4px 10px}
+.nt-date{font-size:11.5px;color:var(--ink2)}
+.nt-txt{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.nt-actions{display:flex;gap:8px;margin-top:9px}
+.nt-mini{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 13px;cursor:pointer}
+.nt-mini:hover{color:var(--ink);border-color:var(--gold)}
+.nt-mini-p{color:#fff;background:var(--btn);border-color:var(--btn)}
+.nt-mini-p:hover{background:var(--primary-press,#113590);color:#fff}
+.nt-del:hover{color:#B42318;border-color:#B42318}
+.nt-empty{margin:14px 2px;font-size:14px;line-height:1.8;color:var(--ink2)}
+@media (max-width:520px){
+  .nt-add{padding:12px}
+  .nt-save{width:100%;margin-inline-start:0}
+  .nt-txt{font-size:13.5px}
+}
+</style>
