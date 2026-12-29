@@ -650,6 +650,36 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 :root[data-theme="dark"] .qc-card,
 :root[data-theme="night"] .qc-exp,
 :root[data-theme="dark"] .qc-exp{box-shadow:var(--shadow-sm)}
+
+/* ضغط أعلى صفحة الحل على الموبايل: الشريط والعداد والتايمر والنجمة في سطر
+   واحد رفيع، والمسافات بين الصفوف ٨px. الهدف إن نص السؤال يبدأ قبل ١٨٠px
+   وأول إجابتين يبانوا من غير سكرول — من غير ما نشيل أي عنصر. */
+@media (max-width: 760px) {
+  .q-main, .q-main.q-narrow { padding-top: 2px; }
+  .qc-head {
+    padding: 3px 2px;
+    margin: 0 0 6px;
+    gap: 6px;
+    min-height: 0;
+  }
+  .qc-head .qc-back { width: 30px; height: 30px; }
+  .qc-head .qc-star, .qc-head .qc-tool { width: 32px; height: 32px; flex: 0 0 32px; }
+  .qc-head .qc-star svg, .qc-head .qc-tool svg { width: 17px; height: 17px; }
+  .qc-count { font-size: 12.5px; }
+  .qc-time, .qc-clock { font-size: 12.5px; }
+  .qc-clock svg { width: 12px; height: 12px; }
+  .qc-card { padding: 10px 14px 12px; }
+  .qc-meta { margin: 0 0 6px; gap: 6px; }
+  .qc-meta .qc-chip { font-size: 11.5px; padding: 2px 8px; }
+  .qc-q {
+    min-height: 0;
+    margin: 0 0 10px;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  .qc-opts { gap: 8px; }
+  .q-opt, .qc-opt { min-height: 52px; padding: 10px 12px; }
+}
 </style>
 <div class="q-nav">
   {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
