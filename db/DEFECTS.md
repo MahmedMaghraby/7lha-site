@@ -121,3 +121,10 @@ Some multiple-choice questions have drawn options (`physics_2023_moe_en` q23, q2
 or circuit diagrams as the choices). The site renders choices as text, so those questions cannot be
 answered. The real fix is `options[].image` per choice; until then the whole option block can be
 carried as one image on the stem so the question is at least readable. Not done yet.
+
+## A bank block lost its instruction sentence (2026-12-29)
+`0620_41_on23_q1a` stores `stem = "(a) causes acid rain"` and `shared_stem` is null. The sentence the
+part belongs to — "Give the name of the gas that:" — is nowhere on the row, so the part reads as a
+fragment and cannot be answered on its own. The block structure lives in `options.bank` and
+`options.bankHeader` only. Every bank row needs its group instruction in `shared_stem`, or the block
+needs a group row that carries it.
