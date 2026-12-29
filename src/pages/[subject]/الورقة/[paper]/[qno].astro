@@ -87,13 +87,6 @@ const jsonld = singleQuestionLd(q, {
   <a class="qc-back" href={paperUrl(q.subject, q.paper)} aria-label={isEn ? 'Back to the paper' : 'ارجع للورقة'}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
   </a>
-  <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
-  <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
-  <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
-  <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
-  <button type="button" class="qc-tool qc-star" id="saveBtn" aria-pressed="false" aria-label={isEn ? 'Save question' : 'احفظ السؤال'} title={isEn ? 'Save' : 'احفظ'}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
-  </button>
 </div>
 <QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
   dispute={q.disputed ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
@@ -162,6 +155,16 @@ const jsonld = singleQuestionLd(q, {
 </dialog>
 
 </QuestionCard>
+
+<div class="qc-details" dir={isEn ? 'ltr' : 'rtl'}>
+  <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
+  <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
+  <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
+  <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
+  <button type="button" class="qc-tool qc-star" id="saveBtn" aria-pressed="false" aria-label={isEn ? 'Save question' : 'احفظ السؤال'} title={isEn ? 'Save' : 'احفظ'}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
+  </button>
+</div>
 {(solBlocks.length > 0 || isEssay) ? (
   <SolutionPanel
     title={solTitle}
@@ -654,6 +657,10 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 /* ضغط أعلى صفحة الحل على الموبايل: الشريط والعداد والتايمر والنجمة في سطر
    واحد رفيع، والمسافات بين الصفوف ٨px. الهدف إن نص السؤال يبدأ قبل ١٨٠px
    وأول إجابتين يبانوا من غير سكرول — من غير ما نشيل أي عنصر. */
+.qc-details{display:flex;align-items:center;gap:8px;margin:10px 2px 0;max-width:760px}
+@media (max-width: 760px) {
+  .qc-details{margin:8px 2px 0;gap:6px}
+}
 @media (max-width: 760px) {
   .q-main, .q-main.q-narrow { padding-top: 2px; }
   .qc-head {
