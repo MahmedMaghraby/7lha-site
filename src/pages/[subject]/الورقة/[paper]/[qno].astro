@@ -665,6 +665,7 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 /* شريط التقدّم كان بياخد ١٠٠٪ من عرض الصف بلا تقليص، فبيخرج بره الشاشة
    على الموبايل ويخلي الصفحة تتسحب أفقيًا وتقطع أول السطر في RTL. */
 .qc-details .qc-prog{flex:1 1 100%;width:auto;min-width:0}
+.qc-details>*{min-width:0}
 @media (max-width: 760px) {
   .qc-details{margin:8px 2px 0;gap:6px}
 }
