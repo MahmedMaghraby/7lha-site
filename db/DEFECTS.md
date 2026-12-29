@@ -80,3 +80,14 @@ fuels, alkanes, alkenes, alcohols, carboxylic acids and polymers, and none of th
 carbohydrate or a decomposition. It stays on 11.7 for now; the split needs a sub-topic.
 History papers number the printed page p as q(4p+1)..q(4p+4), and the PDF page is the printed
 page + 2. Match the question text against `question_no`, never the page arithmetic.
+
+## Figures with no source, closed on purpose (2026-12-29)
+29 rows were closed as `no_source_available` in `figure-status.csv`; do not search for them again.
+- 10 rows from 2025/2026: no ministry original online at all — the archive, the ministry server
+  and every blob tried return 404.
+- 5 geography 2024 rows: the paper exists but carries a publisher watermark inside the map
+  itself, which is not usable.
+- 2 second-session 2023 papers: not in any source.
+- 10 biology 2023 trial rows: the ministry 2023 paper has 46 questions and the trial has 40, so
+  the trial is not that paper at all.
+`bio_2023_trial` still needs a source of its own; that is an open question, not a figure gap.
