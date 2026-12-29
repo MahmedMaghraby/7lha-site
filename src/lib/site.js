@@ -368,7 +368,7 @@ export const paperTabLabel = (pid) => {
   if (g === 'guidance') return ['استرشادي', ys, n ? `— نموذج ${n}` : ''].filter(Boolean).join(' ');
   if (g === 'session') return ['دور', paperSessionNo(pid) === 2 ? 'تاني' : 'أول', ys].filter(Boolean).join(' ');
   if (g === 'training') return ['اختبار تدريبي', ys, n ? `— نموذج ${n}` : ''].filter(Boolean).join(' ');
-  return paperCleanLabel(pid);
+  return paperRawLabel(pid) || pid;
 };
 // مفتاح الترتيب: المجموعة، وبعدها الأحدث، وبعدها الدور/النموذج.
 export const paperSortKey = (pid) => {
