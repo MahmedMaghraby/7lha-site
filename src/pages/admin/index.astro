@@ -63,6 +63,9 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   </form>
   <div id="codes"></div>
 
+  <div class="sect"><b>طلبات الاشتراك</b><span class="sm" id="paycount"></span></div>
+  <div id="payreqs"></div>
+
   <div class="sect"><b>تعديل سؤال</b></div>
   <form id="find" class="sect">
     <label>دور بـ external_id أو بنص السؤال
@@ -203,7 +206,7 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     if (email.toLowerCase() !== ADMIN) { session = null; localStorage.removeItem(SKEY); return gone(); }
     show('app');
     el('who').textContent = email;
-    await Promise.all([numbers(), held(), codes()]);
+    await Promise.all([numbers(), held(), codes(), payments()]);
   };
 
   const gone = () => { hide('boot'); hide('login'); hide('app'); show('gone'); };
@@ -250,6 +253,45 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   // كودات الدعوة: كل كود بعدد الأجهزة والمحاولات وآخر نشاط. مفيش أسماء —
   // الجهاز هو الهوية الوحيدة على الموقع، فالأرقام دي أجهزة مش طلبة.
   const newToken = () => (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : String(Date.now()) + Math.random().toString(16).slice(2));
+  // طلبات الاشتراك: الطالب حوّل على المحفظة وبعت الطلب. «فعّل» بيفتح المواد
+  // اللي دفع عليها، و«ارفض» بيقفل الطلب. الاتنين بيمروا من دالتين في القاعدة
+  // بيتأكدوا إن اللي بينادي إيميل الأدمن.
+  const payments = async () => {
+    let rows = [];
+    try {
+      rows = await api('/rest/v1/payment_requests?select=id,name,phone,subjects,amount,transfer_ref,proof_url,status,created_at&status=eq.pending&order=created_at.asc&limit=200');
+    } catch (e) {
+      el('payreqs').textContent = 'جدول الطلبات لسه مش موجود في القاعدة.';
+      return;
+    }
+    el('paycount').textContent = ' — ' + rows.length + ' طلب معلّق';
+    if (!rows.length) { el('payreqs').textContent = 'مفيش طلبات معلّقة.'; return; }
+    el('payreqs').innerHTML = rows.map((r) => (
+      '<div class="r" data-id="' + esc(r.id) + '">' +
+      '<b>' + esc(r.name) + '</b> · <span dir="ltr">' + esc(r.phone) + '</span>' +
+      ' · ' + esc((r.subjects || []).join(' · ')) +
+      (r.amount ? ' · ' + esc(r.amount) + ' جنيه' : '') +
+      (r.transfer_ref ? ' · رقم التحويل <span dir="ltr">' + esc(r.transfer_ref) + '</span>' : '') +
+      (r.proof_url ? ' · <a href="' + esc(r.proof_url) + '" target="_blank" rel="noopener">الإثبات</a>' : '') +
+      ' <button data-act="ok">فعّل</button> <button data-act="no">ارفض</button>' +
+      '</div>'
+    )).join('');
+    el('payreqs').querySelectorAll('button[data-act]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.closest('[data-id]').getAttribute('data-id');
+        btn.disabled = true;
+        try {
+          const fn = btn.getAttribute('data-act') === 'ok' ? 'activate_payment_request' : 'reject_payment_request';
+          await api('/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify({ req_id: id }) });
+          await payments();
+        } catch (e) {
+          btn.disabled = false;
+          alert('ما نفعتش: ' + e.message);
+        }
+      });
+    });
+  };
+
   const codes = async () => {
     const rows = await api('/rest/v1/referral_codes?select=code,label,active,created_at,token&order=created_at.desc');
     const att = await api('/rest/v1/attempts?select=referral_code,user_key,answered_at&referral_code=not.is.null&order=answered_at.desc&limit=5000');
