@@ -2,7 +2,19 @@
 // الهيدر العلوي الرفيع: البراند + اسم الطالب (لو مسجل) + البحث + أخطائي + الوضع الليلي.
 // شريحة الشعبة اتشالت من هنا: محمد اختارها وهو بيسجل، مش محتاج يشوفها كل مرة.
 // «دخول / سجّل» للزائر بس.
+import notificationsRaw from '../data/notifications.json';
 const { searchIcon = true } = Astro.props;
+// التنبيهات: نفس أعمدة جدول notifications في الداتابيز (id/title/body/url/published_at/active).
+// لحد ما الجدول ينزل، البيانات من ملف JSON وقت البناء — والتبديل بعدين بيبقى في سطر واحد.
+const today = new Date().toISOString().slice(0, 10);
+const notifications = (notificationsRaw || [])
+  .filter((n) => n && n.active && (!n.published_at || n.published_at <= today))
+  .sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+const arDate = (iso) => {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  return `${Number(m[3])}/${Number(m[2])}`.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+};
 ---
 <header class="app-topbar" id="appTop">
   <div class="app-top-group">
@@ -14,6 +26,38 @@ const { searchIcon = true } = Astro.props;
   </div>
 
   <div class="app-top-group app-member-only" id="appMemberTools" hidden>
+    <div class="app-bell-wrap" id="bellWrap">
+      <button class="app-icon-btn app-bell" type="button" id="bellBtn" aria-label="التنبيهات" aria-expanded="false" title="التنبيهات">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></svg>
+        <span class="app-bell-dot" id="bellDot" hidden aria-hidden="true"></span>
+      </button>
+      <div class="app-bell-panel" id="bellPanel" hidden>
+        <p class="app-bell-h">التنبيهات</p>
+        {notifications.length === 0 ? (
+          <p class="app-bell-empty">مفيش تنبيهات جديدة.</p>
+        ) : (
+          <ul class="app-bell-list">
+            {notifications.map((n) => (
+              <li>
+                {n.url ? (
+                  <a class="app-bell-item" href={n.url} data-notif={n.id}>
+                    <span class="app-bell-t">{n.title}</span>
+                    {n.body && <span class="app-bell-b">{n.body}</span>}
+                    <span class="app-bell-d">{arDate(n.published_at)}</span>
+                  </a>
+                ) : (
+                  <span class="app-bell-item" data-notif={n.id}>
+                    <span class="app-bell-t">{n.title}</span>
+                    {n.body && <span class="app-bell-b">{n.body}</span>}
+                    <span class="app-bell-d">{arDate(n.published_at)}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
     {searchIcon && (
       <a class="app-icon-btn" href="/بحث/" aria-label="ابحث في نص الأسئلة" title="بحث">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.6-3.6" /></svg>
@@ -58,6 +102,39 @@ const { searchIcon = true } = Astro.props;
     }
   } else {
     top.setAttribute('data-auth', 'out');
+  }
+
+  // الجرس: نقطة لما فيه تنبيه مشوفوش، وبانل بيفتح تحته من غير ما يزق الصفحة.
+  var bellBtn = document.getElementById('bellBtn');
+  var bellPanel = document.getElementById('bellPanel');
+  var bellDot = document.getElementById('bellDot');
+  var bellWrap = document.getElementById('bellWrap');
+  if (bellBtn && bellPanel) {
+    var SEEN = 'halha:notifSeen';
+    var seen = [];
+    try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]') || []; } catch (e) {}
+    var ids = [].slice.call(bellPanel.querySelectorAll('[data-notif]')).map(function (a) { return a.getAttribute('data-notif'); });
+    var unseen = ids.filter(function (id) { return seen.indexOf(id) === -1; });
+    if (bellDot) bellDot.hidden = unseen.length === 0;
+    var closeBell = function () {
+      bellPanel.hidden = true;
+      bellBtn.setAttribute('aria-expanded', 'false');
+    };
+    bellBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = bellPanel.hidden;
+      if (!open) { closeBell(); return; }
+      bellPanel.hidden = false;
+      bellBtn.setAttribute('aria-expanded', 'true');
+      // أول ما يفتح، كل اللي ظاهر بيتعلّم مقروء والنقطة تختفي.
+      try { localStorage.setItem(SEEN, JSON.stringify(ids)); } catch (err) {}
+      if (bellDot) bellDot.hidden = true;
+    });
+    document.addEventListener('click', function (e) {
+      if (!bellWrap || bellPanel.hidden) return;
+      if (!bellWrap.contains(e.target)) closeBell();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBell(); });
   }
 })();
 </script>

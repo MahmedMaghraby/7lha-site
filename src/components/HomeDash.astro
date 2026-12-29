@@ -130,10 +130,11 @@ const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربع�
   }
 
   // ٢) كويز: سؤال من مادة عشوائية من مواد الطالب
+  // «كويز» بيفتح جلسة الكويز بمواد الطالب كلها (١٠ أسئلة، تسليم وتصحيح في الآخر).
+  // البوب أب بتاع اختيار المواد ييجي بعدين؛ لحد ساعتها بنمرر مواد الشعبة كلها.
   var quiz = document.getElementById('hdQuizLink');
-  if (quiz && mySubjects.length) {
-    var pick = mySubjects[Math.floor(Math.random() * mySubjects.length)];
-    if (samples[pick]) quiz.setAttribute('href', samples[pick].u);
+  if (quiz) {
+    quiz.setAttribute('href', '/كويز/جلسة/?s=' + encodeURIComponent((mySubjects || []).join(',')));
   }
 
   // ٣) خطة النهاردة: ٣ مهام بتتحفظ لليوم وبس

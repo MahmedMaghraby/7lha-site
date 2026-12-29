@@ -227,6 +227,52 @@ html[data-auth="signed"] .guest-only { display: none !important; }
 }
 .app-signup:hover { filter: brightness(1.05); }
 
+/* ------------------------------------------------ جرس التنبيهات */
+.app-bell-wrap { position: relative; }
+.app-bell { position: relative; }
+.app-bell-dot {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E5484D;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.app-bell-panel {
+  /* ثابت بالنسبة للشاشة وملزوق في النص: البانل مبيخرجش برّه الشاشة ولا بيزق المحتوى. */
+  position: fixed;
+  top: calc(var(--header-h) + 6px);
+  inset-inline: 16px;
+  z-index: 60;
+  width: auto;
+  max-width: 360px;
+  margin-inline: auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 18px 40px -18px rgba(11, 23, 48, .35);
+}
+.app-bell-h { margin: 0 0 8px; font-size: .82rem; font-weight: 700; color: var(--text-muted); }
+.app-bell-empty { margin: 0; font-size: .88rem; color: var(--text-muted); }
+.app-bell-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow: auto; }
+.app-bell-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  color: var(--text);
+}
+.app-bell-item:hover { background: var(--surface-subtle); }
+.app-bell-t { font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
+.app-bell-b, .app-bell-d { overflow-wrap: anywhere; }
+.app-bell-b { font-size: .8rem; line-height: 1.6; color: var(--text-muted); }
+.app-bell-d { font-size: .72rem; color: var(--text-muted); }
+
 /* سويتش الوضع الليلي: الشمس بتدور وتصغر والقمر بيطلع مكانها */
 .app-theme-toggle { position: relative; overflow: hidden; }
 .app-theme-toggle .ic {
