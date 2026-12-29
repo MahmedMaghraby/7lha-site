@@ -1,12 +1,344 @@
 ---
 import BoxPage from '../../../components/BoxPage.astro';
 import { boxById } from '../../../lib/support.js';
+import { trackMap, subjectNames } from '../../../lib/support-data.js';
 const b = boxById('cards');
 ---
 <BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
-  <div class="bp-soon">
-    <b>الصندوق ده لسه بيتجهّز</b>
-    <span>هنا كروت سؤال وجواب بتقلّبها وتقيّم نفسك عليها. الكروت نفسها لسه بتتكتب.</span>
+  <div class="fc" id="fc">
+    <section class="fc-step" id="fcStep1">
+      <h2 class="fc-h">١. اختار المادة</h2>
+      <div class="fc-subs" id="fcSubs"></div>
+    </section>
+
+    <section class="fc-step" id="fcStep2" hidden>
+      <h2 class="fc-h">٢. اختار الشابترات والدروس</h2>
+      <p class="fc-note" id="fcDemoNote" hidden></p>
+      <div class="fc-chaps" id="fcChapters"></div>
+      <div class="fc-start">
+        <button type="button" class="fc-btn" id="fcGo" disabled>ابدأ</button>
+        <span class="fc-sel" id="fcSel">مفيش دروس مختارة</span>
+      </div>
+    </section>
+
+    <section class="fc-step" id="fcSession" hidden>
+      <div class="fc-bar">
+        <span class="fc-pos" id="fcPos"></span>
+        <button type="button" class="fc-quit" id="fcQuit">اختيار تاني</button>
+      </div>
+      <button type="button" class="fc-card" id="fcCard" aria-label="اقلب الكارت">
+        <div class="fc-in">
+          <div class="fc-face fc-front">
+            <span class="fc-q" id="fcQ"></span>
+            <small class="fc-tip">دوس على الكارت تشوف الإجابة</small>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-a" id="fcA"></span>
+          </div>
+        </div>
+      </button>
+      <div class="fc-judge">
+        <button type="button" class="fc-wrong" id="fcWrong">غلط</button>
+        <button type="button" class="fc-right" id="fcRight">صح</button>
+      </div>
+      <p class="fc-note fc-note-c">الكارت اللي تقول عليه «غلط» بيرجع لك تاني في نفس الجلسة.</p>
+    </section>
+
+    <section class="fc-step" id="fcDone" hidden>
+      <div class="fc-done">
+        <b>خلصت الكروت</b>
+        <p id="fcSumTxt"></p>
+        <div class="fc-actions">
+          <button type="button" class="fc-btn" id="fcAgainWrong">أعد اللي غلطت فيه</button>
+          <button type="button" class="fc-quit" id="fcRestart">من الأول</button>
+        </div>
+      </div>
+    </section>
   </div>
+
   <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
 </BoxPage>
+
+<script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};window.__SN=${JSON.stringify(subjectNames)};`}></script>
+<script>
+import { ar } from '../../../lib/dash.client.js';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+const map = window.__M || {};
+const SN = window.__SN || {};
+const saved = (() => { try { return JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) { return null; } })();
+let tid = saved ? (saved.track || saved.id || null) : null;
+if (tid === 'bac') tid = saved.bac || 'bac-eng';
+const track = tid ? map[tid] : null;
+const mySubjects = (track ? track.subjects : Object.keys(SN)).map((id) => ({ id, name: SN[id] || id }));
+
+let tree = {};
+let cards = {};
+let demo = null;
+let subject = null;
+let picked = new Set();
+let deck = [];
+let right = 0;
+let wrongCards = [];
+let flipped = false;
+
+const show = (id) => {
+  ['fcStep1', 'fcStep2', 'fcSession', 'fcDone'].forEach((k) => { $(k).hidden = k !== id; });
+};
+
+const cardsOf = (sid, key) => ((cards[sid] || {})[String(key)] || []);
+const lessonsWithCards = (sid) => {
+  const chs = tree[sid] || [];
+  let n = 0;
+  chs.forEach((c) => (c.lessons || []).forEach((l) => { n += cardsOf(sid, l.key).length; }));
+  return n;
+};
+
+// ── ١) المواد ──────────────────────────────────────────────────────────────
+const paintSubjects = () => {
+  const box = $('fcSubs');
+  box.textContent = '';
+  mySubjects.forEach((s) => {
+    const n = lessonsWithCards(s.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fc-sub';
+    btn.disabled = n === 0;
+    btn.append(el('b', 'fc-subn', s.name));
+    btn.append(el('span', 'fc-subm', n ? `${ar(n)} كارت` : 'لسه مفيش كروت'));
+    btn.addEventListener('click', () => {
+      subject = s.id;
+      picked = new Set();
+      paintChapters();
+      show('fcStep2');
+    });
+    box.append(btn);
+  });
+};
+
+// ── ٢) الشابترات والدروس ───────────────────────────────────────────────────
+const paintChapters = () => {
+  const box = $('fcChapters');
+  box.textContent = '';
+  const chs = tree[subject] || [];
+  if (!chs.length) {
+    box.append(el('p', 'fc-note', 'مفيش دروس متسجلة على المادة دي.'));
+    return;
+  }
+  chs.forEach((c) => {
+    const det = document.createElement('details');
+    det.className = 'fc-ch';
+    const sum = document.createElement('summary');
+    sum.className = 'fc-chs';
+    const total = (c.lessons || []).reduce((n, l) => n + cardsOf(subject, l.key).length, 0);
+    sum.append(el('span', 'fc-cht', c.name), el('span', 'fc-chm', total ? `${ar(total)} كارت` : 'مفيش كروت'));
+    det.append(sum);
+
+    const list = el('div', 'fc-lessons');
+    (c.lessons || []).forEach((l) => {
+      const n = cardsOf(subject, l.key).length;
+      const row = el('label', 'fc-row');
+      if (!n) row.dataset.off = '1';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.disabled = !n;
+      cb.value = String(l.key);
+      cb.checked = picked.has(String(l.key));
+      cb.addEventListener('change', () => {
+        if (cb.checked) picked.add(String(l.key));
+        else picked.delete(String(l.key));
+        paintStart();
+      });
+      row.append(cb);
+      row.append(el('span', 'fc-lt', l.title || `درس ${l.key}`));
+      row.append(el('span', 'fc-lm', n ? `${ar(n)} كارت` : '—'));
+      list.append(row);
+    });
+    det.append(list);
+    box.append(det);
+  });
+  paintStart();
+};
+
+const paintStart = () => {
+  let n = 0;
+  picked.forEach((k) => { n += cardsOf(subject, k).length; });
+  $('fcGo').disabled = n === 0;
+  $('fcSel').textContent = n ? `${ar(picked.size)} دروس · ${ar(n)} كارت` : 'مفيش دروس مختارة';
+};
+
+// ── ٣) الجلسة ─────────────────────────────────────────────────────────────
+const shuffle = (a) => {
+  const out = a.slice();
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+};
+
+const pool = () => {
+  const out = [];
+  picked.forEach((k) => cardsOf(subject, k).forEach((c) => out.push(c)));
+  return out;
+};
+
+const startSession = (list) => {
+  deck = shuffle(list);
+  right = 0;
+  wrongCards = [];
+  flipped = false;
+  show('fcSession');
+  paintCard();
+};
+
+const paintCard = () => {
+  const card = $('fcCard');
+  card.classList.remove('flipped');
+  flipped = false;
+  if (!deck.length) {
+    finish();
+    return;
+  }
+  const c = deck[0];
+  $('fcQ').textContent = c.q;
+  $('fcA').textContent = c.a;
+  $('fcPos').textContent = `${ar(deck.length)} كارت باقي`;
+};
+
+const finish = () => {
+  show('fcDone');
+  const total = right + wrongCards.length;
+  const uniq = [...new Set(wrongCards.map((c) => c.q))].length;
+  $('fcSumTxt').textContent = total
+    ? `عرفت ${ar(right)} كارت من ${ar(total)}${uniq ? ` · ${ar(uniq)} كارت محتاج مراجعة` : ' · كلهم صح، عاش'}.`
+    : 'مفيش كروت في الاختيار ده.';
+  $('fcAgainWrong').hidden = uniq === 0;
+};
+
+$('fcCard').addEventListener('click', () => {
+  const card = $('fcCard');
+  flipped = !flipped;
+  card.classList.toggle('flipped', flipped);
+});
+
+$('fcRight').addEventListener('click', () => {
+  if (!deck.length) return;
+  deck.shift();
+  right += 1;
+  paintCard();
+});
+
+$('fcWrong').addEventListener('click', () => {
+  if (!deck.length) return;
+  const c = deck.shift();
+  wrongCards.push(c);
+  deck.push(c);
+  paintCard();
+});
+
+$('fcQuit').addEventListener('click', () => { show('fcStep2'); });
+$('fcRestart').addEventListener('click', () => { show('fcStep1'); });
+$('fcAgainWrong').addEventListener('click', () => {
+  const uniq = [];
+  wrongCards.forEach((c) => { if (!uniq.some((x) => x.q === c.q)) uniq.push(c); });
+  if (uniq.length) startSession(uniq);
+});
+
+$('fcGo').addEventListener('click', () => {
+  const list = pool();
+  if (list.length) startSession(list);
+});
+
+// ── البيانات ──────────────────────────────────────────────────────────────
+Promise.all([
+  fetch('/dash-tree.json').then((r) => r.json()).catch(() => ({})),
+  fetch('/cards.json').then((r) => r.json()).catch(() => ({ cards: {}, demo: null })),
+])
+  .then(([t, c]) => {
+    tree = t || {};
+    cards = (c && c.cards) || {};
+    demo = (c && c.demo) || null;
+    if (demo) {
+      const note = $('fcDemoNote');
+      note.hidden = false;
+      note.textContent = `دلوقتي فيه ${ar(demo.count)} كروت تجريبية على درس «${demo.title}» في ${SN[demo.subject] || demo.subject} (${demo.chapter}) — الباقي بيتكتب.`;
+    }
+    paintSubjects();
+  })
+  .catch(() => {
+    $('fcSubs').textContent = '';
+    $('fcSubs').append(el('p', 'fc-note', 'مقدرناش نحمّل الكروت دلوقتي. جرّب تحديث الصفحة.'));
+  });
+</script>
+
+<style is:global>
+.fc-h{font-size:15px;font-weight:700;color:var(--ink);margin:18px 0 10px}
+.fc-note{margin:6px 0 12px;font-size:13px;line-height:1.75;color:var(--ink2)}
+.fc-note-c{margin-top:14px;text-align:center}
+.fc-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fc-sub{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:start;font:inherit;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;transition:border-color .16s,transform .16s}
+.fc-sub:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+.fc-sub:disabled{opacity:.55;cursor:default}
+.fc-subn{font-size:15px;font-weight:700;color:var(--ink)}
+.fc-subm{font-size:12.5px;color:var(--ink2)}
+
+.fc-chaps{display:flex;flex-direction:column;gap:8px}
+.fc-ch{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0 14px}
+.fc-chs{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;cursor:pointer;list-style:none}
+.fc-chs::-webkit-details-marker{display:none}
+.fc-cht{font-size:14.5px;font-weight:600;color:var(--ink)}
+.fc-chm{font-size:12px;color:var(--ink2);white-space:nowrap}
+.fc-lessons{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px}
+.fc-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;cursor:pointer}
+.fc-row[data-off="1"]{opacity:.55;cursor:default}
+.fc-row input{width:18px;height:18px;accent-color:var(--gold);cursor:pointer}
+.fc-lt{flex:1;min-width:0;font-size:13.5px;color:var(--ink);overflow-wrap:anywhere}
+.fc-lm{font-size:11.5px;color:var(--ink2);white-space:nowrap}
+
+.fc-start{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.fc-btn{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--btn);border:0;border-radius:12px;padding:11px 22px;cursor:pointer}
+.fc-btn:hover:not(:disabled){background:var(--primary-press,#113590)}
+.fc-btn:disabled{opacity:.45;cursor:default}
+.fc-sel{font-size:13px;color:var(--ink2)}
+
+.fc-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}
+.fc-pos{font-size:13px;font-weight:600;color:var(--ink2)}
+.fc-quit{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.fc-quit:hover{color:var(--ink);border-color:var(--gold)}
+
+.fc-card{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;perspective:1400px;text-align:start;font:inherit}
+.fc-in{position:relative;min-height:230px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.fc-card.flipped .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px -34px rgba(11,23,48,.6);overflow:auto}
+.fc-back{transform:rotateY(180deg);background:var(--surface-2);border-color:var(--line2)}
+.fc-q{font-size:19px;line-height:1.7;font-weight:600;color:var(--ink);text-align:center}
+.fc-a{font-size:15.5px;line-height:1.9;color:var(--ink);text-align:center}
+.fc-tip{font-size:12px;color:var(--ink2)}
+.fc-judge{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.fc-right,.fc-wrong{font:inherit;font-size:16px;font-weight:700;border-radius:14px;padding:15px 10px;cursor:pointer;border:1px solid transparent}
+.fc-right{background:var(--btn);color:#fff}
+.fc-right:hover{background:var(--primary-press,#113590)}
+.fc-wrong{background:transparent;border-color:var(--line2);color:var(--ink)}
+.fc-wrong:hover{border-color:#B42318;color:#B42318}
+
+.fc-done{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:22px 20px;margin-top:20px}
+.fc-done b{font-size:18px;color:var(--ink)}
+.fc-done p{margin:8px 0 16px;font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.fc-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+@media (max-width:520px){
+  .fc-subs{grid-template-columns:1fr}
+  .fc-in{min-height:200px}
+  .fc-q{font-size:17px}
+  .fc-a{font-size:14.5px}
+  .fc-face{padding:18px 14px}
+}
+</style>
