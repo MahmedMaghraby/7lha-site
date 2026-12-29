@@ -91,3 +91,10 @@ page + 2. Match the question text against `question_no`, never the page arithmet
 - 10 biology 2023 trial rows: the ministry 2023 paper has 46 questions and the trial has 40, so
   the trial is not that paper at all.
 `bio_2023_trial` still needs a source of its own; that is an open question, not a figure gap.
+
+## `bio_earth_science_collection` returns 404, and that is on purpose for now (2026-12-29)
+The paper is the collection that holds the 16 geology lessons (س-1..س-16) and 197 questions filed
+under `biology`, plus the 23 unplaced geology questions. It is not an ordinary paper, so it has no
+page. Whether geology stays inside biology (as the printed book has it) or becomes a subject of its
+own is an open question put to the owner at 20:12. When that is answered the collection is either
+removed or turned into a subject, and the page resolves then. Do not "fix" the 404 before that.
