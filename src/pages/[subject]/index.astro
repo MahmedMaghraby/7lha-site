@@ -1,7 +1,7 @@
 ---
 import { isEnglishSubject } from '../../lib/subject-lang.js';
 import Quiet from '../../layouts/Quiet.astro';
-import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, paperGroup, paperTabLabel, paperSortKey, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
+import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, paperGroup, paperTabLabel, paperSortKey, practiceUrl, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 import partMap from '../../data/part-map.json';
 
 export function getStaticPaths() {
@@ -112,20 +112,22 @@ const lessonsOf = (list) => {
           <>
             {partGroups(c.id).groups.length ? (() => {
               const tree = partGroups(c.id);
+              // تاب «شباتر» بيمشي على المنهج: نوع السؤال ← الوحدة ← الأسئلة على طول.
+              // أسماء الورق والنماذج مكانها تاب «امتحان كامل» بس.
               return (
                 <div class="q-tree">
-                  {tree.groups.map((g) => (
-                    <div class="q-unit">
-                      {tree.showLesson && <p class="q-lgroup">{g.lesson}</p>}
-                      {g.parts.map((pt) => (
-                        <a class="q-part" href={paperUrl(sid, pt.paper)}>
-                          <span class="q-part-t">{pt.label}</span>
-                          {/* بارت فيه سؤال واحد: «سؤال واحد» أوضح من رقم مجرد باين ناقص. */}
-                          <span class="q-m">{pt.visible === 1 ? 'سؤال واحد' : pt.visible === 2 ? 'سؤالان' : num(pt.visible, sid)}</span>
-                        </a>
-                      ))}
-                    </div>
-                  ))}
+                  {tree.groups.map((g) => {
+                    const n = g.parts.reduce((sum, pt) => sum + (pt.visible || 0), 0);
+                    const href = tree.groups.length > 1
+                      ? practiceUrl(sid, c) + '?l=' + encodeURIComponent(g.lessonNo)
+                      : practiceUrl(sid, c);
+                    return (
+                      <a class="q-part" href={href}>
+                        <span class="q-part-t">{g.lesson}</span>
+                        <span class="q-m">{n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : num(n, sid)}</span>
+                      </a>
+                    );
+                  })}
                 </div>
               );
             })() : lessons.length > 0 ? lessons.map((l, i) => (
