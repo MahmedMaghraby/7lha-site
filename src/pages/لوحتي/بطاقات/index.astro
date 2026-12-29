@@ -112,7 +112,7 @@ const paintSubjects = () => {
     btn.className = 'fc-sub';
     btn.disabled = n === 0;
     btn.append(el('b', 'fc-subn', s.name));
-    btn.append(el('span', 'fc-subm', n ? `${ar(n)} كارت` : 'لسه مفيش كروت'));
+    btn.append(el('span', 'fc-subm', n ? `${ar(n)} كارت` : '—'));
     btn.addEventListener('click', () => {
       subject = s.id;
       picked = new Set();
@@ -138,7 +138,7 @@ const paintChapters = () => {
     const sum = document.createElement('summary');
     sum.className = 'fc-chs';
     const total = (c.lessons || []).reduce((n, l) => n + cardsOf(subject, l.key).length, 0);
-    sum.append(el('span', 'fc-cht', c.name), el('span', 'fc-chm', total ? `${ar(total)} كارت` : 'مفيش كروت'));
+    sum.append(el('span', 'fc-cht', c.name), el('span', 'fc-chm', total ? `${ar(total)} كارت` : '—'));
     det.append(sum);
 
     const list = el('div', 'fc-lessons');

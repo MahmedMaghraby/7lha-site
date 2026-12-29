@@ -67,7 +67,7 @@ const branch = (id, label, system, core, elective = []) => ({ id, label, system,
 
 const BRANCHES = [
   branch('sci-bio', 'علمي علوم', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics]),
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics, SUBJECTS.geology]),
   branch('sci-math', 'علمي رياضة', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS.chemistry, SUBJECTS.physics]),
   branch('arts', 'أدبي', 'thanaweya',

@@ -106,6 +106,12 @@ const trackData = Object.fromEntries(
   var isMine = {};
   mine.forEach(function (slug) { isMine[slug] = true; });
 
+  // مادة من غير ولا سؤال مش بتتعرض: كارت فاضي بيوهم الطالب إن فيه حاجة.
+  Array.prototype.slice.call(list.querySelectorAll('[data-slug]')).forEach(function (c) {
+    var st = subStats[c.getAttribute('data-slug')];
+    if (!st || !(st.q > 0)) c.parentNode.removeChild(c);
+  });
+
   var cards = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'));
   var bySlug = {};
   cards.forEach(function (c) { bySlug[c.getAttribute('data-slug')] = c; });
