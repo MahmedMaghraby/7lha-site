@@ -4,7 +4,7 @@ export const BOXES = [
   {
     id: 'summaries',
     href: '/لوحتي/ملخصات/',
-    title: 'ملخصات تو ذا بوينت',
+    title: 'مراجعات To-the-point',
     titleEn: 'To-the-point summaries',
     lead: 'ملخص PDF قصير لكل درس، من غير حشو.',
     leadEn: 'A short PDF summary for every lesson.',
@@ -13,7 +13,7 @@ export const BOXES = [
   {
     id: 'notes',
     href: '/لوحتي/نوتس/',
-    title: 'ماي نوتس',
+    title: 'ملاحظاتي',
     titleEn: 'My notes',
     lead: 'نوتس بتكتبها بنفسك وتفضل محفوظة.',
     leadEn: 'Notes you write yourself, kept for later.',

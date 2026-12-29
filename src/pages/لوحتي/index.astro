@@ -25,22 +25,21 @@ const trackMap = Object.fromEntries(
   path="/لوحتي/"
   noindex
 >
-<div class="sup-bar">
-  <button type="button" class="sup-set" id="supSet">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.11a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1z"/></svg>
-    <span id="supSetTxt">الإعدادات</span>
-  </button>
-</div>
+<button type="button" class="sup-set" id="supSet" aria-label="الإعدادات" title="الإعدادات">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.11a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1z"/></svg>
+</button>
 
 <h1 class="q-h1" id="supHi">حلّها</h1>
 <p class="q-sub">صفحة الدعم: كل حاجة تحتاجها في مكان واحد.</p>
 
-<div class="sup-stats" id="supStats" aria-label="إحصائياتك">
-  <span class="sup-st"><b id="s-done">٠</b><i>حلّيت</i></span>
-  <span class="sup-st"><b id="s-acc">٠٪</b><i>نسبة الصح</i></span>
-  <span class="sup-st"><b id="s-subj">٠</b><i>مواد خلّصتها</i></span>
-  <span class="sup-st"><b id="s-streak">٠</b><i>أيام متواصلة</i></span>
-</div>
+<section class="sup-chart" id="supChart" aria-label="أسئلتك في آخر أسبوع">
+  <div class="sup-chart-h">
+    <b>أسئلة حلّيتها</b>
+    <span id="supChartSub">آخر ٧ أيام</span>
+  </div>
+  <div class="sup-bars" id="supBars" aria-hidden="true"></div>
+  <p class="sup-chart-note" id="supChartNote" hidden></p>
+</section>
 
 <div class="sup-grid" id="supGrid" data-dir="grid">
   {BOXES.map((b) => (
@@ -102,6 +101,8 @@ const trackMap = Object.fromEntries(
 <script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};`}></script>
 <script>
 import { ar, solved } from '../../lib/dash.client.js';
+import { userKey } from '../../lib/stats.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../lib/supabase-public.js';
 
 const $ = (id) => document.getElementById(id);
 const read = (k, f = null) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? f; } catch (e) { return f; } };
@@ -124,60 +125,83 @@ if (!keep) {
   // ── اللغة واتجاه العرض: بيتطبّقوا على صناديق الصفحة دي على طول ─────────────
   const grid = $('supGrid');
   const boxes = [].slice.call(document.querySelectorAll('.sup-box'));
-  const applyLang = (lang) => {
-    const en = lang === 'en';
-    document.documentElement.setAttribute('data-sup-lang', en ? 'en' : 'ar');
-    boxes.forEach((b) => {
-      const t = b.querySelector('.sup-t');
-      const l = b.querySelector('.sup-l');
-      if (t) t.textContent = en ? t.getAttribute('data-en') : t.getAttribute('data-ar');
-      if (l) l.textContent = en ? l.getAttribute('data-en') : l.getAttribute('data-ar');
-    });
-    const st = $('supSetTxt');
-    if (st) st.textContent = en ? 'Settings' : 'الإعدادات';
+  // صفحة الدعم عربي دايمًا: الكروت والعناوين مش بتتحوّل للإنجليزي حتى لو
+  // إعداد اللغة في المتصفح إنجليزي — محمد طلب ده بنفسه.
+  const applyLang = () => {
+    document.documentElement.setAttribute('data-sup-lang', 'ar');
   };
   const applyDir = (dir) => { if (grid) grid.setAttribute('data-dir', dir === 'rows' ? 'rows' : 'grid'); };
 
-  applyLang(str('halha:lang') || 'ar');
+  applyLang();
   applyDir(str('halha:viewdir') || 'grid');
 
-  // ── شريط الإحصائيات: نفس أرقام اللوحة، مضغوطة في سطر ──────────────────────
-  const put = (id, val) => { const n = $(id); if (n) n.textContent = val; };
-  const acc = read('halha:acc', null);
-  const accPct = acc && (acc.r + acc.w) ? Math.round((acc.r / (acc.r + acc.w)) * 100) : 0;
-  put('s-acc', `${ar(accPct)}٪`);
-  let days = read('halha:days', []);
-  if (!Array.isArray(days)) days = [];
-  const daySet = Object.create(null);
-  days.forEach((k) => { daySet[k] = 1; });
-  let streak = 0;
-  const cur = new Date();
-  for (let i = 0; i < 400; i += 1) {
-    const k = `${cur.getFullYear()}-${cur.getMonth() + 1}-${cur.getDate()}`;
-    if (!daySet[k]) break;
-    streak += 1;
-    cur.setDate(cur.getDate() - 1);
-  }
-  put('s-streak', ar(streak));
-
-  fetch('/dash-ids.json')
-    .then((r) => r.json())
-    .then((ids) => {
-      let done = 0;
-      let finished = 0;
-      keep.subjects.forEach((sid) => {
-        const list = ids[sid] || [];
-        const n = Object.keys(solved(list)).length;
-        done += n;
-        if (list.length && n === list.length) finished += 1;
-      });
-      put('s-done', ar(done));
-      put('s-subj', ar(finished));
-    })
-    .catch(() => {
-      put('s-done', '—');
-      put('s-subj', '—');
+  // ── رسم الأسبوع: عدد الأسئلة اللي اتحلّت كل يوم ────────────────────────────
+  // المصدر الحقيقي هو جدول attempts (فيه وقت كل إجابة)، والعدّاد المحلي
+  // (halha:dayc) بديل بيشتغل من غير نت وللزائر. مفيش رقم بيتخترع هنا.
+  const dayKey = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  const dayName = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+  const last7 = () => {
+    const out = [];
+    const base = new Date();
+    base.setHours(0, 0, 0, 0);
+    for (let i = 6; i >= 0; i -= 1) {
+      const d = new Date(base);
+      d.setDate(base.getDate() - i);
+      out.push(d);
+    }
+    return out;
+  };
+  const drawWeek = (days, counts) => {
+    const bars = $('supBars');
+    if (!bars) return;
+    const max = Math.max(1, ...days.map((d) => counts[dayKey(d)] || 0));
+    bars.innerHTML = '';
+    days.forEach((d, i) => {
+      const n = counts[dayKey(d)] || 0;
+      const el = document.createElement('div');
+      el.className = 'sup-bar' + (n ? '' : ' is-zero');
+      const bar = document.createElement('i');
+      bar.style.height = n ? `${Math.max(6, Math.round((n / max) * 78))}%` : '4px';
+      const num = document.createElement('b');
+      num.textContent = ar(n);
+      const lab = document.createElement('em');
+      lab.textContent = i === 6 ? 'النهاردة' : i === 5 ? 'إمبارح' : dayName[d.getDay()];
+      el.appendChild(num);
+      el.appendChild(bar);
+      el.appendChild(lab);
+      bars.appendChild(el);
     });
+  };
+  const localDayCounts = () => {
+    const m = read('halha:dayc', {});
+    return m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+  };
+  const loadWeek = () => {
+    const days = last7();
+    const local = localDayCounts();
+    const counts = {};
+    days.forEach((d) => { counts[dayKey(d)] = Number(local[dayKey(d)]) || 0; });
+    drawWeek(days, counts);
+    const since = new Date(days[0].getTime());
+    const qs = `attempts?select=answered_at&user_key=eq.${encodeURIComponent(userKey())}`
+      + `&answered_at=gte.${encodeURIComponent(since.toISOString())}&limit=2000`;
+    fetch(`${SUPABASE_URL}/rest/v1/${qs}`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const db = {};
+        days.forEach((d) => { db[dayKey(d)] = 0; });
+        rows.forEach((row) => {
+          const k = dayKey(new Date(row.answered_at));
+          if (k in db) db[k] += 1;
+        });
+        drawWeek(days, db);
+      })
+      .catch(() => {});
+  };
+  loadWeek();
 
   // ── الإعدادات ─────────────────────────────────────────────────────────────
   const dlg = $('supDlg');
@@ -231,26 +255,25 @@ if (!keep) {
 </script>
 
 <style is:global>
-.sup-bar{display:flex;justify-content:flex-start;margin:18px 0 2px}
-.sup-set{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .16s,color .16s}
-.sup-set svg{width:17px;height:17px}
+/* الترس عايم فوق البار السفلي على الشمال، أيقونة بس. */
+.sup-set{position:fixed;inset-inline-start:16px;bottom:calc(env(safe-area-inset-bottom, 0px) + 74px);z-index:30;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;color:var(--ink2);background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 26px -18px rgba(11,23,48,.6);cursor:pointer;transition:border-color .16s,color .16s,transform .16s}
+.sup-set svg{width:21px;height:21px}
+.sup-set:hover{transform:translateY(-1px)}
 .sup-set:hover{border-color:var(--gold);color:var(--ink)}
 .sup-set:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* شريط الإحصائيات: ٤ خانات في سطر واحد على الشاشة الكبيرة، و٢×٢ على الموبايل —
-   عشان «أيام متواصلة» ما ينزلش لوحده على سطر. */
-.sup-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;margin:16px 0 4px;padding:12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.sup-st{display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:14px;color:var(--ink2);white-space:nowrap;padding:0 10px;min-width:0}
-.sup-st b{font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.sup-st i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
-.sup-st+.sup-st{border-inline-start:1px solid var(--line)}
-@media (max-width:560px){
-  .sup-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 4px;row-gap:8px}
-  .sup-st{font-size:12.5px;padding:0 6px;gap:5px}
-  .sup-st b{font-size:16px}
-  .sup-st:nth-child(odd){border-inline-start:0}
-  .sup-st:nth-child(n+3){border-top:1px solid var(--line);padding-top:8px}
-}
+/* رسم الأسبوع: أعمدة بسيطة، بترتفع بالمتغيّر --gold، وبتحترم اللايت والنايت. */
+.sup-chart{margin:18px 0 6px;padding:14px 14px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.sup-chart-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sup-chart-h b{font-size:15px;font-weight:700;color:var(--ink)}
+.sup-chart-h span{font-size:12.5px;color:var(--ink2)}
+.sup-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:8px;height:104px}
+.sup-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0}
+.sup-bar i{display:block;width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:var(--gold);opacity:.9;min-height:4px;transition:height .3s ease}
+.sup-bar.is-zero i{background:var(--line);opacity:1}
+.sup-bar em{font-style:normal;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sup-bar b{font-size:11.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sup-chart-note{margin:8px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.7}
 
 .sup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 8px}
 .sup-grid[data-dir="rows"]{grid-template-columns:minmax(0,1fr)}

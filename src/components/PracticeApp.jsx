@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { postAttempt, statsEnabled } from '../lib/stats.js';
+import { postAttempt, statsEnabled, bumpDay } from '../lib/stats.js';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
@@ -122,6 +122,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     const nextState = { ...state, a: { ...state.a, [q.id]: c } };
     if (mode === 'training') {
       const right = String(c) === String(q.answer);
+      bumpDay();
       if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, c, right);
       persist({ ...nextState, rev: { ...state.rev, [q.id]: true }, ts: { ...(state.ts || {}), [q.id]: Date.now() } });
       return;

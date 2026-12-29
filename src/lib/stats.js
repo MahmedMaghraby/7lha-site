@@ -72,6 +72,20 @@ export const uuidFor = async (externalId) => {
   }
 };
 
+// عدّاد الأسئلة المحلولة في اليوم — للزائر ولما النت يقطع. الرقم الحقيقي
+// بييجي من جدول attempts، وده بديل محلي بيمشي لوحده.
+export const bumpDay = () => {
+  try {
+    const d = new Date();
+    const k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    const m = JSON.parse(localStorage.getItem('halha:dayc') || '{}') || {};
+    m[k] = (Number(m[k]) || 0) + 1;
+    const keys = Object.keys(m).sort();
+    while (keys.length > 60) delete m[keys.shift()];
+    localStorage.setItem('halha:dayc', JSON.stringify(m));
+  } catch (e) { /* مقفول */ }
+};
+
 export const userKey = () => {
   try {
     let k = localStorage.getItem('halha:user');
