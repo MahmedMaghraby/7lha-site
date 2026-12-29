@@ -163,7 +163,11 @@ const jsonld = singleQuestionLd(q, {
     otherSteps={stepList(otherBlocks)}
     hasOther={hasAr && hasEn}
     isEn={isEn}
-    finalHtml={isEssay && String(q.final || '').trim() ? texHtml(clean(q.final)) : ''}
+    // صندوق «الإجابة النهائية» مايتعرضش لو الشرح فوقه فيه الإجابة أصلاً —
+    // في المقالي كان بيكرر نفس الموديل مرتين على الطالب. بيفضل بس للأسئلة
+    // اللي مالهاش شرح خالص (١٦ سؤال كيمياء/فيزياء إجابتهم في final_answer
+    // لوحدها)، والاختيار من متعدد زي ما هو: مفيش صندوق أصلاً.
+    finalHtml={isEssay && !solBlocks.length && String(q.final || '').trim() ? texHtml(clean(q.final)) : ''}
     nextHref={nb.next ? questionUrl(nb.next) : ''}
     nextLabel={isEn ? 'Next question' : 'السؤال اللي بعده'}
   />
