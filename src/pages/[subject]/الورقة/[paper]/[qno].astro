@@ -123,7 +123,7 @@ const jsonld = singleQuestionLd(q, {
 </div>
 {isEssay && (
   <div class="qc-essay" id="essayScore">
-    <p class="qc-essay-q">{isEn ? 'How many marks would you give yourself?' : `قيّم نفسك من ${ar(essayMarks)}`}</p>
+    <p class="qc-essay-q">{isEn ? `How many marks would you give yourself? (0–${essayMarks})` : `قيّم نفسك من ٠ لـ${ar(essayMarks)}`}</p>
     <div class="qc-essay-row" id="essayBtns">
       {Array.from({ length: essayMarks + 1 }, (_, i) => (
         <button type="button" class="qc-score" data-score={String(i)} aria-pressed="false">{ar(i)}</button>

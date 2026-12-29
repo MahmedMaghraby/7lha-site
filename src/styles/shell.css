@@ -228,8 +228,20 @@ html[data-auth="signed"] .guest-only { display: none !important; }
 .app-signup:hover { filter: brightness(1.05); }
 
 /* ------------------------------------------------ جرس التنبيهات */
-.app-bell-wrap { position: relative; }
-.app-bell { position: relative; }
+.app-bell-wrap { position: relative; display: inline-flex; flex: 0 0 auto; }
+/* مقاس صريح: الزرار مبيستناش أي حاجة من الـSVG أو من الـgrid الأب. */
+.app-bell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  flex: 0 0 auto;
+}
+.app-bell .ic { width: 20px; height: 20px; }
 .app-bell-dot {
   position: absolute;
   top: 7px;
