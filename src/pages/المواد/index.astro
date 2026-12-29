@@ -3,7 +3,7 @@
 // أي مادة مش في خريطة الشعبة. كده مفيش مادة تختفي لو الخريطة ناقصة.
 import Base from '../../layouts/Base.astro';
 import SubjectCard from '../../components/SubjectCard.astro';
-import { allSubjects, ar, unitWord, gradeShort } from '../../data/index.js';
+import { allSubjects, ar, unitWord, gradeShort, subjectUrl } from '../../data/index.js';
 import { countText } from '../../lib/arabic.js';
 import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../../lib/tracks.js';
 
@@ -57,7 +57,7 @@ const trackData = Object.fromEntries(
     <div class="hl-subjects" id="sbTrackList">
       {subs.map((s) => (
         <SubjectCard
-          href={`/${s.name}/`}
+          href={subjectUrl(s.id)}
           name={s.name}
           meta={[gradeShort(s.id), isEn(s) ? 'إنجليزي' : '', chapterMeta(s)]
             .filter(Boolean)
