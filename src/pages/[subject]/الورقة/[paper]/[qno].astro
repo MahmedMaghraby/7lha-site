@@ -28,6 +28,8 @@ const p = paperOf(q.paper);
 const nb = neighbours(q);
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const isEssay = q.type === 'essay';
+// الدرجة الكاملة من ورقة الوزارة (لو مش مسجلة، افترض ٥) — بيها بيتحسب «قيّم نفسك».
+const essayMarks = Number(q.marks) > 0 ? Number(q.marks) : 5;
 const choices = isEssay ? [] : (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
 // الشرح يتبع لغة المادة، مش لغة الواجهة: مادة سلاجها بينتهي بـ _en بتعرض
 // solutionEn وhintEn. الصفحة دي كانت بتقرا solution_ar وhint_ar على طول،
@@ -120,8 +122,13 @@ const jsonld = singleQuestionLd(q, {
   <button type="button" class="qc-act" id="reportBtn" aria-expanded="false">{isEn ? 'Report a problem' : 'بلّغ عن مشكلة'}</button>
 </div>
 {isEssay && (
-  <div class="qc-essay">
-    <textarea class="q-ta" id="essay" placeholder={isEn ? 'Write your answer, then compare it with the model answer' : 'اكتب إجابتك هنا، وبعدها قارنها بالإجابة النموذجية'}></textarea>
+  <div class="qc-essay" id="essayScore">
+    <p class="qc-essay-q">{isEn ? 'How many marks would you give yourself?' : `قيّم نفسك من ${ar(essayMarks)}`}</p>
+    <div class="qc-essay-row" id="essayBtns">
+      {Array.from({ length: essayMarks + 1 }, (_, i) => (
+        <button type="button" class="qc-score" data-score={String(i)} aria-pressed="false">{ar(i)}</button>
+      ))}
+    </div>
   </div>
 )}
 
@@ -251,6 +258,10 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-opt.is-wrong{border-color:var(--bad)}
 .qc-opt.is-wrong .qc-l{background:var(--bad-soft);color:var(--bad)}
 .qc-essay{margin-top:16px}
+.qc-essay-q{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.qc-essay-row{display:flex;flex-wrap:wrap;gap:6px}
+.qc-score{min-width:40px;min-height:40px;border-radius:999px;border:1.5px solid var(--line,#DDE4EF);background:var(--surface,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.qc-score[aria-pressed="true"]{background:var(--primary,#2563EB);border-color:var(--primary,#2563EB);color:#fff}
 .qc-verdict{margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600}
 .qc-verdict{background:var(--surface-soft);border:1px solid var(--line);border-inline-start:3px solid var(--border-strong);color:var(--ink)}
 /* نسبة اللي اختاروا الاختيار ده: بعد الإجابة بس، وبتقعد في آخر الصف */
@@ -863,8 +874,28 @@ if(opts){
     }catch(err){}
   });
 }
-var es=document.getElementById('essay');
-if(es){es.addEventListener('input',function(){if(es.value.trim().length>3)showSol(null);});}
+// المقالي: الطالب بيشوف الشرح ويقيّم نفسه، مفيش كتابة على الموقع.
+// الدرجة بتتحفظ على الجهاز لكل سؤال، وبتفضل ظاهرة لما يرجع.
+var scoreRow=document.getElementById('essayBtns');
+if(scoreRow){
+  var SK='halha:essay:'+qid;
+  var paintScore=function(v){
+    [].slice.call(scoreRow.querySelectorAll('.qc-score')).forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-score'))===String(v)?'true':'false');
+    });
+  };
+  var savedScore=null;try{savedScore=localStorage.getItem(SK);}catch(e){}
+  if(savedScore!==null){paintScore(savedScore);showSol(null);}
+  scoreRow.addEventListener('click',function(e){
+    var b=e.target.closest('.qc-score');if(!b)return;
+    var v=b.getAttribute('data-score');
+    try{localStorage.setItem(SK,v);}catch(err){}
+    paintScore(v);showSol(null);
+    if(verdictEl){verdictEl.hidden=false;verdictEl.className='qc-verdict is-good';
+      var arv=String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
+      verdictEl.textContent=${JSON.stringify(isEn ? 'Saved: ' : 'سجلنا ')} + arv + ${JSON.stringify(isEn ? ' marks.' : ' درجة.')};}
+  });
+}
 // وضع البصمجة: الإجابة الصح والشرح ظاهرين على طول، من غير ما الطالب يختار.
 try{
   if(localStorage.getItem('halha:mode')==='browse'){
