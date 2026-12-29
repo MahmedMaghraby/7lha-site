@@ -98,22 +98,25 @@ const marks = (graph.marks || []).map((m) => {
 </figure>
 
 <style>
+/* الألوان كلها من متغيّرات الموقع اللي مضمونة في اللايت والنايت (--ink و--gold
+   و--hair و--surface)، وأي متغيّر ممكن يغيب ليه fallback. عشان الجراف مايفضيش
+   في أي بناء. */
 .rg { margin: 0; }
-.rg-svg { display: block; width: 100%; height: auto; color: var(--ink3); }
-.rg-grid { stroke: var(--hair); stroke-width: 1; stroke-dasharray: 2 5; }
-.rg-axis { stroke: var(--ink3); stroke-width: 1.4; }
+.rg-svg { display: block; width: 100%; height: auto; color: var(--ink, #0B1730); }
+.rg-grid { stroke: var(--hair, #DDE4EF); stroke-width: 1; stroke-dasharray: 2 5; }
+.rg-axis { stroke: currentColor; stroke-width: 1.4; opacity: .55; }
 .rg-line { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-.rg-line.is-main { stroke: var(--gold); }
-.rg-line.is-muted { stroke: var(--ink3); stroke-dasharray: 7 6; stroke-width: 2.3; }
-.rg-line.is-faint { stroke: var(--sky, var(--ink3)); stroke-dasharray: 2 6; stroke-width: 2.6; opacity: .85; }
-.rg-vline { stroke: var(--ink3); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
-.rg-dot { fill: var(--gold); stroke: var(--surface); stroke-width: 2; }
-.rg-lab { font-family: var(--sans); font-size: 18px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
-.rg-sub { font-size: 15.5px; font-weight: 400; fill: var(--ink2); }
-.rg-axl { font-family: var(--sans); font-size: 17px; font-weight: 600; fill: var(--ink2); }
+.rg-line.is-main { stroke: var(--gold, #1543B0); }
+.rg-line.is-muted { stroke: currentColor; opacity: .5; stroke-dasharray: 7 6; stroke-width: 2.3; }
+.rg-line.is-faint { stroke: var(--gold, #1543B0); opacity: .45; stroke-dasharray: 2 6; stroke-width: 2.6; }
+.rg-vline { stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 4; opacity: .45; }
+.rg-dot { fill: var(--gold, #1543B0); stroke: var(--surface, #FFFFFF); stroke-width: 2; }
+.rg-lab { font-family: var(--sans); font-size: 18px; font-weight: 600; fill: currentColor; paint-order: stroke; stroke: var(--surface, #FFFFFF); stroke-width: 5px; stroke-linejoin: round; }
+.rg-sub { font-size: 15.5px; font-weight: 400; opacity: .72; }
+.rg-axl { font-family: var(--sans); font-size: 17px; font-weight: 600; fill: currentColor; opacity: .78; }
 .rg-key { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 2px 0 6px; }
-.rg-k { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink2); font-weight: 600; }
-.rg-sw { width: 18px; height: 3px; border-radius: 2px; display: inline-block; background: var(--gold); }
-.rg-sw.is-muted { background: var(--ink3); }
-.rg-sw.is-faint { background: var(--sky, var(--ink3)); height: 2px; }
+.rg-k { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink, #0B1730); opacity: .8; font-weight: 600; }
+.rg-sw { width: 18px; height: 3px; border-radius: 2px; display: inline-block; background: var(--gold, #1543B0); }
+.rg-sw.is-muted { background: currentColor; opacity: .5; }
+.rg-sw.is-faint { background: var(--gold, #1543B0); opacity: .45; height: 2px; }
 </style>
