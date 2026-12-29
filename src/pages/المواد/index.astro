@@ -8,8 +8,8 @@ import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../..
 
 const subs = allSubjects();
 // أرقام كل مادة، عشان العدّاد فوق يتحدّث بعد الفلترة (مادة/سؤال/باب)
-const subStats = Object.fromEntries(subs.map((s) => [s.id, { q: s.count, ch: s.chapterCount }]));
-const isEn = (s) => /_en$/.test(String(s.id));
+const subStats = Object.fromEntries(subs.map((s) => [s.id, { q: s.count, ch: s.chapterCount, lang: s.lang }]));
+const isEn = (s) => s.lang === 'en';
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
 
@@ -102,7 +102,7 @@ const trackData = Object.fromEntries(
   // سويتش عربي/لغات — لبكالوريا ٢ بس. ثانوية عامة زي ما هي.
   // بيغيّر لغة الشعبة المحفوظة وبيعيد تحميل الصفحة، فالفلتر بيشتغل من جديد.
   var langHost = document.getElementById('sbLangSwitch');
-  if (langHost && data.system === 'bac2') {
+  if (langHost && data.lang) {
     var altId = data.lang === 'en' ? data.baseId : data.baseId + '-en';
     var altData = trackData[altId];
     if (altData) {
@@ -158,7 +158,9 @@ const trackData = Object.fromEntries(
   (data.core || []).forEach(function (sl) { coreSlug[sl] = true; });
   cards.forEach(function (c) {
     var slug = c.getAttribute('data-slug');
-    var cardEn = /_en$/.test(slug);
+    var st = subStats[slug] || {};
+    // اللغة من عمود lang في القاعدة، والمواد الأساسية بتفضل للاتنين.
+    var cardEn = st.lang === 'en';
     if (cardEn !== wantEn && !coreSlug[slug]) c.parentNode.removeChild(c);
   });
 

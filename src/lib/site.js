@@ -209,8 +209,10 @@ export const subjectList = () => {
       // هيفرق معاه إنها علمي، بس هيفرق جدًا إنه يفتح الإنجليزي بالغلط.
       // اللغة من الـid مش من nameEn: الحقل ده مش معبّى لكل المواد في البناء،
       // فـStatistics كانت بتطلع «عربي».
-      lang: isEnglishSubject(sid) ? 'en' : 'ar',
-      langLabel: isEnglishSubject(sid) ? 'English' : 'عربي',
+      // اللغة من عمود lang في القاعدة (بيوصل مع السناب شوت)، والسقوط على
+      // السلاج لو العمود لسه مش موجود في بناء قديم.
+      lang: (info.lang || (isEnglishSubject(sid) ? 'en' : 'ar')),
+      langLabel: (info.lang || (isEnglishSubject(sid) ? 'en' : 'ar')) === 'en' ? 'English' : 'عربي',
       stream: info.stream === 'arts' ? 'arts' : 'science',
       tracks: tracksOf(sid),
       unitName: unitWord(sid),

@@ -198,6 +198,9 @@ const main = async () => {
       unit_name: s.unit_name || 'باب',
       unit_plural: s.unit_plural || 'أبواب',
       sort_order: s.sort_order ?? 0,
+      // لغة تدريس المادة: العمود lang في القاعدة. لو لسه مش موجود (بيئة قديمة)
+      // بنستنتجها من السلاج بنفس القاعدة اللي اتعملت بيها التعبئة.
+      lang: s.lang === 'en' || s.lang === 'ar' ? s.lang : (/_en$/.test(String(s.slug)) ? 'en' : 'ar'),
     })),
     papers: papers.map((p) => {
       const s = subjById.get(p.subject_id);

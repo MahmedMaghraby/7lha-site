@@ -107,11 +107,10 @@ const BRANCHES = [
 
 const buildTrack = (b, lang) => {
   const all = [...b.core, ...b.elective];
-  // بكالوريا ٢: الطالب بيختار عربي ولا لغات، والمواد الأساسية (عربي، تاريخ
-  // مصري، لغة أولى) بتتدرّس بالعربي للاتنين — فمابتدورش على نسخة إنجليزي ليها.
-  // ثانوية عامة زي ما هي: مسار اللغات مابيشوفش نسخة عربي.
-  const sharedCore = b.system === 'bac2';
-  const slugOf = (s) => (lang === 'en' ? (s.en || (sharedCore ? s.ar : null)) : s.ar);
+  // المواد الأساسية (عربي، تاريخ مصري، لغة أولى/إنجليزي) مالهاش نسخة إنجليزي
+  // ومش مواد تخصص: بتتدرّس بالعربي للاتنين. فمسار اللغات بياخد نسختها العربية
+  // بدل ما تختفي. مواد التخصص بس هي اللي ليها نسختين.
+  const slugOf = (s) => (lang === 'en' ? (s.en || s.ar) : s.ar);
   const ar = [...new Set(all.map((s) => s.ar).filter(Boolean))];
   const en = [...new Set(all.map((s) => s.en).filter(Boolean))];
   return {

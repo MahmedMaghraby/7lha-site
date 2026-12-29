@@ -309,8 +309,11 @@ export function buildAuto() {
     order[sid].sort((a, b) => a.key - b.key || a.pid.localeCompare(b.pid));
     const pids = order[sid].map((o) => o.pid);
     const meta = SUBJECT_META[sid];
+    const snapLang = (snap.subjects || []).find((x) => x.slug === sid);
     subjectInfo[sid] = {
       id: sid,
+      // لغة تدريس المادة من القاعدة (lang)، والسقوط على السلاج لو العمود لسه مش موجود.
+      lang: (snapLang && snapLang.lang) || (/_en$/.test(String(sid)) ? 'en' : 'ar'),
       name: meta.name,
       stream: meta.stream,
       unitName: meta.unitName,
