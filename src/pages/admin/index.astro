@@ -285,13 +285,16 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
         const subs = await api('/rest/v1/subjects?select=id,slug,name_ar');
         subs.forEach((x) => { smap[x.id] = x; });
       }
-    } catch (e) { /* لو فشل جلب السؤال، البلاغ نفسه لسه بيتعرض */ }
+    } catch (e) {
+      box.setAttribute('data-partial', '1');
+    }
     const dt = (iso) => {
       try {
         return new Date(iso).toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
       } catch (e) { return iso; }
     };
-    box.innerHTML = rows.map((r) => {
+    const partial = box.getAttribute('data-partial') === '1';
+    box.innerHTML = (partial ? '<div class="sm">تفاصيل الأسئلة مش جاية دلوقتي — البلاغات نفسها ظاهرة.</div>' : '') + rows.map((r) => {
       const q = qmap[r.question_id] || null;
       const paper = q ? pmap[q.paper_id] : null;
       const sub = q ? smap[q.subject_id] : null;
