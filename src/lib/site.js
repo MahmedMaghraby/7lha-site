@@ -280,7 +280,7 @@ export const questionDescription = (q) => {
 
 export const subjectDescription = (sid) => {
   const info = subjectInfo(sid);
-  return `أسئلة ${info.name} للصف الثالث الثانوي مقسمة على ${ar(chaptersOf(sid).length)} ${unitWord(sid, true)} من كتاب الوزارة، ${ar(questionCount(sid))} سؤالًا من النماذج الاسترشادية، بحث في نص السؤال وحل خطوة بخطوة لكل سؤال.`;
+  return `أسئلة ${info.name} للصف الثالث الثانوي مقسمة على ${ar(chaptersOf(sid).length)} ${unitWord(sid, true)} من كتاب الوزارة، ${ar(questionCount(sid))} سؤالًا من امتحانات الوزارة واختبارات تدريبية، بحث في نص السؤال وحل خطوة بخطوة لكل سؤال.`;
 };
 
 export const chapterDescription = (sid, ch) => {
