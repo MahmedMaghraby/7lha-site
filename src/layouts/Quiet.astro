@@ -7,6 +7,7 @@ import '../styles/blue-palette.css';
 import '../styles/blue-map.css';
 import '../styles/tokens.css';
 import { SITE_URL } from '../data/index.js';
+import AuthGate from '../components/AuthGate.astro';
 
 const { title, description = '', path = '/', noindex = false, narrow = false,
         ogImage = '/share-card.png', ogType = 'website' } = Astro.props;
@@ -48,6 +49,7 @@ import AppShell from './AppShell.astro';
 (function(){try{if(localStorage.getItem('halha:ref'))return;var q=new URLSearchParams(location.search),c=q.get('c')||q.get('ref');if(c){c=String(c).trim().toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40);if(c)localStorage.setItem('halha:ref',c)}}catch(e){}})();
 (function(){try{var t=localStorage.getItem('halha:theme');if(t==='dark'){t='night'}if(t!=='night'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'night':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 </script>
+<AuthGate />
 </head>
 <body>
 <a class="q-skip" href="#main">تخطَّ إلى المحتوى</a>
