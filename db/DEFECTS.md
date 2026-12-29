@@ -1,0 +1,21 @@
+# Known defects
+
+## audit actor is not a person (2026-12-29)
+`public.question_audit.actor` and `paper_audit.actor` record the JWT `sub`
+when the change comes through the app, but a change made from the Supabase
+SQL editor (or any service-role connection) records `postgres` / `service_role`.
+So the audit trail always tells you WHICH column changed and WHEN — it does
+NOT always tell you who. Do not read `actor = 'postgres'` as "the dashboard owner".
+Audited columns: questions.flagged, questions.correct_choice, questions.image,
+papers.pdf_url. Lesson/chapter moves are not audited; only `updated_at` moves.
+
+## Curriculum gaps (2026-12-29)
+- applied-math: no lesson for "resultant of forces in space" until 6-2 was added by hand.
+  Lesson numbers/slugs are coupled (slug = physics-bac2-1-5), so lessons cannot be
+  inserted in the middle without renumbering; new lessons go at the end of their chapter
+  and are positioned by sort_order only.
+- Geology has no chapters/lessons under the `geology` subject, while 16 geology lessons
+  (س-1..س-16) and 197 geology questions live under `biology`. Unresolved — needs a
+  product decision before any geology paper can be placed.
+- `papers` had no `updated_at` column; the audit trigger on it failed every papers update
+  (42703) until the column was added on 2026-12-29.
