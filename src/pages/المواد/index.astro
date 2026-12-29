@@ -35,7 +35,7 @@ const trackData = Object.fromEntries(
 >
   <section class="sb-hero">
     <h1 class="sb-h1">موادي</h1>
-    <p class="sb-sub" id="sbSub">{ar(subs.length)} مواد، {ar(total)} سؤال، {ar(totalCh)} باب.</p>
+    <p class="sb-sub" id="sbSub">عندك {ar(subs.length)} مواد · {ar(total)} سؤال · {ar(totalCh)} باب.</p>
   </section>
 
   <section class="hl-sec">
@@ -85,7 +85,7 @@ const trackData = Object.fromEntries(
       var st = subStats[c.getAttribute('data-slug')];
       if (st) { qn += st.q || 0; chn += st.ch || 0; }
     });
-    sub.textContent = arNum(shown.length) + ' مواد، ' + arNum(qn) + ' سؤال، ' + arNum(chn) + ' باب.';
+    sub.textContent = 'عندك ' + arNum(shown.length) + ' مواد · ' + arNum(qn) + ' سؤال · ' + arNum(chn) + ' باب.';
   };
 
 
