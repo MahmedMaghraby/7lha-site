@@ -255,6 +255,26 @@ export const updatePassword = async (password) => {
   return { ok: true };
 };
 
+// هل الكود موجود فعلًا في referral_codes؟ بيتسأل الداتابيز (دالة
+// referral_code_exists) مش العميل، عشان الجدول مش مقروء للزوار.
+// بيرجع true/false، أو null لو التحقق نفسه مش متاح (الدالة لسه مش منزّلة).
+export const checkReferral = async (code) => {
+  const clean = String(code || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+  if (!clean) return null;
+  try {
+    const res = await fetch(`${URL_BASE}/rest/v1/rpc/referral_code_exists`, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ c: clean }),
+    });
+    if (!res.ok) return null;
+    const v = await res.json().catch(() => null);
+    return typeof v === 'boolean' ? v : null;
+  } catch (e) {
+    return null;
+  }
+};
+
 // كود الدعوة اللي الطالب بيكتبه بنفسه. بيتحفظ في metadata بتاعة المستخدم،
 // وبيغلب الكود اللي جاي من الرابط عشان ده اللي هو كتبه بإيده.
 export const saveReferral = async (code) => {

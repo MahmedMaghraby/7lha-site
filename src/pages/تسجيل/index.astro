@@ -140,7 +140,7 @@ const tracks = TRACKS.map((t) => {
 </style>
 
 <script>
-import { signUp, saveProfile, claimLocalAttempts, saveReferral } from '../../lib/auth.js';
+import { signUp, saveProfile, claimLocalAttempts, saveReferral, checkReferral } from '../../lib/auth.js';
 import { SYSTEMS, TRACKS, LANGS, SYSTEM_KEY, TRACK_KEY, LANG_KEY, choiceToSave } from '../../lib/tracks.js';
 
 const form = document.getElementById('signup');
@@ -260,6 +260,17 @@ nextBtn.addEventListener('click', async () => {
     if (nx === 'electives') fillElectives();
     paint();
     return;
+  }
+
+  // كود الدعوة لازم يكون موجود في referral_codes قبل ما نعمل الحساب:
+  // غلطة حرف واحدة بتوزّع الطالب على سنتر غلط، فبنوقف هنا.
+  const typedRef = (form.elements.refcode && form.elements.refcode.value ? form.elements.refcode.value : '').trim();
+  if (typedRef) {
+    const exists = await checkReferral(typedRef);
+    if (exists === false) {
+      msg.textContent = 'الكود مش صح. اتأكد من الكود اللي معاك أو سيب الخانة فاضية.';
+      return;
+    }
   }
 
   // الحفظ
