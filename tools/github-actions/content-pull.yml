@@ -1,0 +1,44 @@
+# ⚠️ مكانه الصح: .github/workflows/content-pull.yml
+# التوكن اللي بيدفع من هنا معندوش صلاحية workflow، فملف مرفوض في .github/workflows.
+# انقله زي ما هو لمكانه (سحب من الويب أو توكن عنده scope اسمه workflow) وهو هيشتغل.
+# السحب اليومي: السنابشوت المكوميت هو اللي البناء بيقراه، فلو محدّش سحب، الموقع
+# بيفضل يخدم بنك أقدم من غير ما حد ياخد باله. الأكشن ده بيسحب كل يوم وبيكوميت
+# السنابشوت بس لو اتغيّر — والبناء على main بيمشي لوحده بعده.
+name: content pull
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # كل يوم ٠٣:١٧ UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-pull
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: pull the database into the snapshot
+        run: npm run content:pull
+      - name: commit only when the snapshot changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- tools/content-snapshot.json; then
+            echo "the snapshot is unchanged — nothing to commit"
+            exit 0
+          fi
+          git config user.name "content-pull"
+          git config user.email "content-pull@users.noreply.github.com"
+          git add tools/content-snapshot.json
+          git commit -m "content: daily pull $(date -u +%Y-%m-%d)"
+          git push

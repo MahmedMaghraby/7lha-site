@@ -157,6 +157,26 @@ const main = async () => {
       return;
     }
     const saved = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf8'));
+    // حراسة العدد: الملف ده بقى هو مصدر البناء، فملف سليم الشكل وفاضي كان هينشر
+    // موقع فاضي وبناء يطلع أخضر. الأرقام اللي تحت دي أقل من أي بنك حقيقي
+    // (٩٤٨٨ سؤال و٢٧ مادة)، فأي هبوط تحتها معناه إن السنابشوت نفسه مش سليم.
+    const bad = [];
+    if (!saved || typeof saved !== 'object') {
+      bad.push('the file is not a JSON object');
+    } else {
+      if (!saved.built_at) bad.push('built_at is missing');
+      if (!Array.isArray(saved.questions) || saved.questions.length < 1000) {
+        bad.push(`questions = ${Array.isArray(saved.questions) ? saved.questions.length : 'missing'} (needs 1000+)`);
+      }
+      if (!Array.isArray(saved.subjects) || saved.subjects.length < 5) {
+        bad.push(`subjects = ${Array.isArray(saved.subjects) ? saved.subjects.length : 'missing'} (needs 5+)`);
+      }
+    }
+    if (bad.length) {
+      console.error(`[content] REFUSING TO BUILD: tools/content-snapshot.json is not a usable bank — ${bad.join('; ')}. Nothing was written. Run: npm run content:pull`);
+      process.exitCode = 1;
+      return;
+    }
     writeOutputs(saved);
     const ageHours = (Date.now() - Date.parse(saved.built_at || 0)) / 36e5;
     const age = Number.isFinite(ageHours) ? Math.round(ageHours) : null;
@@ -232,8 +252,10 @@ const main = async () => {
       image: q.image || '',
       image_alt: q.image_alt || '',
       // Held rows travel with the snapshot so the build can count them, and
-      // the build drops them from the pages. Clearing a flag shows the row
-      // again on the next build without re-fetching.
+      // the build drops them from the pages. Clearing a flag in the database
+      // does NOT bring the row back by itself any more: the build reads the
+      // committed snapshot, so the row only reappears after the flag is pulled
+      // with `npm run content:pull` (or `npm run publish`).
       flagged: q.flagged === true || q.flagged === 'true',
       // has_dispute: العمود الجديد اللي بيقول «السؤال ده فيه خلاف» من غير نص
       // المراجعة الداخلي (الملاحظات اتنقلت لجدول question_notes مقفول).
@@ -697,7 +719,11 @@ const main = async () => {
   console.log(`[content] stats: ${byQ.size} questions with answers (${statRows.length} rows from question_stats)`);
 
   writeOutputs(snapshot);
-  fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshot), 'utf8');
+  // كتابة ذرية: لو البناء (أو الجهاز) وقع في نص الكتابة، ملف نص-نص بيبقى سنابشوت
+  // بايظ والبناء الجاي يقراه. tmp في نفس الفولدر + rename = إما القديم أو الجديد.
+  const tmpFile = `${SNAPSHOT_FILE}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(snapshot), 'utf8');
+  fs.renameSync(tmpFile, SNAPSHOT_FILE);
   console.log('[content] snapshot saved for cached builds: tools/content-snapshot.json');
 };
 
