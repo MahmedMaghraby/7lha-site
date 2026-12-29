@@ -1,11 +1,31 @@
 /* حلّها — التوكنز الموحّدة: زر أساسي أسود، حواف ١٠ للحقول، والكبسولات ٩٩٩.
    بيتحمّل بعد كل ستايل تاني في الـlayouts عشان يكسب من غير !important. */
 
-.sbtn,.btn-lg,.btn-sm,.bar .btn,.pbtns .btn,.q-btn,.h-cta:not(.ghost){
+.sbtn,.btn-lg,.btn-sm,.bar .btn,.pbtns .btn,.q-btn:not(.ghost),.h-cta:not(.ghost){
   background:var(--btn,#0B1730);color:var(--btn-text,#FFFFFF);border-color:var(--btn,#0B1730);
 }
-.sbtn:hover,.btn-lg:hover,.btn-sm:hover,.bar .btn:hover,.pbtns .btn:hover,.q-btn:hover,.h-cta:not(.ghost):hover{
+.sbtn:hover,.btn-lg:hover,.btn-sm:hover,.bar .btn:hover,.pbtns .btn:hover,.q-btn:not(.ghost):hover,.h-cta:not(.ghost):hover{
   background:#2b2b2b;border-color:#2b2b2b;color:var(--btn-text,#FFFFFF);
+}
+
+/* الزرار اللي خلفيته مش معتمة (ghost) نصّه بيفضل بلون النص في كل حالة.
+   قبل كده قاعدة الـhover فوق كانت بتورّثه أبيض على خلفية بيضا، فالكلمة تختفي
+   ولما الطالب يدوس «السابق» يشوف مربع فاضي. القاعدة دي بتغطي كل الحالات
+   (عادي/هوفر/كبس/فوكس) في اللايت والنايت. */
+.q-btn.ghost,
+.q-btn.ghost:hover,
+.q-btn.ghost:active,
+.q-btn.ghost:focus,
+.q-btn.ghost:focus-visible,
+.q-btn.ghost:visited{
+  color:var(--ink);background:var(--surface);border-color:var(--line);
+}
+.q-btn.ghost:hover{border-color:var(--ink2)}
+:root[data-theme="night"] .q-btn.ghost,
+:root[data-theme="night"] .q-btn.ghost:hover,
+:root[data-theme="night"] .q-btn.ghost:active,
+:root[data-theme="night"] .q-btn.ghost:focus-visible{
+  color:var(--ink);background:var(--surface);border-color:var(--line);
 }
 .sbtn:disabled,.btn-lg:disabled,.btn-sm:disabled,.pbtns .btn:disabled,.q-btn:disabled{
   background:#b7ae9d;border-color:#b7ae9d;color:#FFFFFF;
