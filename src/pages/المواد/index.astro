@@ -3,7 +3,7 @@
 // أي مادة مش في خريطة الشعبة. كده مفيش مادة تختفي لو الخريطة ناقصة.
 import Base from '../../layouts/Base.astro';
 import SubjectCard from '../../components/SubjectCard.astro';
-import { allSubjects, ar, unitWord } from '../../data/index.js';
+import { allSubjects, ar, unitWord, gradeShort } from '../../data/index.js';
 import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../../lib/tracks.js';
 
 const subs = allSubjects();
@@ -35,7 +35,7 @@ const trackData = Object.fromEntries(
 >
   <section class="sb-hero">
     <h1 class="sb-h1">موادي</h1>
-    <p class="sb-sub" id="sbSub">عندك {ar(subs.length)} مواد · {ar(total)} سؤال · {ar(totalCh)} باب.</p>
+    <p class="sb-sub" id="sbSub">عندك {subs.length} مواد · {total} سؤال · {totalCh} باب.</p>
   </section>
 
   <div class="sb-lang" id="sbLangSwitch" hidden></div>
@@ -50,7 +50,7 @@ const trackData = Object.fromEntries(
         <SubjectCard
           href={`/${s.name}/`}
           name={s.name}
-          meta={`${isEn(s) ? 'ثالثة ثانوي · إنجليزي' : 'ثالثة ثانوي'} · ${ar(s.chapterCount)} ${unitWord(s.id, true)}`}
+          meta={`${gradeShort(s.id) || 'ثالثة ثانوي'}${isEn(s) ? ' · إنجليزي' : ''} · ${s.chapterCount} ${unitWord(s.id, true)}`}
           count={String(s.count)}
           en={isEn(s)}
           slug={s.id}
@@ -74,7 +74,7 @@ const trackData = Object.fromEntries(
   if (!list) return;
 
   var AR = '٠١٢٣٤٥٦٧٨٩';
-  var arNum = function (n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); };
+  var arNum = function (n) { return String(n); };
 
   // العدّاد: الرقم دايمًا من الكروت الظاهرة. مفيش صفر ومفيش رقم من متغير تاني.
   var renderCount = function () {

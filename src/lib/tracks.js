@@ -76,12 +76,15 @@ const BRANCHES = [
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS.chemistry, SUBJECTS.physics]),
   branch('arts', 'أدبي', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics]),
+  // بكالوريا ٢: مواد المسار كلها إلزامية، مش اختيارية. كانت متحطّة كـelective
+  // فالطالب كان بيشوف واحدة بس والباقي مختفي (الكيمياء ٣٨٩ والرياضيات ٣٤٥
+  // مكانوش بيظهروا خالص). كلها بقت core.
   branch('bac-life', 'الطب وعلوم الحياة', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS['physics-bac2'], SUBJECTS['math-bac2']]),
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'],
+      SUBJECTS['physics-bac2'], SUBJECTS['chemistry-bac2'], SUBJECTS['math-bac2']]),
   branch('bac-eng', 'الهندسة وعلوم الحاسب', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'],
+      SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
   branch('bac-biz', 'الأعمال', 'bac2',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
     [SUBJECTS.accounting, SUBJECTS['business-admin']]),
