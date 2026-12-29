@@ -139,9 +139,10 @@ const jsonld = singleQuestionLd(q, {
     <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
     <p class="q-card-sub">اختار نوع المشكلة، وتقدر تكتب تفاصيل لو تحب.</p>
     <div class="q-reasons" id="reportReasons">
-      <button type="button" data-reason="السؤال ناقص" aria-pressed="false">السؤال ناقص</button>
+      <button type="button" data-reason="في خطأ في السؤال" aria-pressed="false">في خطأ في السؤال</button>
+      <button type="button" data-reason="في خطأ في الشرح" aria-pressed="false">في خطأ في الشرح</button>
+      <button type="button" data-reason="صورة ناقصة" aria-pressed="false">صورة ناقصة</button>
       <button type="button" data-reason="الإجابة غلط" aria-pressed="false">الإجابة غلط</button>
-      <button type="button" data-reason="غلطة مطبعية" aria-pressed="false">غلطة مطبعية</button>
     </div>
     <textarea id="reportDetails" placeholder="تفاصيل إضافية (اختياري)" aria-label="تفاصيل إضافية"></textarea>
     <div class="q-card-actions">
@@ -897,22 +898,26 @@ if(rb&&dlg&&dlg.showModal){
   var reasons=document.getElementById('reportReasons');
   var details=document.getElementById('reportDetails');
   var thanks=document.getElementById('reportThanks');
-  var picked='';
+  // الاختيار متعدد: الطالب يقدر يعلّم أكتر من سبب، والنص بيفضل ظاهر.
+  var picked=[];
   reasons.addEventListener('click',function(e){
     var b=e.target.closest('button[data-reason]');if(!b)return;
-    picked=b.getAttribute('data-reason');
-    [].slice.call(reasons.children).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var v=b.getAttribute('data-reason');
+    var on=b.getAttribute('aria-pressed')==='true';
+    b.setAttribute('aria-pressed',on?'false':'true');
+    if(on){picked=picked.filter(function(x){return x!==v;});}
+    else if(picked.indexOf(v)===-1){picked.push(v);}
   });
   rb.addEventListener('click',function(){
-    picked='';thanks.hidden=true;details.value='';
+    picked=[];thanks.hidden=true;details.value='';
     [].slice.call(reasons.children).forEach(function(x){x.setAttribute('aria-pressed','false');});
     dlg.showModal();
   });
   document.getElementById('reportCancel').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   document.getElementById('reportSend').addEventListener('click',function(){
-    if(!picked){reasons.children[0].focus();return;}
-    var p=window.__report?window.__report(qid,picked,details.value.trim()):null;
+    if(!picked.length){reasons.children[0].focus();return;}
+    var p=window.__report?window.__report(qid,picked.join(' + '),details.value.trim()):null;
     Promise.resolve(p).then(function(ok){
       if(ok){thanks.hidden=false;setTimeout(function(){dlg.close();},1400);}
       else{thanks.textContent='مقدرناش نبعته دلوقتي. جرّب تاني.';thanks.style.color='var(--bad)';thanks.hidden=false;}
