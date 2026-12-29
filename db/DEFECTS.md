@@ -128,3 +128,22 @@ part belongs to — "Give the name of the gas that:" — is nowhere on the row, 
 fragment and cannot be answered on its own. The block structure lives in `options.bank` and
 `options.bankHeader` only. Every bank row needs its group instruction in `shared_stem`, or the block
 needs a group row that carries it.
+
+## Six stems begin at part (٢) — part (١) was never imported (2026-12-30)
+Scanned all 9,689 `questions` rows: six stems carry a "(٢)" part marker, hold no "(١)" part anywhere
+in the text, and no sibling row in the same paper carries it. A student reads a question that starts
+mid-sentence ("… : (٢) ما النتيجة المتوقعة …") and the printed first part cannot be recovered from
+the row. The fix is to re-import the full stem from the printed paper — do not rewrite the text by hand.
+
+| paper | q | stored stem (start) |
+|---|---|---|
+| `bio_2023_trial` | 1 | ادرس الشكل المقابل الذى يوضح أحد مفاصل جسم الإنسان : (٢) ما النتيجة المتوقعة عند غياب المادة (٢) ؟ |
+| `bio_2023_trial` | 29 | لاحظ الشكل المقابل الذى يوضح تركيب أحد أنواع الأجسام المضادة … ثم استنتج : (٢) ما التركيب الكيميائى … |
+| `bio_2021_second_session` | 5 | الرسم البيانى المقابل يعبر عن تركيز حمض اللاكتيك … :(٢) أى الأفراد يستهلك أقل كمية من الجليكوچين ؟ |
+| `bio_2021_second_session` | 9 | المخطط المقابل يمثل تأثير ثلاثة هرمونات … ادرسه ثم أجب :(٢) ما الغدد التى تفرز الهرمونين … |
+| `bio_2024_first_session` | 42 | ادرس الشكل المقابل لإحدى تقنيات التكنولوچيا الجزيئية، ثم حدد: (٢) ما الذى يمكن استنتاجه … |
+| `bio_2025_second_session` | 27 | الشكل المقابل يمثل خلية بكتيرية ومادتها الوراثية، (٢) أى مما يلى صحيح عن جزيئات الحمض النووى … |
+
+Papers whose two parts sit on separate rows are NOT in this list — both halves are present, each on
+its own row: `chem-week-13-home-1` q1 "(i)" / q2 "(ii)", `physics_bac2_week-4-c` q3 "(1)" / q4 "(2)",
+`math-ar-week-16-home-4` q2 "(أ)" / q3 "(ب)".
