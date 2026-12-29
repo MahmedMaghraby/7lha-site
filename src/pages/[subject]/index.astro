@@ -90,7 +90,7 @@ const lessonsOf = (list) => {
           <p class="q-sub">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>
         ) : (
           <>
-            {isEn && partGroups(c.id).groups.length ? (() => {
+            {partGroups(c.id).groups.length ? (() => {
               const tree = partGroups(c.id);
               return (
                 <div class="q-tree">
