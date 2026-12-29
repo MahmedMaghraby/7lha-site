@@ -58,16 +58,11 @@ const okIdx = typeof q.answer === 'number' ? q.answer : -1;
 const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذجية') : (isEn ? 'Explanation' : 'الشرح');
 // الصفحة اللي فيها معادلة LaTeX بتجيب ستايل KaTeX، وغيرها مابيحمّلهوش أصلاً.
 const needsTex = hasTex(q.text) || choices.some(hasTex) || solBlocks.concat(otherBlocks).some(hasTex) || hasTex(hintTxt);
+// سطر واحد فوق السؤال: «سؤال 50 · اختبار تجريبي يونيو 2021». مفيش باب،
+// مفيش اسم مادة، مفيش نوع سؤال — الطالب عارف هو فين من المسار فوق.
 const chips = [
-  ch ? { label: ch.name, href: chapterUrl(q.subject, ch) } : null,
-  q.paper ? { label: paperShortLabel(q.paper) } : null,
-  { label: isEn ? `Q${nb.index}` : `س ${num(nb.index, q.subject)}` },
-  Number(q.marks) > 0 ? {
-    label: isEn
-      ? `${q.marks} mark${Number(q.marks) > 1 ? 's' : ''}`
-      : (Number(q.marks) === 1 ? 'درجة' : Number(q.marks) === 2 ? 'درجتان' : `${num(q.marks, q.subject)} درجات`),
-    cls: 'qc-marks',
-  } : null,
+  { label: isEn ? `Question ${nb.index}` : `سؤال ${num(nb.index, q.subject)}` },
+  q.paper ? { label: paperShortLabel(q.paper).replace(/\s*\/\s*/g, ' ') } : null,
 ].filter(Boolean);
 const stepList = (blocks) => blocks.map((st, i) => ({ n: num(i + 1, q.subject), html: texHtml(clean(st)) }));
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
