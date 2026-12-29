@@ -604,12 +604,16 @@ export default ${JSON.stringify(snapshot)};
 };
 
 main().catch((e) => {
-  if (e && e.fatal) {
-    // A short or mismatched fetch is not a network hiccup: stop the build.
-    console.error('[content] FATAL:', e.message);
+  // معانا مفاتيح القاعدة؟ يبقى أي فشل في السحب معناه إن الصفحات هتتبني على
+  // سناب شوت قديم — وده أسوأ من بناء فاشل: الموقع بيفضل يقول أرقام غلط
+  // والطالب مش عارف. البناء بيقف، واللي بيشغّله بيشوف السبب.
+  const hasDb = Boolean(URL_BASE && KEY);
+  if ((e && e.fatal) || hasDb) {
+    console.error('[content] FATAL: تعذّر سحب المحتوى من القاعدة، والبناء بيقف بدل ما ينشر سناب شوت قديم:', e && e.message);
     process.exitCode = 1;
     return;
   }
-  console.error('[content] fetch failed, keeping the local question files:', e.message);
-  process.exitCode = 0; // a network hiccup should not fail a build
+  // من غير مفاتيح (بناء محلي/جهاز مفيهوش القاعدة): نكمّل بملفات الأسئلة.
+  console.error('[content] no database keys, building from the local question files:', e && e.message);
+  process.exitCode = 0;
 });
