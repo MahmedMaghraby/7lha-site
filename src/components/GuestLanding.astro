@@ -1,9 +1,13 @@
 ---
-// صفحة الزائر: صفحة واحدة بس. مفيش بار سفلي، ولا روابط جوه الموقع،
-// ولا أي حاجة من التطبيق — بس اللي بيشرح الموقع وزرارين: دخول / سجّل.
+// صفحة الزائر: صفحة واحدة بس. مفيش بار سفلي، ولا روابط جوه الموقع.
+// الزرار الوحيد «ابدأ حلّها» بيفتح بوب أب: لغة ← نظام ← شعبة، وبعدها كويز مجاني.
 import { ar } from '../data/index.js';
+import { TRACKS, SYSTEMS } from '../lib/tracks.js';
 
 const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
+
+const systems = SYSTEMS.filter((s) => s.visible).map((s) => ({ id: s.id, label: s.label }));
+const tracks = TRACKS.filter((t) => t.visible).map((t) => ({ id: t.id, label: t.label, system: t.system, lang: t.lang }));
 ---
 <section class="lp">
   <header class="lp-head">
@@ -11,10 +15,6 @@ const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
       <img src="/logo-32.png" width="30" height="30" alt="" />
       <span>حلّها</span>
     </a>
-    <div class="lp-head-cta">
-      <a class="lp-btn lp-btn-ghost" href="/دخول/">دخول</a>
-      <a class="lp-btn lp-btn-primary" href="/تسجيل/">سجّل</a>
-    </div>
   </header>
 
   <div class="lp-hero">
@@ -24,10 +24,7 @@ const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
       كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة.
       مش إجابة تتحفظ — حل بتفهمه.
     </p>
-    <div class="lp-cta">
-      <a class="lp-btn lp-btn-primary lp-btn-lg" href="/تسجيل/">سجّل أو ابدأ</a>
-      <a class="lp-btn lp-btn-ghost lp-btn-lg" href="/دخول/">عندك حساب؟ دخول</a>
-    </div>
+    <button class="lp-btn lp-btn-primary lp-btn-xl" type="button" id="lpStart">ابدأ حلّها</button>
     <div class="lp-stats">
       <div class="lp-stat"><b class="tabular">{ar(questions)}</b><span>سؤال محلول</span></div>
       <div class="lp-stat"><b class="tabular">{ar(papers)}</b><span>ورقة امتحان</span></div>
@@ -53,17 +50,142 @@ const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
     </div>
   </div>
 
-  <div class="lp-end">
-    <p>جاهز تبدأ؟ سجّل حسابك في دقيقة، وشوف كل أسئلتك.</p>
-    <a class="lp-btn lp-btn-primary lp-btn-lg" href="/تسجيل/">سجّل أو ابدأ</a>
-  </div>
-
   <footer class="lp-foot">
     <span>حلّها — أسئلة النماذج الاسترشادية محلولة خطوة بخطوة.</span>
   </footer>
 </section>
 
-<style>
+<div class="lp-dlg" id="lpDlg" hidden role="dialog" aria-modal="true" aria-labelledby="lpDlgH">
+  <div class="lp-panel">
+    <button class="lp-x" type="button" id="lpClose" aria-label="اقفل">×</button>
+    <h2 class="lp-dlg-h" id="lpDlgH">ابدأ منين؟</h2>
+
+    <div class="lp-seg" id="lpLang" role="group" aria-label="اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">لغات</button>
+    </div>
+
+    <p class="lp-step-l">النظام</p>
+    <div class="lp-seg" id="lpSys" role="group" aria-label="النظام"></div>
+
+    <p class="lp-step-l">الشعبة</p>
+    <div class="lp-list" id="lpTracks"></div>
+
+    <p class="lp-hint" id="lpHint">اختار شعبتك وهتلعب ٥ أسئلة على طول، من غير تسجيل.</p>
+  </div>
+</div>
+
+<script is:inline define:vars={{ systems, tracks }}>
+(function () {
+  var dlg = document.getElementById('lpDlg');
+  var open = document.getElementById('lpStart');
+  var close = document.getElementById('lpClose');
+  var langBox = document.getElementById('lpLang');
+  var sysBox = document.getElementById('lpSys');
+  var listBox = document.getElementById('lpTracks');
+  if (!dlg || !open) return;
+
+  var lang = 'ar';
+  var sys = 'thanaweya';
+
+  function paintSystems() {
+    sysBox.innerHTML = '';
+    for (var i = 0; i < systems.length; i++) {
+      var s = systems[i];
+      // النظام القديم مالوش نسخة لغات — بنسيبه في العربي بس
+      if (lang === 'en' && s.id === 'legacy') continue;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-sys', s.id);
+      b.textContent = s.label;
+      b.setAttribute('aria-pressed', String(s.id === sys));
+      b.addEventListener('click', function () {
+        sys = this.getAttribute('data-sys');
+        paintSystems();
+        paintTracks();
+      });
+      sysBox.appendChild(b);
+    }
+    if (!sysBox.querySelector('[aria-pressed="true"]')) {
+      var first = sysBox.querySelector('button');
+      if (first) { sys = first.getAttribute('data-sys'); paintSystems(); }
+    }
+  }
+
+  function paintTracks() {
+    listBox.innerHTML = '';
+    var shown = 0;
+    for (var i = 0; i < tracks.length; i++) {
+      var t = tracks[i];
+      if (t.lang !== lang || t.system !== sys) continue;
+      shown++;
+      var a = document.createElement('button');
+      a.type = 'button';
+      a.className = 'lp-track';
+      a.textContent = t.label;
+      a.addEventListener('click', function () {
+        pick(this.getAttribute('data-id'));
+      });
+      a.setAttribute('data-id', t.id);
+      listBox.appendChild(a);
+    }
+    var hint = document.getElementById('lpHint');
+    if (hint) hint.hidden = shown > 0;
+  }
+
+  function pick(id) {
+    if (!id) return;
+    try {
+      localStorage.setItem('halha:track2', JSON.stringify({ system: sys, track: id, id: id }));
+      localStorage.setItem('halha:system', sys);
+    } catch (e) {}
+    location.href = '/كويز/';
+  }
+
+  function setLang(l) {
+    lang = l;
+    var btns = langBox.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-lang') === l));
+    }
+    paintSystems();
+    paintTracks();
+  }
+
+  langBox.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]');
+    if (b) setLang(b.getAttribute('data-lang'));
+  });
+
+  function show() {
+    dlg.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    // لو الطالب اختار قبل كده، بنفتح على اختياره
+    try {
+      var saved = JSON.parse(localStorage.getItem('halha:track2') || 'null');
+      if (saved) {
+        var tid = saved.track || saved.id;
+        var t = null;
+        for (var i = 0; i < tracks.length; i++) if (tracks[i].id === tid) t = tracks[i];
+        if (t) { lang = t.lang; sys = t.system; setLang(lang); }
+      }
+    } catch (e) {}
+  }
+  function hide() {
+    dlg.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+
+  open.addEventListener('click', show);
+  close.addEventListener('click', hide);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlg.hidden) hide(); });
+
+  setLang('ar');
+})();
+</script>
+
+<style is:global>
   .lp {
     min-height: 100vh;
     display: flex;
@@ -76,7 +198,6 @@ const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
   .lp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
   .lp-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.05rem; }
   .lp-brand img { border-radius: var(--r-sm); }
-  .lp-head-cta { display: flex; gap: 8px; }
 
   .lp-btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -86,15 +207,13 @@ const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
     cursor: pointer;
   }
   .lp-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
-  .lp-btn-ghost { background: transparent; }
-  .lp-btn-lg { min-height: 52px; padding: 0 26px; font-size: 1rem; }
+  .lp-btn-xl { min-height: 56px; padding: 0 34px; font-size: 1.05rem; align-self: flex-start; margin-top: var(--s-2); }
 
   .lp-hero { display: flex; flex-direction: column; gap: var(--s-3); padding-top: var(--s-4); }
   .lp-eyebrow { margin: 0; font-size: .82rem; font-weight: 600; color: var(--text-muted); }
   .lp-h1 { margin: 0; font-size: clamp(2.1rem, 7vw, 3.4rem); line-height: 1.15; font-weight: 800; color: var(--text); }
   .lp-h1 span { color: var(--primary); }
   .lp-sub { margin: 0; max-width: 46ch; font-size: 1.02rem; line-height: 1.8; color: var(--ink2, var(--text-muted)); }
-  .lp-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-2); }
 
   .lp-stats { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
   .lp-stat {
@@ -119,19 +238,55 @@ const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
   .lp-feat b { font-size: 1rem; color: var(--text); }
   .lp-feat span:last-child { font-size: .9rem; line-height: 1.7; color: var(--text-muted); }
 
-  .lp-end {
-    display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start;
-    padding: var(--s-5) var(--s-4); border-radius: var(--r-lg, var(--r-md));
-    background: var(--surface-subtle); border: 1px solid var(--border);
-  }
-  .lp-end p { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text); }
-
   .lp-foot { margin-top: auto; padding-top: var(--s-4); border-top: 1px solid var(--border); font-size: .82rem; color: var(--text-muted); }
+
+  /* ------------------------------------------------ بوب أب البداية */
+  .lp-dlg {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(12, 20, 38, .45);
+    padding: 0;
+  }
+  .lp-panel {
+    position: relative;
+    width: 100%; max-width: 520px;
+    max-height: 92vh; overflow: auto;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface); border-radius: var(--r-lg, 20px) var(--r-lg, 20px) 0 0;
+    border: 1px solid var(--border);
+  }
+  .lp-x {
+    position: absolute; inset-inline-start: 12px; top: 10px;
+    width: 36px; height: 36px; border-radius: var(--r-full);
+    border: 1px solid var(--border); background: var(--surface-subtle);
+    color: var(--text); font-size: 1.1rem; line-height: 1; cursor: pointer;
+  }
+  .lp-dlg-h { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text); text-align: center; }
+  .lp-step-l { margin: 6px 0 0; font-size: .84rem; font-weight: 600; color: var(--text-muted); }
+
+  .lp-seg { display: flex; gap: 8px; }
+  .lp-seg button {
+    flex: 1; min-height: 44px; border-radius: var(--r-full);
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer;
+  }
+  .lp-seg button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
+
+  .lp-list { display: flex; flex-direction: column; gap: 8px; }
+  .lp-track {
+    min-height: 52px; padding: 0 16px; border-radius: var(--r-md);
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-weight: 700; font-size: .96rem; text-align: start; cursor: pointer;
+  }
+  .lp-track:hover { border-color: var(--primary); }
+  .lp-hint { margin: 4px 0 0; font-size: .82rem; color: var(--text-muted); text-align: center; }
 
   @media (min-width: 760px) {
     .lp { padding: var(--s-5) var(--s-5) var(--s-6); gap: var(--s-7, 48px); }
     .lp-feats { grid-template-columns: repeat(3, 1fr); }
     .lp-hero { padding-top: var(--s-6); }
-    .lp-end { flex-direction: row; align-items: center; justify-content: space-between; }
+    .lp-dlg { align-items: center; }
+    .lp-panel { border-radius: var(--r-lg, 20px); }
   }
 </style>
