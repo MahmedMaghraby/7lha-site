@@ -113,6 +113,10 @@ const jsonld = singleQuestionLd(q, {
     </Fragment>
   )}
 <div class="qc-actions">
+  {/* المقالي مالوش اختيار يتصحح، فزرار الإجابة النموذجية لازم يبقى ظاهر من الأول. */}
+  {isEssay && (
+    <button type="button" class="qc-act" id="essaySolBtn" aria-expanded="false">{isEn ? 'Model answer' : 'الإجابة النموذجية'}</button>
+  )}
   <button type="button" class="qc-act" id="audioBtn" hidden>{isEn ? 'Read aloud' : 'اسمع السؤال'}</button>
   {showHint && <button type="button" class="qc-act" id="hintBtn" aria-expanded="false">{isEn ? 'Hint' : 'تلميح'}</button>}
   <button type="button" class="qc-act" id="reportBtn" aria-expanded="false">{isEn ? 'Report a problem' : 'بلّغ عن مشكلة'}</button>
@@ -696,6 +700,8 @@ var solEl=document.getElementById('sol');
 var solBtn=document.getElementById('solBtn');
 function syncSolBtn(open){if(!solBtn)return;solBtn.setAttribute('aria-expanded',open?'true':'false');solBtn.textContent=open?'اقفل الشرح':'شوف الشرح';}
 if(solBtn){solBtn.addEventListener('click',function(){if(!solEl)return;var open=solEl.hidden;solEl.hidden=!open;syncSolBtn(open);});}
+var eSolBtn=document.getElementById('essaySolBtn');
+if(eSolBtn){eSolBtn.addEventListener('click',function(){if(!solEl)return;var open=solEl.hidden;solEl.hidden=!open;syncSolBtn(open);eSolBtn.setAttribute('aria-expanded',open?'true':'false');eSolBtn.textContent=open?${JSON.stringify(isEn ? 'Hide model answer' : 'اقفل الإجابة النموذجية')}:${JSON.stringify(isEn ? 'Model answer' : 'الإجابة النموذجية')};});}
 var verdictEl=document.getElementById('verdict');
 var okLetter=${JSON.stringify(okIdx >= 0 && choices[okIdx] !== undefined ? letters[okIdx] : '')};
 var okText=${JSON.stringify(okIdx >= 0 && choices[okIdx] !== undefined ? clean(choices[okIdx]) : '')};
