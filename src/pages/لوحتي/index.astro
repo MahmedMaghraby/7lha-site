@@ -102,6 +102,8 @@ const trackMap = Object.fromEntries(
 <script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};`}></script>
 <script>
 import { ar, solved } from '../../lib/dash.client.js';
+import { userKey } from '../../lib/stats.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../lib/supabase-public.js';
 
 const $ = (id) => document.getElementById(id);
 const read = (k, f = null) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? f; } catch (e) { return f; } };
@@ -124,60 +126,89 @@ if (!keep) {
   // ── اللغة واتجاه العرض: بيتطبّقوا على صناديق الصفحة دي على طول ─────────────
   const grid = $('supGrid');
   const boxes = [].slice.call(document.querySelectorAll('.sup-box'));
-  const applyLang = (lang) => {
-    const en = lang === 'en';
-    document.documentElement.setAttribute('data-sup-lang', en ? 'en' : 'ar');
-    boxes.forEach((b) => {
-      const t = b.querySelector('.sup-t');
-      const l = b.querySelector('.sup-l');
-      if (t) t.textContent = en ? t.getAttribute('data-en') : t.getAttribute('data-ar');
-      if (l) l.textContent = en ? l.getAttribute('data-en') : l.getAttribute('data-ar');
-    });
-    const st = $('supSetTxt');
-    if (st) st.textContent = en ? 'Settings' : 'الإعدادات';
+  // صفحة الدعم عربي دايمًا: الكروت والعناوين مش بتتحوّل للإنجليزي حتى لو
+  // إعداد اللغة في المتصفح إنجليزي — محمد طلب ده بنفسه.
+  const applyLang = () => {
+    document.documentElement.setAttribute('data-sup-lang', 'ar');
   };
   const applyDir = (dir) => { if (grid) grid.setAttribute('data-dir', dir === 'rows' ? 'rows' : 'grid'); };
 
-  applyLang(str('halha:lang') || 'ar');
+  applyLang();
   applyDir(str('halha:viewdir') || 'grid');
 
-  // ── شريط الإحصائيات: نفس أرقام اللوحة، مضغوطة في سطر ──────────────────────
-  const put = (id, val) => { const n = $(id); if (n) n.textContent = val; };
-  const acc = read('halha:acc', null);
-  const accPct = acc && (acc.r + acc.w) ? Math.round((acc.r / (acc.r + acc.w)) * 100) : 0;
-  put('s-acc', `${ar(accPct)}٪`);
-  let days = read('halha:days', []);
-  if (!Array.isArray(days)) days = [];
-  const daySet = Object.create(null);
-  days.forEach((k) => { daySet[k] = 1; });
-  let streak = 0;
-  const cur = new Date();
-  for (let i = 0; i < 400; i += 1) {
-    const k = `${cur.getFullYear()}-${cur.getMonth() + 1}-${cur.getDate()}`;
-    if (!daySet[k]) break;
-    streak += 1;
-    cur.setDate(cur.getDate() - 1);
-  }
-  put('s-streak', ar(streak));
-
-  fetch('/dash-ids.json')
-    .then((r) => r.json())
-    .then((ids) => {
-      let done = 0;
-      let finished = 0;
-      keep.subjects.forEach((sid) => {
-        const list = ids[sid] || [];
-        const n = Object.keys(solved(list)).length;
-        done += n;
-        if (list.length && n === list.length) finished += 1;
-      });
-      put('s-done', ar(done));
-      put('s-subj', ar(finished));
-    })
-    .catch(() => {
-      put('s-done', '—');
-      put('s-subj', '—');
+  // ── رسم الأسبوع: عدد الأسئلة اللي اتحلّت كل يوم ────────────────────────────
+  // المصدر الحقيقي هو جدول attempts (فيه وقت كل إجابة)، والعدّاد المحلي
+  // (halha:dayc) بديل بيشتغل من غير نت وللزائر. مفيش رقم بيتخترع هنا.
+  const dayKey = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  const dayName = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+  const last7 = () => {
+    const out = [];
+    const base = new Date();
+    base.setHours(0, 0, 0, 0);
+    for (let i = 6; i >= 0; i -= 1) {
+      const d = new Date(base);
+      d.setDate(base.getDate() - i);
+      out.push(d);
+    }
+    return out;
+  };
+  const drawWeek = (days, counts) => {
+    const bars = $('supBars');
+    if (!bars) return;
+    const max = Math.max(1, ...days.map((d) => counts[dayKey(d)] || 0));
+    bars.innerHTML = '';
+    days.forEach((d, i) => {
+      const n = counts[dayKey(d)] || 0;
+      const el = document.createElement('div');
+      el.className = 'sup-bar' + (n ? '' : ' is-zero');
+      const bar = document.createElement('i');
+      bar.style.height = n ? `${Math.max(6, Math.round((n / max) * 78))}%` : '4px';
+      const num = document.createElement('b');
+      num.textContent = ar(n);
+      const lab = document.createElement('em');
+      lab.textContent = i === 6 ? 'النهاردة' : i === 5 ? 'إمبارح' : dayName[d.getDay()];
+      el.appendChild(num);
+      el.appendChild(bar);
+      el.appendChild(lab);
+      bars.appendChild(el);
     });
+  };
+  const localDayCounts = () => {
+    const m = read('halha:dayc', {});
+    return m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+  };
+  const loadWeek = () => {
+    const days = last7();
+    const local = localDayCounts();
+    const counts = {};
+    days.forEach((d) => { counts[dayKey(d)] = Number(local[dayKey(d)]) || 0; });
+    drawWeek(days, counts);
+    const since = new Date(days[0].getTime());
+    const qs = `attempts?select=answered_at&user_key=eq.${encodeURIComponent(userKey())}`
+      + `&answered_at=gte.${encodeURIComponent(since.toISOString())}&limit=2000`;
+    fetch(`${SUPABASE_URL}/rest/v1/${qs}`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const db = {};
+        days.forEach((d) => { db[dayKey(d)] = 0; });
+        rows.forEach((row) => {
+          const k = dayKey(new Date(row.answered_at));
+          if (k in db) db[k] += 1;
+        });
+        // الأكبر من المصدرين، مش مجموعهما: نفس الإجابة بتتسجّل في الداتابيز
+        // وفي العدّاد المحلي، وجمعهم كان هيعدّها مرتين.
+        days.forEach((d) => {
+          const k = dayKey(d);
+          db[k] = Math.max(db[k], counts[k] || 0);
+        });
+        drawWeek(days, db);
+      })
+      .catch(() => {});
+  };
+  loadWeek();
 
   // ── الإعدادات ─────────────────────────────────────────────────────────────
   const dlg = $('supDlg');

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
+import { postAttempt, postReport, statsEnabled, bumpDay } from '../lib/stats.js';
 import { loadProfile } from '../lib/auth.js';
 import { mathHtml } from '../lib/math.js';
 
@@ -133,6 +133,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     const next = { ...answers, [q.id]: i };
     setAnswers(next);
     save(next, pos);
+    bumpDay();
     if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, i, String(i) === String(q.answer));
   };
 

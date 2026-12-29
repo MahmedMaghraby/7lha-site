@@ -871,6 +871,8 @@ if(opts){
       var nd=new Date(),dk=nd.getFullYear()+'-'+(nd.getMonth()+1)+'-'+nd.getDate();
       var dys=JSON.parse(localStorage.getItem('halha:days')||'[]');
       if(dys.indexOf(dk)===-1){dys.push(dk);if(dys.length>400)dys=dys.slice(-400);localStorage.setItem('halha:days',JSON.stringify(dys));}
+      var dc=JSON.parse(localStorage.getItem('halha:dayc')||'{}')||{};
+      dc[dk]=(Number(dc[dk])||0)+1;localStorage.setItem('halha:dayc',JSON.stringify(dc));
       var ac=JSON.parse(localStorage.getItem('halha:acc')||'null')||{r:0,w:0};
       if(b.getAttribute('data-ok')==='1'){ac.r=ac.r+1}else{ac.w=ac.w+1}
       localStorage.setItem('halha:acc',JSON.stringify(ac));
