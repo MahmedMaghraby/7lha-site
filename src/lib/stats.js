@@ -215,7 +215,7 @@ export const postReport = async (externalId, reason, note) => {
     const res = await fetch(`${URL_BASE}/rest/v1/reports`, {
       method: 'POST',
       headers: headers({ Prefer: 'return=minimal' }),
-      body: JSON.stringify({ question_id: id, reason, note: note || null }),
+      body: JSON.stringify({ question_id: id, reason, note: note || null, user_key: userKey(), user_id: userId() }),
     });
     return res.ok;
   } catch (e) {

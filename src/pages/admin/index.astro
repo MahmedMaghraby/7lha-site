@@ -51,6 +51,9 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   <div class="sect"><b>الأرقام</b></div>
   <div id="nums" class="nums"></div>
 
+  <div class="sect"><b>بلاغات الطلبة</b><span class="sm" id="repcount"></span></div>
+  <div id="reports"></div>
+
   <div class="sect"><b>الأسئلة المحجوبة</b><span class="sm" id="heldcount"></span></div>
   <div id="held"></div>
 
@@ -206,7 +209,7 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     if (email.toLowerCase() !== ADMIN) { session = null; localStorage.removeItem(SKEY); return gone(); }
     show('app');
     el('who').textContent = email;
-    await Promise.all([numbers(), held(), codes(), payments()]);
+    await Promise.all([numbers(), reports(), held(), codes(), payments()]);
   };
 
   const gone = () => { hide('boot'); hide('login'); hide('app'); show('gone'); };
@@ -256,6 +259,75 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   // طلبات الاشتراك: الطالب حوّل على المحفظة وبعت الطلب. «فعّل» بيفتح المواد
   // اللي دفع عليها، و«ارفض» بيقفل الطلب. الاتنين بيمروا من دالتين في القاعدة
   // بيتأكدوا إن اللي بينادي إيميل الأدمن.
+  // بلاغات الطلبة: اللي الطالب بيدوس عليه في صفحة السؤال بيوصل هنا.
+  const reports = async () => {
+    const box = el('reports');
+    let rows = [];
+    try {
+      rows = await api('/rest/v1/reports?select=id,question_id,reason,note,status,created_at,user_key&order=created_at.desc&limit=200');
+    } catch (e) {
+      box.textContent = 'جدول البلاغات لسه مش موجود في القاعدة.';
+      return;
+    }
+    const open = rows.filter((r) => r.status !== 'done');
+    el('repcount').textContent = ' — ' + open.length + ' مفتوح من ' + rows.length;
+    if (!rows.length) { box.textContent = 'مفيش بلاغات.'; return; }
+    const ids = [...new Set(rows.map((r) => r.question_id).filter(Boolean))];
+    const qmap = {};
+    const pmap = {};
+    const smap = {};
+    try {
+      if (ids.length) {
+        const qs = await api('/rest/v1/questions?select=id,external_id,question_no,question_text,paper_id,subject_id&id=in.(' + ids.join(',') + ')');
+        qs.forEach((q) => { qmap[q.id] = q; });
+        const papers = await api('/rest/v1/papers?select=id,slug,name_ar');
+        papers.forEach((p2) => { pmap[p2.id] = p2; });
+        const subs = await api('/rest/v1/subjects?select=id,slug,name_ar');
+        subs.forEach((x) => { smap[x.id] = x; });
+      }
+    } catch (e) { /* لو فشل جلب السؤال، البلاغ نفسه لسه بيتعرض */ }
+    const dt = (iso) => {
+      try {
+        return new Date(iso).toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return iso; }
+    };
+    box.innerHTML = rows.map((r) => {
+      const q = qmap[r.question_id] || null;
+      const paper = q ? pmap[q.paper_id] : null;
+      const sub = q ? smap[q.subject_id] : null;
+      const subPath = sub ? (/[A-Za-z]/.test(sub.name_ar || '') ? sub.slug : sub.name_ar) : '';
+      const href = (q && paper && sub)
+        ? '/' + encodeURIComponent(subPath) + '/' + encodeURIComponent('الورقة') + '/' + encodeURIComponent(paper.slug) + '/' + q.question_no + '/'
+        : '';
+      const title = q ? (q.external_id + ' — ' + String(q.question_text || '').slice(0, 90)) : '(السؤال مش موجود)';
+      return '<div class="r" data-id="' + esc(r.id) + '">' +
+        '<b>' + esc(dt(r.created_at)) + '</b> · ' + esc(r.reason || '') +
+        (r.note ? ' · «' + esc(r.note) + '»' : '') +
+        (r.status === 'done' ? ' · <span class="sm">اتحل</span>' : '') +
+        '<br>' + (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(title) + '</a>' : esc(title)) +
+        (r.user_key ? '<br><span class="sm" dir="ltr">' + esc(String(r.user_key).slice(0, 8)) + '</span>' : '') +
+        (r.status === 'done' ? '' : ' <button data-act="done">اتحل</button>') +
+        '</div>';
+    }).join('');
+    box.querySelectorAll('button[data-act="done"]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.closest('[data-id]').getAttribute('data-id');
+        btn.disabled = true;
+        try {
+          await api('/rest/v1/reports?id=eq.' + encodeURIComponent(id), {
+            method: 'PATCH',
+            headers: { Prefer: 'return=minimal' },
+            body: JSON.stringify({ status: 'done' }),
+          });
+          await reports();
+        } catch (e) {
+          btn.disabled = false;
+          alert('ما نفعتش: ' + e.message);
+        }
+      });
+    });
+  };
+
   const payments = async () => {
     let rows = [];
     try {
