@@ -62,7 +62,10 @@ export const figureExists = (img) => {
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
 // الأرقام في المسار الإنجليزي لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
-export const num = (n, sid) => (isEnglishSubject(sid) ? String(n == null ? '' : n) : ar(n));
+// العدّادات كلها بأرقام غربية (0-9): الأرقام العربية الهندية الصغيرة بتتلخبط —
+// الخط بيرسم ٥ كدايرة، والطالب بيقراها صفر ويفتكر الدرس فاضي. الأرقام الغربية
+// واضحة في كل الخطوط. أرقام الأسئلة المطبوعة (printed_number) مش بتتغيّر.
+export const num = (n, sid) => (n == null ? '' : String(n));
 // الكلمة اللي جنب الرقم: «35 questions» على الإنجليزي، «٣٥ سؤالًا» على العربي.
 export const qWord = (sid, one = false) => (isEnglishSubject(sid) ? (one ? 'question' : 'questions') : one ? 'سؤال' : 'سؤالًا');
 
