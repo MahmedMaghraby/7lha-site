@@ -23,7 +23,7 @@ const trackData = Object.fromEntries(
         .map((o) => [o.key, subjectsOfTrack(t.id, null, o.key).filter((sl) => !core.includes(sl))])
         .filter(([, extra]) => extra.length > 0)
     );
-    return [t.id, { label: t.label, lang: t.lang, core, electives, pending: pendingOfTrack(t.id).map((x) => x.labelAr) }];
+    return [t.id, { label: t.label, lang: t.lang, system: t.system, baseId: t.baseId, core, electives, pending: pendingOfTrack(t.id).map((x) => x.labelAr) }];
   })
 );
 ---
@@ -37,6 +37,8 @@ const trackData = Object.fromEntries(
     <h1 class="sb-h1">موادي</h1>
     <p class="sb-sub" id="sbSub">عندك {ar(subs.length)} مواد · {ar(total)} سؤال · {ar(totalCh)} باب.</p>
   </section>
+
+  <div class="sb-lang" id="sbLangSwitch" hidden></div>
 
   <section class="hl-sec">
     <div class="ui-row-between">
@@ -97,6 +99,35 @@ const trackData = Object.fromEntries(
   var data = id ? trackData[id] : null;
   if (!data) { renderCount(); return; }
 
+  // سويتش عربي/لغات — لبكالوريا ٢ بس. ثانوية عامة زي ما هي.
+  // بيغيّر لغة الشعبة المحفوظة وبيعيد تحميل الصفحة، فالفلتر بيشتغل من جديد.
+  var langHost = document.getElementById('sbLangSwitch');
+  if (langHost && data.system === 'bac2') {
+    var altId = data.lang === 'en' ? data.baseId : data.baseId + '-en';
+    var altData = trackData[altId];
+    if (altData) {
+      var mk = function (on, label, targetId, targetLang) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sb-lang-b' + (on ? ' is-on' : '');
+        b.textContent = label;
+        if (!on) {
+          b.addEventListener('click', function () {
+            var s2 = saved || {};
+            s2.track = targetId;
+            s2.lang = targetLang;
+            try { localStorage.setItem('halha:track2', JSON.stringify(s2)); localStorage.setItem('halha:lang', targetLang); } catch (e) {}
+            location.reload();
+          });
+        }
+        return b;
+      };
+      langHost.appendChild(mk(data.lang === 'ar', 'عربي', data.baseId, 'ar'));
+      langHost.appendChild(mk(data.lang === 'en', 'لغات', altId, 'en'));
+      langHost.hidden = false;
+    }
+  }
+
   // مواد الشعبة + مادة التخصص اللي اختارها
   var mine = (data.core || []).slice();
   var chosen = saved.elective;
@@ -120,12 +151,15 @@ const trackData = Object.fromEntries(
   var any = mine.some(function (slug) { return !!bySlug[slug]; });
   if (!any) { renderCount(); return; }
 
-  // الفلتر على لغة الشعبة: طالب العربي ميشوفش نسخة إنجليزي والعكس.
+  // الفلتر على لغة الشعبة: طالب العربي ميشوفش نسخة إنجليزي والعكس — ما عدا
+  // المواد الأساسية في بكالوريا ٢، اللي بتتدرّس بالعربي للاتنين.
   var wantEn = data.lang === 'en';
+  var coreSlug = {};
+  (data.core || []).forEach(function (sl) { coreSlug[sl] = true; });
   cards.forEach(function (c) {
     var slug = c.getAttribute('data-slug');
     var cardEn = /_en$/.test(slug);
-    if (cardEn !== wantEn) c.parentNode.removeChild(c);
+    if (cardEn !== wantEn && !coreSlug[slug]) c.parentNode.removeChild(c);
   });
 
   // ترتيب كروت الشعبة زي الخريطة (أساسي، وبعده التخصص)
@@ -161,4 +195,8 @@ const trackData = Object.fromEntries(
   .sb-others[open] .sb-sum::after { content: '▴'; }
   .sb-sum span { color: var(--text-muted); font-weight: 600; font-size: .82rem; }
   .sb-note { margin: 6px 0 0; font-size: .84rem; color: var(--text-muted); }
+  /* سويتش عربي/لغات — بكالوريا ٢ بس */
+  .sb-lang { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 var(--s-4); border: 1px solid var(--border); border-radius: 999px; background: var(--surface, #fff); }
+  .sb-lang-b { border: 0; background: transparent; padding: 7px 18px; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+  .sb-lang-b.is-on { background: var(--accent, #113590); color: #fff; cursor: default; }
 </style>
