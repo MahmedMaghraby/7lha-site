@@ -19,3 +19,16 @@ papers.pdf_url. Lesson/chapter moves are not audited; only `updated_at` moves.
   product decision before any geology paper can be placed.
 - `papers` had no `updated_at` column; the audit trigger on it failed every papers update
   (42703) until the column was added on 2026-12-29.
+
+## Counting rows with the anon key gives the wrong number (2026-12-29)
+`subjects`/`topics`/`questions` are protected by RLS. The public anon key that ships in
+the site bundle can read only part of a table, so a count or a "the table has only N rows"
+conclusion taken with anon is wrong. Real example: the Cambridge 0620 chapter tree looked
+like ONE chapter through anon; it actually holds 49. Any fact about the shape or size of
+the database must be read in the Supabase SQL Editor or with the service role.
+
+## `topics.chapter_number` is a running index, not the syllabus chapter (2026-12-29)
+In `topics`, `chapter_number` counts rows (1, 2, 3 ... 49 for cambridge_0620), while `code`
+carries the real syllabus position (`1.1`, `1.2`, `2.1`, ... `12.5`). Never read
+`chapter_number = 7` as "chapter 7": that row is `2.5 Simple molecules and covalent bonds`.
+Join or filter on `code`.
