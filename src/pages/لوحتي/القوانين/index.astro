@@ -1,12 +1,45 @@
 ---
+// بوكس «القوانين والعلاقات» — المدخل: مواد، وبعدها أبواب، وبعدها العلاقات.
 import BoxPage from '../../../components/BoxPage.astro';
 import { boxById } from '../../../lib/support.js';
+import { relationSubjects, countItems } from '../../../data/relations.js';
 const b = boxById('laws');
+const subs = relationSubjects();
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (v) => String(v ?? '').replace(/[0-9]/g, (d) => AR[+d]);
 ---
 <BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
-  <div class="bp-soon">
-    <b>الصندوق ده لسه بيتجهّز</b>
-    <span>هنا أهم القوانين والقواعد في كل مادة، مجموعة في مكان واحد وسهلة الرجوع قبل الامتحان.</span>
+  <ul class="rl-list">
+    {subs.map((s) => (
+      <li>
+        <a class="rl-card" href={`/لوحتي/القوانين/${s.id}/`}>
+          <span class="rl-tx">
+            <b>{s.name}</b>
+            <em>{s.lead}</em>
+          </span>
+          <span class="rl-n">{ar(countItems(s))} علاقة</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="rl-next">
+    <b>البوكس بيكبر</b>
+    <span>الجرافات أول حاجة. وبعده هتيجي القوانين والمصطلحات والفخاخ، لكل مادة وكل باب.</span>
   </div>
+
   <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
 </BoxPage>
+
+<style>
+.rl-list { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rl-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .16s, background .16s; }
+.rl-card:hover { border-color: var(--gold); background: var(--fill); }
+.rl-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.rl-tx b { font-size: 16px; font-weight: 600; color: var(--ink); }
+.rl-tx em { font-style: normal; font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.rl-n { font-size: 12.5px; color: var(--ink3); white-space: nowrap; }
+.rl-next { margin-top: 22px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 4px; }
+.rl-next b { font-size: 14px; font-weight: 600; }
+.rl-next span { font-size: 13px; color: var(--ink2); line-height: 1.8; }
+</style>

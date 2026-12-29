@@ -1,0 +1,64 @@
+---
+// أبواب المادة اللي ليها علاقات، وبعدها صفحة كل باب.
+import Quiet from '../../../../layouts/Quiet.astro';
+import { relationSubjects, relationSubject, countItems } from '../../../../data/relations.js';
+
+export function getStaticPaths() {
+  return relationSubjects().map((s) => ({ params: { subject: s.id }, props: { sid: s.id } }));
+}
+
+const { sid } = Astro.props;
+const subj = relationSubject(sid);
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (v) => String(v ?? '').replace(/[0-9]/g, (d) => AR[+d]);
+const itemsIn = (c) => (c.sections || []).reduce((n, s) => n + (s.items || []).length, 0);
+---
+
+<Quiet
+  title={`${subj.name} — القوانين والعلاقات — حلّها`}
+  description={subj.lead}
+  path={`/لوحتي/القوانين/${sid}/`}
+  noindex
+>
+<p class="q-crumb">
+  <a href="/لوحتي/">حلّها</a> <span>←</span> <a href="/لوحتي/القوانين/">القوانين والعلاقات</a>
+</p>
+
+<h1 class="q-h1">{subj.name}</h1>
+<p class="q-sub">{subj.lead}</p>
+
+<ul class="sc-list">
+  {subj.chapters.map((c) => (
+    <li>
+      <a class="sc-row" href={`/لوحتي/القوانين/${sid}/${c.no}/`}>
+        <span class="sc-no">{ar(c.no)}</span>
+        <span class="sc-tx">
+          <b>{c.title}</b>
+          <em>{(c.sections || []).map((s) => s.title).join(' · ')}</em>
+        </span>
+        <span class="sc-n">{ar(itemsIn(c))} علاقة</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<p class="bp-back"><a href="/لوحتي/القوانين/">← رجوع للمواد</a></p>
+</Quiet>
+
+<style>
+.q-crumb { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.q-crumb span { color: var(--ink3); font-weight: 400; }
+.sc-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.sc-row { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--line); transition: background .16s; }
+.sc-row:hover { background: var(--fill); }
+.sc-no { flex: none; width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--gold-text); font-weight: 600; font-size: 13.5px; }
+.sc-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.sc-tx b { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.sc-tx em { font-style: normal; font-size: 12.5px; color: var(--ink3); }
+.sc-n { font-size: 12.5px; color: var(--ink3); white-space: nowrap; }
+.bp-back { display: inline-flex; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--gold-text); }
+@media (max-width: 520px) {
+  .sc-row { gap: 10px; padding: 12px 2px; }
+  .sc-tx b { font-size: 14.5px; }
+}
+</style>

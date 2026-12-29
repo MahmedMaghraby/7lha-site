@@ -1,0 +1,146 @@
+---
+// صفحة الجرافات: كل علاقة في باب، مرسومة، ومعاها الفخ الشائع وسؤال حقيقي من الموقع.
+import Quiet from '../../../../../layouts/Quiet.astro';
+import RelationGraph from '../../../../../components/RelationGraph.astro';
+import { relationSubjects, relationSubject, relationChapter } from '../../../../../data/relations.js';
+import { allQuestions, questionUrl, paperCleanLabel } from '../../../../../data/index.js';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const s of relationSubjects()) {
+    for (const c of s.chapters || []) {
+      paths.push({ params: { subject: s.id, chapter: String(c.no) }, props: { sid: s.id, no: c.no } });
+    }
+  }
+  return paths;
+}
+
+const { sid, no } = Astro.props;
+const subj = relationSubject(sid);
+const ch = relationChapter(sid, no);
+
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (v) => String(v ?? '').replace(/[0-9]/g, (d) => AR[+d]);
+const all = allQuestions();
+const byId = new Map(all.map((q) => [q.id, q]));
+const clip = (t, n = 128) => {
+  const s = String(t || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > 40 ? cut.slice(0, sp) : cut) + '…';
+};
+const questionOf = (id) => byId.get(id) || null;
+const sectionCount = (ch.sections || []).length;
+---
+
+<Quiet
+  title={`${ch.title} — ${subj.name} — القوانين والعلاقات — حلّها`}
+  description={ch.lead || ''}
+  path={`/لوحتي/القوانين/${sid}/${ch.no}/`}
+  noindex
+>
+<p class="q-crumb rc-crumb">
+  <a href="/لوحتي/">حلّها</a>
+  <span>←</span>
+  <a href="/لوحتي/القوانين/">القوانين والعلاقات</a>
+  <span>←</span>
+  <a href={`/لوحتي/القوانين/${sid}/`}>{subj.name}</a>
+</p>
+
+<h1 class="q-h1">{ch.title}</h1>
+<p class="q-sub">{ch.lead}</p>
+
+{(ch.sections || []).map((sec) => (
+  <section class="rc-sec" id={sec.id}>
+    <div class="rc-sec-h">
+      <h2 class="rc-sec-t">{sec.title}</h2>
+      <span class="rc-sec-n">{ar((sec.items || []).length)} علاقة</span>
+    </div>
+    <p class="rc-sec-l">{sec.lead}</p>
+
+    <div class="rc-list">
+      {(sec.items || []).map((it) => {
+        const q = it.q ? questionOf(it.q) : null;
+        const href = q ? questionUrl(q) : null;
+        return (
+          <article class="rc" id={it.id}>
+            <h3 class="rc-t">{it.title}</h3>
+            <p class="rc-x">{it.text}</p>
+
+            <div class="rc-g">
+              <RelationGraph graph={it.graph} title={it.title} />
+            </div>
+
+            <div class="rc-trap">
+              <b class="rc-trap-t">الفخ الشائع</b>
+              <p>{it.trap}</p>
+            </div>
+
+            {q && href ? (
+              <a class="rc-q" href={href}>
+                <span class="rc-q-h">سؤال من الموقع بيستخدم العلاقة دي</span>
+                <span class="rc-q-t">{clip(q.text)}</span>
+                <span class="rc-q-m">
+                  {paperCleanLabel(q.paper)} · سؤال {ar(q.qno)}
+                  <i class="rc-q-go">افتح السؤال ←</i>
+                </span>
+              </a>
+            ) : (
+              <p class="rc-q-m rc-q-none">السؤال المرتبط بالعلاقة دي لسه مش متاح على الموقع.</p>
+            )}
+
+            {it.source && (
+              <p class="rc-src">
+                المصدر: <a href={it.source.url} target="_blank" rel="noopener noreferrer">{it.source.label}</a>
+              </p>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </section>
+))}
+
+<div class="rc-foot">
+  <a class="bp-back" href={`/لوحتي/القوانين/${sid}/`}>← رجوع لأبواب {subj.name}</a>
+</div>
+</Quiet>
+
+<style>
+.rc-crumb { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rc-crumb span { color: var(--ink3); font-weight: 400; }
+.rc-sec { margin-top: 26px; }
+.rc-sec-h { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.rc-sec-t { font-size: 19px; font-weight: 600; color: var(--ink); margin: 0; }
+.rc-sec-n { font-size: 12.5px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.rc-sec-l { font-size: 13.5px; color: var(--ink2); margin: 8px 0 0; max-width: 60ch; }
+
+.rc-list { display: flex; flex-direction: column; gap: 18px; margin-top: 16px; }
+.rc { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 18px 18px 16px; }
+.rc-t { font-size: 17px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.rc-x { font-size: 14.5px; line-height: 1.85; color: var(--ink2); margin: 0 0 10px; }
+.rc-g { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft, #F7FAFF); padding: 6px 6px 2px; }
+.rc-g :global(.rg) { max-width: 560px; margin: 0 auto; }
+
+.rc-trap { margin-top: 14px; border-inline-start: 3px solid var(--bad); background: var(--bad-soft); border-radius: 0 10px 10px 0; padding: 10px 12px; }
+.rc-trap-t { display: block; font-size: 12.5px; font-weight: 600; color: var(--bad); margin-bottom: 3px; }
+.rc-trap p { font-size: 13.5px; line-height: 1.8; color: var(--ink); margin: 0; }
+
+.rc-q { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--fill); transition: border-color .16s, background .16s; }
+.rc-q:hover { border-color: var(--gold); background: var(--accent-soft); }
+.rc-q-h { font-size: 12px; font-weight: 600; color: var(--gold-text); }
+.rc-q-t { font-size: 13.5px; line-height: 1.75; color: var(--ink); }
+.rc-q-m { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: 12px; color: var(--ink3); margin-top: 2px; }
+.rc-q-go { font-style: normal; font-weight: 600; color: var(--gold-text); white-space: nowrap; }
+.rc-q-none { font-size: 12.5px; color: var(--ink3); margin: 12px 0 0; }
+.rc-src { font-size: 11.5px; line-height: 1.7; color: var(--ink3); margin: 10px 0 0; }
+.rc-src a { color: var(--ink2); text-decoration: underline; text-underline-offset: 2px; }
+.rc-foot { margin-top: 26px; }
+@media (max-width: 560px) {
+  .rc { padding: 14px 12px 13px; border-radius: 14px; }
+  .rc-t { font-size: 16px; }
+  .rc-x { font-size: 14px; }
+  .rc-q-m { flex-direction: column; align-items: flex-start; gap: 3px; }
+}
+</style>
