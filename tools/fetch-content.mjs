@@ -132,6 +132,10 @@ const main = async () => {
 
   const chaptersSorted = chaptersRaw.slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
   const questions = questionsRaw.slice().sort((a, b) => String(a.paper_id).localeCompare(String(b.paper_id)) || (a.question_no || 0) - (b.question_no || 0));
+  // مادة مؤرشفة (is_active = false) مش بتوصل للطالب: بتتشال من السناب شوت نفسه
+  // فمفيش صفحة ولا كارت ولا عدّاد بيشوفها. العمود لسه مش موجود في بعض البيئات،
+  // وغيابه معناه «مفعّلة» مش «مقفولة».
+  const inactiveSlugs = new Set(subjects.filter((s) => s.is_active === false).map((s) => s.slug));
   const subjById = new Map(subjects.map((s) => [s.id, s]));
   const paperById = new Map(papers.map((p) => [p.id, p]));
   const chapterById = new Map(chaptersSorted.map((c) => [c.id, c]));
@@ -341,6 +345,16 @@ const main = async () => {
   // subject with an unfinished data link is not a reason to hold back every
   // correction behind it. It is dropped from this build and named here, so it
   // is visible rather than silently half-published.
+  // مادة مؤرشفة (is_active = false): بتتشال هي وكل ما يخصها من السناب شوت، فمفيش
+  // صفحة ولا كارت ولا عدّاد بيشوفها. المحتوى نفسه بيفضل في القاعدة زي ما هو.
+  if (inactiveSlugs.size) {
+    snapshot.subjects = snapshot.subjects.filter((s) => !inactiveSlugs.has(s.slug));
+    snapshot.papers = snapshot.papers.filter((p) => !inactiveSlugs.has(p.subject_slug));
+    snapshot.chapters = snapshot.chapters.filter((c) => !inactiveSlugs.has(c.subject_slug));
+    snapshot.questions = snapshot.questions.filter((q) => !inactiveSlugs.has(q.subject_slug));
+    console.log(`[content] archived subject hidden: ${[...inactiveSlugs].join(', ')} (its content stays in the database)`);
+  }
+
   const chapteredBySubject = new Set();
   for (const q of snapshot.questions) {
     if (!q.flagged && q.chapter_number !== null && q.chapter_number !== undefined && q.chapter_number !== '') chapteredBySubject.add(q.subject_slug);

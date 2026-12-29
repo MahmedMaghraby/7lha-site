@@ -95,11 +95,13 @@ let subjectMap = null;
 const loadSubjectIds = async () => {
   if (subjectMap) return subjectMap;
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/subjects?select=id,slug`, {
+    // select=* عشان العمود is_active ممكن يكون لسه مش موجود في بيئة قديمة؛
+    // غيابه معناه «مفعّلة»، والمؤرشفة بس هي اللي بتتشال.
+    const res = await fetch(`${URL_BASE}/rest/v1/subjects?select=*`, {
       headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
     });
     const rows = await res.json();
-    if (Array.isArray(rows)) subjectMap = new Map(rows.map((r) => [r.slug, r.id]));
+    if (Array.isArray(rows)) subjectMap = new Map(rows.filter((r) => r.is_active !== false).map((r) => [r.slug, r.id]));
   } catch (e) {}
   return subjectMap;
 };
