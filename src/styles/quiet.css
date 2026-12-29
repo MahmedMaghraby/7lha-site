@@ -329,3 +329,10 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .q-resume-panel{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;padding:22px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);text-align:center}
 .q-resume-h{margin:0;font-size:1.05rem;line-height:1.6}
 .q-resume-p{margin:0;font-size:.86rem;color:var(--ink2)}
+
+/* هيكل الإنجليزي: نوع السؤال ← اليونِت ← البارت (كل بارت ورقة) */
+.q-tree{display:flex;flex-direction:column;gap:10px;padding:4px 0 10px}
+.q-unit{display:flex;flex-direction:column;gap:6px}
+.q-part{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;text-decoration:none}
+.q-part-t{flex:1;min-width:0;line-height:1.7}
+.q-part .q-m{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}

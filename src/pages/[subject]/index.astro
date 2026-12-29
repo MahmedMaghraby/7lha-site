@@ -2,6 +2,7 @@
 import { isEnglishSubject } from '../../lib/subject-lang.js';
 import Quiet from '../../layouts/Quiet.astro';
 import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
+import partMap from '../../data/part-map.json';
 
 export function getStaticPaths() {
   return allSubjects().map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
@@ -12,6 +13,19 @@ const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const papers = papersOf(sid);
+// هيكل الإنجليزي: نوع السؤال (الباب) ← اليونِت (الدرس) ← البارت (ورقة).
+// الخريطة في ملف مستقل عشان اسم كل بارت يتبدّل من مكان واحد.
+// أي بارت مفيش فيه سؤال ظاهر بيتشال من التنقّل.
+const partGroups = (chapterId) => {
+  const rows = partMap.filter((r) => r.subject === sid && r.chapterNo === chapterId && r.visible > 0);
+  const byLesson = new Map();
+  for (const r of rows) {
+    if (!byLesson.has(r.lessonNo)) byLesson.set(r.lessonNo, { lesson: r.lesson, parts: [] });
+    byLesson.get(r.lessonNo).parts.push(r);
+  }
+  const groups = [...byLesson.values()].map((g) => ({ ...g, parts: g.parts.sort((a, b) => a.part - b.part) }));
+  return { groups, showLesson: groups.length > 1 };
+};
 const qs = questionsOf(sid);
 // الدروس: العمود لسه مش موجود في الداتا، فبيطلع فاضي وبعدين الشابتر بيفتح أسئلته على طول.
 // الدرس ممكن يكون نص (الملفات القديمة) أو { number, title } من السنابشوت، فالمفتاح
@@ -76,7 +90,24 @@ const lessonsOf = (list) => {
           <p class="q-sub">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>
         ) : (
           <>
-            {lessons.length > 0 ? lessons.map((l, i) => (
+            {isEn && partGroups(c.id).groups.length ? (() => {
+              const tree = partGroups(c.id);
+              return (
+                <div class="q-tree">
+                  {tree.groups.map((g) => (
+                    <div class="q-unit">
+                      {tree.showLesson && <p class="q-lgroup">{g.lesson}</p>}
+                      {g.parts.map((pt) => (
+                        <a class="q-part" href={paperUrl(sid, pt.paper)}>
+                          <span class="q-part-t">{pt.label}</span>
+                          <span class="q-m">{num(pt.visible, sid)}</span>
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              );
+            })() : lessons.length > 0 ? lessons.map((l, i) => (
               <>
                 {l.group && l.group !== (lessons[i - 1] || {}).group ? <p class="q-lgroup">{l.group}</p> : null}
                 <label class="q-lesson">
