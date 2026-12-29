@@ -83,7 +83,7 @@ const jsonld = singleQuestionLd(q, {
   about: s.name,
 });
 ---
-<Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow
+<Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow dir={isEn ? 'ltr' : 'rtl'}
   ogType="article" ogImage={img || undefined}>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 {needsTex && <link rel="stylesheet" href="/katex/katex.min.css" />}

@@ -125,6 +125,10 @@ button{font-family:inherit;color:inherit}
 .q-opt:disabled{cursor:default;color:var(--ink)}
 .q-opt .q-l{flex:0 0 22px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
 .q-opt .q-c{flex:1;min-width:0}
+/* الاتجاه يتبع لغة المادة: النص اللي كله أرقام (بلا حرف قوي) كان بيقع على
+   الشمال في صفحة عربية. المحاذاة صريحة حسب اتجاه الحاوية. */
+.q-main[dir="rtl"] .q-opt .q-c,.q-main[dir="rtl"] .qc-opt .q-c{text-align:right}
+.q-main[dir="ltr"] .q-opt .q-c,.q-main[dir="ltr"] .qc-opt .q-c{text-align:left}
 .q-opt.is-right{border-color:var(--ok);background:var(--ok-bg)}
 .q-opt.is-right .q-l{color:var(--ok)}
 .q-opt.is-wrong{border-color:var(--bad);background:var(--bad-bg)}

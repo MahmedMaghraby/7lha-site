@@ -10,7 +10,7 @@ import '../styles/page-bg.css';
 import { SITE_URL } from '../data/index.js';
 import AuthGate from '../components/AuthGate.astro';
 
-const { title, description = '', path = '/', noindex = false, narrow = false,
+const { title, description = '', path = '/', noindex = false, narrow = false, dir = 'rtl',
         ogImage = '/share-card.png', ogType = 'website' } = Astro.props;
 const site = Astro.site ?? new URL(SITE_URL);
 const canonical = new URL(path, site).href;
@@ -55,7 +55,7 @@ import AppShell from './AppShell.astro';
 <body>
 <a class="q-skip" href="#main">تخطَّ إلى المحتوى</a>
 <AppShell>
-<div class:list={["q-main", narrow && "q-narrow"]}><slot /></div>
+<div class:list={["q-main", narrow && "q-narrow"]} dir={dir}><slot /></div>
 </AppShell>
 <style>.q-skip{position:absolute;top:0;inset-inline-start:0;transform:translateY(-150%);background:#fff;padding:8px 16px;border:1px solid var(--line);border-radius:10px;z-index:50}.q-skip:focus{transform:none}</style>
 
