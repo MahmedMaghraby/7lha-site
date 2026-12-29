@@ -40,7 +40,7 @@ const partGroups = (chapterId) => {
   const rows = partMap.filter((r) => r.subject === sid && r.chapterNo === chapterId && r.visible > 0);
   const byLesson = new Map();
   for (const r of rows) {
-    if (!byLesson.has(r.lessonNo)) byLesson.set(r.lessonNo, { lesson: r.lesson, parts: [] });
+    if (!byLesson.has(r.lessonNo)) byLesson.set(r.lessonNo, { lessonNo: r.lessonNo, lesson: r.lesson, parts: [] });
     byLesson.get(r.lessonNo).parts.push(r);
   }
   const groups = [...byLesson.values()].map((g) => ({ ...g, parts: g.parts.sort((a, b) => a.part - b.part) }));
