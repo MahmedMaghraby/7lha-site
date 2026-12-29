@@ -37,7 +37,7 @@ const questions = list.map((q) => ({
 >
 <div class="prac" id="prac">
 <div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {num(c.id, sid)}</div><h1>{c.name}</h1>
-<p class="sub">{num(list.length, sid)} أسئلة من النماذج الاسترشادية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
+<p class="sub">{num(list.length, sid)} أسئلة من امتحانات الوزارة واختبارات تدريبية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
 <PracticeApp
   client:load
   questions={questions}
