@@ -1,4 +1,5 @@
 ---
+import { isEnglishSubject } from '../../lib/subject-lang.js';
 // موادك: مواد الشعبة اللي الطالب اختارها الأول، وتحتها «كل المواد» مطوية فيها
 // أي مادة مش في خريطة الشعبة. كده مفيش مادة تختفي لو الخريطة ناقصة.
 import Base from '../../layouts/Base.astro';
@@ -7,7 +8,7 @@ import { allSubjects, ar, unitWord } from '../../data/index.js';
 import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../../lib/tracks.js';
 
 const subs = allSubjects();
-const isEn = (s) => /_en$/.test(String(s.id));
+const isEn = (s) => isEnglishSubject(s.id);
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
 

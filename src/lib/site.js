@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
+import { isEnglishSubject } from './subject-lang.js';
 
 /* مقاس الشكل الحقيقي من الهيدر بتاع ملف WebP. الصفحة كانت بتحجز ١٢٠٠×٦٧٥
    لكل صورة، وده مش مقاس أغلبهم، فالصورة بتزيح المحتوى لما تحمل. */
@@ -60,9 +61,9 @@ export const figureExists = (img) => {
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
 // الأرقام في المسار الإنجليزي لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
-export const num = (n, sid) => (/_en$/.test(String(sid || '')) ? String(n == null ? '' : n) : ar(n));
+export const num = (n, sid) => (isEnglishSubject(sid) ? String(n == null ? '' : n) : ar(n));
 // الكلمة اللي جنب الرقم: «35 questions» على الإنجليزي، «٣٥ سؤالًا» على العربي.
-export const qWord = (sid, one = false) => (/_en$/.test(String(sid || '')) ? (one ? 'question' : 'questions') : one ? 'سؤال' : 'سؤالًا');
+export const qWord = (sid, one = false) => (isEnglishSubject(sid) ? (one ? 'question' : 'questions') : one ? 'سؤال' : 'سؤالًا');
 
 // الصف بيتحسب من المادة، مش ثابت للموقع كله: البرمجة مادة تانية بكالوريا
 // (كتاب الوزارة بيقول 2nd Year)، والباقي تالتة. العنوان اللي جاي من المحتوى
@@ -157,7 +158,7 @@ export const isReady = (sid) => !!(SUBJECT_INFO[sid] && (SUBJECT_INFO[sid].paper
 const ARABIC_LETTERS = /[\u0600-\u06FF]/;
 export const unitWord = (sid, plural = false) => {
   const info = SUBJECT_INFO[sid] || {};
-  const isEn = /_en$/.test(String(sid || ''));
+  const isEn = isEnglishSubject(sid);
   const db = (plural ? (info.unitPlural || info.unit_plural) : (info.unitName || info.unit_name)) || '';
   // مادة إنجليزي ووحدة عربية في الداتا (البرمجة وفيزياء البكالوريا عندهم «وحدات»):
   // بنعرض Chapter/Chapters بدلها من غير ما نلمس الداتا، عشان الصفحة تطلع إنجليزي كاملة.
@@ -188,8 +189,8 @@ export const subjectList = () => {
       // هيفرق معاه إنها علمي، بس هيفرق جدًا إنه يفتح الإنجليزي بالغلط.
       // اللغة من الـid مش من nameEn: الحقل ده مش معبّى لكل المواد في البناء،
       // فـStatistics كانت بتطلع «عربي».
-      lang: /_en$/.test(sid) ? 'en' : 'ar',
-      langLabel: /_en$/.test(sid) ? 'English' : 'عربي',
+      lang: isEnglishSubject(sid) ? 'en' : 'ar',
+      langLabel: isEnglishSubject(sid) ? 'English' : 'عربي',
       stream: info.stream === 'arts' ? 'arts' : 'science',
       tracks: tracksOf(sid),
       unitName: unitWord(sid),

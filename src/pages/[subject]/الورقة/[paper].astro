@@ -1,4 +1,5 @@
 ---
+import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
 import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort, questionUrl, chapterById } from '../../../data/index.js';
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 }
 const { sid, pid } = Astro.props;
 // المادة الإنجليزية: العدّاد والحجب وجنب زرار البدء بالإنجليزي.
-const isEn = /_en$/.test(String(sid || ''));
+const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const label = paperCleanLabel(pid);
 const list = paperQuestions(pid);
@@ -114,7 +115,7 @@ const HELD_WHY = isEn
     )}
   </section>
 )}
-{!empty && <Practice client:load questions={items} storageKey={pid} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />}
+{!empty && <Practice client:load questions={items} storageKey={pid} lang={isEnglishSubject(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />}
 <script is:inline>
   // أول ما الحل يبدأ (البوابة تختفي ويظهر .q-prac) بنشيل عنوان الورقة من فوق.
   (function () {

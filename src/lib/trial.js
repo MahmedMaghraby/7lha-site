@@ -2,6 +2,7 @@
 // كل سؤال بلغة مادته بالكامل: النص والخيارات والشرح.
 // الإجابة والشرح مش بيتحطوا في صفحة التجربة — بيتجابوا من /trial-key.json وقت الإجابة.
 import { allQuestions, subjectInfo } from '../data/index.js';
+import { isEnglishSubject } from './subject-lang.js';
 import { qForClient } from './qa.js';
 import { figureExists } from './site.js';
 
@@ -69,7 +70,7 @@ export const trialQuestions = () =>
 import { allSubjects, allQuestions as _allQ, subjectInfo as _si, chaptersOf as _chaptersOf } from '../data/index.js';
 import { TRACKS } from './tracks.js';
 
-const isEnSubject = (sid) => /_en$/.test(String(sid));
+const isEnSubject = (sid) => isEnglishSubject(sid);
 
 const shape = (q, sid) => {
   const c = qForClient(q);

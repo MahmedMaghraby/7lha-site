@@ -1,4 +1,5 @@
 ---
+import { isEnglishSubject } from '../../../../lib/subject-lang.js';
 import Base from '../../../../layouts/Base.astro';
 import PracticeApp from '../../../../components/PracticeApp.jsx';
 import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperUrl, subjectUrl, questionUrl, num, ar, figureExists, gradeShort, subjectPath } from '../../../../data/index.js';
@@ -9,7 +10,7 @@ export function getStaticPaths() {
     .map((pid) => ({ params: { subject: subjectPath(s.id), paper: paperOf(pid).id }, props: { sid: s.id, pid } })));
 }
 const { sid, pid } = Astro.props;
-const isEn = /_en$/.test(String(sid || ''));
+const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const label = paperCleanLabel(pid);
 const list = paperQuestions(pid);

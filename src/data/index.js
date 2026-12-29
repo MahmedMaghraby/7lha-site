@@ -39,7 +39,7 @@ const yearNumber = (pid) => {
     .replace(/[^0-9]/g, '');
   return raw ? parseInt(raw, 10) : null;
 };
-const enPaper = (pid) => /_en$/.test(String((PAPERS[pid] || {}).subject || ''));
+const enPaper = (pid) => S.isEnglishSubject((PAPERS[pid] || {}).subject);
 export const paperExamYear = (pid) => {
   const y = yearNumber(pid);
   if (!y) return '';
@@ -70,7 +70,7 @@ export const paperCleanLabel = (pid) => {
   const kept = subjName ? parts.filter((x) => x !== subjName && x !== (PAPERS[pid] || {}).subject) : parts;
   const rejoined = (kept.length ? kept : parts).join(' — ');
   // المسار الإنجليزي بأرقام لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
-  const en = /_en$/.test(String((PAPERS[pid] || {}).subject || ''));
+  const en = S.isEnglishSubject((PAPERS[pid] || {}).subject);
   return en ? (rejoined || raw) : toArabicDigits(rejoined || raw);
 };
 // نوع الورقة: الورق اللي إجابته من إعدادنا (marks_source = guidance) بيتعامل

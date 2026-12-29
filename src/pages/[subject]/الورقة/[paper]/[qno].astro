@@ -1,4 +1,5 @@
 ---
+import { isEnglishSubject } from '../../../../lib/subject-lang.js';
 import Quiet from '../../../../layouts/Quiet.astro';
 import QuestionCard from '../../../../components/QuestionCard.astro';
 import OptionRow from '../../../../components/OptionRow.astro';
@@ -31,7 +32,7 @@ const choices = isEssay ? [] : (q.choices || []).filter((c) => c !== null && c !
 // الشرح يتبع لغة المادة، مش لغة الواجهة: مادة سلاجها بينتهي بـ _en بتعرض
 // solutionEn وhintEn. الصفحة دي كانت بتقرا solution_ar وhint_ar على طول،
 // فطالب الفيزياء إنجليزي كان يفتح السؤال يلاقي الشرح عربي — ودي أهم صفحة في الموقع.
-const isEn = /_en$/.test(String(q.subject || ''));
+const isEn = isEnglishSubject(q.subject);
 // حرف الاختيار بيتبع لغة السؤال.
 const letters = isEn ? ['A', 'B', 'C', 'D', 'E'] : ['أ', 'ب', 'ج', 'د', 'هـ'];
 // الشرح الإنجليزي بيتقرا لكل مادة (الترجمة بقت موجودة على كل سؤال)،

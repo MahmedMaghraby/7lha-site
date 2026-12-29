@@ -1,4 +1,5 @@
 ---
+import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
 import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, num, qWord, subjectUrl, chapterUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 }
 const { sid, chId } = Astro.props;
 // المادة الإنجليزية: العدّاد وسطر الدروس بالإنجليزي.
-const isEn = /_en$/.test(String(sid || ''));
+const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const c = chapters.find((x) => x.id === chId);
@@ -79,7 +80,7 @@ const descLine = (() => {
         </div>
       )}
     </div>
-    <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} lang={/_en$/.test(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
+    <Practice client:load questions={items} storageKey={`${sid}:${c.id}`} lang={isEnglishSubject(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />
     <script is:inline>
       // أول ما الحل يبدأ بنشيل عنوان الباب من فوق عشان السؤال يطلع أول حاجة.
       (function () {

@@ -1,4 +1,5 @@
 ---
+import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import Base from '../../../layouts/Base.astro';
 import PracticeApp from '../../../components/PracticeApp.jsx';
 import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, num, unitWord, subjectPath, slug, figureExists, gradeShort } from '../../../data/index.js';
@@ -41,7 +42,7 @@ const questions = list.map((q) => ({
   client:load
   questions={questions}
   storageKey={`halha:pr:${sid}:${c.id}`}
-  lang={/_en$/.test(sid) ? 'en' : 'ar'}
+  lang={isEnglishSubject(sid) ? 'en' : 'ar'}
   chapterHref={chapterUrl(sid, c)}
   nextChapter={nextCh ? { href: practiceUrl(sid, nextCh), name: nextCh.name } : null}
 />

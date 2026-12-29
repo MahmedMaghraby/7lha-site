@@ -1,4 +1,5 @@
 ---
+import { isEnglishSubject } from '../../lib/subject-lang.js';
 import Quiet from '../../layouts/Quiet.astro';
 import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 
@@ -7,7 +8,7 @@ export function getStaticPaths() {
 }
 const { sid } = Astro.props;
 // المادة الإنجليزية واجهتها إنجليزي في العدّادات والتابات، والعربية زي ما هي.
-const isEn = /_en$/.test(String(sid || ''));
+const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const papers = papersOf(sid);
