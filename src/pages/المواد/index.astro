@@ -51,7 +51,7 @@ const trackData = Object.fromEntries(
           href={`/${s.name}/`}
           name={s.name}
           meta={`${isEn(s) ? 'ثالثة ثانوي · إنجليزي' : 'ثالثة ثانوي'} · ${ar(s.chapterCount)} ${unitWord(s.id, true)}`}
-          count={ar(s.count)}
+          count={String(s.count)}
           en={isEn(s)}
           slug={s.id}
         />
