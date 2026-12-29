@@ -100,7 +100,7 @@ const jsonld = singleQuestionLd(q, {
   </button>
 </div>
 <QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
-  dispute={q.has_dispute ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
+  dispute={q.disputed ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
   {img && (
     <Fragment slot="figure">
       <FigureBlock src={img} alt={q.image_alt || `شكل سؤال ${num(q.qno, q.subject)}`}

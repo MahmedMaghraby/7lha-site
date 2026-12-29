@@ -434,7 +434,7 @@ export function buildFromSnapshot(snap) {
     const sid = q.subject_slug;
     if (!sid || !papers[q.paper_slug]) continue;
     // الحجب (الاختفاء) للحالات اللي السؤال فيها مش قابل للإجابة.
-    // علامة «فيه خلاف» اتشالت من البيانات خالص: الطالب مش بيشوف أي أثر ليها.
+    // علامة «فيه خلاف» بتوصل للصفحة (سطر هادي تحت نص السؤال)، مش تحذير.
     const isFlagged = q.flagged === true || q.flagged === 'true';
     // الصف المحجوب مايوصلش لأي صفحة: الحجب في الداتابيز لازم يبان على الموقع.
     if (isFlagged) continue;
@@ -491,7 +491,8 @@ export function buildFromSnapshot(snap) {
       img: img ? (img.startsWith('/') ? img : `/${img}`) : '',
       imgAlt: String(q.image_alt || '').trim() || `شكل سؤال ${q.question_no}`,
       figNote: FIGURE.test(text) && !img,
-      // سبب الخلاف: فاضي = سؤال عادي.
+      // سبب الخلاف: true = الكتاب المطبوع فيه اختلاف في الأرقام.
+      disputed: q.has_dispute === true || q.has_dispute === 'true',
       // نسب الطلاب على السؤال (n محاولات، ok صح من أول مرة، ch عدّ كل اختيار).
       stats: SNAP_STATS[q.external_id] || null,
       // نوت الطالب: «نوت: …» في provenance، وبيفتحه زرار جنب الشرح.
