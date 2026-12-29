@@ -1,0 +1,12 @@
+---
+import BoxPage from '../../../components/BoxPage.astro';
+import { boxById } from '../../../lib/support.js';
+const b = boxById('notes');
+---
+<BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
+  <div class="bp-soon">
+    <b>الصندوق ده لسه بيتجهّز</b>
+    <span>هنا هتكتب نوتسك بنفسك، مربوطة بالمادة والدرس، وتفضل محفوظة على جهازك ترجع لها في أي وقت.</span>
+  </div>
+  <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
+</BoxPage>

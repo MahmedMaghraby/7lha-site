@@ -1,0 +1,12 @@
+---
+import BoxPage from '../../../components/BoxPage.astro';
+import { boxById } from '../../../lib/support.js';
+const b = boxById('grade-calc');
+---
+<BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
+  <div class="bp-soon">
+    <b>الصندوق ده لسه بيتجهّز</b>
+    <span>هنا تحسب درجتك المتوقعة: تدخل درجاتك أو نسبة كل مادة، وتطلع لك النتيجة والمتبقي.</span>
+  </div>
+  <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
+</BoxPage>

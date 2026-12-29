@@ -1,0 +1,12 @@
+---
+import BoxPage from '../../../components/BoxPage.astro';
+import { boxById } from '../../../lib/support.js';
+const b = boxById('review-plan');
+---
+<BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
+  <div class="bp-soon">
+    <b>الصندوق ده لسه بيتجهّز</b>
+    <span>هنا خطة مراجعة على موادك، مقسومة على الأيام اللي فاضلة، وبتتظبط على اللي خلّصته واللي لسه.</span>
+  </div>
+  <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
+</BoxPage>

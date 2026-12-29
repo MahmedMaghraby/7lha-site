@@ -1,0 +1,12 @@
+---
+import BoxPage from '../../../components/BoxPage.astro';
+import { boxById } from '../../../lib/support.js';
+const b = boxById('behind-tips');
+---
+<BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
+  <div class="bp-soon">
+    <b>الصندوق ده لسه بيتجهّز</b>
+    <span>هنا نصائح للطالب اللي متأخر: تبدأ منين، إيه اللي تسيبه، وإزاي تلحق من غير ما تتلخبط.</span>
+  </div>
+  <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
+</BoxPage>

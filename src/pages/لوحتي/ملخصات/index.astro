@@ -1,0 +1,12 @@
+---
+import BoxPage from '../../../components/BoxPage.astro';
+import { boxById } from '../../../lib/support.js';
+const b = boxById('summaries');
+---
+<BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
+  <div class="bp-soon">
+    <b>الصندوق ده لسه بيتجهّز</b>
+    <span>هنا هتلاقي ملخص PDF قصير لكل درس: الفكرة الأساسية، الخطوات، والحاجات اللي بتتكرر في الامتحان — من غير حشو.</span>
+  </div>
+  <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
+</BoxPage>

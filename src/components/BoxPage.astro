@@ -1,0 +1,35 @@
+---
+// غلاف موحّد لصفحات صناديق «حلّها»: رجوع للصفحة الأم، أيقونة، عنوان، وسطر توضيحي.
+import Quiet from '../layouts/Quiet.astro';
+const { title, lead, icon = '', path, titleEn = '' } = Astro.props;
+---
+<Quiet title={`${title} — حلّها`} description={lead} path={path} noindex>
+<p class="q-crumb"><a href="/لوحتي/">حلّها</a></p>
+<div class="bp-head">
+  <span class="bp-ic">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon}></svg>
+  </span>
+  <div class="bp-tx">
+    <h1 class="q-h1">{title}</h1>
+    <p class="q-sub">{lead}</p>
+  </div>
+</div>
+<slot />
+</Quiet>
+
+<style is:global>
+.bp-head{display:flex;align-items:flex-start;gap:14px;margin:6px 0 0}
+.bp-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--surface-2);color:var(--gold);margin-top:30px}
+.bp-ic svg{width:24px;height:24px}
+.bp-tx{min-width:0}
+.bp-soon{margin:22px 0 0;padding:20px 20px;border:1px dashed var(--line2);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.bp-soon b{font-size:16px;line-height:1.5}
+.bp-soon span{font-size:14px;line-height:1.8;color:var(--ink2)}
+.bp-back{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:14px;font-weight:600;color:var(--gold-text);text-decoration:none}
+.bp-back:hover{text-decoration:underline}
+@media (max-width:520px){
+  .bp-head{gap:11px}
+  .bp-ic{width:40px;height:40px;border-radius:12px;margin-top:26px}
+  .bp-ic svg{width:21px;height:21px}
+}
+</style>

@@ -1,337 +1,296 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
-import { allSubjects, subjectPath, ar } from '../../data/index.js';
-import { TRACKS, SYSTEMS } from '../../lib/tracks.js';
 import PrefsDialog from '../../components/PrefsDialog.astro';
+import { BOXES } from '../../lib/support.js';
+import { allSubjects } from '../../data/index.js';
+import { TRACKS, SYSTEMS } from '../../lib/tracks.js';
 
 const subs = allSubjects();
 const have = new Set(subs.map((s) => s.id));
 const sysLabel = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.label]));
-// مسار واحد لكل مفتاح: المسارات السبعة بقت في نظامين، والمشترك بيتبع النظام.
+// نفس خريطة المسارات اللي اللوحة كانت بتستخدمها، عشان نعرف مواد الطالب وأسماءها.
 const trackMap = Object.fromEntries(
   TRACKS.map((t) => [t.id, {
     label: t.label,
     system: t.system,
     systemLabel: sysLabel[t.system] || '',
     subjects: (t.withShared || t.subjects).filter((id) => have.has(id)),
+    names: (t.withShared || t.subjects).filter((id) => have.has(id)).map((id) => subs.find((s) => s.id === id).name),
   }]),
 );
 ---
 <Quiet
-  title="لوحتك — حلّها"
-  description="موادك، والباب، والدروس اللي جواه، وتكمّل من حيث ما وقفت."
+  title="حلّها — صفحة الدعم"
+  description="كل حاجة تحتاجها في مكان واحد: ملخصات، نوتس، نصائح، قوانين، بطاقات، جدول، حاسبة، وخطتك."
   path="/لوحتي/"
   noindex
 >
-<p class="q-crumb"><a href="/مسارات/" data-prefs-open>المسار</a></p>
-<h1 class="q-h1">لوحتك</h1>
-<p class="q-sub" id="who">مواد مسارك، وتقدمك في كل مادة.</p>
-<div class="bento" id="bento">
-  <div class="bcard" data-tilt><span class="bl">حلّيت</span><b class="bn" id="b-done">٠</b></div>
-  <div class="bcard" data-tilt><span class="bl">نسبة الصح</span><b class="bn" id="b-acc">٠٪</b></div>
-  <div class="bcard" data-tilt><span class="bl">أيام متواصلة</span><b class="bn" id="b-streak">٠</b></div>
-  <div class="bcard" data-tilt><span class="bl">مواد خلّصتها</span><b class="bn" id="b-subj">٠</b></div>
-</div>
-<div class="q-prog" aria-hidden="true"><i id="bar"></i></div>
-<p class="q-note" id="tot">…</p>
-<div class="startcard" id="start" hidden>
-  <b>اختار مادة وابدأ أول سؤال</b>
-  <span>أول ما تحل سؤال، الأرقام هنا هتبدأ تتحرك: اللي حليته، ونسبة الصح، وأيام متابعتك.</span>
-  <button type="button" class="startbtn" id="startbtn">اختار مادة</button>
+<div class="sup-bar">
+  <button type="button" class="sup-set" id="supSet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.11a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1z"/></svg>
+    <span id="supSetTxt">الإعدادات</span>
+  </button>
 </div>
 
-<div class="dash">
-  <div class="dash-col">
-    <div class="q-list" id="subs">
-    {subs.map((s) => (
-      <button type="button" class="q-row" data-s={s.id} data-name={s.name} data-path={`/لوحتي/${subjectPath(s.id)}/`}>
-        <span class="q-t">{s.name}</span>
-        <span class="q-m" data-cnt={s.id}>{ar(s.count)} سؤال</span>
-        <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-      </button>
-    ))}
-    </div>
-    <p class="q-note"><a href="/المحفوظات/">المحفوظات</a> · <a href="/أخطائي/">أخطائي</a> · <a href="/مسارات/" data-prefs-open>غيّر المسار</a></p>
-  </div>
+<h1 class="q-h1" id="supHi">حلّها</h1>
+<p class="q-sub" id="who">صفحة الدعم: كل حاجة تحتاجها في مكان واحد.</p>
 
-  <div class="dash-col" id="panel" hidden>
-    <div class="p-head">
-      <b id="p-title"></b>
-      <a class="p-all" id="p-all" href="/لوحتي/">كل التفاصيل</a>
-    </div>
-    <p class="q-note" id="p-count"></p>
-    <div class="q-list" id="chs"></div>
-  </div>
+<div class="sup-stats" id="supStats" aria-label="إحصائياتك">
+  <span class="sup-st"><b id="s-done">٠</b><i>حلّيت</i></span>
+  <span class="sup-st"><b id="s-acc">٠٪</b><i>نسبة الصح</i></span>
+  <span class="sup-st"><b id="s-subj">٠</b><i>مواد خلّصتها</i></span>
+  <span class="sup-st"><b id="s-streak">٠</b><i>أيام متواصلة</i></span>
 </div>
-<PrefsDialog after="/لوحتي/" />
+
+<div class="sup-grid" id="supGrid" data-dir="grid">
+  {BOXES.map((b) => (
+    <a class="sup-box" href={b.href} data-box={b.id}>
+      <span class="sup-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={b.icon}></svg>
+      </span>
+      <b class="sup-t" data-ar={b.title} data-en={b.titleEn}>{b.title}</b>
+      <span class="sup-l" data-ar={b.lead} data-en={b.leadEn}>{b.lead}</span>
+    </a>
+  ))}
+</div>
 </Quiet>
+
+<PrefsDialog after="/لوحتي/" />
+
+<dialog class="sup-dlg" id="supDlg" aria-labelledby="supDlgT">
+  <div class="sup-dlg-in">
+    <button class="sup-x" type="button" id="supClose" aria-label="اقفل">×</button>
+    <h2 id="supDlgT">الإعدادات</h2>
+    <p class="sup-lead">اسمك، وشعبتك، ولغة الصفحة، وشكل العرض. كله بيتحفظ على جهازك.</p>
+
+    <label class="sup-f">
+      <span class="sup-fl">الاسم</span>
+      <input type="text" id="supName" maxlength="40" placeholder="اسمك زي ما تحب نناديك" autocomplete="given-name" />
+    </label>
+
+    <div class="sup-f">
+      <span class="sup-fl">الشعبة / المسار</span>
+      <div class="sup-row">
+        <em id="supTrack">…</em>
+        <button type="button" class="sup-mini" id="supTrackBtn" data-prefs-open>غيّر</button>
+      </div>
+    </div>
+
+    <fieldset class="sup-f">
+      <legend class="sup-fl">اللغة</legend>
+      <div class="sup-row">
+        <label class="sup-opt"><input type="radio" name="supLang" value="ar" checked /> عربي</label>
+        <label class="sup-opt"><input type="radio" name="supLang" value="en" /> English</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="sup-f">
+      <legend class="sup-fl">اتجاه العرض</legend>
+      <div class="sup-row">
+        <label class="sup-opt"><input type="radio" name="supDir" value="grid" checked /> عرضي — صناديق جنب بعض</label>
+        <label class="sup-opt"><input type="radio" name="supDir" value="rows" /> طولي — صندوق تحت صندوق</label>
+      </div>
+    </fieldset>
+
+    <div class="sup-actions">
+      <button type="button" class="sup-save" id="supSave">احفظ</button>
+      <button type="button" class="sup-cancel" id="supCancel">إلغاء</button>
+    </div>
+  </div>
+</dialog>
+
 <script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};`}></script>
 <script>
-import { ar, solved, track } from '../../lib/dash.client.js';
+import { ar, solved } from '../../lib/dash.client.js';
+
+const $ = (id) => document.getElementById(id);
+const read = (k, f = null) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? f; } catch (e) { return f; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* مقفول */ } };
+const str = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
 
 const map = window.__M || {};
-const saved = (() => {
-  try {
-    return JSON.parse(localStorage.getItem('halha:track2') || 'null');
-  } catch (e) {
-    return null;
-  }
-})();
-// الاختيار المحفوظ: الشكل الجديد {system, track} والقديم {id} أو {id:'bac', bac}.
-const savedTrack = (() => {
-  if (!saved) return null;
-  let id = saved.track || saved.id || null;
-  if (id === 'bac') id = saved.bac || 'bac-eng';
-  return id;
-})();
+const saved = read('halha:track2', null);
+let savedTrack = saved ? (saved.track || saved.id || null) : null;
+if (savedTrack === 'bac') savedTrack = saved.bac || 'bac-eng';
 const keep = savedTrack ? map[savedTrack] : null;
 if (!keep) {
   location.replace('/');
 } else {
-  const idOf = track();
-  if (!idOf) location.replace('/');
-  else {
-    const who = document.getElementById('who');
+  const name = str('halha:name').trim();
+  const hi = $('supHi');
+  const who = $('who');
+  const setName = () => {
+    hi.textContent = name ? `أهلًا، ${name}` : 'حلّها';
     who.textContent = `مسارك: ${keep.label}${keep.systemLabel ? ' · ' + keep.systemLabel : ''} — ${ar(keep.subjects.length)} مواد.`;
+  };
+  setName();
 
-    const rows = [].slice.call(document.querySelectorAll('#subs .q-row'));
-    const shown = rows.filter((r) => keep.subjects.indexOf(r.getAttribute('data-s')) !== -1);
-    rows.forEach((r) => { r.hidden = shown.indexOf(r) === -1; });
+  // ── اللغة واتجاه العرض: بيتطبّقوا على صناديق الصفحة دي على طول ─────────────
+  const grid = $('supGrid');
+  const boxes = [].slice.call(document.querySelectorAll('.sup-box'));
+  const applyLang = (lang) => {
+    const en = lang === 'en';
+    document.documentElement.setAttribute('data-sup-lang', en ? 'en' : 'ar');
+    boxes.forEach((b) => {
+      const t = b.querySelector('.sup-t');
+      const l = b.querySelector('.sup-l');
+      if (t) t.textContent = en ? t.getAttribute('data-en') : t.getAttribute('data-ar');
+      if (l) l.textContent = en ? l.getAttribute('data-en') : l.getAttribute('data-ar');
+    });
+    const st = $('supSetTxt');
+    if (st) st.textContent = en ? 'Settings' : 'الإعدادات';
+  };
+  const applyDir = (dir) => { if (grid) grid.setAttribute('data-dir', dir === 'rows' ? 'rows' : 'grid'); };
 
-    const tot = document.getElementById('tot');
-    const bar = document.getElementById('bar');
-    const panel = document.getElementById('panel');
-    const chBox = document.getElementById('chs');
-    const pTitle = document.getElementById('p-title');
-    const pCount = document.getElementById('p-count');
-    const pAll = document.getElementById('p-all');
+  applyLang(str('halha:lang') || 'ar');
+  applyDir(str('halha:viewdir') || 'grid');
 
-    const el = (tag, cls, text) => {
-      const n = document.createElement(tag);
-      if (cls) n.className = cls;
-      if (text != null) n.textContent = text;
-      return n;
-    };
+  // ── شريط الإحصائيات: نفس أرقام اللوحة، مضغوطة في سطر ──────────────────────
+  const put = (id, val) => { const n = $(id); if (n) n.textContent = val; };
+  const acc = read('halha:acc', null);
+  const accPct = acc && (acc.r + acc.w) ? Math.round((acc.r / (acc.r + acc.w)) * 100) : 0;
+  put('s-acc', `${ar(accPct)}٪`);
+  let days = read('halha:days', []);
+  if (!Array.isArray(days)) days = [];
+  const daySet = Object.create(null);
+  days.forEach((k) => { daySet[k] = 1; });
+  let streak = 0;
+  const cur = new Date();
+  for (let i = 0; i < 400; i += 1) {
+    const k = `${cur.getFullYear()}-${cur.getMonth() + 1}-${cur.getDate()}`;
+    if (!daySet[k]) break;
+    streak += 1;
+    cur.setDate(cur.getDate() - 1);
+  }
+  put('s-streak', ar(streak));
 
-    let tree = null;
-    const loadTree = () => tree
-      ? Promise.resolve(tree)
-      : fetch('/dash-tree.json').then((r) => r.json()).then((d) => (tree = d));
-
-    // اختيار مادة بيفتح قائمة الباب جنبها، والباب بيفتح دروسه تحته.
-    const openSubject = (row) => {
-      rows.forEach((r) => r.setAttribute('aria-current', r === row ? 'true' : 'false'));
-      panel.hidden = false;
-      pTitle.textContent = row.getAttribute('data-name');
-      pAll.setAttribute('href', row.getAttribute('data-path'));
-      chBox.textContent = '';
-      chBox.append(el('p', 'q-note', 'بنحمّل الدروس…'));
-      loadTree()
-        .then((t) => {
-          const chs = t[row.getAttribute('data-s')] || [];
-          chBox.textContent = '';
-          if (!chs.length) {
-            chBox.append(el('p', 'q-note', 'لسه مفيش أسئلة على المادة دي.'));
-            pCount.textContent = '';
-            return;
-          }
-          let total = 0;
-          chs.forEach((c) => {
-            total += c.count;
-            const det = el('details', 'q-acc');
-            const sum = el('summary', 'q-row');
-            sum.append(el('span', 'q-t', c.name), el('span', 'q-m', `${ar(c.count)} سؤال`));
-            const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            chev.setAttribute('class', 'q-chev');
-            chev.setAttribute('viewBox', '0 0 24 24');
-            chev.setAttribute('aria-hidden', 'true');
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            path.setAttribute('d', 'M14 6l-6 6 6 6');
-            chev.append(path);
-            sum.append(chev);
-            det.append(sum);
-
-            const body = el('div', 'q-acc-body');
-            c.lessons.forEach((l) => {
-              const lr = el('div', 'q-row q-row-sm lesson-row');
-              const lc = el('div', 'l-txt');
-              lc.append(el('span', 'q-t', l.title), el('span', 'q-m', `${ar(l.count)} سؤال`));
-              lr.append(lc);
-              const chips = el('div', 'q-chips');
-              const start = (n, label) => {
-                const a = el('a', 'q-chip', label);
-                a.href = `${l.href}?lesson=${encodeURIComponent(l.key)}${n ? `&n=${n}` : ''}`;
-                chips.append(a);
-              };
-              [5, 10].forEach((n) => { if (l.count > n) start(n, `${ar(n)} أسئلة`); });
-              start(0, l.count > 5 ? 'الكل' : `ابدأ · ${ar(l.count)}`);
-              lr.append(chips);
-              body.append(lr);
-            });
-            // أسئلة الباب اللي ملهاش درس معروف: الباب كله، وبرضه بعدد أسئلة.
-            if (c.loose) {
-              const lr = el('div', 'q-row q-row-sm lesson-row');
-              const lc = el('div', 'l-txt');
-              const label = c.lessons.length ? 'باقي أسئلة الباب' : 'أسئلة الباب';
-              lc.append(el('span', 'q-t', label), el('span', 'q-m', `${ar(c.loose)} سؤال`));
-              lr.append(lc);
-              const chips = el('div', 'q-chips');
-              const startLoose = (n, text) => {
-                const a = el('a', 'q-chip', text);
-                a.href = n ? `${c.href}?n=${n}` : c.href;
-                chips.append(a);
-              };
-              [5, 10].forEach((n) => { if (c.loose > n) startLoose(n, `${ar(n)} أسئلة`); });
-              startLoose(0, c.loose > 5 ? 'الكل' : `ابدأ · ${ar(c.loose)}`);
-              lr.append(chips);
-              body.append(lr);
-            }
-            if (!c.lessons.length && !c.loose) body.append(el('p', 'q-note', 'مفيش أسئلة في الباب ده.'));
-            det.append(body);
-            chBox.append(det);
-          });
-          pCount.textContent = `${ar(chs.length)} باب · ${ar(total)} سؤال`;
-        })
-        .catch(() => {
-          chBox.textContent = '';
-          chBox.append(el('p', 'q-note', 'مقدرناش نقرا الأبواب دلوقتي. جرّب تحديث الصفحة.'));
-        });
-    };
-
-    rows.forEach((r) => r.addEventListener('click', () => openSubject(r)));
-
-    fetch('/dash-ids.json')
-      .then((r) => r.json())
-      .then((ids) => {
-        let done = 0;
-        let total = 0;
-        shown.forEach((r) => {
-          const sid = r.getAttribute('data-s');
-          const list = ids[sid] || [];
-          const n = Object.keys(solved(list)).length;
-          done += n;
-          total += list.length;
-          const cell = r.querySelector('[data-cnt]');
-          cell.textContent = n ? `${ar(n)} من ${ar(list.length)}` : `${ar(list.length)} سؤال`;
-          if (n) cell.style.color = 'var(--accent)';
-          if (n === list.length && list.length) r.setAttribute('data-done', '1');
-        });
-        // حالة أول استخدام: صفر في كل حاجة → دعوة واحدة واضحة بدل أربع كروت فاضية.
-        const isNew = done === 0;
-        const bentoBox = document.getElementById('bento');
-        const startBox = document.getElementById('start');
-        if (bentoBox) bentoBox.hidden = isNew;
-        if (startBox) startBox.hidden = !isNew;
-        tot.textContent = done
-          ? `حليت ${ar(done)} من ${ar(total)} سؤالًا في موادك.`
-          : 'لسه ما حليتش حاجة. اختار مادة وابدأ.';
-        const pct = total ? Math.round((done / total) * 100) : 0;
-        if (total) bar.style.width = `${pct}%`;
-        // كروت بنتو: الأرقام بتعدّ من صفر عند أول ظهور.
-        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let acc = null;
-        try { acc = JSON.parse(localStorage.getItem('halha:acc') || 'null'); } catch (e) {}
-        const accPct = acc && (acc.r + acc.w) ? Math.round((acc.r / (acc.r + acc.w)) * 100) : 0;
-        let days = [];
-        try { days = JSON.parse(localStorage.getItem('halha:days') || '[]'); } catch (e) {}
-        const daySet = Object.create(null);
-        days.forEach((k) => { daySet[k] = 1; });
-        let streak = 0;
-        const cur = new Date();
-        for (let i = 0; i < 400; i += 1) {
-          const k = `${cur.getFullYear()}-${cur.getMonth() + 1}-${cur.getDate()}`;
-          if (!daySet[k]) break;
-          streak += 1;
-          cur.setDate(cur.getDate() - 1);
-        }
-        const subjDone = shown.filter((r) => r.getAttribute('data-done') === '1').length;
-        const countTo = (node, val, suffix) => {
-          if (!node) return;
-          const fmt = (n) => String(n) + (suffix ? '٪' : '');
-          if (reduce || !window.requestAnimationFrame) { node.textContent = fmt(val); return; }
-          let t0 = null;
-          const step = (t) => {
-            if (t0 === null) t0 = t;
-            const p = Math.min(1, (t - t0) / 900);
-            const e = 1 - Math.pow(1 - p, 3);
-            node.textContent = fmt(Math.round(val * e));
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        };
-        const fire = () => {
-          countTo(document.getElementById('b-done'), done);
-          countTo(document.getElementById('b-acc'), accPct, true);
-          countTo(document.getElementById('b-streak'), streak);
-          countTo(document.getElementById('b-subj'), subjDone);
-          bar.style.width = '0%';
-          requestAnimationFrame(() => { requestAnimationFrame(() => { bar.style.width = `${pct}%`; }); });
-        };
-        const bento = document.getElementById('bento');
-        if (bento && 'IntersectionObserver' in window && !reduce) {
-          const io = new IntersectionObserver((ents) => {
-            ents.forEach((en) => { if (en.isIntersecting) { fire(); io.disconnect(); } });
-          }, { threshold: 0.25 });
-          io.observe(bento);
-        } else fire();
-      })
-      .catch(() => {
-        tot.textContent = 'مقدرناش نقرا تقدمك دلوقتي. جرّب تحديث الصفحة.';
+  fetch('/dash-ids.json')
+    .then((r) => r.json())
+    .then((ids) => {
+      let done = 0;
+      let finished = 0;
+      keep.subjects.forEach((sid) => {
+        const list = ids[sid] || [];
+        const n = Object.keys(solved(list)).length;
+        done += n;
+        if (list.length && n === list.length) finished += 1;
       });
-
-    // زر الدعوة في حالة أول استخدام: بينزّل الطالب على قايمة المواد.
-    const startBtn = document.getElementById('startbtn');
-    if (startBtn) startBtn.addEventListener('click', () => {
-      const box = document.getElementById('subs');
-      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      put('s-done', ar(done));
+      put('s-subj', ar(finished));
+    })
+    .catch(() => {
+      put('s-done', '—');
+      put('s-subj', '—');
     });
 
-    // أول مادة بتتفتح على طول، عشان اللوحة ماتبقاش فاضية.
-    if (shown.length) openSubject(shown[0]);
-  }
+  // ── الإعدادات ─────────────────────────────────────────────────────────────
+  const dlg = $('supDlg');
+  const nameIn = $('supName');
+  const trackTxt = $('supTrack');
+  const radio = (n) => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  const setRadio = (n, v) => {
+    const el = document.querySelector(`input[name="${n}"][value="${v}"]`);
+    if (el) el.checked = true;
+  };
+  const paintTrack = () => {
+    const t = read('halha:track2', null);
+    let id = t ? (t.track || t.id || null) : null;
+    if (id === 'bac') id = t.bac || 'bac-eng';
+    const k = id ? map[id] : null;
+    trackTxt.textContent = k ? `${k.label}${k.systemLabel ? ' · ' + k.systemLabel : ''} — ${k.names.join('، ')}` : 'لسه مختارتش';
+  };
+
+  const openDlg = () => {
+    // الصفحة بتقرا قبل ما تكتب: القيم المحفوظة هي اللي بتظهر في الفورم.
+    nameIn.value = str('halha:name');
+    setRadio('supLang', str('halha:lang') || 'ar');
+    setRadio('supDir', str('halha:viewdir') || 'grid');
+    paintTrack();
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+  };
+  $('supSet').addEventListener('click', openDlg);
+  $('supClose').addEventListener('click', () => dlg.close());
+  $('supCancel').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  // «غيّر» بيفتح مودال الشعبة والمسار الموجود أصلاً في الموقع.
+  $('supTrackBtn').addEventListener('click', () => { dlg.close(); });
+
+  $('supSave').addEventListener('click', () => {
+    const n = nameIn.value.trim();
+    try { localStorage.setItem('halha:name', n); } catch (e) { /* مقفول */ }
+    try { localStorage.setItem('halha:lang', radio('supLang') || 'ar'); } catch (e) { /* مقفول */ }
+    try { localStorage.setItem('halha:viewdir', radio('supDir') || 'grid'); } catch (e) { /* مقفول */ }
+    applyLang(radio('supLang') || 'ar');
+    applyDir(radio('supDir') || 'grid');
+    hi.textContent = n ? `أهلًا، ${n}` : 'حلّها';
+    dlg.close();
+  });
+
+  // بعد ما الطالب يغيّر مساره من مودال الإعدادات العام، الصفحة بتتحدّث.
+  document.addEventListener('halha:prefs', () => {
+    paintTrack();
+    location.reload();
+  });
 }
 </script>
 
 <style is:global>
-.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:6px;padding-bottom:84px}
-/* توكنز اللاندنج على كروت اللوحة وصفوفها */
-.bento .bcard{border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
-#subs .q-row,#chs .q-row{border-radius:18px;box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
-/* السهم كان بلا لون (--ink3 مش معرّف في الصفحة دي) */
-#subs .q-row .q-chev,#chs .q-row .q-chev,.q-acc .q-chev{stroke:var(--ink2)}
-.startbtn{align-self:flex-start}
-.startcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0 8px;box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
-.startcard b{font-size:19px;line-height:1.4}
-.startcard span{color:var(--ink2);font-size:15px;line-height:1.8}
-.startbtn{font-family:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--btn,#1543B0);border:0;border-radius:12px;padding:11px 18px;margin-top:6px;cursor:pointer}
-.startbtn:hover{background:var(--primary-press,#113590)}
-.dash-col{min-width:0}
-@media (max-width:900px){.dash{grid-template-columns:1fr}}
-#subs .q-row[aria-current="true"]{border-color:var(--gold,#1543B0);box-shadow:0 0 0 1px var(--gold,#1543B0) inset}
-.p-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 2px}
-.p-head b{font-size:17px}
-.p-all{font-size:13px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
-.p-all:hover{color:var(--gold-text)}
-.lesson-row{flex-direction:column;align-items:stretch;gap:8px;min-height:0;padding:12px 14px}
-.lesson-row .l-txt{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:10px;min-width:0;flex-wrap:wrap}
-.lesson-row .l-txt .q-m{font-size:13px;opacity:.7;white-space:nowrap}
-.lesson-row .q-chips{gap:6px;justify-content:flex-start}
-.lesson-row .q-chip{padding:6px 12px;font-size:13px;min-width:auto}
-@media (max-width:560px){
-  .lesson-row{flex-direction:column;align-items:stretch;gap:8px;padding:12px}
-  .lesson-row .q-chips{justify-content:flex-start}
-  .p-head{flex-wrap:wrap;gap:6px}
+.sup-bar{display:flex;justify-content:flex-start;margin:18px 0 2px}
+.sup-set{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .16s,color .16s}
+.sup-set svg{width:17px;height:17px}
+.sup-set:hover{border-color:var(--gold);color:var(--ink)}
+.sup-set:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.sup-stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:16px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sup-st{display:inline-flex;align-items:baseline;gap:6px;font-size:14px;color:var(--ink2);white-space:nowrap}
+.sup-st b{font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sup-st i{font-style:normal}
+.sup-st+.sup-st{border-inline-start:1px solid var(--line);padding-inline-start:18px}
+@media (max-width:520px){
+  .sup-stats{gap:6px 12px;padding:11px 13px}
+  .sup-st{font-size:13px}
+  .sup-st b{font-size:16px}
+  .sup-st+.sup-st{padding-inline-start:12px}
 }
 
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 14px}
-@media (max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-.bcard{position:relative;background:var(--card,#fff);border:1px solid var(--hair);border-radius:18px;padding:15px 17px;overflow:hidden;transition:border-color .22s,box-shadow .22s,transform .22s}
-.bcard:hover{border-color:var(--gold,#1543B0);box-shadow:0 10px 26px -20px var(--gold,#1543B0);transform:translateY(-2px)}
-.bcard::after{content:"";position:absolute;inset-inline:-30%;bottom:-70px;height:120px;background:radial-gradient(closest-side,rgba(21,67,176,.16),transparent);opacity:0;transition:opacity .25s;pointer-events:none}
-.bcard:hover::after{opacity:1}
-.bl{display:block;font-size:12.5px;font-weight:600;color:var(--warm,#5B6B85);margin-bottom:5px}
-.bn{font-size:30px;line-height:1.15;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-:root[data-theme="night"] .bcard{background:rgba(255,255,255,.04)}
-.q-prog i{transition:width .9s cubic-bezier(.22,.8,.3,1)}
-@media (prefers-reduced-motion:reduce){.bcard,.bcard::after,.q-prog i{transition:none}.bcard:hover{transform:none}}
+.sup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+.sup-grid[data-dir="rows"]{grid-template-columns:minmax(0,1fr)}
+.sup-box{display:flex;flex-direction:column;gap:6px;padding:16px 16px 15px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color .16s,box-shadow .16s,transform .16s;min-width:0}
+.sup-box:hover{border-color:var(--gold);box-shadow:0 12px 30px -24px rgba(11,23,48,.55);transform:translateY(-2px)}
+.sup-box:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sup-ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--surface-2);color:var(--gold);margin-bottom:2px}
+.sup-ic svg{width:21px;height:21px}
+.sup-t{font-size:15.5px;line-height:1.45;font-weight:700;color:var(--ink)}
+.sup-l{font-size:13px;line-height:1.6;color:var(--ink2)}
+html[data-sup-lang="en"] .sup-grid{direction:ltr}
+@media (max-width:520px){
+  .sup-grid{gap:10px}
+  .sup-box{padding:13px 12px 12px;border-radius:14px}
+  .sup-t{font-size:14px}
+  .sup-l{font-size:12px;line-height:1.55}
+  .sup-ic{width:34px;height:34px}
+}
+
+.sup-dlg{border:0;padding:0;margin:auto;background:transparent;width:min(520px,calc(100% - 24px));color:var(--ink);max-height:calc(100vh - 32px)}
+.sup-dlg::backdrop{background:rgba(7,12,24,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sup-dlg-in{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px 18px;box-shadow:0 30px 70px -40px rgba(50,43,31,.6);max-height:calc(100vh - 32px);overflow:auto}
+.sup-dlg h2{font-family:var(--serif);font-size:24px;font-weight:700;margin:0 0 4px}
+.sup-lead{font-size:13.5px;line-height:1.65;color:var(--ink2);margin:0 0 16px}
+.sup-x{position:absolute;inset-block-start:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:20px;line-height:1;cursor:pointer}
+.sup-f{display:block;border:0;padding:0;margin:0 0 16px}
+.sup-fl{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 7px;padding:0}
+.sup-f input[type="text"]{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink)}
+.sup-f input[type="text"]:focus{outline:2px solid var(--gold);outline-offset:1px}
+.sup-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.sup-row em{font-style:normal;font-size:14px;color:var(--ink);line-height:1.6;flex:1;min-width:0}
+.sup-mini{font:inherit;font-size:13px;font-weight:600;color:var(--gold-text);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;cursor:pointer}
+.sup-mini:hover{border-color:var(--gold)}
+.sup-opt{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);cursor:pointer}
+.sup-actions{display:flex;gap:10px;margin-top:6px}
+.sup-save,.sup-cancel{font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:11px 20px;cursor:pointer;border:1px solid transparent}
+.sup-save{background:var(--btn);color:#fff}
+.sup-save:hover{background:var(--primary-press,#113590)}
+.sup-cancel{background:transparent;border-color:var(--line2);color:var(--ink2)}
+.sup-cancel:hover{color:var(--ink);border-color:var(--gold)}
+@media (max-width:520px){.sup-dlg-in{padding:20px 16px 16px;border-radius:16px}.sup-dlg h2{font-size:21px}}
 </style>
