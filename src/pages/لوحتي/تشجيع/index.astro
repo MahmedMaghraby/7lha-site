@@ -2,11 +2,120 @@
 import BoxPage from '../../../components/BoxPage.astro';
 import { boxById } from '../../../lib/support.js';
 const b = boxById('encourage');
+
+const parts = [
+  {
+    t: 'لو حاسس إنك مش قادر تبدأ',
+    items: [
+      'ماتستناش تحس إنك جاهز. ابدأ بـ١٠ دقايق بس، ولو خلصت الـ١٠ وقفت، يبقى عملت حاجة النهاردة.',
+      'افتح الدرس على أول عنوان واقرا العنوان بس. المشكلة غالبًا في «البداية»، مش في المذاكرة نفسها.',
+      'اكتب على ورقة ٣ حاجات بس هتعملهم النهاردة. أكتر من كده بيبقى قايمة أحلام مش خطة.',
+      'لو المادة بتخضّك، ابدأ بأسهل باب فيها. النجاح الصغير بيفتح اللي بعده.',
+    ],
+  },
+  {
+    t: 'التوتر والخوف من الامتحان',
+    items: [
+      'التوتر مش عدوك: هو جسمك بيستعد. اللي بيعطّلك إنك تحاول تمنعه بدل ما تعدّي منه.',
+      'قبل ما تدخل، خد ٤ أنفاس: شهيق ٤ ثواني، حبس ٤، زفير ٦. كرّرها ٤ مرات. ده بيهدّي ضربات القلب فعليًا.',
+      'لو دماغك فضي في أول دقيقة، ابدأ بأسهل سؤال في الورقة. الحركة بتشغّل التفكير.',
+      'ماتقارنش نفسك بحد. كل واحد داخل الامتحان بشغله، ومقارنتك بغيره بتاكل طاقتك ببلاش.',
+      'نام. السهرة اللي قبل الامتحان بتخسّرك أكتر ما بتكسّبك.',
+    ],
+  },
+  {
+    t: 'إزاي تكمّل لما تحس إنك وقفت',
+    items: [
+      'الوقفة مش فشل، هي جزء. اللي بيفرق إنك ترجع في نفس اليوم، مش بعد أسبوع.',
+      'يوم ضايع؟ ماتحاولش تعوّضه كله في يوم. خد منه حاجة واحدة بس، وارجع لخطتك.',
+      'شوف اللي خلّصته فعلًا، مش اللي فاضل. الفاضي بيبان دايمًا أكبر من اللي اتعمل.',
+      'كل ما تحس إنك مش قادر، صغّر المهمة لحد ما تبقى سهلة: «أحل ٣ أسئلة» أحسن من «أخلّص الباب».',
+    ],
+  },
+  {
+    t: 'وقت قصير؟ استغله كده',
+    items: [
+      '١٠ دقايق: راجع قوانين باب واحد أو بطاقات سريعة. مش وقت شرح جديد.',
+      '٢٠ دقيقة: ١٠ أسئلة على درس خدته، وتصحيحهم. التصحيح هو المذاكرة الحقيقية.',
+      'نص ساعة: باب كامل قراءة سريعة + تحديد اللي مش فاهمه، وبعدين تسأل عليه.',
+      'وانت في المواصلات: بطاقات أو نوتس على الموبايل. المراجعة الصغيرة المتكررة بتثبّت أكتر من جلسة طويلة واحدة.',
+    ],
+  },
+];
+
+const lines = [
+  'اللي بيوصل مش الأذكى، اللي بيكمّل.',
+  'يوم وحش مش معناه إنك راجع لورا.',
+  'مش محتاج تخلص كل حاجة النهاردة. محتاج تعمل حاجة.',
+  'الدرجة اللي بتخاف منها بتتغيّر بحل سؤال واحد كمان.',
+  'المراجعة مش حفظ، هي إنك تشوف اللي غلطت فيه وتصلّحه.',
+  'كل مرة ترجع بعد ما تقع، بتقوّي أكتر من مرة ما تقعش أصلًا.',
+];
 ---
 <BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
-  <div class="bp-soon">
-    <b>الصندوق ده لسه بيتجهّز</b>
-    <span>هنا كلام يشدّك لما تحس إنك مش قادر: إزاي تتعامل مع التوتر والخوف من الامتحان، وإزاي تكمّل لما تحس إنك وقفت.</span>
+  <div class="en-pull" id="enPull">
+    <span class="en-line" id="enLine">{lines[0]}</span>
+    <button type="button" class="en-next" id="enNext">كلمة تانية</button>
   </div>
+
+  {parts.map((p) => (
+    <section class="en-sec">
+      <h2 class="en-h">{p.t}</h2>
+      <ul class="en-list">
+        {p.items.map((it) => (<li class="en-item">{it}</li>))}
+      </ul>
+    </section>
+  ))}
+
+  <div class="en-last">
+    <b>افتكر</b>
+    <p>الموقع ده مش بيمتحنك. اللي بتعمله هنا عشان تفهم، والدرجة بتيجي بعدين لوحدها.</p>
+    <a class="en-go" href="/المواد/">يلا نبدأ بسؤال</a>
+  </div>
+
   <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
 </BoxPage>
+
+<script is:inline define:vars={{ lines }}>
+(function () {
+  var out = document.getElementById('enLine');
+  var btn = document.getElementById('enNext');
+  if (!out || !btn || !lines || !lines.length) return;
+  var i = 0;
+  btn.addEventListener('click', function () {
+    i = (i + 1) % lines.length;
+    out.textContent = lines[i];
+    out.classList.remove('is-in');
+    void out.offsetWidth;
+    out.classList.add('is-in');
+  });
+})();
+</script>
+
+<style is:global>
+.en-pull{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px 0 4px;padding:18px 18px;border:1px solid rgba(21,67,176,.3);border-radius:16px;background:linear-gradient(180deg,rgba(21,67,176,.07),rgba(21,67,176,.02))}
+.en-line{font-size:17px;line-height:1.7;font-weight:600;color:var(--ink)}
+.en-line.is-in{animation:en-in .35s ease both}
+@keyframes en-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.en-line.is-in{animation:none}}
+.en-next{flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--gold-text);background:var(--surface);border:1px solid var(--line2);border-radius:999px;padding:9px 15px;cursor:pointer}
+.en-next:hover{border-color:var(--gold)}
+
+.en-sec{margin-top:22px}
+.en-h{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.en-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.en-item{position:relative;padding:13px 16px 13px 40px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:14.5px;line-height:1.85;color:var(--ink)}
+.en-item::before{content:"";position:absolute;inset-inline-start:15px;top:19px;width:8px;height:8px;border-radius:999px;background:var(--gold);opacity:.7}
+html[dir="rtl"] .en-item{padding:13px 40px 13px 16px}
+
+.en-last{margin-top:26px;padding:18px;border:1px dashed var(--line2);border-radius:16px;background:var(--surface)}
+.en-last b{font-size:16px;color:var(--ink)}
+.en-last p{margin:6px 0 14px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.en-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--btn);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.en-go:hover{background:var(--primary-press,#113590)}
+@media (max-width:520px){
+  .en-pull{flex-direction:column;align-items:flex-start;gap:10px;padding:15px}
+  .en-line{font-size:15.5px}
+  .en-item{font-size:13.5px;line-height:1.8;padding:12px 14px 12px 34px}
+}
+</style>

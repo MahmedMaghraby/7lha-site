@@ -1,12 +1,181 @@
 ---
 import BoxPage from '../../../components/BoxPage.astro';
 import { boxById } from '../../../lib/support.js';
+import { trackMap, subjectNames } from '../../../lib/support-data.js';
 const b = boxById('grade-calc');
 ---
 <BoxPage title={b.title} lead={b.lead} icon={b.icon} path={b.href}>
-  <div class="bp-soon">
-    <b>الصندوق ده لسه بيتجهّز</b>
-    <span>هنا تحسب درجتك المتوقعة: تدخل درجاتك أو نسبة كل مادة، وتطلع لك النتيجة والمتبقي.</span>
+  <p class="gc-intro">اكتب درجة كل مادة والدرجة العظمى بتاعتها (٦٠ افتراضيًا)، والحاسبة تجمع لك النسبة على طول. بتتحفظ على جهازك، فتقدر ترجع تعدّلها في أي وقت.</p>
+
+  <div class="gc-sum" id="gcSum">
+    <div class="gc-cell"><b id="gcTotal">٠</b><i>مجموع درجاتك</i></div>
+    <div class="gc-cell"><b id="gcMax">٠</b><i>المجموع الكلي</i></div>
+    <div class="gc-cell"><b id="gcPct">٠٪</b><i>نسبتك</i></div>
   </div>
+  <p class="gc-note" id="gcNote" hidden></p>
+
+  <div class="gc-table" id="gcRows"></div>
+
+  <div class="gc-actions">
+    <button type="button" class="gc-clear" id="gcClear">صفّر الكل</button>
+    <span class="gc-hint">النسبة بتتحسب من الدرجات اللي كتبتها بس — سيب اللي مش عارفه فاضي.</span>
+  </div>
+
   <a class="bp-back" href="/لوحتي/">← رجوع لصفحة حلّها</a>
 </BoxPage>
+
+<script is:inline set:html={`window.__M=${JSON.stringify(trackMap)};window.__SN=${JSON.stringify(subjectNames)};`}></script>
+<script>
+import { ar } from '../../../lib/dash.client.js';
+
+const $ = (id) => document.getElementById(id);
+const KEY = 'halha:grades';
+const map = window.__M || {};
+const SN = window.__SN || {};
+const saved = (() => { try { return JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) { return null; } })();
+let tid = saved ? (saved.track || saved.id || null) : null;
+if (tid === 'bac') tid = saved.bac || 'bac-eng';
+const track = tid ? map[tid] : null;
+const mySubjects = (track ? track.subjects : Object.keys(SN)).map((id) => ({ id, name: SN[id] || id }));
+
+const read = () => {
+  try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; }
+};
+const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* مقفول */ } };
+const grades = read();
+
+const num = (v) => {
+  const n = Number(String(v).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))));
+  return Number.isFinite(n) && n >= 0 ? n : null;
+};
+
+const paintSum = () => {
+  let total = 0;
+  let max = 0;
+  let worst = null;
+  mySubjects.forEach((s) => {
+    const g = grades[s.id] || {};
+    const d = num(g.d);
+    const m = num(g.max) || 60;
+    if (d == null || !m) return;
+    total += Math.min(d, m);
+    max += m;
+    const p = d / m;
+    if (d > 0 && (!worst || p < worst.p)) worst = { name: s.name, p };
+  });
+  $('gcTotal').textContent = ar(Math.round(total * 10) / 10);
+  $('gcMax').textContent = ar(max);
+  const pct = max ? Math.round((total / max) * 100) : 0;
+  $('gcPct').textContent = `${ar(pct)}٪`;
+  const note = $('gcNote');
+  if (worst) {
+    note.hidden = false;
+    note.textContent = `أضعف مادة عندك حاليًا: ${worst.name} (${ar(Math.round(worst.p * 100))}٪) — دي أول حاجة تستاهل وقتك.`;
+  } else {
+    note.hidden = true;
+  }
+};
+
+const row = (s) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'gc-row';
+  wrap.append(Object.assign(document.createElement('span'), { className: 'gc-name', textContent: s.name }));
+
+  const g = grades[s.id] || {};
+  const mk = (key, ph, val) => {
+    const inp = document.createElement('input');
+    inp.type = 'number';
+    inp.inputMode = 'decimal';
+    inp.min = '0';
+    inp.step = 'any';
+    inp.className = 'gc-in';
+    inp.placeholder = ph;
+    inp.setAttribute('aria-label', `${key === 'd' ? 'درجتك' : 'الدرجة العظمى'} في ${s.name}`);
+    if (val != null) inp.value = String(val);
+    inp.addEventListener('input', () => {
+      const v = num(inp.value);
+      grades[s.id] = grades[s.id] || {};
+      if (v == null) delete grades[s.id][key];
+      else grades[s.id][key] = v;
+      if (!Object.keys(grades[s.id]).length) delete grades[s.id];
+      write(grades);
+      paintPct();
+      paintSum();
+    });
+    return inp;
+  };
+
+  const boxD = document.createElement('label');
+  boxD.className = 'gc-f';
+  boxD.append(Object.assign(document.createElement('span'), { className: 'gc-l', textContent: 'درجتك' }), mk('d', '٠', g.d));
+  const boxM = document.createElement('label');
+  boxM.className = 'gc-f';
+  boxM.append(Object.assign(document.createElement('span'), { className: 'gc-l', textContent: 'من' }), mk('max', '٦٠', g.max != null ? g.max : 60));
+
+  const pctEl = document.createElement('span');
+  pctEl.className = 'gc-pct';
+  wrap.append(boxD, boxM, pctEl);
+  wrap._pct = pctEl;
+  wrap._sid = s.id;
+  return wrap;
+};
+
+const paintPct = () => {
+  document.querySelectorAll('.gc-row').forEach((r) => {
+    const g = grades[r._sid] || {};
+    const d = num(g.d);
+    const m = num(g.max) || 60;
+    r._pct.textContent = d == null || !m ? '—' : `${ar(Math.round((d / m) * 100))}٪`;
+  });
+};
+
+const paint = () => {
+  const box = $('gcRows');
+  box.textContent = '';
+  if (!mySubjects.length) {
+    box.append(Object.assign(document.createElement('p'), { className: 'gc-note', textContent: 'مش عارفين موادك. اختار شعبتك من الإعدادات.' }));
+    return;
+  }
+  mySubjects.forEach((s) => box.append(row(s)));
+  paintPct();
+  paintSum();
+};
+
+$('gcClear').addEventListener('click', () => {
+  Object.keys(grades).forEach((k) => delete grades[k]);
+  write(grades);
+  paint();
+});
+
+paint();
+</script>
+
+<style is:global>
+.gc-intro{margin:18px 0 6px;font-size:14.5px;line-height:1.85;color:var(--ink2);max-width:64ch}
+.gc-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.gc-cell{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.gc-cell b{font-size:24px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.gc-cell i{font-style:normal;font-size:12.5px;color:var(--ink2)}
+.gc-note{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--gold-text);font-weight:600}
+.gc-table{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.gc-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 56px;align-items:center;gap:8px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.gc-name{font-size:14.5px;color:var(--ink);font-weight:600;min-width:0;overflow-wrap:anywhere}
+.gc-f{display:flex;flex-direction:column;gap:2px}
+.gc-l{font-size:10.5px;color:var(--ink2)}
+.gc-in{width:100%;font:inherit;font-size:14px;padding:8px 9px;border:1px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+.gc-in:focus{outline:2px solid var(--gold);outline-offset:1px}
+.gc-pct{font-size:13px;font-weight:700;color:var(--gold-text);text-align:center;font-variant-numeric:tabular-nums}
+.gc-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.gc-clear{font:inherit;font-size:13px;font-weight:600;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;cursor:pointer}
+.gc-clear:hover{color:var(--ink);border-color:var(--gold)}
+.gc-hint{font-size:12.5px;color:var(--ink2);line-height:1.7;flex:1;min-width:180px}
+@media (max-width:560px){
+  .gc-sum{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .gc-cell{padding:11px 10px}
+  .gc-cell b{font-size:19px}
+  .gc-cell i{font-size:11px}
+  .gc-row{grid-template-columns:minmax(0,1fr) 66px 66px;grid-template-areas:"n d m" "n p p";row-gap:6px}
+  .gc-name{grid-area:n}
+  .gc-pct{grid-area:p;text-align:start;padding-inline-start:2px}
+}
+</style>

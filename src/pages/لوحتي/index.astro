@@ -33,7 +33,7 @@ const trackMap = Object.fromEntries(
 </div>
 
 <h1 class="q-h1" id="supHi">حلّها</h1>
-<p class="q-sub" id="who">صفحة الدعم: كل حاجة تحتاجها في مكان واحد.</p>
+<p class="q-sub">صفحة الدعم: كل حاجة تحتاجها في مكان واحد.</p>
 
 <div class="sup-stats" id="supStats" aria-label="إحصائياتك">
   <span class="sup-st"><b id="s-done">٠</b><i>حلّيت</i></span>
@@ -118,12 +118,8 @@ if (!keep) {
 } else {
   const name = str('halha:name').trim();
   const hi = $('supHi');
-  const who = $('who');
-  const setName = () => {
-    hi.textContent = name ? `أهلًا، ${name}` : 'حلّها';
-    who.textContent = `مسارك: ${keep.label}${keep.systemLabel ? ' · ' + keep.systemLabel : ''} — ${ar(keep.subjects.length)} مواد.`;
-  };
-  setName();
+  // المسار مش بيتعرض على الصفحة: الطالب عارفه، ومش محتاج يتقاله في كل مكان.
+  hi.textContent = name ? `أهلًا، ${name}` : 'حلّها';
 
   // ── اللغة واتجاه العرض: بيتطبّقوا على صناديق الصفحة دي على طول ─────────────
   const grid = $('supGrid');
