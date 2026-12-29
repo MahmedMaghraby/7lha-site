@@ -92,16 +92,22 @@ export const paperShortLabel = (pid) => {
   const p = PAPERS[pid] || {};
   const raw = String(p.label || '');
   const y = paperExamYear(pid) || '';
-  if (/دور\s*(?:أول|اول)|first session/i.test(raw)) return `الدور الأول ${y}`.trim();
-  if (/دور\s*(?:ثاني|ثان|تاني)|second session/i.test(raw)) return `الدور الثاني ${y}`.trim();
+  const hasSession = /دور|session/i.test(raw);
+  const isFirst = hasSession && /(?:^|[\s(—–-])(?:ال)?(?:أول|اول)|first session/i.test(raw);
+  const isSecond = hasSession && /(?:^|[\s(—–-])(?:ال)?(?:ثاني|ثان|تاني|ثانى)(?=[\s)—–-]|$)|second session/i.test(raw);
+  if (isFirst && !isSecond) return `الدور الأول ${y}`.trim();
+  if (isSecond) return `الدور الثاني ${y}`.trim();
   if (/استرشادي/.test(raw)) {
     const paren = raw.match(/\((\d{1,2})\)/);
-    const word = raw.match(/الاسترشادي\s+(?:ال)?([\u0600-\u06FF]+)/);
-    let n = '';
-    if (paren) n = paren[1];
-    else if (word && ORD_WORDS[word[1]]) n = ORD_WORDS[word[1]];
+    let n = paren ? paren[1] : '';
+    if (!n) {
+      for (const w of Object.keys(ORD_WORDS)) {
+        if (raw.indexOf(w) !== -1) { n = String(ORD_WORDS[w]); break; }
+      }
+    }
     return `استرشادي${n ? ' نموذج ' + toArDigits(n) : ''} ${y}`.trim();
   }
+  if (/نموذج الوزارة/.test(raw)) return `نموذج الوزارة ${y}`.trim();
   if (/تدريب/.test(raw)) return `اختبار تدريبي ${y}`.trim();
   return paperCleanLabel(pid);
 };
