@@ -467,14 +467,15 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 
 /* نص السؤال: pre-wrap مهم لتنسيق الأبيات — مايتشالش */
 .qc-q{
-  font-size:var(--q-font-size);
+  /* ١٩px هو أساس الموبايل، مضروب في مقياس القراءة اللي الطالب بيختاره في الإعدادات */
+  font-size:calc(19px * var(--reading-scale));
   font-weight:600;
   line-height:1.82;
   margin:0 0 var(--s-4);
   min-height:0;
   white-space:pre-wrap;
 }
-@media (min-width:760px){.qc-q{font-size:1.15rem;min-height:0}}
+@media (min-width:760px){.qc-q{font-size:calc(1.15rem * var(--reading-scale));min-height:0}}
 
 /* الصورة */
 .qc .q-fig{margin:0 0 var(--s-4)}
@@ -689,7 +690,6 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   .qc-q {
     min-height: 0;
     margin: 0 0 10px;
-    font-size: 19px;
     line-height: 1.5;
   }
   .qc-opts { gap: 8px; }
