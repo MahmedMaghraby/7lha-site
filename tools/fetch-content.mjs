@@ -504,17 +504,44 @@ const main = async () => {
     }
     if (size === 0) broken.push({ where: `${q.paper_slug} Q${q.question_no}`, img: q.image });
   }
-  // WebP only. A PNG of the same drawing is ten times the bytes for the same
-  // pixels, and a student on a weak phone pays it on every visit. Refuse, do
-  // not convert: a conversion made during a build lives only in that build, and
-  // the row would then point at a .webp the repo does not have.
+  // WebP is what the site serves: a PNG of the same drawing is ten times the
+  // bytes for the same pixels, and a student on a weak phone pays it on every
+  // visit. A non-WebP file used to stop the whole build — one stray PNG from
+  // any agent and 1800 figures never shipped. Now it is converted here, the
+  // row is re-pointed at the .webp, and the build carries on. A file that will
+  // not convert is served as it is with a warning: one bad file is not worth
+  // stopping the site.
   const nonWebp = fs.existsSync(figureDir)
     ? fs.readdirSync(figureDir).filter((f) => /\.(png|jpe?g|gif|tiff?|bmp)$/i.test(f))
     : [];
   if (nonWebp.length) {
-    const err = new Error(`${nonWebp.length} figure file(s) are not WebP: ${nonWebp.slice(0, 10).join(', ')}${nonWebp.length > 10 ? ` (+${nonWebp.length - 10} more)` : ''}. Convert with tools/shrink-figures.mjs (it takes any format) or re-export, then commit the .webp.`);
-    err.fatal = true;
-    throw err;
+    let sharp = null;
+    try { sharp = (await import('sharp')).default; } catch { sharp = null; }
+    const converted = [];
+    const failed = [];
+    for (const f of nonWebp) {
+      const src = path.join(figureDir, f);
+      const out = path.join(figureDir, f.replace(/\.[^.]+$/, '.webp'));
+      try {
+        if (!sharp) throw new Error('sharp unavailable');
+        let pipe = sharp(src, { failOn: 'none' });
+        const meta = await pipe.metadata();
+        if (meta.width && meta.width > 1400) pipe = pipe.resize({ width: 1400 });
+        await pipe.webp({ quality: 88 }).toFile(out);
+        const from = `/figures/${f}`;
+        const to = `/figures/${path.basename(out)}`;
+        for (const q of snapshot.questions) if (q.image === from) q.image = to;
+        converted.push(f);
+      } catch (e) {
+        failed.push(`${f} (${e.message})`);
+      }
+    }
+    if (converted.length) {
+      console.log(`[content] figures CONVERTED to webp during the build: ${converted.length} — commit the .webp and delete the source file: ${converted.slice(0, 10).join(', ')}${converted.length > 10 ? ` (+${converted.length - 10} more)` : ''}`);
+    }
+    if (failed.length) {
+      console.log(`[content] figures NOT converted, served as they are: ${failed.slice(0, 5).join('; ')}${failed.length > 5 ? ` (+${failed.length - 5} more)` : ''}`);
+    }
   }
   const figureRows = snapshot.questions.filter((q) => !q.flagged && q.image);
   const shortShapes = fs.existsSync(figureDir)
