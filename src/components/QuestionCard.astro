@@ -1,7 +1,7 @@
 ---
 // كارت السؤال: شيبس التعريف + نص السؤال، وبعده الشكل والاختيارات والأفعال
 // كـslots. نفس الـclass names القديمة عشان سكربت الصفحة يفضل شغال.
-const { chips = [], questionHtml, isEn = false } = Astro.props;
+const { chips = [], questionHtml, isEn = false, dispute = null } = Astro.props;
 ---
 <article class="qc qc-card" dir={isEn ? 'ltr' : 'rtl'}>
   <div class="qc-meta">
@@ -12,8 +12,19 @@ const { chips = [], questionHtml, isEn = false } = Astro.props;
     ))}
   </div>
   <h1 class="qc-q"><span><Fragment set:html={questionHtml} /></span></h1>
+  {/* سؤال الكتاب المطبوع فيه تناقض في الأرقام: سطر هادي تحت النص، مش تحذير. */}
+  {dispute && <p class="qc-dispute">{dispute}</p>}
   <slot name="figure" />
   <slot name="options" />
   <slot name="actions" />
   <slot />
 </article>
+
+<style>
+  .qc-dispute {
+    margin: 6px 0 0;
+    font-size: .82rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+</style>

@@ -99,7 +99,8 @@ const jsonld = singleQuestionLd(q, {
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
   </button>
 </div>
-<QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}>
+<QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
+  dispute={q.has_dispute ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
   {img && (
     <Fragment slot="figure">
       <FigureBlock src={img} alt={q.image_alt || `شكل سؤال ${num(q.qno, q.subject)}`}
