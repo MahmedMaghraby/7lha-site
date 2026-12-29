@@ -1,26 +1,23 @@
 // كروت البطاقات السريعة على السيرفر: مادة ← مفتاح الدرس ← الكروت.
-// الكروت التجريبية بتتلزق بأول درس حقيقي في الفيزياء وقت البيلد، عشان
-// المفتاح يفضل صح مهما اتغيّر ترتيب الدروس في المحتوى.
+// الكروت بتتحقق وقت البيلد: أي كارت مفتاح درسه مش موجود في شجرة الدروس بيتشال،
+// عشان الكارت ما يلزقش على درس غلط لو ترتيب المحتوى اتغيّر.
 import { chapterTree } from '../lib/dash.js';
-import { DEMO_SUBJECT, DEMO_CARDS } from '../data/cards.js';
+import { CARDS } from '../data/cards.js';
 
 export async function GET() {
   const out = {};
-  let demo = null;
-  const tree = chapterTree(DEMO_SUBJECT);
-  const ch = tree[0];
-  const lesson = ch && ch.lessons[0];
-  if (lesson) {
-    out[DEMO_SUBJECT] = { [String(lesson.key)]: DEMO_CARDS };
-    demo = {
-      subject: DEMO_SUBJECT,
-      chapter: ch.name,
-      key: String(lesson.key),
-      title: lesson.title || `درس ${lesson.key}`,
-      count: DEMO_CARDS.length,
-    };
+  for (const [sid, byLesson] of Object.entries(CARDS)) {
+    const tree = chapterTree(sid);
+    const valid = new Set();
+    tree.forEach((c) => (c.lessons || []).forEach((l) => valid.add(String(l.key))));
+    const kept = {};
+    for (const [key, list] of Object.entries(byLesson)) {
+      if (!valid.has(String(key))) continue;
+      if (Array.isArray(list) && list.length) kept[String(key)] = list;
+    }
+    if (Object.keys(kept).length) out[sid] = kept;
   }
-  return new Response(JSON.stringify({ cards: out, demo }), {
+  return new Response(JSON.stringify({ cards: out }), {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' },
   });
 }
