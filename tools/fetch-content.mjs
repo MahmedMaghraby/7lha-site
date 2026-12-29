@@ -158,7 +158,15 @@ const main = async () => {
     }
     const saved = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf8'));
     writeOutputs(saved);
-    console.log(`[content] built from the committed snapshot of ${saved.built_at} — the database was not read`);
+    const ageHours = (Date.now() - Date.parse(saved.built_at || 0)) / 36e5;
+    const age = Number.isFinite(ageHours) ? Math.round(ageHours) : null;
+    console.log(`[content] built from the committed snapshot of ${saved.built_at} (${age == null ? 'age unknown' : age + 'h old'}) — the database was not read`);
+    // A committed snapshot is what keeps egress near zero, and it is also what makes a content
+    // correction invisible until someone pulls. A build that runs on a day-old snapshot is
+    // publishing yesterday's bank, so say it loudly instead of letting it pass as normal.
+    if (age != null && ageHours > 24) {
+      console.warn(`[content] WARNING: this snapshot is ${age} hours old. Content added to the database since ${saved.built_at} is NOT on the site. Run: npm run content:pull`);
+    }
     return;
   }
   if (!URL_BASE || !KEY) {

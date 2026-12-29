@@ -8,7 +8,8 @@
     "build": "node tools/fetch-content.mjs --prefer-snapshot && astro build",
     "preview": "astro preview",
     "build:local": "astro build",
-    "content:pull": "node tools/fetch-content.mjs"
+    "content:pull": "node tools/fetch-content.mjs",
+    "publish": "node tools/fetch-content.mjs && astro build"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",
