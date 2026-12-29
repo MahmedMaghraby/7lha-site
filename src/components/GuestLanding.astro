@@ -1,0 +1,137 @@
+---
+// صفحة الزائر: صفحة واحدة بس. مفيش بار سفلي، ولا روابط جوه الموقع،
+// ولا أي حاجة من التطبيق — بس اللي بيشرح الموقع وزرارين: دخول / سجّل.
+import { ar } from '../data/index.js';
+
+const { questions = 0, papers = 0, chapters = 0 } = Astro.props;
+---
+<section class="lp">
+  <header class="lp-head">
+    <a class="lp-brand" href="/" aria-label="حلّها">
+      <img src="/logo-32.png" width="30" height="30" alt="" />
+      <span>حلّها</span>
+    </a>
+    <div class="lp-head-cta">
+      <a class="lp-btn lp-btn-ghost" href="/دخول/">دخول</a>
+      <a class="lp-btn lp-btn-primary" href="/تسجيل/">سجّل</a>
+    </div>
+  </header>
+
+  <div class="lp-hero">
+    <p class="lp-eyebrow">ثانوية عامة · بكالوريا · نظام قديم</p>
+    <h1 class="lp-h1">ذاكرت؟ <span>حلّها.</span></h1>
+    <p class="lp-sub">
+      كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة.
+      مش إجابة تتحفظ — حل بتفهمه.
+    </p>
+    <div class="lp-cta">
+      <a class="lp-btn lp-btn-primary lp-btn-lg" href="/تسجيل/">سجّل أو ابدأ</a>
+      <a class="lp-btn lp-btn-ghost lp-btn-lg" href="/دخول/">عندك حساب؟ دخول</a>
+    </div>
+    <div class="lp-stats">
+      <div class="lp-stat"><b class="tabular">{ar(questions)}</b><span>سؤال محلول</span></div>
+      <div class="lp-stat"><b class="tabular">{ar(papers)}</b><span>ورقة امتحان</span></div>
+      <div class="lp-stat"><b class="tabular">{ar(chapters)}</b><span>باب ودرس</span></div>
+    </div>
+  </div>
+
+  <div class="lp-feats">
+    <div class="lp-feat">
+      <span class="lp-feat-n tabular">١</span>
+      <b>حل سؤال بسؤال</b>
+      <span>تختار إجابتك وتعرف صح ولا غلط على طول، والسؤال اللي بعده جاهز.</span>
+    </div>
+    <div class="lp-feat">
+      <span class="lp-feat-n tabular">٢</span>
+      <b>شرح خطوة بخطوة</b>
+      <span>كل خطوة في الحل مكتوبة: ليه دي صح وليه الباقي غلط.</span>
+    </div>
+    <div class="lp-feat">
+      <span class="lp-feat-n tabular">٣</span>
+      <b>موادك مرتبة</b>
+      <span>مادتك باب باب ودرس درس، وكل مادة بلغة دراستها.</span>
+    </div>
+  </div>
+
+  <div class="lp-end">
+    <p>جاهز تبدأ؟ سجّل حسابك في دقيقة، وشوف كل أسئلتك.</p>
+    <a class="lp-btn lp-btn-primary lp-btn-lg" href="/تسجيل/">سجّل أو ابدأ</a>
+  </div>
+
+  <footer class="lp-foot">
+    <span>حلّها — أسئلة النماذج الاسترشادية محلولة خطوة بخطوة.</span>
+  </footer>
+</section>
+
+<style>
+  .lp {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: var(--s-4) var(--s-4) var(--s-6);
+  }
+  .lp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .lp-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.05rem; }
+  .lp-brand img { border-radius: var(--r-sm); }
+  .lp-head-cta { display: flex; gap: 8px; }
+
+  .lp-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 18px; border-radius: var(--r-full);
+    font: inherit; font-weight: 700; font-size: .92rem; text-decoration: none;
+    border: 1px solid var(--border); color: var(--text); background: var(--surface);
+    cursor: pointer;
+  }
+  .lp-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
+  .lp-btn-ghost { background: transparent; }
+  .lp-btn-lg { min-height: 52px; padding: 0 26px; font-size: 1rem; }
+
+  .lp-hero { display: flex; flex-direction: column; gap: var(--s-3); padding-top: var(--s-4); }
+  .lp-eyebrow { margin: 0; font-size: .82rem; font-weight: 600; color: var(--text-muted); }
+  .lp-h1 { margin: 0; font-size: clamp(2.1rem, 7vw, 3.4rem); line-height: 1.15; font-weight: 800; color: var(--text); }
+  .lp-h1 span { color: var(--primary); }
+  .lp-sub { margin: 0; max-width: 46ch; font-size: 1.02rem; line-height: 1.8; color: var(--ink2, var(--text-muted)); }
+  .lp-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-2); }
+
+  .lp-stats { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
+  .lp-stat {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+    padding: 14px 12px; border: 1px solid var(--border); border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .lp-stat b { font-size: 1.35rem; font-weight: 800; color: var(--text); }
+  .lp-stat span { font-size: .82rem; color: var(--text-muted); }
+
+  .lp-feats { display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
+  .lp-feat {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 18px; border: 1px solid var(--border); border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .lp-feat-n {
+    width: 30px; height: 30px; display: grid; place-items: center;
+    border-radius: var(--r-full); background: var(--surface-subtle);
+    font-weight: 700; font-size: .9rem; color: var(--primary);
+  }
+  .lp-feat b { font-size: 1rem; color: var(--text); }
+  .lp-feat span:last-child { font-size: .9rem; line-height: 1.7; color: var(--text-muted); }
+
+  .lp-end {
+    display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start;
+    padding: var(--s-5) var(--s-4); border-radius: var(--r-lg, var(--r-md));
+    background: var(--surface-subtle); border: 1px solid var(--border);
+  }
+  .lp-end p { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+
+  .lp-foot { margin-top: auto; padding-top: var(--s-4); border-top: 1px solid var(--border); font-size: .82rem; color: var(--text-muted); }
+
+  @media (min-width: 760px) {
+    .lp { padding: var(--s-5) var(--s-5) var(--s-6); gap: var(--s-7, 48px); }
+    .lp-feats { grid-template-columns: repeat(3, 1fr); }
+    .lp-hero { padding-top: var(--s-6); }
+    .lp-end { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+</style>

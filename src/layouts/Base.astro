@@ -8,6 +8,7 @@ import '../styles/tokens.css';
 import Footer from '../components/Footer.astro';
 import AppShell from './AppShell.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AuthGate from '../components/AuthGate.astro';
 import { SITE_URL } from '../data/index.js';
 
 const {
@@ -60,6 +61,7 @@ const ogImage = new URL('/share-card.png', site).href;
 <link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/plex-ar-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="alternate" type="application/xml" href="/sitemap.xml" />
+<AuthGate />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>

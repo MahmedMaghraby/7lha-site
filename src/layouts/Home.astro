@@ -1,5 +1,6 @@
 ---
 import AppShell from './AppShell.astro';
+import AuthGate from '../components/AuthGate.astro';
 import '../styles/home.css';
 import '../styles/motion.css';
 import '../styles/theme.css';
@@ -40,6 +41,7 @@ const canonical = new URL(path, site).href;
 <link rel="preload" href="/fonts/amiri-ar-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="alternate" type="application/xml" href="/sitemap.xml" />
+<AuthGate />
 <script is:inline>
 (function () {
   try {

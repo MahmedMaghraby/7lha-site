@@ -5,6 +5,7 @@ import PrefsDialog from '../components/PrefsDialog.astro';
 import SubjectCard from '../components/SubjectCard.astro';
 import motivation from '../data/motivation.json';
 import TrialBanner from '../components/TrialBanner.astro';
+import GuestLanding from '../components/GuestLanding.astro';
 import { allSubjects, subjectUrl, papersOf, ar } from '../data/index.js';
 
 const subs = allSubjects();
@@ -20,6 +21,7 @@ const top = subs.slice(0, 6);
   description="كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة. جرّب خمس أسئلة مجانًا."
   path="/"
 >
+  <div class="app-only">
   <section class="hl-hero ui-card ui-card-lg">
     <p class="hl-eyebrow">ثانوية عامة · بكالوريا · ٢٠٢٦</p>
     <h1 class="hl-h1">ذاكرت؟ <span>حلّها.</span></h1>
@@ -92,4 +94,9 @@ const top = subs.slice(0, 6);
   </script>
 
   <PrefsDialog autoOpen={true} after="/" />
+  </div>
+
+  <div class="guest-only">
+    <GuestLanding questions={questions} papers={papers} chapters={chapters} />
+  </div>
 </Home>

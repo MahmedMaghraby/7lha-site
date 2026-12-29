@@ -10,6 +10,24 @@
   background: var(--bg);
 }
 
+/* ------------------------------------------------ بوابة الزوار
+   الزائر الغير مسجل بيشوف صفحة لاندنج واحدة بس: الهيكل كله بيتشال
+   (سايدبار + هيدر + نافبار + فوتر)، والتطبيق بيتشال كمان. */
+html[data-auth="guest"] .app-sidebar,
+html[data-auth="guest"] .app-topbar,
+html[data-auth="guest"] .app-bottomnav,
+html[data-auth="guest"] .h-foot,
+html[data-auth="guest"] .f-foot { display: none !important; }
+
+html[data-auth="guest"] .app-main {
+  padding: 0;
+  max-width: none;
+}
+html[data-auth="guest"] .app-main-inner { max-width: none; }
+
+html[data-auth="guest"] .app-only { display: none !important; }
+html[data-auth="signed"] .guest-only { display: none !important; }
+
 /* أي عنصر عليه hidden ميبانش، على أي صفحة بتستخدم الهيكل */
 [hidden] { display: none !important; }
 

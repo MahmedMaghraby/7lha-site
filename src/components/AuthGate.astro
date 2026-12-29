@@ -1,0 +1,25 @@
+---
+// بوابة الدخول: بتتحط في <head> عشان تشتغل قبل أي رسم (مفيش وميض).
+// بتعلّم الصفحة guest ولا signed، وبتحوّل الزائر على اللاندنج لو الصفحة مش مفتوحة.
+import { PUBLIC_PATHS } from '../lib/access.js';
+---
+<script is:inline define:vars={{ PUBLIC_PATHS }}>
+(function () {
+  var root = document.documentElement;
+  var signed = false;
+  try {
+    var s = JSON.parse(localStorage.getItem('halha:session') || 'null');
+    signed = !!(s && s.access_token);
+  } catch (e) {}
+  root.setAttribute('data-auth', signed ? 'signed' : 'guest');
+  if (signed) return;
+
+  var path = location.pathname;
+  // المسارات عربية، والمتصفح بيرجّعها مشفّرة — بنفكها قبل المقارنة.
+  try { path = decodeURIComponent(path); } catch (e) {}
+  if (path.charAt(0) !== '/') path = '/' + path;
+  if (path.charAt(path.length - 1) !== '/') path += '/';
+  if (PUBLIC_PATHS.indexOf(path) !== -1) return;
+  location.replace('/?from=' + encodeURIComponent(path));
+})();
+</script>
