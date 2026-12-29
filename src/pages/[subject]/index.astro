@@ -148,7 +148,7 @@ const lessonsOf = (list) => {
             )}
             {/* الشجرة بتوصل للورقة بنفسها، فزرار «ابدأ» ملهوش معنى هناك. */}
             {!partGroups(c.id).groups.length && (
-              <a class="q-btn" data-start href={chapterUrl(sid, c)}>{isEn ? 'Start' : 'ابدأ'}</a>
+              <a class="q-btn" data-start href={practiceUrl(sid, c)}>{isEn ? 'Start' : 'ابدأ'}</a>
             )}
           </>
         )}

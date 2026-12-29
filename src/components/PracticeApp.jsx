@@ -38,9 +38,13 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       if (initialMode === 'exam' || initialMode === 'training') setMode(initialMode);
       const params = new URLSearchParams(window.location.search);
       const wantLesson = params.get('lesson');
+      // ?l= من اختيار أكتر من درس في صفحة المادة، و?lesson= من رابط درس واحد.
+      const wantList = (params.get('l') || '').split(',').map((x) => x.trim()).filter(Boolean);
       const wantN = parseInt(params.get('n') || '', 10);
-      if (wantLesson || wantN > 0) {
-        let picked = wantLesson ? questions.filter((q) => q.lesson === wantLesson) : questions;
+      if (wantLesson || wantList.length || wantN > 0) {
+        let picked = questions;
+        if (wantLesson) picked = picked.filter((q) => q.lesson === wantLesson);
+        else if (wantList.length) picked = picked.filter((q) => wantList.indexOf(q.lesson) !== -1);
         if (wantN > 0) picked = picked.slice(0, wantN);
         if (picked.length) setItems(picked);
       }
@@ -52,7 +56,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (!params.get('lesson')) return;
+      if (!params.get('lesson') && !params.get('l')) return;
       const sub = document.querySelector('.prac .sub');
       if (sub) {
         const title = (items[0] && items[0].lessonTitle) || 'الدرس';

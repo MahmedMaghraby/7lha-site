@@ -2,7 +2,7 @@
 import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, num, qWord, subjectUrl, chapterUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, num, qWord, subjectUrl, chapterUrl, practiceUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
@@ -70,7 +70,7 @@ const descLine = (() => {
       {lessonGroups.length > 0 && (
         <div class="q-list q-lessonlist">
           {lessonGroups.map((l, i) => (
-            <a class="q-row" href={`${chapterUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>
+            <a class="q-row" href={`${practiceUrl(sid, c)}?l=${encodeURIComponent(l.key)}`}>
               <span class="q-n">{num(i + 1, sid)}</span>
               <span class="q-t">{l.title || `${unitWord(sid)} ${l.key}`}</span>
               <span class="q-m">{num(l.count, sid)}</span>
