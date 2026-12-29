@@ -12,6 +12,9 @@ const subStats = Object.fromEntries(subs.map((s) => [s.id, { q: s.count, ch: s.c
 const isEn = (s) => s.lang === 'en';
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
+// صيغة العدد: «مادة واحدة» · «مادتين» · «6 مواد» · «27 مادة».
+const countWord = (n) => (n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتين' : n >= 3 && n <= 10 ? n + ' مواد' : n + ' مادة');
+const subLine = 'عندك ' + countWord(subs.length);
 
 // خريطة الشعبة → موادها بلغتها هي، ومواد التخصص اللي جواها.
 // بتتبعت للمتصفح عشان الترتيب يحصل بعد ما نعرف اختيار الطالب المحفوظ.
@@ -35,7 +38,7 @@ const trackData = Object.fromEntries(
 >
   <section class="sb-hero">
     <h1 class="sb-h1">موادي</h1>
-    <p class="sb-sub" id="sbSub">{subs.length === 1 ? 'عندك مادة واحدة' : subs.length === 2 ? 'عندك مادتين' : subs.length >= 3 && subs.length <= 10 ? `عندك ${subs.length} مواد` : `عندك ${subs.length} مادة`} · {total} سؤال · {totalCh} باب.</p>
+    <p class="sb-sub" id="sbSub">{subLine} · {total} سؤال · {totalCh} باب.</p>
   </section>
 
   <div class="sb-lang" id="sbLangSwitch" hidden></div>
