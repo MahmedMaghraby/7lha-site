@@ -1,0 +1,58 @@
+---
+// صفحة التنبيهات: نفس التنبيهات اللي في الجرس، بس في صفحة تفتح باللينك وتتقري
+// بهدوء. نفس مصدر البيانات ونفس شرط الظهور (active + تاريخ النشر) — عشان الجرس
+// والصفحة ما يختلفوش أبدًا.
+import Page from '../../layouts/Page.astro';
+import notificationsRaw from '../../data/notifications.json';
+
+const today = new Date().toISOString().slice(0, 10);
+const notifications = (notificationsRaw || [])
+  .filter((n) => n && n.active && (!n.published_at || n.published_at <= today))
+  .sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+const arNum = (v) => String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const arDate = (iso) => {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  return arNum(`${Number(m[3])}/${Number(m[2])}/${m[1]}`);
+};
+---
+<Page
+  title="التنبيهات — حلّها"
+  description="كل اللي نزل على حلّها: أسئلة جديدة، نماذج اتحلّت، وتحديثات المنهج — مرتبة بالأحدث."
+  path="/التنبيهات/"
+  tag="التنبيهات"
+  heading="كل اللي نزل على الموقع"
+  lede="أسئلة جديدة، نماذج اتحلّت، وتحديثات المنهج. الأحدث فوق."
+>
+  <section class="pg-sec">
+    {notifications.length === 0 ? (
+      <p class="nt-empty">مفيش تنبيهات لحد دلوقتي.</p>
+    ) : (
+      <ul class="nt-list">
+        {notifications.map((n) => (
+          <li class="nt-item">
+            <p class="nt-date">{arDate(n.published_at)}</p>
+            <h2 class="nt-title">{n.title}</h2>
+            {n.body && <p class="nt-body">{n.body}</p>}
+            {n.url && <a class="nt-link" href={n.url}>افتح</a>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Page>
+
+<style>
+  .nt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .nt-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .nt-date { margin: 0; font-size: .78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .nt-title { margin: 4px 0 0; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.7; }
+  .nt-body { margin: 4px 0 0; font-size: .9rem; color: var(--text-muted); line-height: 1.8; }
+  .nt-link { display: inline-block; margin-top: 8px; font-size: .88rem; font-weight: 700; color: var(--primary); }
+  .nt-empty { margin: 0; font-size: .95rem; color: var(--text-muted); }
+</style>

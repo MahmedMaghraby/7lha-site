@@ -56,6 +56,7 @@ const arDate = (iso) => {
             ))}
           </ul>
         )}
+        <a class="app-bell-all" href="/التنبيهات/">كل التنبيهات</a>
       </div>
     </div>
     {searchIcon && (
@@ -148,3 +149,16 @@ if (el && currentUser()) {
   }).catch(() => {});
 }
 </script>
+
+<style>
+  .app-bell-all {
+    display: block;
+    margin-top: 6px;
+    padding: 8px 10px;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+</style>
