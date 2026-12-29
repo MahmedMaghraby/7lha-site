@@ -146,9 +146,13 @@ const buildTrack = (b, lang) => {
   };
 };
 
+// مسار «أدبي» ملوش نسخة لغات (قرار محمد ٢٩ ديسمبر): المسار ده مش موجود أصلًا
+// في المدارس، فإظهار «أدبي (لغات)» كان بيوعد الطالب بحاجة مش موجودة.
+const NO_LANG_VARIANT = new Set(['arts']);
+
 export const TRACKS = BRANCHES.flatMap((b) =>
   LANGS_OF_TRACK
-    .filter((lang) => lang === 'ar' || [...b.core, ...b.elective].some((s) => s.en))
+    .filter((lang) => lang === 'ar' || (!NO_LANG_VARIANT.has(b.id) && [...b.core, ...b.elective].some((s) => s.en)))
     .map((lang) => buildTrack(b, lang))
 );
 
