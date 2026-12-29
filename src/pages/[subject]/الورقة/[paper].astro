@@ -31,6 +31,8 @@ const gradeTxt = gradeShort(sid)
   ? (isEn ? (gradeShort(sid) === '٢ث' ? '2nd secondary' : '3rd secondary') : gradeShort(sid))
   : '';
 const marksDerived = /مستنتجة|لا يوجد نموذج|derived|no ministry answer model/i.test(String((paperOf(pid) || {}).marks_source || ''));
+// ورقة مفاتيحها من إعداد الموقع: السطر بيتقال مرة واحدة تحت العنوان، مش على الكارت.
+const siteAnswers = /بواسطة الموقع|by the site/i.test(String((paperOf(pid) || {}).marks_source || ''));
 // الورقة (PDF): بتظهر بس لو لينك الـPDF متسجّل على الورقة في الداتابيز.
 const pdf = (paperOf(pid) || {}).pdf_url || '';
 // ورقة عندها PDF بس لسه مفيش أسئلة متحوّلة: بتفضل ظاهرة عشان الـPDF،
@@ -74,6 +76,9 @@ const HELD_WHY = isEn
 <div id="paperHead">
   <p class="q-crumb"><a href={subjectUrl(sid)}>{info.name}</a></p>
   <h1 class="q-h1">{label}</h1>
+  {siteAnswers && (
+    <p class="q-sub" style="margin-top:4px">{isEn ? 'Answers prepared by the site, not a ministry answer key.' : 'إجابات مُعدّة بواسطة الموقع، مش مفتاح وزارة.'}</p>
+  )}
   {paperIsOfficial(pid) && <p class="q-sub"><span class="p-tag p-tag-off">{isEn ? 'Ministry paper' : 'ورقة وزارة'}</span></p>}
   {!paperIsOfficial(pid) && paperIsGuidanceModel(pid) && <p class="q-sub"><span class="p-tag">{isEn ? 'Guidance model' : 'نموذج استرشادي'}</span></p>}
   <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{empty ? 'PDF' : `${num(list.length, sid)} ${qWord(sid)}`}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
