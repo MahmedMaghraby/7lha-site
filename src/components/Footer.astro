@@ -10,3 +10,10 @@
     <a href="/عن-الموقع/">عن الموقع</a>
   </nav>
 </div></footer>
+
+<style is:global>
+  /* اللينكات في صف واحد بمسافات واضحة، وتنزل سطر تاني لو ضاقت الشاشة */
+  .site-foot .frow{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center}
+  .site-foot .frow a{color:var(--ink2);text-decoration:none;font-size:14px}
+  .site-foot .frow a:hover{color:var(--ink);text-decoration:underline}
+</style>
