@@ -43,6 +43,8 @@ const COUNT_FORMS = {
   'مادة': { one: 'مادة واحدة', two: 'مادتان', few: 'مواد', many: 'مادة' },
   'سؤال': { one: 'سؤال واحد', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا' },
   'باب': { one: 'باب واحد', two: 'بابان', few: 'أبواب', many: 'بابًا' },
+  'فصل': { one: 'فصل واحد', two: 'فصلان', few: 'فصول', many: 'فصلًا' },
+  'وحدة': { one: 'وحدة واحدة', two: 'وحدتان', few: 'وحدات', many: 'وحدة' },
 };
 export const countText = (noun, n) => {
   const f = COUNT_FORMS[noun] || COUNT_FORMS['مادة'];

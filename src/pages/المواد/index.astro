@@ -15,6 +15,12 @@ const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
 // صيغة العدد: «مادة واحدة» · «مادتين» · «6 مواد» · «27 مادة».
 const subLine = 'عندك ' + countText('مادة', subs.length);
+// «1 أبواب» غلط زي «1 مواد»: نفس دالة العدد، والكلمة من unitWord.
+const chapterMeta = (s) => {
+  const one = unitWord(s.id);
+  if (one === 'Chapter') return `${s.chapterCount} ${s.chapterCount === 1 ? 'Chapter' : 'Chapters'}`;
+  return countText(one, s.chapterCount);
+};
 
 // خريطة الشعبة → موادها بلغتها هي، ومواد التخصص اللي جواها.
 // بتتبعت للمتصفح عشان الترتيب يحصل بعد ما نعرف اختيار الطالب المحفوظ.
@@ -53,7 +59,7 @@ const trackData = Object.fromEntries(
         <SubjectCard
           href={`/${s.name}/`}
           name={s.name}
-          meta={[gradeShort(s.id), isEn(s) ? 'إنجليزي' : '', `${s.chapterCount} ${unitWord(s.id, true)}`]
+          meta={[gradeShort(s.id), isEn(s) ? 'إنجليزي' : '', chapterMeta(s)]
             .filter(Boolean)
             .join(' · ')}
           count={String(s.count)}
