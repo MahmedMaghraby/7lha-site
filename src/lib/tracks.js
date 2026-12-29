@@ -66,8 +66,11 @@ const SHORT = {
 const branch = (id, label, system, core, elective = []) => ({ id, label, system, core, elective });
 
 const BRANCHES = [
+  // الجيولوجيا مش مادة في منهج ٢٠٢٦/٢٠٢٧ (قرار ٢٣٤/٢٠٢٥ ومفيش كتاب جيولوجيا على
+  // سيرفر الوزارة للسنة دي). اللي فضل منها بقي باب جوه كتاب الأحياء. فمينفعش
+  // تظهر لطالب ثانوية عامة — بتظهر بس للي بيختار «نظام قديم».
   branch('sci-bio', 'علمي علوم', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics, SUBJECTS.geology]),
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics]),
   branch('sci-math', 'علمي رياضة', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS.chemistry, SUBJECTS.physics]),
   branch('arts', 'أدبي', 'thanaweya',
