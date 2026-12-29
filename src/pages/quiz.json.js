@@ -20,7 +20,7 @@ for (const t of TRACKS) {
       const c = qForClient(q);
       if (!c.choices || c.choices.length < 2) continue;
       // الكويز المجاني لازم يكون سريع: مفيش قطع قراءة طويلة ولا أسئلة مقالية.
-      if (String(c.text || '').length > 320) continue;
+      if (String(c.text || '').length > 200) continue;
       if (q.passage_id) continue;
       if (String(c.type || 'mcq') !== 'mcq') continue;
       list.push({ t: c.text, c: c.choices, k: c.answer, s: c.solution, i: c.image || '' });

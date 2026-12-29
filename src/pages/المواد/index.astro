@@ -1,6 +1,5 @@
 ---
-import { isEnglishSubject } from '../../lib/subject-lang.js';
-// موادك: مواد الشعبة اللي الطالب اختارها الأول، وتحتها «كل المواد» مطوية فيها
+// موادي: مواد الشعبة اللي الطالب اختارها الأول، وتحتها «كل المواد» مطوية فيها
 // أي مادة مش في خريطة الشعبة. كده مفيش مادة تختفي لو الخريطة ناقصة.
 import Base from '../../layouts/Base.astro';
 import SubjectCard from '../../components/SubjectCard.astro';
@@ -8,7 +7,7 @@ import { allSubjects, ar, unitWord } from '../../data/index.js';
 import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../../lib/tracks.js';
 
 const subs = allSubjects();
-const isEn = (s) => isEnglishSubject(s.id);
+const isEn = (s) => /_en$/.test(String(s.id));
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
 
@@ -27,13 +26,13 @@ const trackData = Object.fromEntries(
 );
 ---
 <Base
-  title="موادك — حلّها"
+  title="موادي — حلّها"
   description="اختار مادتك، وهتلاقي الأبواب والأسئلة محلولة خطوة بخطوة."
   path="/المواد/"
-  crumbs={[{ href: '/', label: 'الرئيسية' }, { label: 'موادك' }]}
+  crumbs={[{ href: '/', label: 'الرئيسية' }, { label: 'موادي' }]}
 >
   <section class="sb-hero">
-    <h1 class="sb-h1">موادك</h1>
+    <h1 class="sb-h1">موادي</h1>
     <p class="sb-sub" id="sbSub">{ar(subs.length)} مواد، {ar(total)} سؤال محلول، {ar(totalCh)} باب.</p>
   </section>
 

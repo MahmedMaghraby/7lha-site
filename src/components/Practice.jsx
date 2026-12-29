@@ -63,6 +63,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   // مؤقت الجلسة: بيبدأ مع أول فتح للتدريب، وبيتكمل بعد الريفريش لأنه متخزن
   // مع الإجابات، وبيتقفل أول ما الطالب يخلص.
   const [startedAt, setStartedAt] = useState(null);
+  // المقالي: «الشرح» بيفتح نموذج الإجابة على طول
+  const [essayOpen, setEssayOpen] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -77,7 +79,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           setAnswers(prev.a);
           setPos(Math.min(Math.max(prev.pos || 0, 0), Math.max(questions.length - 1, 0)));
         }
-        if (prev && prev.s) setStartedAt(prev.s);
+        // التايمر بيبدأ من دلوقتي في كل مرة: الوقت اللي فات مش جزء من الجلسة الجديدة.
+        // (بنحفظ s للتاريخ بس، مش للعدّاد)
       }
     } catch (e) {}
     setSaved(readBM());
@@ -138,6 +141,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const picked = answers[q.id];
   const has = picked !== undefined;
   const isEssay = q.type === 'essay';
+  // الدرجة الكاملة للسؤال من ورقة الوزارة (لو مش متسجّلة، افترض ٥)
+  const marksOf = (qq) => (Number(qq && qq.marks) > 0 ? Number(qq.marks) : 5);
   const last = pos >= total - 1;
   const isSaved = saved.indexOf(q.id) !== -1;
 
@@ -192,13 +197,46 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
 
       {isEssay ? (
-        <div>
-          <textarea
-            className="q-ta"
-            placeholder="اكتب إجابتك هنا"
-            value={has ? String(picked) : ''}
-            onChange={(e) => { const next = { ...answers, [q.id]: e.target.value }; setAnswers(next); save(next, pos); }}
-          />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {/* المقالي مش بيتكتب على الموقع: الطالب بيشوف نموذج الإجابة ويقيّم نفسه */}
+          {!has && (
+            <button
+              type="button"
+              className="q-btn"
+              onClick={() => { const next = { ...answers, [q.id]: '0' }; setAnswers(next); save(next, pos); setEssayOpen(true); }}
+            >
+              الشرح
+            </button>
+          )}
+          {has && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                قيّم نفسك من {ar(marksOf(q))}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {Array.from({ length: marksOf(q) + 1 }, (_, i) => {
+                  const on = String(picked) === String(i);
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => { const next = { ...answers, [q.id]: String(i) }; setAnswers(next); save(next, pos); }}
+                      style={{
+                        minWidth: '40px', minHeight: '40px', borderRadius: '999px',
+                        border: '1.5px solid ' + (on ? 'var(--primary)' : 'var(--border)'),
+                        background: on ? 'var(--primary)' : 'var(--surface)',
+                        color: on ? 'var(--primary-contrast)' : 'var(--text)',
+                        font: 'inherit', fontWeight: 700, cursor: 'pointer',
+                      }}
+                    >
+                      {ar(i)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <div className={'q-opts' + (has ? ' is-locked' : '')} role="group" aria-label="الاختيارات">
@@ -245,7 +283,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </div>
       </dialog>
       {(solTxt || hintTxt) && has && (
-        <details className="q-sol">
+        <details className="q-sol" open={isEssay ? essayOpen : undefined} onToggle={(e) => { if (isEssay) setEssayOpen(e.currentTarget.open); }}>
           <summary>الشرح</summary>
           {solTxt && <p className="q-p">{clean(solTxt)}</p>}
           {solFallback && <p className="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}

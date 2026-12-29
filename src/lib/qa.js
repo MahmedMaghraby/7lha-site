@@ -8,6 +8,8 @@ export const qForClient = (q) => {
   return {
     id: q.id,
     no: q.qno,
+    // الدرجة الكاملة للسؤال — محتاجة في تقييم الطالب لنفسه في المقالي
+    marks: Number(q.marks) || 0,
     type: q.type || 'mcq',
     text: q.text,
     choices,
