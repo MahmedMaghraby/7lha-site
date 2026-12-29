@@ -123,7 +123,10 @@ const lessonsOf = (list) => {
                 <span class="q-m">{num(list.length, sid)}</span>
               </label>
             )}
-            <a class="q-btn" data-start href={chapterUrl(sid, c)}>{isEn ? 'Start' : 'ابدأ'}</a>
+            {/* الشجرة بتوصل للورقة بنفسها، فزرار «ابدأ» ملهوش معنى هناك. */}
+            {!partGroups(c.id).groups.length && (
+              <a class="q-btn" data-start href={chapterUrl(sid, c)}>{isEn ? 'Start' : 'ابدأ'}</a>
+            )}
           </>
         )}
       </div>
