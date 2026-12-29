@@ -735,7 +735,7 @@ function showSol(right){
 // question_option_shares، والمقام هو attempts بتاع question_stats نفسه.
 var SB_URL=${JSON.stringify(SUPABASE_URL)},SB_KEY=${JSON.stringify(SUPABASE_ANON_KEY)};
 var crowdEl=document.getElementById('crowd');
-var MIN_ATTEMPTS=1;
+var MIN_ATTEMPTS=20;
 function arNum(n){var d='٠١٢٣٤٥٦٧٨٩';return ${isEn ? 'String(n)' : "String(n).replace(/[0-9]/g,function(x){return d[+x]})"};}
 function showCrowd(){
   if(!crowdEl||crowdEl.getAttribute('data-on')==='1')return;
