@@ -98,3 +98,26 @@ under `biology`, plus the 23 unplaced geology questions. It is not an ordinary p
 page. Whether geology stays inside biology (as the printed book has it) or becomes a subject of its
 own is an open question put to the owner at 20:12. When that is answered the collection is either
 removed or turned into a subject, and the page resolves then. Do not "fix" the 404 before that.
+
+## Bank lists print an internal key the paper never prints (2026-12-29)
+`BankSelectionQuestion.jsx` draws `{item.key}` beside every bank item, whatever `keyLabel` is. On a
+`name` or `symbol` bank the printed paper has no numbers, so the list shows "1 ammonia · 2 carbon
+dioxide" — a number the student cannot find on the paper. The chips below are right (they show the
+name). Fix: draw the key badge only when `keyLabel === 'letter'`.
+
+## Equation inputs carry a hand-written placeholder, one of them an answer (2026-12-29)
+`EquationAnswer.jsx`:
+```
+balance:  "5, 4, 6"
+complete: "2ZnO, 4NO2, O2, 12H2O"
+```
+The `complete` placeholder is the exact answer to `0620_41_mj21_q5bii` (hydrated zinc nitrate), so
+that student reads the answer in the empty box. The `balance` placeholder shows three numbers where
+a balance needs four coefficients. A placeholder must be a shape ("numbers separated by commas"),
+never a worked answer.
+
+## Answers that are images, not text (2026-12-29)
+Some multiple-choice questions have drawn options (`physics_2023_moe_en` q23, q29, q32: four graphs
+or circuit diagrams as the choices). The site renders choices as text, so those questions cannot be
+answered. The real fix is `options[].image` per choice; until then the whole option block can be
+carried as one image on the stem so the question is at least readable. Not done yet.
