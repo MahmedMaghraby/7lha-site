@@ -45,17 +45,10 @@ const tracks = TRACKS.map((t) => {
       </fieldset>
 
       <fieldset class="sg-step" data-step="track" hidden>
-        <legend class="sg-q">مسارك إيه؟</legend>
+        <legend class="sg-q">شعبتك إيه؟</legend>
         <div id="trackList"></div>
       </fieldset>
 
-      <fieldset class="sg-step" data-step="lang" hidden>
-        <legend class="sg-q">بتذاكر عربي ولا لغات؟</legend>
-        {LANGS.map((l) => (
-          <label class="sg-opt"><input type="radio" name="lang" value={l.id} /> <span>{l.label}</span></label>
-        ))}
-        <p class="sg-note">ده اللي بيحدد المواد اللي هتظهرلك.</p>
-      </fieldset>
 
       <fieldset class="sg-step" data-step="data" hidden>
         <legend class="sg-q">بياناتك</legend>
@@ -168,6 +161,7 @@ try {
 } catch (e) {}
 
 const trackById = (id) => TRACKS.find((t) => t.id === id) || null;
+// اختيار قديم محفوظ على الجهاز: اللغة بتتشتق من الشعبة، مش من سؤال منفصل.
 const tracksOf = (sys) => TRACKS.filter((t) => t.system === sys);
 const trackSubjects = (id) => {
   const t = trackById(id);
@@ -181,10 +175,15 @@ const electivesOf = (id) => {
   return (t.subjects || []).filter((s) => core.indexOf(s) === -1);
 };
 
+// اللغة بقت جزء من الشعبة نفسها («علمي علوم (لغات)»)، فمفيش خطوة تانية بتسأل عنها.
+const langOf = (trackId) => {
+  const t = trackById(trackId);
+  return t && t.lang === 'en' ? 'en' : 'ar';
+};
+if (state.track) state.lang = langOf(state.track);
 const steps = () => {
   const out = ['system', 'track'];
   const t = trackById(state.track);
-  if (t && t.hasLang) out.push('lang');
   out.push('data');
   if (t && t.system === 'bac' && electivesOf(t.id).length) out.push('electives');
   return out;
@@ -219,8 +218,7 @@ const fillElectives = () => {
 form.addEventListener('change', (e) => {
   const n = e.target.name;
   if (n === 'system') { state.system = e.target.value; state.track = ''; fillTracks(); }
-  if (n === 'track') { state.track = e.target.value; }
-  if (n === 'lang') { state.lang = e.target.value; }
+  if (n === 'track') { state.track = e.target.value; state.lang = langOf(state.track); }
   if (n === 'elective') {
     state.electives = [...form.querySelectorAll('input[name=elective]:checked')].map((x) => x.value);
   }
@@ -229,7 +227,6 @@ form.addEventListener('change', (e) => {
 const valid = (cur) => {
   if (cur === 'system') return !!state.system;
   if (cur === 'track') return !!state.track;
-  if (cur === 'lang') return !!state.lang;
   if (cur === 'electives') return true;
   if (cur === 'data') {
     const f = form.elements;

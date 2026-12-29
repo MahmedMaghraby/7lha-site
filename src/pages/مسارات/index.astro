@@ -28,7 +28,7 @@ const groups = SYSTEMS.map((s) => ({ ...s, tracks: tracksOfSystem(s.id) }));
 
     {groups.map((g) => (
       <div class="sys-tracks" data-sys-group={g.id} hidden>
-        <h2 class="h-h2" style="font-size:clamp(1.2rem,3.4vw,1.5rem);margin:34px 0 6px">اختار مسارك في {g.label}</h2>
+        <h2 class="h-h2" style="font-size:clamp(1.2rem,3.4vw,1.5rem);margin:34px 0 6px">اختار شعبتك في {g.label}</h2>
         <div class="h-list" style="margin-top:16px">
           {g.tracks.map((t, i) => (
             <a class="h-row" href={`/المواد/?t=${t.id}&sys=${g.id}`} data-track={t.id} data-sys={g.id}>

@@ -132,7 +132,7 @@ const noteFor = (radio) => {
   if (!bacNote) return;
   const missing = (radio.dataset.missing || '').split('|').filter(Boolean);
   bacNote.hidden = missing.length === 0;
-  if (missing.length) bacNote.textContent = 'لسه بنجهّز: ' + missing.join('، ') + '. باقي مواد مسارك معلّمة تحت.';
+  if (missing.length) bacNote.textContent = 'لسه بنجهّز: ' + missing.join('، ') + '. باقي مواد شعبتك معلّمة تحت.';
 };
 form.querySelectorAll('input[name=system]').forEach((r) => {
   r.addEventListener('change', () => showTracks(r.value));
