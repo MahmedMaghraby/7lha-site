@@ -317,3 +317,61 @@ export const paperKind = (pid) => {
 };
 export const paperYear = (pid) => (paperOf(pid) && paperOf(pid).year) || '٢٠٢٦';
 export const paperLabel = (pid) => (paperOf(pid) && (paperOf(pid).label || paperOf(pid).short)) || '';
+
+/* ── تبويب «امتحان كامل»: ٣ مجموعات، واسم واحد لكل ورقة ─────────────
+   محمد طلب الترتيب ده بالنص (٢٩ ديسمبر): نماذج استرشادية، امتحانات السنين،
+   اختبارات تدريبية — الأحدث الأول — والأسماء بنمط واحد. الأسماء القديمة
+   (النموذج الاسترشادي الثالث، سيرفر الوزارة، اختبار تجريبي / يونيو) مش
+   بتوصل للطالب. */
+const AR2LAT = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' };
+const latNum = (v) => String(v == null ? '' : v).replace(/[٠-٩]/g, (d) => AR2LAT[d]);
+const ORDINAL = {
+  'الأول': 1, 'الاول': 1, 'أول': 1, 'اول': 1,
+  'الثاني': 2, 'التاني': 2, 'ثاني': 2, 'تاني': 2,
+  'الثالث': 3, 'ثالث': 3, 'الرابع': 4, 'رابع': 4, 'الخامس': 5, 'خامس': 5,
+};
+const paperRawLabel = (pid) => String((paperOf(pid) || {}).label || (paperOf(pid) || {}).name_ar || '');
+const paperYearNum = (pid) => {
+  const y = latNum(paperYear(pid)).match(/(19|20)\d{2}/);
+  if (y) return Number(y[0]);
+  const inLabel = latNum(paperRawLabel(pid)).match(/(19|20)\d{2}/);
+  return inLabel ? Number(inLabel[0]) : 0;
+};
+const paperModelNo = (pid) => {
+  const raw = latNum(paperRawLabel(pid));
+  const paren = raw.match(/\((\d{1,2})\)/);
+  if (paren) return Number(paren[1]);
+  for (const [w, n] of Object.entries(ORDINAL)) {
+    if (raw.includes(w)) return n;
+  }
+  return 0;
+};
+// نوع المجموعة: استرشادي / امتحان سنة / تدريبي / غير ده.
+export const paperGroup = (pid) => {
+  const raw = paperRawLabel(pid);
+  if (/استرشادي|نموذج الوزارة/.test(raw)) return 'guidance';
+  if (/دور\s*(أول|اول|ثاني|ثان|تاني)/.test(raw)) return 'session';
+  if (/تدريب|تجريب/.test(raw)) return 'training';
+  return 'other';
+};
+const paperSessionNo = (pid) => {
+  const raw = paperRawLabel(pid);
+  if (/دور\s*(ثاني|ثان|تاني)/.test(raw)) return 2;
+  if (/دور\s*(أول|اول)/.test(raw)) return 1;
+  return 1;
+};
+export const paperTabLabel = (pid) => {
+  const g = paperGroup(pid);
+  const y = paperYearNum(pid);
+  const n = paperModelNo(pid);
+  const ys = y ? String(y) : '';
+  if (g === 'guidance') return ['استرشادي', ys, n ? `— نموذج ${n}` : ''].filter(Boolean).join(' ');
+  if (g === 'session') return ['دور', paperSessionNo(pid) === 2 ? 'تاني' : 'أول', ys].filter(Boolean).join(' ');
+  if (g === 'training') return ['اختبار تدريبي', ys, n ? `— نموذج ${n}` : ''].filter(Boolean).join(' ');
+  return paperCleanLabel(pid);
+};
+// مفتاح الترتيب: المجموعة، وبعدها الأحدث، وبعدها الدور/النموذج.
+export const paperSortKey = (pid) => {
+  const gi = { guidance: 0, session: 1, training: 2, other: 3 }[paperGroup(pid)] || 3;
+  return [gi, -paperYearNum(pid), paperSessionNo(pid), paperModelNo(pid)];
+};

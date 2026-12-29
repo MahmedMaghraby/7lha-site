@@ -336,3 +336,7 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .q-part{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;text-decoration:none}
 .q-part-t{flex:1;min-width:0;line-height:1.7}
 .q-part .q-m{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+/* تبويب «امتحان كامل»: عنوان لكل مجموعة، والورق تحته */
+.q-pgroup{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.q-pgroup-h{margin:4px 0 0;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}

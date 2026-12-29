@@ -25,9 +25,20 @@ import Page from '../../layouts/Page.astro';
   </section>
 
   <section class="pg-sec">
+    <h2 class="pg-h2">اتصل بينا</h2>
+    <div class="pg-body">
+      <p>لو محتاج تكلم حد: <a class="phone" href="tel:01092855505" dir="ltr">01092855505</a></p>
+    </div>
+  </section>
+
+  <section class="pg-sec">
     <h2 class="pg-h2">بتقرا إيه الأول</h2>
     <div class="pg-body">
       <p><a href="/أسئلة-شائعة/">الأسئلة الشائعة</a> فيها إجابات عن أكتر حاجة بتتسأل: الحساب، والتقدم، والأسئلة المحجوبة.</p>
     </div>
   </section>
 </Page>
+
+<style>
+  .phone { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; font-weight: 700; }
+</style>

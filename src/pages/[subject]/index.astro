@@ -1,7 +1,7 @@
 ---
 import { isEnglishSubject } from '../../lib/subject-lang.js';
 import Quiet from '../../layouts/Quiet.astro';
-import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
+import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, paperGroup, paperTabLabel, paperSortKey, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 import partMap from '../../data/part-map.json';
 
 export function getStaticPaths() {
@@ -13,6 +13,26 @@ const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const papers = papersOf(sid);
+// تبويب «امتحان كامل»: ٣ مجموعات بترتيب ثابت (استرشادي ← سنين ← تدريبي)،
+// وجوه كل مجموعة الأحدث الأول. الأسماء من paperTabLabel — نمط واحد لكل ورقة.
+const GROUP_TITLES = { guidance: 'نماذج استرشادية', session: 'امتحانات السنين', training: 'اختبارات تدريبية', other: 'أسئلة مجمّعة' };
+const GROUP_ORDER = ['guidance', 'session', 'training', 'other'];
+const paperGroups = GROUP_ORDER
+  .map((key) => ({
+    key,
+    title: GROUP_TITLES[key],
+    items: papers
+      .filter((pid) => paperGroup(pid) === key)
+      .sort((a, b) => {
+        const ka = paperSortKey(a);
+        const kb = paperSortKey(b);
+        for (let i = 0; i < ka.length; i += 1) {
+          if (ka[i] !== kb[i]) return ka[i] - kb[i];
+        }
+        return 0;
+      }),
+  }))
+  .filter((g) => g.items.length > 0);
 // هيكل الإنجليزي: نوع السؤال (الباب) ← اليونِت (الدرس) ← البارت (ورقة).
 // الخريطة في ملف مستقل عشان اسم كل بارت يتبدّل من مكان واحد.
 // أي بارت مفيش فيه سؤال ظاهر بيتشال من التنقّل.
@@ -137,18 +157,23 @@ const lessonsOf = (list) => {
 </section>
 
 <section class="q-panel" id="panel-ex" role="tabpanel" hidden>
-  <div class="q-list">
-{papers.map((pid) => {
-  const n = paperQuestions(pid).length;
-  return (
-  <a class="q-row" href={paperUrl(sid, pid)}>
-    <span class="q-t">{paperCleanLabel(pid)}</span>
-    <span class="q-m">{n > 0 ? num(n, sid) : (paperOf(pid) || {}).pdf_url ? 'PDF' : num(0, sid)}</span>
-    <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-  </a>
-  );
-})}
+{paperGroups.map((g) => (
+  <div class="q-pgroup">
+    <p class="q-pgroup-h">{g.title}</p>
+    <div class="q-list">
+      {g.items.map((pid) => {
+        const n = paperQuestions(pid).length;
+        return (
+          <a class="q-row" href={paperUrl(sid, pid)}>
+            <span class="q-t">{paperTabLabel(pid)}</span>
+            <span class="q-m">{n > 0 ? num(n, sid) : (paperOf(pid) || {}).pdf_url ? 'PDF' : num(0, sid)}</span>
+            <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+          </a>
+        );
+      })}
+    </div>
   </div>
+))}
 </section>
 </Quiet>
 <script is:inline>
