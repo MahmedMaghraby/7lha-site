@@ -53,7 +53,9 @@ const trackData = Object.fromEntries(
         <SubjectCard
           href={`/${s.name}/`}
           name={s.name}
-          meta={`${gradeShort(s.id) || 'ثالثة ثانوي'}${isEn(s) ? ' · إنجليزي' : ''} · ${s.chapterCount} ${unitWord(s.id, true)}`}
+          meta={[gradeShort(s.id), isEn(s) ? 'إنجليزي' : '', `${s.chapterCount} ${unitWord(s.id, true)}`]
+            .filter(Boolean)
+            .join(' · ')}
           count={String(s.count)}
           en={isEn(s)}
           slug={s.id}
