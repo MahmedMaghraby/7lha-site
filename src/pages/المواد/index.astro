@@ -35,7 +35,7 @@ const trackData = Object.fromEntries(
 >
   <section class="sb-hero">
     <h1 class="sb-h1">موادي</h1>
-    <p class="sb-sub" id="sbSub">عندك {subs.length} مواد · {total} سؤال · {totalCh} باب.</p>
+    <p class="sb-sub" id="sbSub">{subs.length === 1 ? 'عندك مادة واحدة' : subs.length === 2 ? 'عندك مادتين' : subs.length >= 3 && subs.length <= 10 ? `عندك ${subs.length} مواد` : `عندك ${subs.length} مادة`} · {total} سؤال · {totalCh} باب.</p>
   </section>
 
   <div class="sb-lang" id="sbLangSwitch" hidden></div>
@@ -87,7 +87,10 @@ const trackData = Object.fromEntries(
       var st = subStats[c.getAttribute('data-slug')];
       if (st) { qn += st.q || 0; chn += st.ch || 0; }
     });
-    sub.textContent = 'عندك ' + arNum(shown.length) + ' مواد · ' + arNum(qn) + ' سؤال · ' + arNum(chn) + ' باب.';
+    // المفرد والجمع: «عندك 6 مواد» غلط، و«عندك 1 مواد» أوحش.
+    var n = shown.length;
+    var word = n === 1 ? 'مادة واحدة' : n === 2 ? 'مادتين' : (n >= 3 && n <= 10) ? arNum(n) + ' مواد' : arNum(n) + ' مادة';
+    sub.textContent = 'عندك ' + word + ' · ' + arNum(qn) + ' سؤال · ' + arNum(chn) + ' باب.';
   };
 
 
@@ -174,6 +177,8 @@ const trackData = Object.fromEntries(
   Array.prototype.slice.call(list.querySelectorAll('[data-slug]')).forEach(function (c) {
     if (!isMine[c.getAttribute('data-slug')]) c.parentNode.removeChild(c);
   });
+  // العدّاد بيتحسب في الآخر دايمًا، بعد كل الفلترة — مش من إجمالي الموقع.
+  renderCount();
 
   // العدّاد فوق بيتحسب من نفس الكروت اللي على الصفحة، مفيش مصدر تاني للرقم.
   renderCount();
