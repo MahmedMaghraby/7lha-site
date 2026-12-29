@@ -182,16 +182,18 @@ if (!keep) {
     days.forEach((d) => { counts[dayKey(d)] = Number(local[dayKey(d)]) || 0; });
     drawWeek(days, counts);
     const since = new Date(days[0].getTime());
-    // المسجّل بيتقرأ بحسابه (يفتح من أي جهاز يلاقي أرقامه)، والزائر بمفتاح
-    // جهازه — مفيش خلط بين الاتنين.
-    const me = userId();
-    const who = me
-      ? `user_id=eq.${encodeURIComponent(me)}`
-      : `user_key=eq.${encodeURIComponent(userKey())}`;
-    const qs = `attempts?select=answered_at&${who}`
-      + `&answered_at=gte.${encodeURIComponent(since.toISOString())}&limit=2000`;
-    fetch(`${SUPABASE_URL}/rest/v1/${qs}`, {
-      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+    // القراءة عن طريق دالة week_counts: جدول attempts نفسه مقفول على الـanon،
+    // والدالة بترجّع أعداد صاحب المفتاح بس. المسجّل بيتقرأ بحسابه (يفتح من أي
+    // جهاز يلاقي أرقامه)، والزائر بمفتاح جهازه.
+    const who = userId() || userKey();
+    fetch(`${SUPABASE_URL}/rest/v1/rpc/week_counts`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_key: who, p_since: since.toISOString() }),
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((rows) => {
@@ -199,8 +201,8 @@ if (!keep) {
         const db = {};
         days.forEach((d) => { db[dayKey(d)] = 0; });
         rows.forEach((row) => {
-          const k = dayKey(new Date(row.answered_at));
-          if (k in db) db[k] += 1;
+          const k = dayKey(new Date(row.day));
+          if (k in db) db[k] = Number(row.n) || 0;
         });
         // الأكبر من المصدرين، مش مجموعهما: نفس الإجابة بتتسجّل في الداتابيز
         // وفي العدّاد المحلي، وجمعهم كان هيعدّها مرتين.
