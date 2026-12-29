@@ -71,22 +71,37 @@ const trackData = Object.fromEntries(
   var note = document.getElementById('sbNote');
   if (!list) return;
 
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var arNum = function (n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); };
+
+  // العدّاد: الرقم دايمًا من الكروت الظاهرة. مفيش صفر ومفيش رقم من متغير تاني.
+  var renderCount = function () {
+    var sub = document.getElementById('sbSub');
+    if (!sub) return;
+    var shown = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'));
+    if (!shown.length) { sub.textContent = 'مفيش مواد.'; return; }
+    var qn = 0, chn = 0;
+    shown.forEach(function (c) {
+      var st = subStats[c.getAttribute('data-slug')];
+      if (st) { qn += st.q || 0; chn += st.ch || 0; }
+    });
+    sub.textContent = arNum(shown.length) + ' مواد، ' + arNum(qn) + ' سؤال، ' + arNum(chn) + ' باب.';
+  };
+
+
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) {}
-  if (!saved) return;
+  if (!saved) { renderCount(); return; }
   var id = saved.track || saved.id || null;
   if (id === 'bac') id = saved.bac || null;
   var data = id ? trackData[id] : null;
-  if (!data) return;
+  if (!data) { renderCount(); return; }
 
   // مواد الشعبة + مادة التخصص اللي اختارها
   var mine = (data.core || []).slice();
   var chosen = saved.elective;
   if (chosen && data.electives && data.electives[chosen]) mine = mine.concat(data.electives[chosen]);
-  if (!mine.length) return;
-
-  var AR = '٠١٢٣٤٥٦٧٨٩';
-  var arNum = function (n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); };
+  if (!mine.length) { renderCount(); return; }
 
   var isMine = {};
   mine.forEach(function (slug) { isMine[slug] = true; });
@@ -97,7 +112,7 @@ const trackData = Object.fromEntries(
 
   // مفيش ولا مادة من الشعبة على الصفحة؟ نسيبها زي ما هي بدل ما تفضل فاضية.
   var any = mine.some(function (slug) { return !!bySlug[slug]; });
-  if (!any) return;
+  if (!any) { renderCount(); return; }
 
   // الفلتر على لغة الشعبة: طالب العربي ميشوفش نسخة إنجليزي والعكس.
   var wantEn = data.lang === 'en';
@@ -118,18 +133,8 @@ const trackData = Object.fromEntries(
     if (!isMine[c.getAttribute('data-slug')]) c.parentNode.removeChild(c);
   });
 
-  // العدّاد فوق بيتحسب من المواد اللي فضلت ظاهرة
-  var shownSlugs = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'))
-    .map(function (c) { return c.getAttribute('data-slug'); });
-  var sub = document.getElementById('sbSub');
-  if (sub && shownSlugs.length) {
-    var qn = 0, chn = 0;
-    shownSlugs.forEach(function (sl) {
-      var st = subStats[sl];
-      if (st) { qn += st.q || 0; chn += st.ch || 0; }
-    });
-    sub.textContent = arNum(shownSlugs.length) + ' مواد، ' + arNum(qn) + ' سؤال، ' + arNum(chn) + ' باب.';
-  }
+  // العدّاد فوق بيتحسب من نفس الكروت اللي على الصفحة، مفيش مصدر تاني للرقم.
+  renderCount();
 
   if (title && data.label) title.textContent = 'مواد ' + data.label;
   if (note && data.pending && data.pending.length) {
