@@ -1,0 +1,155 @@
+---
+// جلسة الكويز: ١٠ أسئلة بالكتير من الدروس اللي الطالب حلّها، غلطاته الأول،
+// من غير تصحيح فوري — «سلّم الكويز» وبعدها الدرجة والمراجعة الكاملة.
+// الدخول: /كويز/جلسة/?s=physics (من الرئيسية)، أو من غير باراميتر (من مكتبتي)
+// عشان الطالب يختار المادة والباب بنفسه.
+import Base from '../../../layouts/Base.astro';
+import QuizSession from '../../../components/QuizSession.jsx';
+import { allSubjects, chaptersOf, subjectUrl, chapterQuestions } from '../../../data/index.js';
+import { TRACKS, subjectsOfTrack, electivesOfTrack } from '../../../lib/tracks.js';
+
+const subjects = allSubjects().map((s) => ({
+  id: s.id,
+  name: s.name,
+  lang: s.lang,
+  count: s.count,
+  path: subjectUrl(s.id),
+  chapters: chaptersOf(s.id).map((c) => ({ id: c.id, name: c.name, count: chapterQuestions(s.id, c.id).length })),
+}));
+
+const tracks = TRACKS.map((t) => ({
+  id: t.id,
+  subj: subjectsOfTrack(t.id),
+  elect: Object.fromEntries(electivesOfTrack(t.id).filter((e) => e.slug).map((e) => [e.key, subjectsOfTrack(t.id, null, e.key)])),
+}));
+---
+<Base
+  title="كويز — ١٠ أسئلة | حلّها"
+  description="كويز من ١٠ أسئلة من الدروس اللي حلّتها، غلطاتك الأول، والإجابات بتظهر بعد التسليم."
+  path="/كويز/جلسة/"
+  noindex
+  crumbs={[{ href: '/', label: 'الرئيسية' }, { label: 'كويز' }]}
+>
+  <QuizSession client:load subjects={subjects} tracks={tracks} />
+</Base>
+
+<style is:global>
+  .qs { display: flex; flex-direction: column; gap: 14px; max-width: 760px; margin: 0 auto; padding-bottom: 40px; }
+  .qs-loading { color: var(--text-muted); font-size: .95rem; padding: 24px 0; }
+  .qs-h1 { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--text); }
+  .qs-sub { margin: 0; font-size: .9rem; line-height: 1.8; color: var(--text-muted); }
+
+  .qs-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--text-muted); }
+  .qs-count { font-weight: 700; color: var(--text); }
+  .qs-done { font-variant-numeric: tabular-nums; }
+
+  /* شريط الأرقام: محايد وهو بيحل — مفيش أخضر ولا أحمر قبل التسليم */
+  .qs-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qs-n {
+    min-width: 38px; min-height: 38px; padding: 0 6px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .qs-n.is-set { background: var(--surface-subtle); border-color: var(--text-subtle, var(--border)); }
+  .qs-n.is-now { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+  .qs-n.is-ok { background: var(--ok-bg, #e7f6ec); border-color: var(--ok, #2e7d32); color: var(--ok, #2e7d32); }
+  .qs-n.is-no { background: #fdecec; border-color: var(--danger, #c62828); color: var(--danger, #c62828); }
+  .qs-n.is-skip { background: var(--surface); border-color: var(--border); color: var(--text-muted); }
+
+  .qs-note {
+    margin: 0; font-size: .82rem; font-weight: 600; color: var(--text-muted);
+    background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+  }
+
+  .qs-qt { margin: 4px 0 0; font-size: 1.05rem; font-weight: 700; line-height: 1.9; color: var(--text); }
+  .qs-fig { margin: 0; }
+  .qs-fig img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+
+  .qs-opts { display: flex; flex-direction: column; gap: 10px; }
+  .qs-opt {
+    display: flex; align-items: flex-start; gap: 12px; text-align: start; width: 100%;
+    min-height: 54px; padding: 12px 14px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: .95rem; line-height: 1.7; cursor: pointer;
+  }
+  .qs-opt .qs-l {
+    width: 26px; height: 26px; flex: 0 0 26px; display: grid; place-items: center;
+    border-radius: 999px; background: var(--surface-subtle); font-weight: 700; font-size: .82rem;
+  }
+  .qs-opt .qs-c { flex: 1; min-width: 0; }
+  .qs-opt.sel { border-color: var(--primary); background: var(--primary-soft, var(--surface-subtle)); }
+  .qs-opt.sel .qs-l { background: var(--primary); color: var(--primary-contrast); }
+  .qs-opts.is-review .qs-opt { cursor: default; }
+  .qs-opt.ok { border-color: var(--ok, #2e7d32); background: var(--ok-bg, #e7f6ec); }
+  .qs-opt.no { border-color: var(--danger, #c62828); background: #fdecec; }
+
+  .qs-nav { display: flex; gap: 10px; }
+  .qs-nav > * { flex: 1; }
+  .qs-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px;
+    border-radius: 999px; background: var(--primary); color: var(--primary-contrast); border: 1px solid var(--primary);
+    font: inherit; font-weight: 700; font-size: .92rem; text-decoration: none; cursor: pointer;
+  }
+  .qs-btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .qs-btn:disabled { opacity: .45; cursor: default; }
+  .qs-submit {
+    min-height: 52px; border-radius: 999px; border: 1px solid var(--primary);
+    background: var(--primary); color: var(--primary-contrast); font: inherit; font-weight: 800; font-size: .98rem; cursor: pointer;
+  }
+  .qs-submit:disabled { opacity: .45; cursor: default; }
+  .qs-hintline { margin: -6px 0 0; font-size: .78rem; color: var(--text-muted); text-align: center; }
+
+  /* شاشة الاختيار */
+  .qs-back {
+    align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
+  }
+  .qs-list { display: flex; flex-direction: column; gap: 8px; }
+  .qs-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 54px; padding: 12px 14px; border-radius: 12px; text-align: start;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; cursor: pointer;
+  }
+  .qs-row b { font-size: .95rem; font-weight: 700; }
+  .qs-row span { font-size: .78rem; color: var(--text-muted); flex: 0 0 auto; }
+  .qs-row.on { border-color: var(--primary); background: var(--primary-soft, var(--surface-subtle)); }
+  .qs-lessons { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .qs-lh { margin: 0 0 4px; font-size: .85rem; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; gap: 8px; }
+  .qs-lh span { font-weight: 400; font-size: .75rem; color: var(--text-muted); }
+  .qs-lesson { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); font-size: .88rem; cursor: pointer; }
+  .qs-lesson.on { border-color: var(--primary); background: var(--primary-soft, var(--surface-subtle)); }
+  .qs-lesson input { width: 18px; height: 18px; flex: 0 0 18px; }
+  .qs-start {
+    min-height: 50px; border-radius: 999px; border: 1px solid var(--primary);
+    background: var(--primary); color: var(--primary-contrast); font: inherit; font-weight: 800; cursor: pointer;
+  }
+
+  /* النتيجة والمراجعة */
+  .qs-score { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: var(--surface-subtle); border: 1px solid var(--border); }
+  .qs-score-k { font-size: .78rem; font-weight: 700; color: var(--text-muted); }
+  .qs-score-big { margin: 0; font-size: 1.15rem; color: var(--text); }
+  .qs-score-big b { font-size: 1.6rem; }
+  .qs-score-line { margin: 0; font-size: .82rem; color: var(--text-muted); }
+
+  .qs-rev-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .qs-rev-title b { font-size: 1rem; }
+  .qs-rev-title span { font-size: .78rem; color: var(--text-muted); }
+  .qs-review { display: flex; flex-direction: column; gap: 12px; }
+  .qs-rev { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); scroll-margin-top: 70px; }
+  .qs-rev-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .qs-rev-n { font-size: .82rem; font-weight: 700; color: var(--text); }
+  .qs-rev-meta { font-size: .75rem; color: var(--text-muted); }
+  .qs-chip { font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .qs-chip.ok { background: var(--ok-bg, #e7f6ec); color: var(--ok, #2e7d32); }
+  .qs-chip.no { background: #fdecec; color: var(--danger, #c62828); }
+  .qs-chip.skip { background: var(--surface-subtle); color: var(--text-muted); }
+  .qs-rev .qs-qt { font-size: .98rem; }
+  .qs-sol { border-top: 1px solid var(--border); padding-top: 8px; }
+  .qs-sol summary { cursor: pointer; font-weight: 700; font-size: .88rem; color: var(--primary); }
+  .qs-sol p { margin: 8px 0 0; font-size: .92rem; line-height: 1.9; white-space: pre-wrap; color: var(--text); }
+  .qs-more { font-size: .85rem; color: var(--primary); text-decoration: none; font-weight: 600; }
+  .qs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
