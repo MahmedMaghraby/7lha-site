@@ -73,3 +73,10 @@ figures the site has. Count with `coalesce(nullif(image,''), null) is not null`.
   their chapter and are positioned by sort_order only.
 - `papers` had no `updated_at`; its audit trigger failed every papers update (42703) until
   2026-12-29.
+
+## No carbohydrate topic in 0620, and the history paper's numbering (2026-12-29)
+The dehydration of glucose (`0620_41_on21_q4c`) has no home: 11.1-11.8 cover formulae, naming,
+fuels, alkanes, alkenes, alcohols, carboxylic acids and polymers, and none of them is a
+carbohydrate or a decomposition. It stays on 11.7 for now; the split needs a sub-topic.
+History papers number the printed page p as q(4p+1)..q(4p+4), and the PDF page is the printed
+page + 2. Match the question text against `question_no`, never the page arithmetic.
