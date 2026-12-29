@@ -3,6 +3,14 @@ import { postAttempt, postReport, statsEnabled } from '../lib/stats.js';
 import { loadProfile } from '../lib/auth.js';
 import { mathHtml } from '../lib/math.js';
 
+// أول سؤال لسه ما اتجاوبش — ده اللي «كمّل مكان ما كنت» بيفتح عليه
+const firstOpenIndex = (answers, questions) => {
+  for (let i = 0; i < questions.length; i += 1) {
+    if (answers[questions[i].id] === undefined) return i;
+  }
+  return Math.max(questions.length - 1, 0);
+};
+
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 const AR_LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
@@ -31,6 +39,8 @@ const IconX = () => (<svg className="q-mark bad" viewBox="0 0 24 24" aria-hidden
 // مفيش صندوق إجابة تحت: الحالة في الخيار نفسه، والشرح زرار لوحده.
 export default function Practice({ questions: all = [], storageKey = 'x', gate = '', backHref = '/', backLabel = 'رجوع', lang = 'ar' }) {
   const [started, setStarted] = useState(!gate);
+  // بوب أب «كمّل ولا ابدأ من جديد»: null = مفيش اختيار لسه
+  const [resumeAsk, setResumeAsk] = useState(false);
   const [pos, setPos] = useState(0);
   const [answers, setAnswers] = useState({});
   const [saved, setSaved] = useState([]);
@@ -130,10 +140,57 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
 
   if (!total) return <p className="q-sub">مفيش أسئلة هنا لسه.</p>;
 
+  // فيه بروجريشن محفوظ على الورقة دي؟ (answeredCount فوق)
   if (gate && !started) {
     return (
       <div className="q-gate">
-        <button type="button" className="q-btn" onClick={() => { setStarted(true); window.scrollTo(0, 0); }}>{gate}</button>
+        <button
+          type="button"
+          className="q-btn"
+          onClick={() => {
+            // لو فيه شغل قديم، نسأله الأول: يكمّل ولا يبدأ من جديد
+            if (answeredCount > 0) { setResumeAsk(true); return; }
+            setStarted(true);
+            window.scrollTo(0, 0);
+          }}
+        >
+          {gate}
+        </button>
+
+        {resumeAsk && (
+          <div className="q-resume" role="dialog" aria-modal="true" aria-labelledby="qResumeH">
+            <div className="q-resume-panel">
+              <h2 id="qResumeH" className="q-resume-h">كمّل من السؤال {ar(firstOpenIndex(answers, questions) + 1)} ولا ابدأ من جديد؟</h2>
+              <p className="q-resume-p">عندك {ar(answeredCount)} سؤال متجاوب في الورقة دي.</p>
+              <button
+                type="button"
+                className="q-btn"
+                onClick={() => {
+                  setPos(firstOpenIndex(answers, questions));
+                  setResumeAsk(false);
+                  setStarted(true);
+                  window.scrollTo(0, 0);
+                }}
+              >
+                كمّل مكان ما كنت
+              </button>
+              <button
+                type="button"
+                className="q-btn ghost"
+                onClick={() => {
+                  setAnswers({});
+                  setPos(0);
+                  save({}, 0, Date.now());
+                  setResumeAsk(false);
+                  setStarted(true);
+                  window.scrollTo(0, 0);
+                }}
+              >
+                ابدأ من جديد
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -173,6 +230,26 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         <span>سؤال {ar(pos + 1)} من {ar(total)}</span>
         <span className="q-clock" aria-label="وقت الجلسة">{clock}</span>
         <span>{ar(score)} صح</span>
+      </div>
+      {/* شريط أرقام أسئلة السيشن: أخضر صح، أحمر غلط، باهت لسه */}
+      <div className="q-strip" role="tablist" aria-label="أسئلة السيشن">
+        {questions.map((qq, i) => {
+          const a = answers[qq.id];
+          const done = a !== undefined;
+          const ok = done && (qq.type === 'essay' ? Number(a) > 0 : String(a) === String(qq.answer));
+          const cls = 'q-strip-n' + (done ? (ok ? ' is-ok' : ' is-no') : '') + (i === pos ? ' is-now' : '');
+          return (
+            <button
+              key={qq.id}
+              type="button"
+              className={cls}
+              aria-current={i === pos ? 'true' : undefined}
+              onClick={() => go(i)}
+            >
+              {ar(i + 1)}
+            </button>
+          );
+        })}
       </div>
       <div className="q-actions">
         {!hideHint && (

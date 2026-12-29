@@ -7,6 +7,8 @@ import { allSubjects, ar, unitWord } from '../../data/index.js';
 import { TRACKS, subjectsOfTrack, electivesOfTrack, pendingOfTrack } from '../../lib/tracks.js';
 
 const subs = allSubjects();
+// أرقام كل مادة، عشان العدّاد فوق يتحدّث بعد الفلترة (مادة/سؤال/باب)
+const subStats = Object.fromEntries(subs.map((s) => [s.id, { q: s.count, ch: s.chapterCount }]));
 const isEn = (s) => /_en$/.test(String(s.id));
 const total = subs.reduce((n, s) => n + s.count, 0);
 const totalCh = subs.reduce((n, s) => n + s.chapterCount, 0);
@@ -21,7 +23,7 @@ const trackData = Object.fromEntries(
         .map((o) => [o.key, subjectsOfTrack(t.id, null, o.key).filter((sl) => !core.includes(sl))])
         .filter(([, extra]) => extra.length > 0)
     );
-    return [t.id, { label: t.label, core, electives, pending: pendingOfTrack(t.id).map((x) => x.labelAr) }];
+    return [t.id, { label: t.label, lang: t.lang, core, electives, pending: pendingOfTrack(t.id).map((x) => x.labelAr) }];
   })
 );
 ---
@@ -64,7 +66,7 @@ const trackData = Object.fromEntries(
   </details>
 </Base>
 
-<script is:inline define:vars={{ trackData }}>
+<script is:inline define:vars={{ trackData, subStats }}>
 (function () {
   // الشعبة محفوظة في المتصفح (halha:track2): مواد الشعبة بلغتها هي الأول،
   // والباقي كله (بما فيه أي مادة مش في الخريطة) في «كل المواد» المطوية.
@@ -90,6 +92,9 @@ const trackData = Object.fromEntries(
   if (chosen && data.electives && data.electives[chosen]) mine = mine.concat(data.electives[chosen]);
   if (!mine.length) return;
 
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var arNum = function (n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); };
+
   var isMine = {};
   mine.forEach(function (slug) { isMine[slug] = true; });
 
@@ -101,12 +106,12 @@ const trackData = Object.fromEntries(
   var any = mine.some(function (slug) { return !!bySlug[slug]; });
   if (!any) return;
 
-  // النسخة التانية من نفس المادة (نفس المادة بلغة تانية) مش بتظهر خالص.
+  // الفلتر على لغة الشعبة: طالب العربي ميشوفش نسخة إنجليزي والعكس.
+  var wantEn = data.lang === 'en';
   cards.forEach(function (c) {
     var slug = c.getAttribute('data-slug');
-    if (isMine[slug]) return;
-    var twin = /_en$/.test(slug) ? slug.replace(/_en$/, '') : slug + '_en';
-    if (isMine[twin]) c.parentNode.removeChild(c);
+    var cardEn = /_en$/.test(slug);
+    if (cardEn !== wantEn) c.parentNode.removeChild(c);
   });
 
   // ترتيب كروت الشعبة زي الخريطة (أساسي، وبعده التخصص)
@@ -120,6 +125,20 @@ const trackData = Object.fromEntries(
   Array.prototype.slice.call(list.querySelectorAll('[data-slug]')).forEach(function (c) {
     if (!isMine[c.getAttribute('data-slug')]) { othersList.appendChild(c); moved++; }
   });
+
+  // العدّاد فوق بيتحسب من المواد اللي فضلت ظاهرة
+  var shownSlugs = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'))
+    .concat(Array.prototype.slice.call(othersList.querySelectorAll('[data-slug]')))
+    .map(function (c) { return c.getAttribute('data-slug'); });
+  var sub = document.getElementById('sbSub');
+  if (sub && shownSlugs.length) {
+    var qn = 0, chn = 0;
+    shownSlugs.forEach(function (sl) {
+      var st = subStats[sl];
+      if (st) { qn += st.q || 0; chn += st.ch || 0; }
+    });
+    sub.textContent = arNum(shownSlugs.length) + ' مواد، ' + arNum(qn) + ' سؤال محلول، ' + arNum(chn) + ' باب.';
+  }
 
   if (title && data.label) title.textContent = 'مواد ' + data.label;
   if (note && data.pending && data.pending.length) {

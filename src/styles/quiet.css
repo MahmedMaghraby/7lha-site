@@ -316,3 +316,16 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .q-pct{margin-inline-start:auto;font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .q-optbar{position:absolute;inset-inline-start:0;bottom:0;height:3px;background:var(--accent-soft,#DCE6FA);border-radius:0 3px 3px 0;transition:width .4s ease;pointer-events:none}
 .q-firsttry{margin:12px 0 0;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* شريط أرقام أسئلة السيشن: بيتحرك أفقي، وألوانه من التوكنز */
+.q-strip{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:10px 0 12px;margin:0 0 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+.q-strip-n{flex:0 0 auto;width:34px;height:34px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);font:inherit;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.q-strip-n.is-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.q-strip-n.is-no{background:var(--danger,#c62828);border-color:var(--danger,#c62828);color:#fff}
+.q-strip-n.is-now{outline:2px solid var(--primary);outline-offset:2px}
+
+/* بوب أب «كمّل ولا ابدأ من جديد» */
+.q-resume{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,20,38,.45)}
+.q-resume-panel{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;padding:22px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);text-align:center}
+.q-resume-h{margin:0;font-size:1.05rem;line-height:1.6}
+.q-resume-p{margin:0;font-size:.86rem;color:var(--ink2)}

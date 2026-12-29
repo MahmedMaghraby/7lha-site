@@ -19,18 +19,26 @@ const qs = questionsOf(sid);
 // كان بيتطبع الكائن نفسه فالصفحة كانت بتطلع [object Object] لكل درس.
 const lkeyOf = (l) => (l && typeof l === 'object' ? String(l.number ?? '') : String(l ?? ''));
 const ltitleOf = (l) => (l && typeof l === 'object' ? String(l.title || l.number || '') : String(l ?? ''));
+// لو الدرس بقى له أب في الداتا (وحدة/جزء/قسم) بنعرضه كعنوان مجموعة فوق دروسه.
+// العمود ده مش موجود في السنابشوت الحالي، فالقايمة بتطلع مسطّحة زي ما هي.
+const lgroupOf = (l) => (l && typeof l === 'object' ? String(l.unit || l.part || l.section || '') : '');
 const lessonsOf = (list) => {
   const map = new Map();
   for (const q of list) {
     if (!q.lesson) continue;
     const key = lkeyOf(q.lesson);
     if (!key) continue;
-    if (!map.has(key)) map.set(key, { key, title: ltitleOf(q.lesson) });
+    if (!map.has(key)) map.set(key, { key, title: ltitleOf(q.lesson), group: lgroupOf(q.lesson) });
   }
+  // ترتيب بأي عدد من الأجزاء (1-2 أو 1-2-3) مش جزئين بس.
   return [...map.values()].sort((a, b) => {
     const pa = a.key.split('-').map((x) => parseInt(x, 10) || 0);
     const pb = b.key.split('-').map((x) => parseInt(x, 10) || 0);
-    return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const d = (pa[i] || 0) - (pb[i] || 0);
+      if (d) return d;
+    }
+    return 0;
   });
 };
 ---
@@ -68,12 +76,15 @@ const lessonsOf = (list) => {
           <p class="q-sub">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>
         ) : (
           <>
-            {lessons.length > 0 ? lessons.map((l) => (
-              <label class="q-lesson">
-                <input type="checkbox" checked value={l.key} data-lesson />
-                <span>{l.title}</span>
-                <span class="q-m">{num(list.filter((q) => lkeyOf(q.lesson) === l.key).length, sid)}</span>
-              </label>
+            {lessons.length > 0 ? lessons.map((l, i) => (
+              <>
+                {l.group && l.group !== (lessons[i - 1] || {}).group ? <p class="q-lgroup">{l.group}</p> : null}
+                <label class="q-lesson">
+                  <input type="checkbox" checked value={l.key} data-lesson />
+                  <span>{l.title}</span>
+                  <span class="q-m">{num(list.filter((q) => lkeyOf(q.lesson) === l.key).length, sid)}</span>
+                </label>
+              </>
             )) : (
               <label class="q-lesson">
                 <input type="checkbox" checked value="" data-lesson />
@@ -159,6 +170,8 @@ const lessonsOf = (list) => {
 .q-row:hover{border-color:#C3D0E6;box-shadow:0 1px 2px rgba(11,23,48,.05),0 16px 30px -26px rgba(11,23,48,.4)}
 .q-acc>.q-row{border-radius:18px}
 .q-acc-body{border-radius:0 0 18px 18px;border-color:#DDE4EF}
+.q-lgroup{margin:14px 0 6px;font-size:13px;font-weight:700;color:#64748B}
+.q-lgroup:first-child{margin-top:4px}
 .q-seg{border-radius:14px;border-color:#DDE4EF}
 .q-seg button{min-height:46px}
 :root[data-theme="night"] .q-row,:root[data-theme="dark"] .q-row{border-color:var(--line);box-shadow:none}
