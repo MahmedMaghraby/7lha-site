@@ -76,8 +76,10 @@ const BRANCHES = [
   // أي مسار على الموقع لحد ما أسئلتها تتنقل للدروس الصح.
   branch('sci-bio', 'علمي علوم', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics]),
+  // علمي رياضة: البحتة والتطبيقية الاتنين مواد أساسية، مش اختيارية —
+  // درجاتهم منفصلة في النظام (٣٠ + ٣٠).
   branch('sci-math', 'علمي رياضة', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS.chemistry, SUBJECTS.physics]),
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS['applied-math'], SUBJECTS.chemistry, SUBJECTS.physics]),
   branch('arts', 'أدبي', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics]),
   // بكالوريا ٢: مواد المسار كلها إلزامية، مش اختيارية. كانت متحطّة كـelective
@@ -210,7 +212,11 @@ export const pendingOfTrack = (id, electiveKey = null) => {
   const t = trackById(id);
   if (!t) return [];
   const list = electiveKey ? entriesOf(id, electiveKey) : [...(t.core || []), ...(t.elective || [])];
-  return list.filter((s) => !s.ar && !s.en);
+  // مادة التخصص اللي مالهاش نسخة بلغة الشعبة بتظهر «لسه بنجهّز» — مش بتختفي
+  // ومش بتتعرض بلغة تانية. المواد المحايدة (عربي/لغة أولى/تاريخ) مستثناة
+  // لأنها بتتدرّس بالعربي للاتنين وبتظهر عادي.
+  const has = (s) => (t.lang === 'en' ? s.en : s.ar);
+  return list.filter((s) => (!s.ar && !s.en) || (!electiveKey && !NEUTRAL.has(s.key) && !has(s)));
 };
 
 // ── الانتقال الآمن من الشكل القديم ──────────────────────────────
