@@ -34,7 +34,7 @@ const readHistory = () => {
           const arr = JSON.parse(localStorage.getItem(k) || '[]');
           if (Array.isArray(arr)) arr.forEach((id) => { if (typeof id === 'string') solved.add(id); });
         } catch (e) {}
-      } else if (k.indexOf('halha:p:') === 0 || k.indexOf('halha:pr:') === 0) {
+      } else if (k.indexOf('halha:p:') === 0 || k.indexOf('halha:pr:') === 0 || k.indexOf('halha:ex:') === 0) {
         try {
           const st = JSON.parse(localStorage.getItem(k) || 'null');
           if (!st || !st.a || typeof st.a !== 'object') continue;
