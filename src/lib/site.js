@@ -114,7 +114,11 @@ export const paperIsOfficial = (pid) => (PAPERS[pid] || {}).is_official_paper ==
 export const paperIsGuidanceModel = (pid) => {
   const p = PAPERS[pid] || {};
   if (p.is_official_paper === true) return false;
-  return /استرشادي|استرشادية|نموذج/.test(`${p.label || ''} ${p.full || ''}`);
+  const t = `${p.label || ''} ${p.full || ''}`;
+  // «نموذج الوزارة» اسم بيقول مصدره الوزارة، فمينفعش ياخد بادج «نموذج استرشادي»
+  // اللي معناه ورقة مش وزارية.
+  if (/نموذج الوزارة/.test(t)) return false;
+  return /استرشادي|استرشادية|نموذج/.test(t);
 };
 
 export const paperIsUnofficial = (pid) => {
