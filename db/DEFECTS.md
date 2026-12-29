@@ -32,3 +32,20 @@ In `topics`, `chapter_number` counts rows (1, 2, 3 ... 49 for cambridge_0620), w
 carries the real syllabus position (`1.1`, `1.2`, `2.1`, ... `12.5`). Never read
 `chapter_number = 7` as "chapter 7": that row is `2.5 Simple molecules and covalent bonds`.
 Join or filter on `code`.
+
+## `questions.variant` is a number 1-3, not the Cambridge variant (2026-12-29)
+Cambridge prints a paper variant as `41` = paper 4, variant 1. The column is a smallint
+checked `between 1 and 3`, so the paper identity lives in `paper` and only the variant digit
+survives in `variant`. A row imported with `variant = '41'` is rejected. Store `paper = 'paper_4'`
+and `variant = 1`. Nothing records that the printed variant was 41.
+
+## `correct_option` is free text now (2026-12-29)
+It was `character(1)` with a check limited to A-D, which cannot hold a bank key like `10` or a
+word. It is now `text` with a check for A-J and 1-10. A bank question's key may be a letter or a
+number depending on how the printed paper labels the list (`keyLabel`), so read `options.keyLabel`
+rather than assuming letters.
+
+## Revision view renders only A-D table options (2026-12-29)
+`src/components/RevisionQuestionItem.jsx` parses `options` as an A-D table for `mcq_table`. A
+`bank_selection` question reaching the revision page renders no options there: not broken, but
+empty. Handle it before bank questions reach revision.
