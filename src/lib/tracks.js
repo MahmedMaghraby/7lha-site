@@ -38,6 +38,10 @@ export const SUBJECTS = {
   philosophy: S('philosophy', null, null, 'الفلسفة والمنطق'),
 };
 
+// مواد بتتدرّس بالعربي للاتنين: العربي واللغة الأولى والتاريخ. مادة التخصص
+// اللي مالهاش نسخة إنجليزي بتظهر «قريب» لطالب اللغات، مش بالعربي.
+const NEUTRAL = new Set(['arabic', 'lang1', 'history', 'arabic-bac2', 'lang1-bac2', 'history-bac2']);
+
 // الأنظمة. بكالوريا ٣ متسجّلة وجاهزة بس مخفية: مفيش دفعة فيها السنة دي.
 export const SYSTEMS = [
   { id: 'thanaweya', label: 'ثانوية عامة', visible: true },
@@ -113,7 +117,9 @@ const buildTrack = (b, lang) => {
   // المواد الأساسية (عربي، تاريخ مصري، لغة أولى/إنجليزي) مالهاش نسخة إنجليزي
   // ومش مواد تخصص: بتتدرّس بالعربي للاتنين. فمسار اللغات بياخد نسختها العربية
   // بدل ما تختفي. مواد التخصص بس هي اللي ليها نسختين.
-  const slugOf = (s) => (lang === 'en' ? (s.en || s.ar) : s.ar);
+  // المواد اللي بتتدرّس بالعربي للاتنين مهما كانت لغة الشعبة: العربي واللغة
+  // الأولى والتاريخ. دي اللي مسار اللغات بياخد نسختها العربية.
+  const slugOf = (s) => (lang === 'en' ? (s.en || (NEUTRAL.has(s.key) ? s.ar : null)) : s.ar);
   const ar = [...new Set(all.map((s) => s.ar).filter(Boolean))];
   const en = [...new Set(all.map((s) => s.en).filter(Boolean))];
   return {
@@ -182,7 +188,7 @@ export const subjectsOfTrack = (id, _lang = null, electiveKey = null) => {
     // المواد الأساسية (electiveKey فاضي) مالهاش نسخة إنجليزي وبتتدرّس بالعربي
     // للاتنين، فمسار اللغات بياخد نسختها العربية. مادة التخصص اللي مالهاش نسخة
     // إنجليزي بتفضل «قريب» بدل ما تتعرض بالعربي لطالب لغات.
-    const slug = lang === 'en' ? (s.en || (electiveKey ? null : s.ar)) : s.ar;
+    const slug = lang === 'en' ? (s.en || (NEUTRAL.has(s.key) ? s.ar : null)) : s.ar;
     if (slug) out.push(slug);
   }
   return [...new Set(out)];
