@@ -364,10 +364,11 @@ export const paperTabLabel = (pid) => {
   const g = paperGroup(pid);
   const y = paperYearNum(pid);
   const n = paperModelNo(pid);
-  const ys = y ? String(y) : '';
-  if (g === 'guidance') return ['استرشادي', ys, n ? `— نموذج ${n}` : ''].filter(Boolean).join(' ');
+  const ys = y ? String(y).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : '';
+  const ns = n ? String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : '';
+  if (g === 'guidance') return ['استرشادي', ys, ns ? `— نموذج ${ns}` : ''].filter(Boolean).join(' ');
   if (g === 'session') return ['دور', paperSessionNo(pid) === 2 ? 'تاني' : 'أول', ys].filter(Boolean).join(' ');
-  if (g === 'training') return ['اختبار تدريبي', ys, n ? `— نموذج ${n}` : ''].filter(Boolean).join(' ');
+  if (g === 'training') return ['اختبار تدريبي', ys, ns ? `— نموذج ${ns}` : ''].filter(Boolean).join(' ');
   return paperRawLabel(pid) || pid;
 };
 // مفتاح الترتيب: المجموعة، وبعدها الأحدث، وبعدها الدور/النموذج.
