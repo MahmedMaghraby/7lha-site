@@ -375,6 +375,19 @@ const main = async () => {
     console.log(`[content] SUBJECT SKIPPED, no question is linked to a chapter so it cannot be published yet: ${unchaptered.join(', ')} (its questions stay in the database)`);
   }
 
+  // A republished paper that duplicates a ministry one splits the reader's choice and carries no
+  // mark scheme of its own. Hidden here, never deleted: the rows stay in the database, the old
+  // links keep resolving, and taking a slug off this list puts the paper back in the next build.
+  const hiddenPapers = new Set(['physics_2023_first_session']);
+  {
+    const before = snapshot.papers.length;
+    snapshot.papers = snapshot.papers.filter((p) => !hiddenPapers.has(p.slug));
+    snapshot.questions = snapshot.questions.filter((q) => !hiddenPapers.has(q.paper_slug));
+    if (before !== snapshot.papers.length) {
+      console.log(`[content] paper hidden on purpose: ${[...hiddenPapers].join(', ')} (its questions stay in the database)`);
+    }
+  }
+
   // An empty chapter page is a visible defect (defect 7 from the first audit), so
   // it is never published. But it must not stop the site either: a chapter whose
   // questions are not linked yet is a data job in progress, and holding every
