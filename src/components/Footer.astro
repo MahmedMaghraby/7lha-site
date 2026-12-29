@@ -1,12 +1,12 @@
 ---
-import { allSubjects, subjectUrl } from '../data/index.js';
-const subs = allSubjects();
+// الفوتر: ٤ لينكات في سطر واحد. مفيش قايمة مواد ولا وصف طويل ولا بحث
+// (البحث ليه أيقونة في الهيدر)، عشان الصفحة تفضل نضيفة.
 ---
 <footer class="site-foot"><div class="wrap wrap-wide">
-<div class="fcols">
-<div class="fcol"><b>حلّها ٣ث</b><p style="font-size:14px;line-height:1.6;color:var(--ink2);max-width:38ch">أسئلة النماذج الاسترشادية للصف الثالث الثانوي، مقسمة على أبواب كتاب الوزارة، ومحلولة خطوة بخطوة.</p></div>
-<div class="fcol"><b>المواد</b>{subs.map((s) => <a href={subjectUrl(s.id)}>{s.name}</a>)}<a href="/حل/شابتر/">كل المواد</a></div>
-<div class="fcol"><b>الموقع</b><a href="/بحث/">بحث</a><a href="/حل/امتحان/">الامتحانات</a><a href="/الخصوصية/">الخصوصية</a><a href="/الشروط/">الشروط</a><a href="/sitemap.xml">خريطة الموقع</a></div>
-</div>
-<div class="fnote">© ٢٠٢٦ حلّها — كل الحقوق محفوظة. الأسئلة من النماذج الاسترشادية لوزارة التربية والتعليم المصرية، والحلول والشرح من إعداد الموقع.</div>
+  <nav class="frow" aria-label="روابط الموقع">
+    <a href="/الخصوصية/">الخصوصية</a>
+    <a href="/الشروط/">الشروط</a>
+    <a href="/تواصل/">تواصل</a>
+    <a href="/عن-الموقع/">عن الموقع</a>
+  </nav>
 </div></footer>
