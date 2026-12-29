@@ -60,10 +60,7 @@ const trackData = Object.fromEntries(
     </div>
   </section>
 
-  <details class="sb-others" id="sbOthers" hidden>
-    <summary class="sb-sum">كل المواد <span id="sbOthersCount"></span></summary>
-    <div class="hl-subjects" id="sbOthersList"></div>
-  </details>
+
 </Base>
 
 <script is:inline define:vars={{ trackData, subStats }}>
@@ -71,12 +68,11 @@ const trackData = Object.fromEntries(
   // الشعبة محفوظة في المتصفح (halha:track2): مواد الشعبة بلغتها هي الأول،
   // والباقي كله (بما فيه أي مادة مش في الخريطة) في «كل المواد» المطوية.
   var list = document.getElementById('sbTrackList');
-  var others = document.getElementById('sbOthers');
-  var othersList = document.getElementById('sbOthersList');
+
   var title = document.getElementById('sbTrackTitle');
   var count = document.getElementById('sbOthersCount');
   var note = document.getElementById('sbNote');
-  if (!list || !others || !othersList) return;
+  if (!list) return;
 
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) {}
@@ -120,15 +116,13 @@ const trackData = Object.fromEntries(
     if (c && c.parentNode) list.appendChild(c);
   });
 
-  // الباقي لـ«كل المواد»
-  var moved = 0;
+  // اللي مش من مواد الشعبة بيتشال من الصفحة خالص
   Array.prototype.slice.call(list.querySelectorAll('[data-slug]')).forEach(function (c) {
-    if (!isMine[c.getAttribute('data-slug')]) { othersList.appendChild(c); moved++; }
+    if (!isMine[c.getAttribute('data-slug')]) c.parentNode.removeChild(c);
   });
 
   // العدّاد فوق بيتحسب من المواد اللي فضلت ظاهرة
   var shownSlugs = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'))
-    .concat(Array.prototype.slice.call(othersList.querySelectorAll('[data-slug]')))
     .map(function (c) { return c.getAttribute('data-slug'); });
   var sub = document.getElementById('sbSub');
   if (sub && shownSlugs.length) {
@@ -144,10 +138,6 @@ const trackData = Object.fromEntries(
   if (note && data.pending && data.pending.length) {
     note.textContent = 'لسه بنجهّز: ' + data.pending.join('، ') + ' — هتلاقيها هنا أول ما تنزل.';
     note.hidden = false;
-  }
-  if (moved > 0) {
-    others.hidden = false;
-    if (count) count.textContent = '(' + moved + ')';
   }
 })();
 </script>
