@@ -28,9 +28,13 @@ const p = paperOf(q.paper);
 const nb = neighbours(q);
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const isEssay = q.type === 'essay';
-// «قيّم نفسك» سلّم ثابت من ٠ لـ٥ لكل سؤال مقالي — مش مربوط بدرجة السؤال في
-// الداتابيز. طالب شايف سؤال بدرجة واحدة لسه بيلاقي سلّم من ٥.
-const essayMarks = 5;
+// «قيّم نفسك» بياخد درجة السؤال الحقيقية من الداتابيز، وبيرجع لـ٥ لو الدرجة
+// مش مسجّلة. السقف ٢٠ عشان ما يتفتحش سلّم طويل على سؤال كبير.
+const essayMarks = (() => {
+  const m = Math.round(Number(q.marks));
+  if (!Number.isFinite(m) || m <= 0) return 5;
+  return Math.min(m, 20);
+})();
 const choices = isEssay ? [] : (q.choices || []).filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
 // الشرح يتبع لغة المادة، مش لغة الواجهة: مادة سلاجها بينتهي بـ _en بتعرض
 // solutionEn وhintEn. الصفحة دي كانت بتقرا solution_ar وhint_ar على طول،

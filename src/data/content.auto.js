@@ -246,7 +246,8 @@ export function buildAuto() {
       const flag = String(r.flagged ?? '').trim().toLowerCase();
       if (flag === '1' || flag === 'true') continue;
 
-      const type = String(r.type || '').trim() === 'essay' ? 'essay' : 'mcq';
+      const rawType = String(r.type || '').trim();
+      const type = (rawType === 'essay' || rawType === 'short_answer' || rawType === 'short') ? 'essay' : 'mcq';
       const rawChoices = ['choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e']
         .map((k) => String(r[k] ?? '').trim());
       while (rawChoices.length && !rawChoices[rawChoices.length - 1]) rawChoices.pop();
@@ -438,7 +439,9 @@ export function buildFromSnapshot(snap) {
     const isFlagged = q.flagged === true || q.flagged === 'true';
     // الصف المحجوب مايوصلش لأي صفحة: الحجب في الداتابيز لازم يبان على الموقع.
     if (isFlagged) continue;
-    const type = String(q.type || '').trim() === 'essay' ? 'essay' : 'mcq';
+    const rawType = String(q.type || '').trim();
+    // الأسئلة القصيرة والمقالية بتتعرض بنفس الواجهة: بلا اختيارات + إجابة نموذجية.
+    const type = (rawType === 'essay' || rawType === 'short_answer' || rawType === 'short') ? 'essay' : 'mcq';
     const choices = type === 'mcq'
       ? (() => {
           const c = ['choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e'].map((k) => String(q[k] ?? '').trim());
