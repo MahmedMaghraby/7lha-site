@@ -3,13 +3,17 @@
 // شريحة الشعبة اتشالت من هنا: محمد اختارها وهو بيسجل، مش محتاج يشوفها كل مرة.
 // «دخول / سجّل» للزائر بس.
 import notificationsRaw from '../data/notifications.json';
+import recentRaw from '../data/recent.json';
 const { searchIcon = true } = Astro.props;
 // التنبيهات: نفس أعمدة جدول notifications في الداتابيز (id/title/body/url/published_at/active).
 // لحد ما الجدول ينزل، البيانات من ملف JSON وقت البناء — والتبديل بعدين بيبقى في سطر واحد.
 const today = new Date().toISOString().slice(0, 10);
-const notifications = (notificationsRaw || [])
-  .filter((n) => n && n.active && (!n.published_at || n.published_at <= today))
-  .sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+// آخر اللي اتضاف فعليًا على الموقع (بيتولد وقت البناء في tools/fetch-content.mjs).
+const recent = (recentRaw || []).filter((n) => n && n.title);
+const notifications = [
+  ...recent,
+  ...(notificationsRaw || []).filter((n) => n && n.active && (!n.published_at || n.published_at <= today)),
+].sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
 const arDate = (iso) => {
   const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return '';

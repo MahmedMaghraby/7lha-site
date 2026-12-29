@@ -206,6 +206,8 @@ const main = async () => {
       const s = subjById.get(p.subject_id);
       return {
         slug: p.slug,
+        // وقت الإضافة — بيستخدمه جرس التنبيهات عشان يعرض آخر اللي اتضاف.
+        created_at: p.created_at || '',
         subject_slug: s ? s.slug : '',
         label: p.label || p.slug,
         name_ar: p.name_ar || '',
@@ -630,6 +632,23 @@ const main = async () => {
 export default ${JSON.stringify(snapshot)};
 `;
   fs.writeFileSync(OUT, body, 'utf8');
+
+  // آخر الأوراق اللي اتضافت وعندها أسئلة — ملف صغير للجرس في الهيدر.
+  // (استيراد الـsnapshot الكامل في كومبوننت بيتحط في كل صفحة كان هيتقل البناء.)
+  {
+    const withQ = new Set(snapshot.questions.map((q) => q.paper_slug));
+    const subjBySlug = new Map(snapshot.subjects.map((s) => [s.slug, s]));
+    const now = Date.now();
+    const recent = snapshot.papers
+      .filter((p) => p && p.created_at && withQ.has(p.slug))
+      .map((p) => ({ slug: p.slug, at: String(p.created_at), label: p.label || p.slug, subject: (subjBySlug.get(p.subject_slug) || {}).name_ar || p.subject_slug }))
+      .filter((p) => now - Date.parse(p.at) < 60 * 864e5)
+      .sort((a, b) => b.at.localeCompare(a.at))
+      .slice(0, 8)
+      .map((p) => ({ id: 'paper-' + p.slug, title: p.label, body: p.subject, url: '/المواد/', published_at: p.at.slice(0, 10) }));
+    fs.writeFileSync(path.join(process.cwd(), 'src/data/recent.json'), JSON.stringify(recent, null, 2) + '\n', 'utf8');
+    console.log('[content] recent additions for the bell:', recent.length);
+  }
   console.log(`[content] ${snapshot.subjects.length} subjects, ${snapshot.papers.length} papers, ${snapshot.chapters.length} chapters, ${snapshot.questions.length} questions`);
 };
 
