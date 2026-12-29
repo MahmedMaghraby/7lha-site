@@ -14,7 +14,9 @@ export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);
 export const statsOf = (qid) => STATS[qid] || null;
 export const chapterQuestions = (sid, ch) => questionsOf(sid).filter((q) => q.ch === ch);
 export const paperQuestions = (pid) => QUESTIONS.filter((q) => q.paper === pid).sort((a, b) => a.qno - b.qno);
-export const chaptersOf = (sid) => CHAPTERS[sid] || [];
+// باب من غير ولا سؤال ظاهر مش بيتعرض في صفحة المادة: سطر بـ«٠» بيوهم الطالب
+// إن الموقع ناقص. الباب بيفضل في الداتابيز، وأول ما ياخد سؤال بيظهر لوحده.
+export const chaptersOf = (sid) => (CHAPTERS[sid] || []).filter((c) => chapterQuestions(sid, c.id).length > 0);
 export const chapterById = (sid, id) => chaptersOf(sid).find((c) => c.id === id);
 export const chapterBySlug = (sid, s) => chaptersOf(sid).find((c) => S.slug(c.name) === s);
 // A paper whose every question is held has nothing to show, so it is not
