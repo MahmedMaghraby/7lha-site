@@ -328,7 +328,9 @@ body.focus-mode .app-main {
   inset-inline-start: 0;
   inset-inline-end: 0;
   height: var(--bottom-nav-h);
-  background: var(--surface-glass);
+  /* خلفية مصمتة: الشريط ثابت فوق المحتوى، والخلفية الشفافة كانت بتخلي نص
+     الصفحة يبان من وراه وهو بيتحرك تحته. */
+  background: var(--surface);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);

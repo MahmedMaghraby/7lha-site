@@ -350,6 +350,10 @@ const paperModelNo = (pid) => {
 export const paperGroup = (pid) => {
   const raw = paperRawLabel(pid);
   if (/استرشادي|نموذج الوزارة/.test(raw)) return 'guidance';
+  // نماذج ٢٠٢٦ اللي جاية من سيرفر الوزارة متسمّية في الداتا «اختبار تدريبي»،
+  // لكنها نماذج وزارة — مكانها «نماذج استرشادية». (ورقة العربي فيها «مش منشورة
+  // على سيرفر الوزارة» فمش بتتحسب.)
+  if (/سيرفر الوزارة/.test(raw) && !/مش منشورة/.test(raw)) return 'guidance';
   if (/دور\s*(أول|اول|ثاني|ثان|تاني)/.test(raw)) return 'session';
   if (/تدريب|تجريب/.test(raw)) return 'training';
   return 'other';
