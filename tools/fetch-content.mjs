@@ -473,7 +473,13 @@ const main = async () => {
   // A republished paper that duplicates a ministry one splits the reader's choice and carries no
   // mark scheme of its own. Hidden here, never deleted: the rows stay in the database, the old
   // links keep resolving, and taking a slug off this list puts the paper back in the next build.
-  const hiddenPapers = new Set(['physics_2023_first_session']);
+  const hiddenPapers = new Set([
+    // نسخة معاد نشرها من ورقة وزارة، مالهاش مفتاح خاص بيها وبتقسّم اختيار الطالب.
+    'physics_2023_first_session',
+    // ورقة فاضية تمامًا (صفر سؤال): صفحة بتفتح على لا شيء أسوأ من صفحة مش موجودة.
+    // الصفوف تفضل في الداتابيز، وأول ما تتفزر يتشال اسمها من هنا.
+    'geo_2026_first_session',
+  ]);
   {
     const before = snapshot.papers.length;
     snapshot.papers = snapshot.papers.filter((p) => !hiddenPapers.has(p.slug));
