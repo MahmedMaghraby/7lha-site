@@ -213,16 +213,16 @@ const main = async () => {
     return;
   }
   const [subjects, papers, chaptersRaw, questionsRaw, lessonsRaw] = await Promise.all([
-    get('subjects', 'select=*&order=sort_order'),
-    get('papers', 'select=*'),
-    get('chapters', 'select=*'),
+    get('subjects', 'select=*&order=sort_order,id'),
+    get('papers', 'select=*&order=id'),
+    get('chapters', 'select=*&order=id'),
     // No server-side order: after the paper merge the ordered scan started
     // returning partial pages (1200 of 1964 rows) and sometimes an empty first
     // page, which silently truncated the bank. Sort here instead.
-    get('questions', 'select=*'),
+    get('questions', 'select=*&order=id'),
     // الدروس: العمود lesson_id كان في الداتابيز من الأول ومحدش كان بيقراه، فالصفحة
     // مكانت تعرف تعرض درس. بنجيب الجدول كله ونربطه في الذاكرة.
-    get('lessons', 'select=*'),
+    get('lessons', 'select=*&order=id'),
   ]);
 
   const chaptersSorted = chaptersRaw.slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
@@ -353,7 +353,7 @@ const main = async () => {
   const questionsShort = dbQuestions != null && Math.abs(snapshot.questions.length - dbQuestions) > 5;
   if (questionsShort || snapshot.questions.length === 0) {
     console.log(`[content] questions came back short (${snapshot.questions.length} of ${dbQuestions ?? '?'}); refetching once`);
-    const again = await get('questions', 'select=*');
+    const again = await get('questions', 'select=*&order=id');
     if (again.length > snapshot.questions.length) {
       const sorted = again.slice().sort((a, b) => String(a.paper_id).localeCompare(String(b.paper_id)) || (a.question_no || 0) - (b.question_no || 0));
       snapshot.questions = mapQuestions(sorted);
