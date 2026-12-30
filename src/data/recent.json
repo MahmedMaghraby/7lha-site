@@ -1,5 +1,47 @@
 [
   {
+    "id": "paper-biology_en_model5",
+    "title": "النموذج الاسترشادي الخامس ٢٠٢٦ — Biology (لغات)",
+    "body": "Biology",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-physics_en_model10",
+    "title": "اختبار تدريبي ٢٠٢٦ (١٠)",
+    "body": "Physics",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-physics_en_model9",
+    "title": "اختبار تدريبي ٢٠٢٦ (٩)",
+    "body": "Physics",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-physics_en_model7",
+    "title": "اختبار تدريبي ٢٠٢٦ (٧)",
+    "body": "Physics",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-de_l2_bac2_m7practice",
+    "title": "تدريبات Modul 7 — Tiere (من الكتاب المدرسي)",
+    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-de_l2_bac2_m8practice",
+    "title": "تدريبات Modul 8 — Ferien und Reisen (من الكتاب المدرسي)",
+    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
     "id": "paper-physics_en_model4",
     "title": "اختبار تدريبي ٢٠٢٦ (٤)",
     "body": "Physics",
@@ -10,48 +52,6 @@
     "id": "paper-physics_en_model5",
     "title": "اختبار تدريبي ٢٠٢٦ (٥)",
     "body": "Physics",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-physics_en_model8",
-    "title": "اختبار تدريبي ٢٠٢٦ (٨)",
-    "body": "Physics",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-biology_en_model4",
-    "title": "النموذج الاسترشادي الرابع ٢٠٢٦ — Biology (لغات)",
-    "body": "Biology",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-de_l2_bac2_m5w9",
-    "title": "الوحدة 5/الأسبوع 9 — مهام وتقييمات",
-    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-de_l2_bac2_m5w6",
-    "title": "الوحدة 5/الأسبوع 6 — مهام وتقييمات",
-    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-de_l2_bac2_m5w7",
-    "title": "الوحدة 5/الأسبوع 7 — مهام وتقييمات",
-    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-de_l2_bac2_m5w3",
-    "title": "الوحدة 5/الأسبوع 3 — مهام وتقييمات",
-    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
