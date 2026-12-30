@@ -218,7 +218,10 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
 
   const picked = answers[q.id];
   const has = picked !== undefined;
-  const isEssay = q.type === 'essay';
+  // الإجابة القصيرة (short_answer) زي المقالي: مفيش اختيارات، الطالب بيشوف نموذج
+  // الإجابة ويقيّم نفسه. قبل كده كانت بتدخل على مسار الاختيار من متعدد وتطلع كارت
+  // من غير اختيارات — ٢٨٦ سؤال على الموقع كانوا مش بيتحلّوا بسب ده.
+  const isEssay = q.type !== 'mcq';
   // الدرجة الكاملة للسؤال من ورقة الوزارة (لو مش متسجّلة، افترض ٥)
   const marksOf = (qq) => (Number(qq && qq.marks) > 0 ? Number(qq.marks) : 5);
   const last = pos >= total - 1;
@@ -407,7 +410,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         {questions.map((qq, i) => {
           const a = answers[qq.id];
           const done = a !== undefined;
-          const ok = done && (qq.type === 'essay' ? Number(a) > 0 : String(a) === String(qq.answer));
+          const ok = done && (qq.type !== 'mcq' ? Number(a) > 0 : String(a) === String(qq.answer));
           const cls = 'q-strip-n' + (done ? (ok ? ' is-ok' : ' is-no') : '') + (i === pos ? ' is-now' : '');
           return (
             <button

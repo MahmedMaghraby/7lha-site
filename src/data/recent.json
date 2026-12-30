@@ -1,5 +1,33 @@
 [
   {
+    "id": "paper-acc-ar-month-1",
+    "title": "تدريبات الشهر الأول",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-15-assess-3",
+    "title": "الأسبوع ١٥ — تقييم أسبوعي (نموذج ج)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-15-assess-2",
+    "title": "الأسبوع ١٥ — تقييم أسبوعي (نموذج ب)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-15-assess",
+    "title": "الأسبوع ١٥ — تقييم أسبوعي (نموذج أ)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
     "id": "paper-acc-ar-week-15-home-2",
     "title": "الأسبوع ١٥ — أداء منزلي (الفترة الثانية)",
     "body": "المحاسبة (بكالوريا)",
@@ -24,34 +52,6 @@
     "id": "paper-acc-ar-week-14-assess-2",
     "title": "الأسبوع ١٤ — تقييم أسبوعي (نموذج ب)",
     "body": "المحاسبة (بكالوريا)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-acc-ar-week-14-assess",
-    "title": "الأسبوع ١٤ — تقييم أسبوعي (نموذج أ)",
-    "body": "المحاسبة (بكالوريا)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-physics_2026_sample_exams_en",
-    "title": "اختبار استرشادي ٢٠٢٦ — الفيزياء",
-    "body": "Physics",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-physics_2026_first_session_en",
-    "title": "دور أول ٢٠٢٦",
-    "body": "Physics",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-physics_2025_sample_exams_en",
-    "title": "اختبار استرشادي ٢٠٢٥ — الفيزياء",
-    "body": "Physics",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }

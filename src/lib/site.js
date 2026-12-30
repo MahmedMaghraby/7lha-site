@@ -375,8 +375,25 @@ export const paperTabLabel = (pid) => {
   if (g === 'training') return ['اختبار تدريبي', ys, ns ? `— نموذج ${ns}` : ''].filter(Boolean).join(' ');
   return paperRawLabel(pid) || pid;
 };
-// مفتاح الترتيب: المجموعة، وبعدها الأحدث، وبعدها الدور/النموذج.
+// رقم الأسبوع في أوراق المذاكرة (Week 4 — ... / الأسبوع ٤ — ...). صفر لو مش ورقة أسبوع.
+const paperWeekNo = (pid) => {
+  const raw = latNum(paperRawLabel(pid));
+  const m = raw.match(/(?:week|الأسبوع|اسبوع)\s*[-–—:]?\s*(\d{1,2})/i);
+  return m ? Number(m[1]) : 0;
+};
+// نوع ورقة الأسبوع: حصة صفّي ← منزلي ← تقييم ← شهري، عشان جوه الأسبوع الواحد يطلعوا بترتيب.
+const paperKindNo = (pid) => {
+  const raw = latNum(paperRawLabel(pid));
+  if (/month|monthly|شهر/i.test(raw)) return 4;
+  if (/assess|تقييم/i.test(raw)) return 3;
+  if (/home|homework|منزلي/i.test(raw)) return 2;
+  if (/class|حصة|صفّي/i.test(raw)) return 1;
+  return 0;
+};
+// مفتاح الترتيب: المجموعة، وبعدها الأحدث، وبعدها الدور/النموذج، وبعدها الأسبوع ونوعه.
+// آخر جزئين مهمين لأوراق الأسبوع: كلها نفس السنة ومن غير دور ولا نموذج، فمن غيرهم
+// المفتاح بيطلع متساوي والترتيب اللي بيظهر هو ترتيب الداتا (عشوائي).
 export const paperSortKey = (pid) => {
   const gi = { guidance: 0, session: 1, training: 2, other: 3 }[paperGroup(pid)] || 3;
-  return [gi, -paperYearNum(pid), paperSessionNo(pid), paperModelNo(pid)];
+  return [gi, -paperYearNum(pid), paperSessionNo(pid), paperModelNo(pid), paperWeekNo(pid), paperKindNo(pid)];
 };
