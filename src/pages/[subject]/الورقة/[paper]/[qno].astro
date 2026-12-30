@@ -26,6 +26,7 @@ const s = subjectInfo(q.subject);
 const ch = chapterById(q.subject, q.ch);
 const p = paperOf(q.paper);
 const nb = neighbours(q);
+const paperQs = allQuestions().filter((x) => x.paper === q.paper);
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const isEssay = q.type === 'essay';
 // «قيّم نفسك» بياخد درجة السؤال الحقيقية من الداتابيز، وبيرجع لـ٥ لو الدرجة
@@ -172,17 +173,26 @@ const jsonld = singleQuestionLd(q, {
 </dialog>
 
 </QuestionCard>
-<div class="qc-navrow" dir={isEn ? 'ltr' : 'rtl'}>
-  {nb.prev ? (
-    <a class="qc-nav" href={questionUrl(nb.prev)} aria-label={isEn ? 'Previous question' : 'السؤال السابق'} title={isEn ? 'Previous' : 'السابق'}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
-    </a>
-  ) : <span class="qc-nav is-off" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg></span>}
-  {nb.next ? (
-    <a class="qc-nav" href={questionUrl(nb.next)} aria-label={isEn ? 'Next question' : 'السؤال التالي'} title={isEn ? 'Next' : 'التالي'}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
-    </a>
-  ) : <span class="qc-nav is-off" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"></path></svg></span>}</div>
+
+<div class="q-nav">
+  {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
+  {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : 'خلصت'}</a>}
+</div>
+<div class="q-dots" id="qDots" dir="ltr" aria-label={isEn ? 'Questions in this paper' : 'أسئلة الورقة'}>
+  {paperQs.map((x) => (
+    <a class="q-dot" href={questionUrl(x)} data-qid={x.id} aria-label={`سؤال ${num(x.qno, q.subject)}`}>{ar(x.qno)}</a>
+  ))}
+</div>
+<script is:inline define:vars={{ dotPrefix: 'halha:q:' }}>
+(function(){
+  var bar=document.getElementById('qDots'); if(!bar) return;
+  [].slice.call(bar.querySelectorAll('.q-dot')).forEach(function(a){
+    var v=null; try{ v=localStorage.getItem(dotPrefix+a.getAttribute('data-qid')); }catch(e){}
+    if(v==='r') a.classList.add('is-right');
+    else if(v==='w') a.classList.add('is-wrong');
+  });
+})();
+</script>
 <div class="qc-details" dir={isEn ? 'ltr' : 'rtl'}>
   <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
   <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
@@ -404,6 +414,13 @@ a.qc-chip:hover{color:var(--gold-text)}
 :root[data-theme="night"] #solNext,:root[data-theme="dark"] .qc-next{border-color:var(--line);color:var(--ink)}
 .qc-next:active{transform:translateY(1px)}
 .q-nav{margin-top:22px}
+/* كور أرقام أسئلة الورقة: أخضر صح · أحمر غلط · رمادي لسه */
+.q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 2px 0;max-width:760px}
+.q-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font-size:11.5px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+.q-dot:hover{border-color:var(--border-strong);color:var(--ink)}
+.q-dot.is-right{background:#E6F4EA;border-color:#1E7A34;color:#1E7A34}
+.q-dot.is-wrong{background:#FBEBE9;border-color:#B3261E;color:#B3261E}
+
 
 /* الشيبس flat بحد ١px بدل الـpill */
 :root[data-theme="night"] .qc-chip,:root[data-theme="dark"] .qc-chip{border-color:var(--line);background:var(--surface)}
@@ -929,6 +946,9 @@ if(opts){
     showSol(b.getAttribute('data-ok')==='1');
     showCrowd();
     try{var k='solved:'+subj,d=JSON.parse(localStorage.getItem(k)||'[]');if(d.indexOf(qid)===-1){d.push(qid);localStorage.setItem(k,JSON.stringify(d));}}catch(err){}
+    // نتيجة السؤال على الجهاز عشان كور الأرقام تلوّن صح/غلط
+    try{localStorage.setItem('halha:q:'+qid, b.getAttribute('data-ok')==='1' ? 'r' : 'w');}catch(err){}
+    try{var dt=document.querySelector('.q-dot[data-qid="'+qid+'"]'); if(dt){dt.classList.remove('is-right','is-wrong'); dt.classList.add(b.getAttribute('data-ok')==='1'?'is-right':'is-wrong');}}catch(err){}
     try{
       var nd=new Date(),dk=nd.getFullYear()+'-'+(nd.getMonth()+1)+'-'+nd.getDate();
       var dys=JSON.parse(localStorage.getItem('halha:days')||'[]');
