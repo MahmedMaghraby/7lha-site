@@ -111,6 +111,11 @@ export default function QuizSession({ subjects = [], tracks = [] }) {
   const topRef = useRef(null);
   const sigRef = useRef('');
   const startedRef = useRef(false);
+  // حرس الوقت: التجهيز اللي بيعلّق (شبكة بطيئة أو ملف فهرس مش موجود) كان بيسيب
+  // الطالب على «بنجهّز الكويز…» للأبد، من غير رسالة ولا سكة بديلة.
+  const phaseRef = useRef('boot');
+
+  useEffect(() => { phaseRef.current = phase; }, [phase]);
 
   const subjectOf = useMemo(() => Object.fromEntries(subjects.map((s) => [s.id, s])), [subjects]);
 
@@ -194,6 +199,13 @@ export default function QuizSession({ subjects = [], tracks = [] }) {
     if (startedRef.current) return;
     startedRef.current = true;
     sigRef.current = String(window.location.search || '').replace(/^\?/, '');
+    phaseRef.current = 'boot';
+    window.setTimeout(() => {
+      if (phaseRef.current === 'boot' || phaseRef.current === 'load') {
+        setErr('الكويز أخد وقت أطول من المتوقع. جرّب تحدّث الصفحة، أو اختار مادة تانية.');
+        setPhase('empty');
+      }
+    }, 15000);
     // مواد الطالب من شعبة محفوظة — نفس قاعدة الرئيسية: مفيش مواد من بره شعبيته.
     let slugs = [];
     try {
@@ -370,7 +382,15 @@ export default function QuizSession({ subjects = [], tracks = [] }) {
 
   if (!fin) {
     const q = items[Math.min(pos, items.length - 1)];
-    if (!q) return <p className="qs-loading">بنجهّز الكويز…</p>;
+    if (!q) return (
+      <div className="qs qs-empty" ref={topRef}>
+        <h1 className="qs-h1">تعذّر تجهيز الكويز</h1>
+        <p className="qs-sub">مفيش سؤال ظاهر في المكان ده. جرّب تحدّث الصفحة أو اختار مادة تانية.</p>
+        <div className="qs-actions">
+          <button type="button" className="qs-btn" onClick={() => { setPhase('pick'); setPickSid(''); setPickCh(null); }}>اختار مادة تانية</button>
+        </div>
+      </div>
+    );
     const letters = q.en ? EN_LETTERS : AR_LETTERS;
     const picked = answers[q.i];
     return (
