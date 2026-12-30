@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-math_moe2026_pure_first",
+    "id": "paper-geography_2024_second_session",
+    "title": "الدور الثاني ٢٠٢٤",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-geography_2023_second_session",
+    "title": "الدور الثاني ٢٠٢٣",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-geography_2022_second_session",
+    "title": "الدور الثاني ٢٠٢٢",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-geography_2022_first_session",
+    "title": "الدور الأول ٢٠٢٢",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-geography_2021_second_session",
+    "title": "الدور الثاني ٢٠٢١",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-geography_2021_first_session",
+    "title": "الدور الأول ٢٠٢١",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-arabic_2026_first_session",
     "title": "الدور الأول ٢٠٢٦",
-    "body": "الرياضيات البحتة",
+    "body": "اللغة العربية",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math_moe2025_pure_first",
-    "title": "الدور الأول 2025",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2024_pure_second",
-    "title": "الدور الثاني 2024",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2024_pure_first",
-    "title": "الدور الأول 2024",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2022_pure_second",
-    "title": "الدور الثاني 2022",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2022_pure_first",
-    "title": "الدور الأول 2022",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2021_pure_second",
-    "title": "الدور الثاني 2021",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2021_pure_first",
-    "title": "الدور الأول 2021",
-    "body": "الرياضيات البحتة",
+    "id": "paper-arabic_2025_second_session",
+    "title": "الدور الثاني ٢٠٢٥",
+    "body": "اللغة العربية",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
