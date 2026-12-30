@@ -193,3 +193,8 @@
 فحصت القيود: `papers.kind` و`subjects.lang` و`stream` (بيقبل null) و`marks_source` (نص حر) — **كلهم مش مشكلة.**
 **العقبة الحقيقية:** أي مادة مش مسجّلة في `src/lib/tracks.js` **مش بتظهر للطالب** حتى لو في `subjects`. `fetch-content` بيحذّر منها بنفسه (مثال حيّ: `physics_bac2_ar` بـ٢٩٢ سؤال مش ظاهرة).
 لستة الشغل: توسيع القيد · سطر نظام · شعبة · سطر مادة في `SUBJECTS` · مراجعة `PrefsForm.astro:31` · إنشاء المادة والـ١٥ ورقة · `qload` · تأكيد الظهور.
+
+## 2026-12-30 — 400 بيتقري «صفر»
+- `questions` مفيهوش عمود `paper_slug`. أي استعلام `questions?paper_slug=eq.X` بيرجع **400** (`42703 column does not exist`)، والكود اللي بيحسب «عدد النتائج» من رد فاضي بيرجّع **صفر** بدل ما يفشل.
+- الفلتر الصح: `papers.id` من الـslug ثم `questions?paper_id=eq.<uuid>`، أو embed: `questions?select=...&papers!inner(slug)&papers.slug=eq.X`.
+- القاعدة العامة: **أي فحص بيرجع صفر لازم يتأكد إن الرد 200 الأول.** صفر ≠ مفيش.
