@@ -317,6 +317,10 @@ const main = async () => {
         // here made the grades agent fix the column after every build.
         marks_source: p.marks_source || '',
         mark_scheme: p.mark_scheme || '',
+        // الدرجة الكلية المعلنة للورقة. صفحة الورقة بتقارنها بمجموع درجات
+        // الأسئلة المرفوعة، ولو مش متساويين مش بتطبع درجة خالص — ورقة ناقصة
+        // أسئلة بتطبع مجموع ناقص، والطالب بيقراه درجة الورقة.
+        total_marks: p.total_marks ?? null,
         // لينك الورقة الأصلية (PDF) لما يكون مرفوع عندنا. فاضي = مفيش زرار.
         pdf_url: p.pdf_url || '',
       };

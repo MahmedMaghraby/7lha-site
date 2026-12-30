@@ -404,6 +404,8 @@ export function buildFromSnapshot(snap) {
       is_official_paper: p.is_official_paper === true,
       marks_source: p.marks_source || 'unknown',
       mark_scheme: p.mark_scheme || '',
+      // الدرجة الكلية المعلنة للورقة (مقارنة بمجموع درجات الأسئلة المرفوعة).
+      total_marks: p.total_marks ?? null,
       // لينك الورقة الأصلية (PDF) — من غير السطر ده الورقة بتوصل من الداتابيز
       // وبعدين يتوه هنا، والزرار ما يظهرش أبدًا.
       pdf_url: p.pdf_url || '',
