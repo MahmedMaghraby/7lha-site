@@ -37,3 +37,29 @@ console.log(`[routes] wrote ${out} — ${rules.include.length} include rules (li
 const ignore = path.join(process.cwd(), 'dist', '.assetsignore');
 fs.writeFileSync(ignore, '_worker.js\n_routes.json\n');
 console.log('[routes] wrote dist/.assetsignore (_worker.js, _routes.json)');
+
+// ── حارس عدد الملفات ────────────────────────────────────────────────────
+// حد Cloudflare المجاني ٢٠٬٠٠٠ ملف static asset لكل Worker version. آخر مرة
+// وصلنا ٢٠٬٤٨٥ وكل بناء بقى يفشل في الرفع بعد ما التجميع ينجح، ومحدش عرف غير
+// بعد ساعة. الرقم بيتطبع في كل بناء، والبناء بيقف عند ١٥٬٠٠٠ قبل الحد بـ٥٬٠٠٠.
+const LIMIT = 20000;
+const STOP_AT = 15000;
+const countFiles = (dir) => {
+  let n = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.name === '_worker.js' || e.name === '.assetsignore') continue; // مش أصول
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) n += countFiles(p);
+    else n += 1;
+  }
+  return n;
+};
+const assets = countFiles(path.join(process.cwd(), 'dist'));
+const pct = Math.round((assets / LIMIT) * 100);
+console.log(`[files] ${assets} static assets — ${pct}% of the ${LIMIT} limit (stop at ${STOP_AT})`);
+if (assets > STOP_AT) {
+  console.error(`[files] BUILD STOPPED: ${assets} files is over the ${STOP_AT} tripwire. ` +
+    `The Cloudflare free plan rejects anything over ${LIMIT}, and a build that fails at upload ` +
+    `publishes nothing. Remove files (per-question pages, images) before deploying again.`);
+  process.exit(1);
+}
