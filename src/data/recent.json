@@ -1,5 +1,40 @@
 [
   {
+    "id": "paper-acc-ar-week-7-assess-3",
+    "title": "الأسبوع ٧ — تقييم أسبوعي (نموذج ج)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-7-assess-2",
+    "title": "الأسبوع ٧ — تقييم أسبوعي (نموذج ب)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-7-assess",
+    "title": "الأسبوع ٧ — تقييم أسبوعي (نموذج أ)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-7-home-2",
+    "title": "الأسبوع ٧ — أداء منزلي (الفترة الثانية)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-7-home-1",
+    "title": "الأسبوع ٧ — أداء منزلي (الفترة الأولى)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
     "id": "paper-acc-ar-week-6-assess-3",
     "title": "الأسبوع ٦ — تقييم أسبوعي (نموذج ج)",
     "body": "المحاسبة (بكالوريا)",
@@ -17,41 +52,6 @@
     "id": "paper-acc-ar-week-6-assess",
     "title": "الأسبوع ٦ — تقييم أسبوعي (نموذج أ)",
     "body": "المحاسبة (بكالوريا)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-acc-ar-week-6-home-2",
-    "title": "الأسبوع ٦ — أداء منزلي (الفترة الثانية)",
-    "body": "المحاسبة (بكالوريا)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-acc-ar-week-6-home-1",
-    "title": "الأسبوع ٦ — أداء منزلي (الفترة الأولى)",
-    "body": "المحاسبة (بكالوريا)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-11-class-1",
-    "title": "Week 11 — Class Performance 1 (The Remainder Theorem 1)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-11-home-1",
-    "title": "Week 11 — Homework 1 (The Remainder Theorem 1)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-11-class-2",
-    "title": "Week 11 — Class Performance 2 (The Remainder Theorem 2)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
