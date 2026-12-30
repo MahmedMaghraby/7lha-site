@@ -18,6 +18,8 @@ export const qForClient = (q) => {
     solutionEn: q.solutionEn || '',
     hintEn: q.hintEn || '',
     solution: (q.steps && q.steps.length ? q.steps.join('\n\n') : '') || q.final || '',
+    // الإجابة النهائية في بلوك لوحدها تحت الخطوات — نفسها في كل الصفحات
+    finalAnswer: q.final || '',
     image: figureExists(img) ? img : '',
     imageAlt: q.imgAlt || q.image_alt || '',
     lesson: q.lesson || null,

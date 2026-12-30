@@ -1,9 +1,10 @@
 ---
 import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import { dirProps } from '../../../lib/bidi.js';
-import Base from '../../../layouts/Base.astro';
-import PracticeApp from '../../../components/PracticeApp.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, paperShortLabel, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, num, unitWord, subjectPath, slug, figureExists, gradeShort } from '../../../data/index.js';
+import Quiet from '../../../layouts/Quiet.astro';
+import Practice from '../../../components/Practice.jsx';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, chapterUrl, practiceUrl, ar, num, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
+import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id)
@@ -15,110 +16,41 @@ const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const c = chapters.find((x) => x.id === chId);
 const list = chapterQuestions(sid, c.id);
-const i = chapters.findIndex((x) => x.id === c.id);
-const nextCh = chapters.slice(i + 1).find((x) => chapterQuestions(sid, x.id).length > 0);
-const anyMcq = list.some((q) => q.type !== 'essay' && (q.choices || []).filter((c) => c !== null && String(c).trim() !== '').length > 0);
-const questions = list.map((q) => ({
-  id: q.id, qno: q.qno, text: q.text, type: q.type,
-  lesson: q.lesson && q.lesson.number != null ? String(q.lesson.number) : '',
-  lessonTitle: q.lesson && q.lesson.title ? String(q.lesson.title) : '',
-  choices: q.choices || null,
-  answer: typeof q.answer === 'number' ? q.answer : null,
-  steps: q.steps, final: q.final, hint: q.hint || '', img: figureExists(q.img) ? q.img : null, imgAlt: q.imgAlt || '',
-  paperLabel: q.paper ? paperShortLabel(q.paper) : '',
-  href: questionUrl(q),
-}));
+const questions = list.map(qForClient);
+const isEn = isEnglishSubject(sid);
+const anyMcq = list.some((q) => q.type !== 'essay' && (q.choices || []).filter((x) => x !== null && String(x).trim() !== '').length > 0);
 ---
-<Base
+<Quiet
   title={`تدريب ${c.name} — ${info.name}${gradeShort(sid) ? ' ' + gradeShort(sid) : ''}`}
-  description={`تدريب على أسئلة ${c.name} من نماذج الوزارة، سؤال ورا سؤال مع الحل خطوة بخطوة. ${num(list.length, sid)} أسئلة.`}
+  description={`تدريب على أسئلة ${c.name}: ${num(list.length, sid)} سؤالًا محلولًا من نماذج الوزارة، سؤال واحد في الشاشة مع الحل.`}
   path={practiceUrl(sid, c)}
   noindex
-  crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: chapterUrl(sid, c), label: unitWord(sid) + ' ' + ar(c.id) }, { label: 'تدريب' }]}
 >
+{/* نفس مكوّن صفحة الورقة بالحرف: التدريب من الباب والورقة من المادة
+    بيدخلوا على Practice، فمفيش نسختين للتصميم. */}
 <div class="prac" id="prac">
-<div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {num(c.id, sid)}</div><h1 {...dirProps(c.name)}>{c.name}</h1>
-<p class="sub" dir="rtl">{num(list.length, sid)} أسئلة من امتحانات الوزارة واختبارات تدريبية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
-<PracticeApp
-  client:load
-  questions={questions}
-  storageKey={`halha:pr:${sid}:${c.id}`}
-  lang={isEnglishSubject(sid) ? 'en' : 'ar'}
-  chapterHref={chapterUrl(sid, c)}
-  chapterName={c.name}
-  nextChapter={nextCh ? { href: practiceUrl(sid, nextCh), name: nextCh.name } : null}
-/>
+  <div class="hd">
+    <div class="kicker">تدريب · {unitWord(sid)} {num(c.id, sid)}</div>
+    <h1 {...dirProps(c.name)}>{c.name}</h1>
+    <p class="sub" dir="rtl">{num(list.length, sid)} أسئلة من امتحانات الوزارة واختبارات تدريبية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الشرح.' : 'اكتب إجابتك على ورقة قبل ما تفتح الشرح.'} تقدمك بيتحفظ على جهازك.</p>
+  </div>
+  <Practice
+    client:load
+    questions={questions}
+    storageKey={`halha:pr:${sid}:${c.id}`}
+    lang={isEn ? 'en' : 'ar'}
+    backHref={chapterUrl(sid, c)}
+    backLabel={`${unitWord(sid)} ${ar(c.id)}`}
+    chapterHref={chapterUrl(sid, c)}
+    chapterName={c.name}
+  />
 </div>
-</Base>
+</Quiet>
 
 <style is:global>
-  /* صفحة التدريب ٥/٦: نفس توكنز اللاندنج وكارت صفحة السؤال — كارت واحد
-     براديوس ١٨ وحد ١px وظل ناعم، وإيقاع مسافات ١٦–٢٤، ومفيش زحمة. */
   .prac .hd{padding-top:18px}
   .prac .hd .kicker{color:var(--gold);font-size:13px;letter-spacing:.02em}
   .prac .hd h1{font-size:30px;line-height:1.3;margin:8px 0 6px}
-  .prac .hd .sub{color:var(--ink2);font-size:15px;line-height:1.8;margin:0}
-  .prac .pbar{margin-top:20px;gap:10px;flex-wrap:wrap;justify-content:flex-start;font-size:14px;color:var(--ink2)}
-  .prac .pmeta{display:flex;justify-content:space-between;align-items:baseline;width:100%}
-  .prac .pbar #pscore{color:var(--gold)}
-  .prac .ptoggles{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .prac .layouttoggle{margin-inline-start:0;gap:6px}
-  /* فاصل رفيع بين مجموعة الوضع ومجموعة طريقة العرض — دول سؤالين مختلفين */
-  .prac .layouttoggle + .layouttoggle{margin-inline-start:8px;padding-inline-start:10px;border-inline-start:1px solid var(--line)}
-  .prac .layouttoggle button{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:13px}
-  .prac .layouttoggle button.on{background:var(--fill);border-color:var(--line2);color:var(--accent)}
-  .prac .pq{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
-  .prac .pq .qmeta{color:var(--ink2);font-size:14px}
-  .prac .pq .qtext{font-size:20px;line-height:1.6;margin-top:10px;white-space:pre-wrap}
-  .prac .opts{gap:10px;margin-top:18px}
-  .prac .opt{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface);font-size:17px}
-  .prac .opt:hover{border-color:var(--line2)}
-  .prac .pbtns{margin-top:18px}
-  @media (min-width:768px){
-    .prac .pq{padding:26px 28px}
-    .prac .hd h1{font-size:34px}
-  }
-
-  /* ── بلوك الحل: نفس لغة كارت صفحة السؤال ────────────────────────────────
-     كارت أبيض، حد 1px، راديوس 18، ظل ناعم، خطوة مرقّمة في كارت، والإجابة
-     النهائية في بلوك منفصل. المكوّن React، فالستايل هنا global ومقصورة على
-     .prac عشان ماتسربش لصفحة تانية. */
-  .prac .sol{margin-top:16px}
-  .prac .hintbox{margin:0 0 14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-soft)}
-  .prac .hintbox b{font-size:13px;font-weight:600;color:var(--ink2)}
-  .prac .hintbox p{margin:6px 0 0;font-size:16px;line-height:1.8;color:var(--ink)}
-  .prac .verdict{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--border-strong);border-radius:14px;background:var(--surface-soft);font-size:15px;font-weight:600;color:var(--ink)}
-  .prac .verdict.good{background:var(--success-soft);border-color:var(--success);border-inline-start-color:var(--success);color:var(--success-text)}
-  .prac .verdict.bad{background:var(--danger-soft);border-color:var(--danger);border-inline-start-color:var(--danger);color:var(--danger-text)}
-  .prac .sx{margin-top:16px;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
-  .prac .sx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
-  .prac .sx-head h2{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
-  /* الرقم العربي-هندي الصغير كان بيبان زي الصفر، فالشيب أوضح: أكبر وأثقل وأرقام ثابتة العرض */
-  .prac .sx-n{flex:0 0 auto;padding:5px 12px;border-radius:999px;background:var(--surface-soft);color:var(--gold);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.4}
-  .prac .sx-step{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
-  .prac .sx-step:first-of-type{border-top:0;padding-top:0}
-  .prac .sx-step .n{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--surface-soft);color:var(--gold);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-  .prac .sx-step p{margin:0;font-size:17px;line-height:1.85;color:var(--ink)}
-  .prac .sx-note{margin:0;font-size:15px;line-height:1.8;color:var(--ink2)}
-  .prac .sx-final{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-soft)}
-  .prac .sx-final b{font-size:13px;font-weight:600;color:var(--ink2)}
-  .prac .sx-final span{font-size:18px;font-weight:700;color:var(--ink)}
-  /* آخر الصفحة: كور الأرقام ← العدّاد ← «كفاية كدا»، والبار السفلي الثابت بعدهم */
-  .prac .pfoot{margin:22px 0 0}
-  .prac .q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-  .prac .q-dot{display:grid;place-items:center;width:30px;height:30px;padding:0;white-space:nowrap;line-height:1;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink2);font:inherit;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .16s,background .16s,color .16s,transform .14s}
-  .prac .q-dot:hover{border-color:var(--border-strong);color:var(--ink);transform:translateY(-1px)}
-  .prac .q-dot.is-right{background:#E6F4EA;border-color:#1E7A34;color:#1E7A34}
-  .prac .q-dot.is-wrong{background:#FBEBE9;border-color:#B3261E;color:#B3261E}
-  .prac .q-dot.is-now{outline:2px solid var(--gold);outline-offset:1px}
-  .prac .pcount2{margin:14px 0 0;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
-  .prac .pcount2 .sc{margin-inline-start:8px;padding:2px 8px;border-radius:999px;background:var(--surface-soft);color:var(--gold);font-weight:700;white-space:nowrap}
-  .prac .q-enough{display:block;width:100%;min-height:46px;margin:12px 0 0;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .16s,background .16s}
-  .prac .q-enough:hover{border-color:var(--border-strong);background:var(--surface-soft)}
-  .prac .pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  @media (prefers-reduced-motion:reduce){.prac .q-dot,.prac .q-enough{transition:none}}
-  @media (min-width:768px){
-    .prac .sx{padding:22px 24px}
-    .prac .sx-step p{font-size:18px}
-  }
+  .prac .hd .sub{color:var(--ink2);font-size:15px;line-height:1.8;margin:0 0 8px}
+  @media (min-width:768px){.prac .hd h1{font-size:34px}}
 </style>

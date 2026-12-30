@@ -345,3 +345,20 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 /* تبويب «امتحان كامل»: عنوان لكل مجموعة، والورق تحته */
 .q-pgroup{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 .q-pgroup-h{margin:4px 0 0;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+
+/* كارت الشرح: كارت واحد للخطوات + بلوك للإجابة النهائية + «كفاية كدا».
+   نفس الشكل في صفحة الورقة وصفحة التدريب — كومبوننت واحد، ستايل واحد. */
+.q-solcard{margin-top:16px;padding:18px;border:1px solid var(--border,var(--line));border-radius:18px;background:var(--surface);box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
+.q-solhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.q-solhead h2{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.q-step{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.q-step:first-of-type{border-top:0;padding-top:0}
+.q-step .n{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--surface-soft,var(--fill));color:var(--gold);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-step p{margin:0;font-size:17px;line-height:1.85;color:var(--ink);white-space:pre-line}
+.q-final{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding:14px 16px;border:1px solid var(--border,var(--line));border-radius:14px;background:var(--surface-soft,var(--fill))}
+.q-final b{font-size:13px;font-weight:600;color:var(--ink2)}
+.q-final span{font-size:18px;font-weight:700;color:var(--ink)}
+.q-enough{display:block;width:100%;min-height:46px;margin:12px 0 0;border:1px solid var(--border,var(--line));border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .16s,background .16s}
+.q-enough:hover{border-color:var(--surface-strong,var(--line2));background:var(--surface-soft,var(--fill))}
+.q-bigalt{margin-top:10px}
+@media (prefers-reduced-motion:reduce){.q-enough{transition:none}}

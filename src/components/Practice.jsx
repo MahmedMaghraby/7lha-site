@@ -38,8 +38,10 @@ const IconX = () => (<svg className="q-mark bad" viewBox="0 0 24 24" aria-hidden
 
 // سؤال واحد في الشاشة. الاختيار بيتقفل بعد أول ضغطة، والصح بينوّر هو كمان.
 // مفيش صندوق إجابة تحت: الحالة في الخيار نفسه، والشرح زرار لوحده.
-export default function Practice({ questions: all = [], storageKey = 'x', gate = '', backHref = '/', backLabel = 'رجوع', lang = 'ar' }) {
+export default function Practice({ questions: all = [], storageKey = 'x', gate = '', backHref = '/', backLabel = 'رجوع', chapterHref = '', chapterName = '', lang = 'ar' }) {
   const [started, setStarted] = useState(!gate);
+  // «كفاية كدا»: الطالب بيقفل الجلسة قبل ما يخلص الورقة، فيشوف نتيجته زي ما خلّصها
+  const [stopped, setStopped] = useState(false);
   // بوب أب «كمّل ولا ابدأ من جديد»: null = مفيش اختيار لسه
   const [resumeAsk, setResumeAsk] = useState(false);
   const [pos, setPos] = useState(0);
@@ -118,13 +120,16 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const solTxt = wantEn ? (solEn || (q && q.solution) || '') : ((q && q.solution) || '');
   const hintTxt = wantEn ? (hintEn || (q && q.hint) || '') : ((q && q.hint) || '');
   const solFallback = wantEn && !solEn && !!(q && q.solution);
+  // الشرح مخزّن كنص واحد؛ سطوره هي الخطوات. مفيش سطور = خطوة واحدة.
+  const solSteps = String(solTxt || '').split(/\n{2,}|\n/).map((x) => x.trim()).filter(Boolean);
+  const finalTxt = (q && (q.finalAnswer || q.final)) || '';
   // مادة إنجليزي ومفيش تلميح إنجليزي للسؤال: الزرار بيتخفي بدل ما يفتح تلميح
   // عربي مع اعتذار. الشرح لسه بيظهر بالعربي مع الملاحظة لو الإنجليزي ناقص.
   const hideHint = wantEn && !hintEn;
   const hintFallback = wantEn && !hintEn && !!(q && q.hint) && !hideHint;
   const score = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;
   const answeredCount = questions.filter((x) => answers[x.id] !== undefined).length;
-  const finished = total > 0 && answeredCount === total;
+  const finished = total > 0 && (answeredCount === total || stopped);
   const elapsed = startedAt ? Math.max(0, Math.floor((now - startedAt) / 1000)) : 0;
   const clock = `${ar(Math.floor(elapsed / 60))}:${ar(String(elapsed % 60).padStart(2, '0'))}`;
   const wrongOnes = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) !== String(x.answer));
@@ -362,11 +367,21 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </div>
       </dialog>
       {(solTxt || hintTxt) && has && (
-        <details className="q-sol" open={isEssay ? essayOpen : undefined} onToggle={(e) => { if (isEssay) setEssayOpen(e.currentTarget.open); }}>
-          <summary>الشرح</summary>
-          {solTxt && <p className="q-p" {...dirProps(solTxt)}>{clean(solTxt)}</p>}
+        <section className="q-solcard" aria-label="الشرح">
+          <div className="q-solhead"><h2>الشرح</h2></div>
+          {solSteps.length > 0
+            ? solSteps.map((st, si) => (
+                <div className="q-step" key={si}>
+                  <span className="n" aria-hidden="true">{ar(si + 1)}</span>
+                  <p {...dirProps(st)}>{clean(st)}</p>
+                </div>
+              ))
+            : <p className="q-note">الخطوات مش متاحة للسؤال ده.</p>}
           {solFallback && <p className="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
-        </details>
+          {finalTxt && (
+            <div className="q-final"><b>الإجابة النهائية</b><span {...dirProps(finalTxt)}>{clean(finalTxt)}</span></div>
+          )}
+        </section>
       )}
 
       <div className="q-nav">
@@ -377,6 +392,12 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
           : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
       </div>
+      {chapterHref && (
+        <a className="q-btn ghost q-bigalt" href={chapterHref}>{chapterName ? `أسئلة ${chapterName}` : 'أسئلة الباب'}</a>
+      )}
+      {!finished && (
+        <button type="button" className="q-enough" onClick={() => setStopped(true)}>كفاية كدا</button>
+      )}
       {finished && (
         <div className="q-result" role="region" aria-label="نتيجة التدريب">
           <div className="q-result-top">
