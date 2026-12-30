@@ -220,23 +220,21 @@ const jsonld = singleQuestionLd(q, {
 
 
 {(solBlocks.length > 0 || isEssay) ? (
-  /* كارت الشرح: نفس ماركب Practice بالحرف — كارت، خطوات مرقّمة، إجابة نهائية.
-     الـids (#sol/#solBtn) زي ما هي عشان سكربت الفتح يقفل يشتغل. */
-  <section class="q-solcard" id="sol" hidden aria-label={solTitle}>
-    <div class="q-solhead">
-      <h2>{solTitle}</h2>
-      <button class="q-solbtn q-solbtn-inline" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">{isEn ? 'Close explanation' : 'اقفل الشرح'}</button>
-    </div>
-    <div class="q-solset" data-lang={isEn ? 'en' : 'ar'}>
-      {stepList(solBlocks).map((st) => (
-        <div class="q-step"><span class="n" aria-hidden="true">{st.n}</span><p set:html={st.html} /></div>
-      ))}
-    </div>
-    {String(q.final || '').trim() && (
-      <div class="q-final"><b>{isEn ? 'Final answer' : 'الإجابة النهائية'}</b><span set:html={texHtml(clean(q.final))} /></div>
-    )}
-    {nb.next && <a class="q-btn q-solnext" href={questionUrl(nb.next)}>{isEn ? 'Next question' : 'السؤال اللي بعده'}</a>}
-  </section>
+  <SolutionPanel
+    title={solTitle}
+    closeLabel={isEn ? 'Close' : 'اقفل الشرح'}
+    steps={stepList(solBlocks)}
+    otherSteps={stepList(otherBlocks)}
+    hasOther={hasAr && hasEn}
+    isEn={isEn}
+    // صندوق «الإجابة النهائية» مايتعرضش لو الشرح فوقه فيه الإجابة أصلاً —
+    // في المقالي كان بيكرر نفس الموديل مرتين على الطالب. بيفضل بس للأسئلة
+    // اللي مالهاش شرح خالص (١٦ سؤال كيمياء/فيزياء إجابتهم في final_answer
+    // لوحدها)، والاختيار من متعدد زي ما هو: مفيش صندوق أصلاً.
+    finalHtml={isEssay && !solBlocks.length && String(q.final || '').trim() ? texHtml(clean(q.final)) : ''}
+    nextHref={nb.next ? questionUrl(nb.next) : ''}
+    nextLabel={isEn ? 'Next question' : 'السؤال اللي بعده'}
+  />
 ) : null}
 {img && (
   <div class="q-lb" id="figLb" hidden role="dialog" aria-modal="true" aria-label="الصورة كاملة">

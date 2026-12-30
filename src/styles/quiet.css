@@ -373,7 +373,3 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .q-solbtn{display:block;width:100%;min-height:46px;margin:14px 0 0;border:1px solid var(--border,var(--line));border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .16s,background .16s}
 .q-solbtn:hover{border-color:var(--surface-strong,var(--line2));background:var(--surface-soft,var(--fill))}
 @media (prefers-reduced-motion:reduce){.q-solbtn{transition:none}}
-
-/* زرار فتح/قفل الشرح جوه رأس الكارت، وزر «السؤال اللي بعده» تحت الكارت */
-.q-solbtn-inline{display:inline-flex;width:auto;align-items:center;justify-content:center;min-height:40px;padding:0 14px;margin:0;font-size:13.5px;font-weight:600}
-.q-solnext{margin-top:14px;text-decoration:none}
