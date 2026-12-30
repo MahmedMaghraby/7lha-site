@@ -242,14 +242,14 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   };
 
   const held = async () => {
-    const rows = await api('/rest/v1/questions?select=id,external_id,question_no,flag_reason,subject_id,paper_id&flagged=eq.true&order=subject_id,question_no&limit=1000');
+    const rows = await api('/rest/v1/questions?select=id,external_id,question_no,answer_provenance,subject_id,paper_id&flagged=eq.true&order=subject_id,question_no&limit=1000');
     const subs = await api('/rest/v1/subjects?select=id,name_ar');
     const paps = await api('/rest/v1/papers?select=id,name_ar');
     const smap = {}; subs.forEach((s) => { smap[s.id] = s.name_ar; });
     const pmap = {}; paps.forEach((p) => { pmap[p.id] = p.name_ar; });
     el('heldcount').textContent = ' — ' + rows.length + ' سؤال';
     if (!rows.length) { el('held').textContent = 'مفيش.'; return; }
-    const body = rows.map((r) => '<tr><td class="x">' + esc(r.external_id) + '</td><td>' + esc(smap[r.subject_id] || '—') + '</td><td>' + esc(pmap[r.paper_id] || '—') + '</td><td>' + esc(r.question_no) + '</td><td>' + esc(r.flag_reason || '—') + '</td></tr>').join('');
+    const body = rows.map((r) => '<tr><td class="x">' + esc(r.external_id) + '</td><td>' + esc(smap[r.subject_id] || '—') + '</td><td>' + esc(pmap[r.paper_id] || '—') + '</td><td>' + esc(r.question_no) + '</td><td>' + esc(hiddenReason(r.answer_provenance) || '—') + '</td></tr>').join('');
     el('held').innerHTML = '<table class="held"><thead><tr><th>external_id</th><th>المادة</th><th>الورقة</th><th>رقم</th><th>السبب</th></tr></thead><tbody>' + body + '</tbody></table>';
   };
 
@@ -425,7 +425,19 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     }
   });
 
-  const FIELDS = ['question_text', 'choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e', 'correct_choice', 'solution_ar', 'hint_ar', 'flag_reason'];
+  // سبب الحجب مش عمود في جدول الأسئلة — بيتخزن جوه answer_provenance بماركر ثابت
+  // [hidden_reason: ...]. اللوحة كانت بتكتب flag_reason وهو عمود مش موجود، فزرار
+  // الحفظ كان بيقع على أي سؤال بيتغيّر فيه السبب.
+  const hiddenReason = (prov) => {
+    const m = String(prov || '').match(/\[hidden_reason:\s*([\s\S]*?)\]/);
+    return m ? m[1].trim() : '';
+  };
+  const withHiddenReason = (prov, reason) => {
+    const base = String(prov || '').replace(/\s*\[hidden_reason:[\s\S]*?\]/g, '').trim();
+    const r = String(reason || '').trim();
+    return r ? (base ? base + ' ' : '') + '[hidden_reason: ' + r + ']' : base;
+  };
+  const FIELDS = ['question_text', 'choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e', 'correct_choice', 'solution_ar', 'hint_ar'];
   let editing = null;
 
   const openEditor = (row) => {
@@ -433,6 +445,7 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     el('edtitle').textContent = row.external_id;
     FIELDS.forEach((f) => { const box = el('f_' + f); if (box) box.value = row[f] == null ? '' : row[f]; });
     el('f_flagged').checked = !!row.flagged;
+    el('f_flag_reason').value = hiddenReason(row.answer_provenance);
     el('saved').textContent = '';
     el('editor').hidden = false;
     el('editor').scrollIntoView({ behavior: 'smooth' });
@@ -463,6 +476,11 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     });
     const fl = el('f_flagged').checked;
     if (fl !== !!editing.flagged) changes.push(['flagged', String(!!editing.flagged), String(fl)]);
+    const oldProv = editing.answer_provenance || '';
+    const newReason = el('f_flag_reason').value;
+    if (newReason !== hiddenReason(oldProv)) {
+      changes.push(['answer_provenance', oldProv, withHiddenReason(oldProv, newReason)]);
+    }
     if (!changes.length) { el('saved').textContent = 'مفيش تغيير.'; return; }
     const summary = changes.map(([f, a, b]) => f + ': «' + (a || 'فاضي').slice(0, 40) + '» → «' + (b || 'فاضي').slice(0, 40) + '»').join('\n');
     if (!confirm('هتتغير ' + changes.length + ' خانة:\n\n' + summary)) return;
