@@ -399,6 +399,9 @@ export function buildFromSnapshot(snap) {
       full: `${clean}${ownSuffix} — ${meta.name || p.subject_slug} — ${yearOf(p.year)}`,
       url: p.url || '',
       kind: p.kind || 'model',
+      // الشارة بتقرا من الحقل ده (هل دي ورقة وزارة) — من غيره بيسقط هنا وبيوصل
+      // للصفحة undefined، فأي حقل جديد في الداتابيز لازم يتضاف في القايمة دي.
+      is_official_paper: p.is_official_paper === true,
       marks_source: p.marks_source || 'unknown',
       mark_scheme: p.mark_scheme || '',
       // لينك الورقة الأصلية (PDF) — من غير السطر ده الورقة بتوصل من الداتابيز
