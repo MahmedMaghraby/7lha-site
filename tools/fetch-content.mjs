@@ -752,6 +752,28 @@ const main = async () => {
   fs.writeFileSync(tmpFile, JSON.stringify(snapshot), 'utf8');
   fs.renameSync(tmpFile, SNAPSHOT_FILE);
   console.log('[content] snapshot saved for cached builds: tools/content-snapshot.json');
+  // مواد موجودة في القاعدة ومش موجودة في خريطة الكتالوج (tracks.js) = مواد
+  // بتتحمّل ومش بتظهر للطالب، ومحدش بيعرف. بنقولها بصوت عالي في كل بناء.
+  try {
+    const tracks = fs.readFileSync(new URL('../src/lib/tracks.js', import.meta.url), 'utf8');
+    const mapped = new Set();
+    for (const m of tracks.matchAll(/S\('([^']+)',\s*'([^']*)',\s*'?([^',)]*)'?/g)) {
+      if (m[2]) mapped.add(m[2]);
+      if (m[3]) mapped.add(m[3]);
+    }
+    const qBySlug = new Map();
+    for (const q of snapshot.questions) qBySlug.set(q.subject_slug, (qBySlug.get(q.subject_slug) || 0) + 1);
+    const missing = snapshot.subjects
+      .filter((s) => !mapped.has(s.slug) && qBySlug.get(s.slug))
+      .map((s) => `${s.slug} (${qBySlug.get(s.slug)} سؤال)`);
+    if (missing.length) {
+      console.warn('\n[content] ⚠️  مواد في القاعدة ومش في src/lib/tracks.js — مش هتظهر للطالب:');
+      for (const m of missing.sort()) console.warn(`[content]    - ${m}`);
+      console.warn('[content]    الحل: ضيف سطر S(...) للمادة في tracks.js.\n');
+    }
+  } catch (e) {
+    console.warn('[content] unmapped-subject check skipped:', e && e.message);
+  }
 };
 
 main().catch((e) => {
