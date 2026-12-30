@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-psy-ar-1-unit-test",
-    "title": "تقييم عام على الوحدة الأولى",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-a",
+    "title": "Week 8 — Weekly Assessment (Group A)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-psy-ar-1-4-weekly3",
-    "title": "الدرس ٤ — التقييم الأسبوعي (النموذج الثالث)",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-b",
+    "title": "Week 8 — Weekly Assessment (Group B)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-psy-ar-1-4-weekly2",
-    "title": "الدرس ٤ — التقييم الأسبوعي (النموذج الثاني)",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-c",
+    "title": "Week 8 — Weekly Assessment (Group C)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-psy-ar-1-4-weekly1",
-    "title": "الدرس ٤ — التقييم الأسبوعي (النموذج الأول)",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-class-2",
+    "title": "Week 8 — Class Performance 2 (Recurrence Relations 2)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-psy-ar-1-4-home2",
-    "title": "الدرس ٤ — الأداء المنزلي (الفترة الثانية)",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-home-2",
+    "title": "Week 8 — Homework 2 (Recurrence Relations 2)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-psy-ar-1-4-class2",
-    "title": "الدرس ٤ — الأداء الصفي (الفترة الثانية)",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-class-3",
+    "title": "Week 8 — Class Performance 3 (Recurrence Relations 3)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-psy-ar-1-4-home1",
-    "title": "الدرس ٤ — الأداء المنزلي (الفترة الأولى)",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-home-3",
+    "title": "Week 8 — Homework 3 (Recurrence Relations 3)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-psy-ar-1-4-class1",
-    "title": "الدرس ٤ — الأداء الصفي (الفترة الأولى)",
-    "body": "علم النفس (بكالوريا)",
+    "id": "paper-math-en-week-8-class-4",
+    "title": "Week 8 — Class Performance 4 (Induction for Equalities)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
