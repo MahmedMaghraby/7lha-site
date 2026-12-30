@@ -41,6 +41,9 @@ export const SUBJECTS = {
   accounting: S('accounting', null, null, 'المحاسبة'),
   'business-admin': S('business-admin', null, null, 'إدارة الأعمال'),
   psychology: S('psychology', null, null, 'علم النفس'),
+  // علم النفس والاجتماع — ثانوية عامة (أدبي). مادة أساسية في الشعبة، ومختلفة عن
+  // مادة بكالوريا ٢ اللي فوق، فليها مفتاح وسلاج مستقل.
+  'psych-sec3': S('psych-sec3', 'psychology', null, 'علم النفس والاجتماع'),
   'lang2': S('lang2', null, null, 'اللغة الأجنبية الثانية'),
   philosophy: S('philosophy', null, null, 'الفلسفة والمنطق'),
 };
@@ -90,7 +93,7 @@ const BRANCHES = [
   // أدبي: اللغة الأجنبية الثانية مادة أساسية في الشعبة دي، والطالب بيختار لغة
   // واحدة منها — عشان كده الأربع لغات اختياريات مش أساسية.
   branch('arts', 'أدبي', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics],
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics, SUBJECTS['psych-sec3']],
     [SUBJECTS.italian, SUBJECTS.spanish, SUBJECTS.german, SUBJECTS['english-second']]),
   // بكالوريا ٢: مواد المسار كلها إلزامية، مش اختيارية. كانت متحطّة كـelective
   // فالطالب كان بيشوف واحدة بس والباقي مختفي (الكيمياء ٣٨٩ والرياضيات ٣٤٥
