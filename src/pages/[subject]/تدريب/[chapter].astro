@@ -106,12 +106,13 @@ const questions = list.map((q) => ({
   /* آخر الصفحة: كور الأرقام ← العدّاد ← «كفاية كدا»، والبار السفلي الثابت بعدهم */
   .prac .pfoot{margin:22px 0 0}
   .prac .q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-  .prac .q-dot{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink2);font:inherit;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .16s,background .16s,color .16s,transform .14s}
+  .prac .q-dot{display:grid;place-items:center;width:30px;height:30px;padding:0;white-space:nowrap;line-height:1;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink2);font:inherit;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .16s,background .16s,color .16s,transform .14s}
   .prac .q-dot:hover{border-color:var(--border-strong);color:var(--ink);transform:translateY(-1px)}
   .prac .q-dot.is-right{background:#E6F4EA;border-color:#1E7A34;color:#1E7A34}
   .prac .q-dot.is-wrong{background:#FBEBE9;border-color:#B3261E;color:#B3261E}
   .prac .q-dot.is-now{outline:2px solid var(--gold);outline-offset:1px}
   .prac .pcount2{margin:14px 0 0;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .prac .pcount2 .sc{margin-inline-start:8px;padding:2px 8px;border-radius:999px;background:var(--surface-soft);color:var(--gold);font-weight:700;white-space:nowrap}
   .prac .q-enough{display:block;width:100%;min-height:46px;margin:12px 0 0;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .16s,background .16s}
   .prac .q-enough:hover{border-color:var(--border-strong);background:var(--surface-soft)}
   .prac .pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
