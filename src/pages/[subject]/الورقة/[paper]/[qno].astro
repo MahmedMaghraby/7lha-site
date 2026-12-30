@@ -42,6 +42,14 @@ const nb = {
   total: numbers.length,
 };
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
+// مصدر الإجابة بيتعرض للطالب. النص اللي بيجي من `answer_provenance` بيبقى فيه
+// كلام داخلي (slug · UUID · الترقيم · حالة المراجعة) — الطالب مش المفروض يشوفه.
+// لو النص فيه أي أثر منه، الحقل كله بيتشال: نص ناقص أوضح من نص داخلي.
+const INTERNAL_NOTE = /slug|uuid|printed_number|question_no|loader|manifest|provenance|مراجعة بشرية|الترقيم|الدرس برقمه/i;
+const noteText = (() => {
+  const n = String(q.note || '').trim();
+  return n && !INTERNAL_NOTE.test(n) ? n : '';
+})();
 // اختيار مرسوم مش مكتوب: الوكيل بيحط مسار الصورة بين قوسين مربعين في نص
 // الاختيار [[/figures/x.webp]] والصفحة بترسمها صورة. أي نص تاني حوالين
 // القوسين بيتعرض عادي، فالسؤال يقدر يبقى فيه نص وصورة في نفس الاختيار.
@@ -300,11 +308,8 @@ const jsonld = singleQuestionLd(q, {
     {String(q.final || '').trim() && (
       <div class="q-final"><b>{isEn ? 'Final answer' : 'الإجابة النهائية'}</b><span set:html={texHtml(clean(q.final))} /></div>
     )}
-    {String(q.note || '').trim() && (
-      // مصدر الإجابة. الـSSR بيقراه من `answer_provenance` (بس لو بيبدأ بـ`note:`)،
-      // وكان بيتحسب ويتشال قبل ما يوصل للصفحة — يعني تحذير «الإجابة محسوبة مش
-      // منقولة» كان بيضيع والطالب مش شايفه.
-      <p class="qc-note">{clean(q.note)}</p>
+    {noteText && (
+      <p class="qc-note">{clean(noteText)}</p>
     )}
     {nb.next && <a class="q-btn q-solnext" href={questionUrl(nb.next)}>{isEn ? 'Next question' : 'السؤال اللي بعده'}</a>}
   </section>
