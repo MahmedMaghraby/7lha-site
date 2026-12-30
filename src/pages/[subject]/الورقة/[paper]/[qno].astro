@@ -101,11 +101,14 @@ const chips = [
 // ورقة امتحان حقيقية عشان ميتلخبطش بين ٢٠٢٤ دور تاني ونموذج ٢٠٢٦.
 const paperName = String((p && (p.label || p.name)) || (q.paper ? paperShortLabel(q.paper) : '') || '').trim();
 const isModelPaper = /استرشاد|نموذج|تجريب|تدريب/.test(paperName) || /model|trial|sample|guid/i.test(String(q.paper || ''));
-// شارة «امتحان رسمي» مينفعش تبقى الوضع الافتراضي: تمرين كتاب الوزارة كان بياخدها
-// لأن الاسم «كتاب الطالب» مش فيه كلمة نموذج. الشارة بتتقال بس لما الاسم نفسه
-// يقول إنها ورقة امتحان (دور/امتحان)؛ غير كده بنعرض الاسم لوحده بلا تصنيف.
-const isExamPaper = /دور|امتحان/.test(paperName);
-const paperBadge = paperName ? { name: paperName, model: isModelPaper, exam: isExamPaper } : null;
+// شارة «امتحان رسمي» بتقرا من مصدر الإجابة (`marks_source`) مش من اسم الورقة.
+// محمد: «لا، مش هنعلّم الإجابات غير رسمية» — فالشارة لمصدر رسمي بس.
+// القيم القديمة اللي بتقول وزارة بصراحة محسوبة رسمية؛ أي حاجة تانية (مولّدة،
+// من موقع تالت، مفترضة، فاضية) بتظهر بالاسم لوحده بلا شارة تصنيف.
+const OFFICIAL_KEY_SOURCES = new Set(['official_key', 'ministry_answer_model', 'ministry_practice_2021_official_key']);
+const marksSource = String((p && p.marks_source) || '').trim();
+const isOfficialKey = OFFICIAL_KEY_SOURCES.has(marksSource);
+const paperBadge = paperName ? { name: paperName, model: isModelPaper, exam: !isModelPaper && isOfficialKey } : null;
 const stepList = (blocks) => blocks.map((st, i) => ({ n: num(i + 1, q.subject), html: texHtml(clean(st)) }));
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const dims = img ? figureDims(img) : null;
