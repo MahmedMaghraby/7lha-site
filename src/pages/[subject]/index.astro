@@ -227,6 +227,28 @@ const lessonsOf = (list) => {
     }
   });
 })();
+
+// سهم على شمال عنوان الباب: القايمة تحته مقفولة افتراضيًا، والضغط يفتح ويقفل.
+// الطالب بيشوف الأبواب مرة واحدة بدل ما يغرق في كل الدروس مفتوحة.
+(function(){
+  var trees = [].slice.call(document.querySelectorAll('.q-tree'));
+  trees.forEach(function(tree){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'q-tree-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'افتح دروس الباب');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    tree.parentNode.insertBefore(btn, tree);
+    tree.hidden = true;
+    btn.addEventListener('click', function(){
+      var open = tree.hidden;
+      tree.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.classList.toggle('is-open', open);
+    });
+  });
+})();
 </script>
 <style>
 /* ── دفعة التصميم: صفحة المادة ─────────────────────────────────────────
