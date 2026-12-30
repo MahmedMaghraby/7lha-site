@@ -372,8 +372,13 @@ const main = async () => {
   // three empty biology papers were sitting in the lists as dead links. This
   // runs AFTER the short() guards on purpose — filtering first made the paper
   // count disagree with the database and the guard refused to publish at all.
+  // الأسئلة المرئية بس — الصف المحجوب (flagged) مش بيوصل لأي صفحة، فالورقة
+  // اللي كل أسئلتها محجوبة كانت بتفضل في القوايم كلينك ميت بيوّدي على 404.
   const papersWithQuestions = new Set(
-    questions.map((q) => (paperById.get(q.paper_id) || {}).slug).filter(Boolean),
+    questions
+      .filter((q) => !(q.flagged === true || q.flagged === 'true' || q.flagged === 1 || q.flagged === '1'))
+      .map((q) => (paperById.get(q.paper_id) || {}).slug)
+      .filter(Boolean),
   );
   // ورقة من غير أسئلة بتتشال، إلا لو ليها لينك PDF: الورقة الأصلية لوحدها
   // فايدة للطالب (بيقراها من المصدر)، وده اللي بيطلبه الورق القديم.
