@@ -300,6 +300,12 @@ const jsonld = singleQuestionLd(q, {
     {String(q.final || '').trim() && (
       <div class="q-final"><b>{isEn ? 'Final answer' : 'الإجابة النهائية'}</b><span set:html={texHtml(clean(q.final))} /></div>
     )}
+    {String(q.note || '').trim() && (
+      // مصدر الإجابة. الـSSR بيقراه من `answer_provenance` (بس لو بيبدأ بـ`note:`)،
+      // وكان بيتحسب ويتشال قبل ما يوصل للصفحة — يعني تحذير «الإجابة محسوبة مش
+      // منقولة» كان بيضيع والطالب مش شايفه.
+      <p class="qc-note">{clean(q.note)}</p>
+    )}
     {nb.next && <a class="q-btn q-solnext" href={questionUrl(nb.next)}>{isEn ? 'Next question' : 'السؤال اللي بعده'}</a>}
   </section>
 ) : null}
