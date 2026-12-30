@@ -24,6 +24,13 @@ export const SUBJECTS = {
   statistics: S('statistics', 'statistics', 'statistics_en', 'الإحصاء'),
   'programming-ai': S('programming-ai', 'programming-ai', 'programming-ai_en', 'البرمجة والذكاء الاصطناعي'),
 
+  // اللغات الأجنبية الثانية (ثانوية عامة) — الطالب بيختار واحدة بس، فكل لغة
+  // مادة اختيارية لوحدها. اللغة مش شعبة ولا مسار، فكلها هنا بمفتاح مستقل.
+  italian: S('italian', 'italian', null, 'اللغة الإيطالية'),
+  spanish: S('spanish', 'spanish', null, 'اللغة الإسبانية'),
+  german: S('german', 'german', null, 'اللغة الألمانية'),
+  'english-second': S('english-second', 'english2', null, 'اللغة الإنجليزية (لغة ثانية)'),
+
   // بكالوريا ٢ — العربي موجود، الباقي لسه
   'arabic-bac2': S('arabic-bac2', 'arabic_bac2', null, 'اللغة العربية'),
   'lang1-bac2': S('lang1-bac2', 'english_l1_bac2', null, 'اللغة الأجنبية الأولى'),
@@ -80,8 +87,11 @@ const BRANCHES = [
   // درجاتهم منفصلة في النظام (٣٠ + ٣٠).
   branch('sci-math', 'علمي رياضة', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.math, SUBJECTS['applied-math'], SUBJECTS.chemistry, SUBJECTS.physics]),
+  // أدبي: اللغة الأجنبية الثانية مادة أساسية في الشعبة دي، والطالب بيختار لغة
+  // واحدة منها — عشان كده الأربع لغات اختياريات مش أساسية.
   branch('arts', 'أدبي', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics]),
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics],
+    [SUBJECTS.italian, SUBJECTS.spanish, SUBJECTS.german, SUBJECTS['english-second']]),
   // بكالوريا ٢: مواد المسار كلها إلزامية، مش اختيارية. كانت متحطّة كـelective
   // فالطالب كان بيشوف واحدة بس والباقي مختفي (الكيمياء ٣٨٩ والرياضيات ٣٤٥
   // مكانوش بيظهروا خالص). كلها بقت core.
