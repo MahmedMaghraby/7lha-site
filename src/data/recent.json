@@ -1,58 +1,58 @@
 [
   {
-    "id": "paper-physics_2023_moe_en",
-    "title": "امتحان الوزارة ٢٠٢٣ — دور أول (نموذج A)",
-    "body": "Physics",
+    "id": "paper-math-en-week-1-class-1",
+    "title": "Week 1 — Class Performance 1 (Binomial Theorem)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   },
   {
-    "id": "paper-chem_2023_moe_en",
-    "title": "امتحان الوزارة ٢٠٢٣ — دور أول (نموذج A)",
-    "body": "Chemistry",
+    "id": "paper-math-en-week-1-home-1",
+    "title": "Week 1 — Homework 1 (Binomial Theorem)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   },
   {
-    "id": "paper-physics_2023_moe",
-    "title": "امتحان الوزارة ٢٠٢٣ — دور أول (نموذج أ)",
-    "body": "الفيزياء",
+    "id": "paper-math-en-week-1-class-2",
+    "title": "Week 1 — Class Performance 2 (Multinomial Theorem)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   },
   {
-    "id": "paper-chem_2023_moe",
-    "title": "امتحان الوزارة ٢٠٢٣ — دور أول (نموذج أ)",
-    "body": "الكيمياء",
+    "id": "paper-math-en-week-1-home-2",
+    "title": "Week 1 — Homework 2 (Multinomial Theorem)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math_moe2023_algebra",
-    "title": "ورقة وزارة",
-    "body": "الرياضيات البحتة",
+    "id": "paper-math-en-week-1-class-3",
+    "title": "Week 1 — Class Performance 3 (Applications of the Binomial Theorem)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   },
   {
-    "id": "paper-physics_bac2_week-15-review-3",
-    "title": "مراجعة — (٣) احسب — الأسبوع ١٥",
-    "body": "الفيزياء (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-math-en-week-1-home-3",
+    "title": "Week 1 — Homework 3 (Applications of the Binomial Theorem)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   },
   {
-    "id": "paper-physics_bac2_week-15-review-2",
-    "title": "مراجعة — (٢) فسّر وقارن وماذا يحدث — الأسبوع ١٥",
-    "body": "الفيزياء (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-math-en-week-1-a",
+    "title": "Week 1 — Weekly Assessment (Group A)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   },
   {
-    "id": "paper-physics_bac2_week-15-review-1",
-    "title": "مراجعة — (١) اختر الإجابة الصحيحة — الأسبوع ١٥",
-    "body": "الفيزياء (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-math-en-week-1-b",
+    "title": "Week 1 — Weekly Assessment (Group B)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
-    "published_at": "2026-12-29"
+    "published_at": "2026-12-30"
   }
 ]
