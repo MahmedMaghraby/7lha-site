@@ -14,6 +14,21 @@ export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);
 export const statsOf = (qid) => STATS[qid] || null;
 export const chapterQuestions = (sid, ch) => questionsOf(sid).filter((q) => q.ch === ch);
 export const paperQuestions = (pid) => QUESTIONS.filter((q) => q.paper === pid).sort((a, b) => a.qno - b.qno);
+
+// الدوال اللي محتاجة الأسئلة نفسها عايشة هنا مش في lib/site.js، عشان site.js
+// يفضل خفيف ويتحمّل في الـWorker (صفحات الأسئلة بقت SSR).
+export const neighbours = (q) => {
+  const list = paperQuestions(q.paper);
+  const i = list.findIndex((x) => x.id === q.id);
+  return { prev: list[i - 1] || null, next: list[i + 1] || null, index: i + 1, total: list.length };
+};
+export const paperDescription = (pid) => {
+  const p = paperOf(pid);
+  const n = QUESTIONS.filter((q) => q.paper === pid).length;
+  return `${p.full}: ${ar(n)} سؤالًا محلولًا، كل سؤال معلَّم ببابه ورقمه في الورقة، والحل خطوة بخطوة.`;
+};
+export const relatedInChapter = (q, limit = 4) =>
+  chapterQuestions(q.subject, q.ch).filter((x) => x.id !== q.id).slice(0, limit);
 // الباب بيتعرض حتى لو عدد أسئلته الظاهرة صفر: الصفر هنا ممكن يكون ربط ناقص
 // (أسئلة موجودة في المادة ومش مربوطة بباب)، وإخفاء الباب بيوهم إن المحتوى مش
 // موجود بدل ما يبان إنه ناقص ربط.
@@ -34,86 +49,12 @@ export const paperYear = (pid) => (PAPERS[pid] && PAPERS[pid].year) || '٢٠٢٦
 // وواحد فيه اسم ملف). فالعرض مابيعتمدش على الاسم الخام: بيبني السنة الدراسية
 // كـ«YYYY/YYYY» بأرقام عربية، وسنة الامتحان لوحدها، وينضّف الاسم من اسم الملف
 // ومن الأقواس اللي جواه. الاتنين بيتطبعوا في مكانين مختلفين عشان ميتلخبطوش.
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const toArabicDigits = (v) => String(v == null ? '' : v)
-  .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
-  .replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
-const yearNumber = (pid) => {
-  const raw = String((PAPERS[pid] && PAPERS[pid].year) || '')
-    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
-    .replace(/[^0-9]/g, '');
-  return raw ? parseInt(raw, 10) : null;
-};
-const enPaper = (pid) => S.isEnglishSubject((PAPERS[pid] || {}).subject);
-export const paperExamYear = (pid) => {
-  const y = yearNumber(pid);
-  if (!y) return '';
-  return enPaper(pid) ? String(y) : toArabicDigits(y);
-};
-export const paperAcademicYear = (pid) => {
-  const y = yearNumber(pid);
-  if (!y) return '';
-  return enPaper(pid) ? `${y - 1}/${y}` : `${toArabicDigits(y - 1)}/${toArabicDigits(y)}`;
-};
-// الاسم اللي بيتعرض للطالب: من غير اسم ملف، ومن غير قوس جواه كلمة ملف/pdf،
-// وبأرقام عربية. الاسم الخام بيفضل زي ما هو في القاعدة والفهرس.
 export const paperIsOfficial = (pid) => S.paperIsOfficial(pid);
 export const paperIsGuidanceModel = (pid) => S.paperIsGuidanceModel(pid);
 
-export const paperCleanLabel = (pid) => {
-  const raw = String((PAPERS[pid] && PAPERS[pid].label) || '');
-  const cleaned = raw
-    .replace(/[A-Za-z0-9_.-]+\.pdf/gi, '')
-    .replace(/\([^)]*(?:ملف|pdf|PDF)[^)]*\)/g, '')
-    .replace(/\s*[—–-]\s*$/, '')
-    .replace(/\s{2,}/g, ' ')
-    .replace(/\s+([—–-])/g, ' $1')
-    .trim();
-  // الاسم الخام بيحمل اسم المادة جوّه أحيانًا («نموذج تدريبي (1) — الفيزياء —
-  // ٢٠٢٥/٢٠٢٦»)، والعنوان بيضيفه بعد كده، فيطلع الاسم مرتين. نشيل الجزء
-  // اللي هو اسم المادة بس، ونسيب باقي الاسم زي ما هو.
-  const subj = PAPERS[pid] && PAPERS[pid].subject ? SUBJECT_INFO[PAPERS[pid].subject] : null;
-  const subjName = subj ? String(subj.name || '').trim() : '';
-  const parts = cleaned.split(/\s+[—–]\s+/).map((x) => x.trim()).filter(Boolean);
-  const kept = subjName ? parts.filter((x) => x !== subjName && x !== (PAPERS[pid] || {}).subject) : parts;
-  const rejoined = (kept.length ? kept : parts).join(' — ');
-  // المسار الإنجليزي بأرقام لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
-  const en = S.isEnglishSubject((PAPERS[pid] || {}).subject);
-  return en ? (rejoined || raw) : toArabicDigits(rejoined || raw);
-};
 // سطر فوق السؤال: رقم السؤال ونوع الورقة وبس. اسم المادة موجود في العنوان
 // والـbreadcrumb، وجمل المصدر والتوثيق («نسخة من ورقة الوزارة…»، «تجميع معلم»)
 // مكانها مش في وش الطالب.
-const ORD_WORDS = {
-  'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثانى': 2, 'الثالث': 3, 'الرابع': 4,
-  'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10,
-};
-const AR_DIGITS_S = '٠١٢٣٤٥٦٧٨٩';
-const toArDigits = (v) => String(v).replace(/[0-9]/g, (d) => AR_DIGITS_S[+d]);
-
-export const paperShortLabel = (pid) => {
-  const p = PAPERS[pid] || {};
-  const raw = String(p.label || '');
-  const y = paperExamYear(pid) || '';
-  const hasSession = /دور|session/i.test(raw);
-  const isFirst = hasSession && /(?:^|[\s(—–-])(?:ال)?(?:أول|اول)|first session/i.test(raw);
-  const isSecond = hasSession && /(?:^|[\s(—–-])(?:ال)?(?:ثاني|ثان|تاني|ثانى)(?=[\s)—–-]|$)|second session/i.test(raw);
-  if (isFirst && !isSecond) return `الدور الأول ${y}`.trim();
-  if (isSecond) return `الدور الثاني ${y}`.trim();
-  if (/استرشادي/.test(raw)) {
-    const paren = raw.match(/\((\d{1,2})\)/);
-    let n = paren ? paren[1] : '';
-    if (!n) {
-      for (const w of Object.keys(ORD_WORDS)) {
-        if (raw.indexOf(w) !== -1) { n = String(ORD_WORDS[w]); break; }
-      }
-    }
-    return `استرشادي${n ? ' نموذج ' + toArDigits(n) : ''} ${y}`.trim();
-  }
-  if (/نموذج الوزارة/.test(raw)) return `نموذج الوزارة ${y}`.trim();
-  if (/تدريب/.test(raw)) return `اختبار تدريبي ${y}`.trim();
-  return paperCleanLabel(pid);
-};
 
 // نوع الورقة: الورق اللي إجابته من إعدادنا (marks_source = guidance) بيتعامل
 // كاسترشادي مش وزاري — عشان مايتحسبش في عدّاد امتحانات الوزارة.

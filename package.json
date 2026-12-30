@@ -5,13 +5,15 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node tools/fetch-content.mjs --prefer-snapshot && astro build",
+    "build": "node tools/fetch-content.mjs --prefer-snapshot && node tools/gen-meta.mjs && astro build && node tools/routes.mjs",
     "preview": "astro preview",
-    "build:local": "astro build",
+    "build:local": "node tools/gen-meta.mjs && astro build",
     "content:pull": "node tools/fetch-content.mjs",
-    "publish": "node tools/fetch-content.mjs --if-stale && astro build"
+    "publish": "node tools/fetch-content.mjs --if-stale && node tools/gen-meta.mjs && astro build && node tools/routes.mjs",
+    "meta": "node tools/gen-meta.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/react": "^4.4.0",
     "astro": "^5.18.2",
     "katex": "^0.19.4",

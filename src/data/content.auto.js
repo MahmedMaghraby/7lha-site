@@ -13,13 +13,39 @@
 // marked them as uncertain, and a study site must not teach a doubtful answer.
 // Fix a row and clear its flag to bring it back.
 
-import SNAPSHOT from './supabase/index.js';
+// السنابشوت بيتقرا من ملف JSON بـfs، مش بـimport.
+// السبب: لما يكون موديول، أي حزمة بتلمس المحتوى بتشيل الـ٢٥ ميجا جواها — وده
+// كان بيموّت بناء الـWorker (الـadapter بيدخّل كل صفحة في حزمة السيرفر) وكان
+// هيدخّل الأسئلة كلها في الـWorker وهي مش محتاجاها.
+import fs from 'node:fs';
+import path from 'node:path';
+const SNAPSHOT = (() => {
+  const file = path.join(process.cwd(), 'tools', 'content-snapshot.json');
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    return null;
+  }
+})();
 
 // نسب الطلاب اللي البناء بيحسبها مرة واحدة (n = محاولات، ok = صح من أول مرة،
 // ch = عدّ كل اختيار). فاضية لو القراءة ممنوعة أو لسه مفيش محاولات كفاية.
 const SNAP_STATS = (SNAPSHOT && SNAPSHOT.stats) || {};
 
-const FILES = import.meta.glob('./questions/*.json', { eager: true, import: 'default' });
+// الملفات القديمة اليدوية في questions/. كان ده import.meta.glob بتاع Vite،
+// وده كان بيمنع أي سكربت node عادي (زي tools/gen-meta.mjs) إنه يقرا المحتوى.
+// المجلد فاضي دلوقتي والبناء كله من السنابشوت، بس السلوك القديم متساب زي ما هو:
+// أي ملف JSON ينزل هناك بيتقرا.
+const FILES = (() => {
+  const dir = path.join(process.cwd(), 'src', 'data', 'questions');
+  const out = {};
+  try {
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      out['./questions/' + f] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    }
+  } catch (e) { /* مفيش مجلد = مفيش ملفات يدوية */ }
+  return out;
+})();
 
 const ANSWER_LETTERS = {
   'أ': 0, 'ا': 0, 'a': 0, 'A': 0, '1': 0, '١': 0,
@@ -167,21 +193,8 @@ const fileBase = (path) => path.replace(/^.*\//, '').replace(/\.json$/, '');
 // بس. الأول على السطور اللي جاية من المصدر، ولو الشرح كتلة واحدة بنقطعه عند
 // نهاية الجملة (نقطة/علامة استفهام/فاصلة منقوطة)، والجملة اللي أغلبها معادلة
 // بتقف لوحدها عشان تبان.
-export const splitSteps = (text) => {
-  const raw = String(text || '').trim();
-  if (!raw) return [];
-  const clean = (line) => line.replace(/^\s*[٠-٩0-9]{1,2}\s*[).\-–]\s*/, '').trim();
-  let parts = raw.split(/\n+/).map(clean).filter(Boolean);
-  if (parts.length === 1 && parts[0].length > 90) {
-    const one = parts[0];
-    const bySentence = one
-      .split(/(?<=[.!؟؛])\s+/)
-      .map((x) => x.trim())
-      .filter(Boolean);
-    if (bySentence.length > 1) parts = bySentence;
-  }
-  return parts.length ? parts : [raw];
-};
+export { splitSteps } from '../lib/steps.js';
+import { splitSteps } from '../lib/steps.js';
 
 const sortKey = (ord, isBank) => (isBank ? 90 : ord || 50);
 

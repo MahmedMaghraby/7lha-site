@@ -1,0 +1,14 @@
+// إعداد النشر. قبل كده مكنش فيه ملف إعداد خالص — المشروع كان أصول ثابتة بس،
+// والإعداد كان كله في لوحة Cloudflare. من دلوقتي فيه سكربت (صفحات الأسئلة SSR)
+// + أصول، وwrangler بيقرا الملف ده.
+{
+  "name": "7lha-site",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./dist/_worker.js/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
+}

@@ -6,27 +6,41 @@ import OptionRow from '../../../../components/OptionRow.astro';
 import FigureBlock from '../../../../components/FigureBlock.astro';
 import SolutionPanel from '../../../../components/SolutionPanel.astro';
 import StatsPanel from '../../../../components/StatsPanel.astro';
-import { maybeSample } from '../../../../lib/preview.js';
-import { allQuestions, subjectInfo, chapterById, paperOf, allSubjects, neighbours, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, subjectPath, figureExists, figureDims, paperShortLabel } from '../../../../data/index.js';
-import { splitSteps } from '../../../../data/content.auto.js';
+import { subjectInfo, chapterById, paperOf, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, paperShortLabel, figureExists, figureDims } from '../../../../lib/site.js';
+import { splitSteps } from '../../../../lib/steps.js';
+import { loadQuestion } from '../../../../lib/live.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../../lib/supabase-public.js';
 import { singleQuestionLd } from '../../../../lib/schema.js';
 import { mathHtml } from '../../../../lib/math.js';
 import { texHtml, hasTex } from '../../../../lib/tex.js';
 
-export function getStaticPaths() {
-  return maybeSample(allQuestions().filter((q) => q.paper)).map((q) => {
-    const p = paperOf(q.paper);
-    return { params: { subject: subjectPath(q.subject), paper: p.id, qno: String(q.qno) }, props: { qid: q.id } };
+// الصفحة دي هي الوحيدة اللي بتتخدم من الـWorker: الـ١٣ ألف صفحة الثابتة كانت
+// بتعدّي حد Cloudflare (٢٠٬٠٠٠ ملف). البيانات بتيجي من الداتابيز وقت الطلب.
+export const prerender = false;
+
+// كاش قصير في المتصفح، و١٠ دقايق على الـedge، وبعدها يخدم نسخة قديمة ويحدّث
+// في الخلفية. تصحيح سؤال أو حجبه بيظهر في حدود ١٠ دقايق؛ المستعجل ليه /api/purge.
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
+
+const data = await loadQuestion(Astro.params);
+if (!data) {
+  return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة — حلّها</title><p style="font:16px system-ui;padding:2rem;text-align:center">السؤال ده مش موجود أو اتحجب.</p></html>', {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' },
   });
 }
-const { qid } = Astro.props;
-const q = allQuestions().find((x) => x.id === qid);
+const { q, numbers } = data;
 const s = subjectInfo(q.subject);
 const ch = chapterById(q.subject, q.ch);
 const p = paperOf(q.paper);
-const nb = neighbours(q);
-const paperQs = allQuestions().filter((x) => x.paper === q.paper);
+const paperQs = numbers;
+const nbIndex = numbers.findIndex((x) => x.qno === q.qno);
+const nb = {
+  prev: numbers[nbIndex - 1] || null,
+  next: numbers[nbIndex + 1] || null,
+  index: nbIndex + 1,
+  total: numbers.length,
+};
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 const isEssay = q.type === 'essay';
 // «قيّم نفسك» بياخد درجة السؤال الحقيقية من الداتابيز، وبيرجع لـ٥ لو الدرجة

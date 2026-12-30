@@ -1,63 +1,14 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, QUESTIONS } from '../data/content.js';
+import { figureExists, figureDims } from './figures.js';
+export { figureExists, figureDims };
+// الميتاداتا بس (٩٥٩ كيلو) — من غير الأسئلة (١٧ ميجا). الملف ده بيتحمّل في
+// الـWorker عشان صفحات الأسئلة، فلازم يفضل خفيف.
+import { PAPERS, SUBJECTS, SUBJECT_INFO, CHAPTERS, COUNTS } from '../data/meta.generated.js';
 import { isEnglishSubject } from './subject-lang.js';
 export { isEnglishSubject };
-
-/* مقاس الشكل الحقيقي من الهيدر بتاع ملف WebP. الصفحة كانت بتحجز ١٢٠٠×٦٧٥
-   لكل صورة، وده مش مقاس أغلبهم، فالصورة بتزيح المحتوى لما تحمل. */
-const DIM_CACHE = new Map();
-export const figureDims = (imgPath) => {
-  if (!imgPath) return null;
-  if (DIM_CACHE.has(imgPath)) return DIM_CACHE.get(imgPath);
-  let dims = null;
-  try {
-    const rel = String(imgPath).replace(/^\//, '');
-    const file = path.join(process.cwd(), 'public', rel);
-    const b = readFileSync(file);
-    if (b.length > 30 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
-      const chunk = b.toString('ascii', 12, 16);
-      if (chunk === 'VP8 ') dims = { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
-      else if (chunk === 'VP8L') { const bits = b.readUInt32LE(21); dims = { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 }; }
-      else if (chunk === 'VP8X') dims = { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
-    }
-  } catch (e) { dims = null; }
-  DIM_CACHE.set(imgPath, dims);
-  return dims;
-};
 
 export const SITE_NAME = 'حلّها';
 export const SITE_URL = (import.meta.env && import.meta.env.SITE) || 'https://7lha-site.mahmedmostafa970-9ab.workers.dev';
 export const absUrl = (path) => new URL(path, SITE_URL).href;
-
-/* الصورة بتتحط في الصفحة بس لو الملف موجود فعلاً في public/figures.
-   بنقرا أسماء الملفات من جذر المشروع (process.cwd) مش من مسار الموديول،
-   لأن البناء على السيرفر بيلفّ الموديول في مكان تاني. */
-let FIG_SET = null;
-const figureSet = () => {
-  if (FIG_SET) return FIG_SET;
-  FIG_SET = new Set();
-  const bases = [
-    path.join(process.cwd(), 'public', 'figures'),
-    path.join(process.cwd(), 'figures'),
-    path.join(process.cwd(), 'dist', 'figures'),
-  ];
-  for (const base of bases) {
-    try {
-      for (const f of readdirSync(base)) FIG_SET.add(f);
-    } catch (e) {}
-  }
-  return FIG_SET;
-};
-export const figureExists = (img) => {
-  if (!img) return false;
-  const name = String(img).split('?')[0].split('/').pop();
-  try {
-    return figureSet().has(decodeURIComponent(name));
-  } catch (e) {
-    return false;
-  }
-};
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export const ar = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
@@ -88,7 +39,6 @@ export const subjectInfo = (sid) => {
 };
 export const subjectName = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].name : (CATALOG.find((s) => s.id === sid) || {}).name || '');
 export const chaptersOf = (sid) => CHAPTERS[sid] || [];
-export const questionsOf = (sid) => QUESTIONS.filter((q) => q.subject === sid);
 const MIRROR_RE = /(مرآة|مراة|aloostaz|nezakr|archive\.org|wayback|toptalim)/i;
 const REPOST_RE = /(إعادة\s*نشر|اعادة\s*نشر|غير\s*موثّ?ق|مرآة|مراة)/;
 
@@ -137,7 +87,7 @@ export const paperOf = (pid) => {
   const full = cleanPaperLabel(p.full) || p.full;
   return { ...p, labelRaw: p.label, label, full, unofficial: paperIsUnofficial(pid) };
 };
-export const questionCount = (sid) => questionsOf(sid).length;
+export const questionCount = (sid) => COUNTS.bySubject[sid] || 0;
 
 /* ---- الشعب ----
    أربع مسارات: بكالوريا، علمي علوم، علمي رياضة، أدبي. */
@@ -173,7 +123,7 @@ const SUBJECT_TRACKS = {
 export const subjectStream = (sid) => ((SUBJECT_INFO[sid] || {}).stream === 'arts' ? 'arts' : 'science');
 export const tracksOf = (sid) => SUBJECT_TRACKS[sid] || ['arts', 'science-bio', 'science-math'];
 
-export const isReady = (sid) => !!(SUBJECT_INFO[sid] && (SUBJECT_INFO[sid].papers || []).length) && questionsOf(sid).length > 0;
+export const isReady = (sid) => !!(SUBJECT_INFO[sid] && (SUBJECT_INFO[sid].papers || []).length) && questionCount(sid) > 0;
 
 const ARABIC_LETTERS = /[\u0600-\u06FF]/;
 export const unitWord = (sid, plural = false) => {
@@ -218,7 +168,7 @@ export const subjectList = () => {
       unitName: unitWord(sid),
       unitPlural: unitWord(sid, true),
       ready: isReady(sid),
-      count: questionsOf(sid).length,
+      count: questionCount(sid),
       chapterCount: chaptersOf(sid).length,
     };
   });
@@ -284,28 +234,12 @@ export const subjectDescription = (sid) => {
 };
 
 export const chapterDescription = (sid, ch) => {
-  const n = questionsOf(sid).filter((q) => q.ch === ch.id).length;
+  const n = COUNTS.byChapter[sid + ':' + ch.id] || 0;
   return `كل أسئلة ${ch.name} في ${subjectName(sid)} ٣ث: ${ar(n)} سؤالًا من نماذج الوزارة، مع الباب والورقة والسنة والحل خطوة بخطوة.`;
 };
 
-export const paperDescription = (pid) => {
-  const p = paperOf(pid);
-  const n = QUESTIONS.filter((q) => q.paper === pid).length;
-  return `${p.full}: ${ar(n)} سؤالًا محلولًا، كل سؤال معلَّم ببابه ورقمه في الورقة، والحل خطوة بخطوة.`;
-};
 
-export const chapterQuestions = (sid, chId) => questionsOf(sid).filter((q) => q.ch === Number(chId));
-export const paperQuestions = (pid) =>
-  QUESTIONS.filter((q) => q.paper === pid).sort((a, b) => a.qno - b.qno);
 
-export const neighbours = (q) => {
-  const list = paperQuestions(q.paper);
-  const i = list.findIndex((x) => x.id === q.id);
-  return { prev: list[i - 1] || null, next: list[i + 1] || null, index: i + 1, total: list.length };
-};
-
-export const relatedInChapter = (q, limit = 4) =>
-  chapterQuestions(q.subject, q.ch).filter((x) => x.id !== q.id).slice(0, limit);
 
 export const answerLetter = (q) => ['أ', 'ب', 'ج', 'د', 'هـ'][q.answer] || '';
 
@@ -396,4 +330,83 @@ const paperKindNo = (pid) => {
 export const paperSortKey = (pid) => {
   const gi = { guidance: 0, session: 1, training: 2, other: 3 }[paperGroup(pid)] || 3;
   return [gi, -paperYearNum(pid), paperSessionNo(pid), paperModelNo(pid), paperWeekNo(pid), paperKindNo(pid)];
+};
+
+// اسم الورقة اللي بيتعرض في الشرايح — ميتاداتا بس، فمكانه هنا.
+const ORD_WORDS = {
+  'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثانى': 2, 'الثالث': 3, 'الرابع': 4,
+  'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10,
+};
+const AR_DIGITS_S = '٠١٢٣٤٥٦٧٨٩';
+const toArDigits = (v) => String(v).replace(/[0-9]/g, (d) => AR_DIGITS_S[+d]);
+
+export const paperShortLabel = (pid) => {
+  const p = PAPERS[pid] || {};
+  const raw = String(p.label || '');
+  const y = paperExamYear(pid) || '';
+  const hasSession = /دور|session/i.test(raw);
+  const isFirst = hasSession && /(?:^|[\s(—–-])(?:ال)?(?:أول|اول)|first session/i.test(raw);
+  const isSecond = hasSession && /(?:^|[\s(—–-])(?:ال)?(?:ثاني|ثان|تاني|ثانى)(?=[\s)—–-]|$)|second session/i.test(raw);
+  if (isFirst && !isSecond) return `الدور الأول ${y}`.trim();
+  if (isSecond) return `الدور الثاني ${y}`.trim();
+  if (/استرشادي/.test(raw)) {
+    const paren = raw.match(/\((\d{1,2})\)/);
+    let n = paren ? paren[1] : '';
+    if (!n) {
+      for (const w of Object.keys(ORD_WORDS)) {
+        if (raw.indexOf(w) !== -1) { n = String(ORD_WORDS[w]); break; }
+      }
+    }
+    return `استرشادي${n ? ' نموذج ' + toArDigits(n) : ''} ${y}`.trim();
+  }
+  if (/نموذج الوزارة/.test(raw)) return `نموذج الوزارة ${y}`.trim();
+  if (/تدريب/.test(raw)) return `اختبار تدريبي ${y}`.trim();
+  return paperCleanLabel(pid);
+};
+
+// ── السنة الدراسية وسنة الامتحان ──────────────────────────────────────
+// (اتنقلت هنا من data/index.js: اسم الورقة وسنة الامتحان ميتاداتا، وصفحة
+// السؤال بتحتاجهم من غير ما تشيل الأسئلة معاها.)
+const toArabicDigits = (v) => String(v == null ? '' : v)
+  .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
+  .replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
+const yearNumber = (pid) => {
+  const raw = String((PAPERS[pid] && PAPERS[pid].year) || '')
+    .replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)))
+    .replace(/[^0-9]/g, '');
+  return raw ? parseInt(raw, 10) : null;
+};
+const enPaper = (pid) => isEnglishSubject((PAPERS[pid] || {}).subject);
+export const paperExamYear = (pid) => {
+  const y = yearNumber(pid);
+  if (!y) return '';
+  return enPaper(pid) ? String(y) : toArabicDigits(y);
+};
+export const paperAcademicYear = (pid) => {
+  const y = yearNumber(pid);
+  if (!y) return '';
+  return enPaper(pid) ? `${y - 1}/${y}` : `${toArabicDigits(y - 1)}/${toArabicDigits(y)}`;
+};
+// الاسم اللي بيتعرض للطالب: من غير اسم ملف، ومن غير قوس جواه كلمة ملف/pdf،
+// وبأرقام عربية. الاسم الخام بيفضل زي ما هو في القاعدة والفهرس.
+export const paperCleanLabel = (pid) => {
+  const raw = String((PAPERS[pid] && PAPERS[pid].label) || '');
+  const cleaned = raw
+    .replace(/[A-Za-z0-9_.-]+\.pdf/gi, '')
+    .replace(/\([^)]*(?:ملف|pdf|PDF)[^)]*\)/g, '')
+    .replace(/\s*[—–-]\s*$/, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([—–-])/g, ' $1')
+    .trim();
+  // الاسم الخام بيحمل اسم المادة جوّه أحيانًا («نموذج تدريبي (1) — الفيزياء —
+  // ٢٠٢٥/٢٠٢٦»)، والعنوان بيضيفه بعد كده، فيطلع الاسم مرتين. نشيل الجزء
+  // اللي هو اسم المادة بس، ونسيب باقي الاسم زي ما هو.
+  const subj = PAPERS[pid] && PAPERS[pid].subject ? SUBJECT_INFO[PAPERS[pid].subject] : null;
+  const subjName = subj ? String(subj.name || '').trim() : '';
+  const parts = cleaned.split(/\s+[—–]\s+/).map((x) => x.trim()).filter(Boolean);
+  const kept = subjName ? parts.filter((x) => x !== subjName && x !== (PAPERS[pid] || {}).subject) : parts;
+  const rejoined = (kept.length ? kept : parts).join(' — ');
+  // المسار الإنجليزي بأرقام لاتينية: «Model ١ ٢٠٢٦» مش إنجليزي.
+  const en = isEnglishSubject((PAPERS[pid] || {}).subject);
+  return en ? (rejoined || raw) : toArabicDigits(rejoined || raw);
 };

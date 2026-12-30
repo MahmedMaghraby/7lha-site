@@ -1,7 +1,7 @@
 // JSON-LD للأسئلة: Quiz + Question + Answer زي ما جوجل موثّق للـEducation Q&A.
 // كل حاجة بتتبني من الداتا نفسها (نفس اللي الصفحة بتعرضه)، مش مكتوبة بالإيد،
 // فأي سؤال بيتحجب أو يتغير نصه بيتغير الـstructured data معاه.
-import { SITE_URL } from '../data/index.js';
+import { SITE_URL } from './site.js';
 
 const abs = (u) => (u ? new URL(u, SITE_URL).href : undefined);
 
