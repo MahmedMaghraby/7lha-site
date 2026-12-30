@@ -1,5 +1,12 @@
 [
   {
+    "id": "paper-geo_model9_2026",
+    "title": "نموذج الوزارة ٢٠٢٦ (٩)",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
     "id": "paper-geo_model8_2026",
     "title": "نموذج الوزارة ٢٠٢٦ (٨)",
     "body": "الجغرافيا",
@@ -44,13 +51,6 @@
   {
     "id": "paper-phys-week-1-class-2",
     "title": "phys-week-1-class-2",
-    "body": "Physics (Baccalaureate)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-phys-week-1-home-1",
-    "title": "phys-week-1-home-1",
     "body": "Physics (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
