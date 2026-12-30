@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-acc-ar-week-15-home-3",
-    "title": "الأسبوع ١٥ — أداء منزلي (التطبيق المتكامل والتفسير)",
-    "body": "المحاسبة (بكالوريا)",
+    "id": "paper-statistics_2025_first_session",
+    "title": "دور أول ٢٠٢٥",
+    "body": "الإحصاء",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-acc-ar-week-3-home-first",
-    "title": "الأسبوع ٣ — أداء منزلي (الفترة الأولى)",
-    "body": "المحاسبة (بكالوريا)",
+    "id": "paper-chem_2025_sample_exams_en",
+    "title": "النماذج الاسترشادية ٢٠٢٥",
+    "body": "Chemistry",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-acc-ar-review-essay",
-    "title": "مراجعة عامة على المنهج — الأسئلة المقالية",
-    "body": "المحاسبة (بكالوريا)",
+    "id": "paper-chem_2025_sample_exams",
+    "title": "النماذج الاسترشادية ٢٠٢٥",
+    "body": "الكيمياء",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-acc-ar-review-mcq",
-    "title": "مراجعة عامة على المنهج — الاختيار من متعدد",
-    "body": "المحاسبة (بكالوريا)",
+    "id": "paper-biology_en_model3",
+    "title": "النموذج الاسترشادي الثالث ٢٠٢٦ — Biology (لغات)",
+    "body": "Biology",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-biz-ar-review-essay",
-    "title": "مراجعة عامة على المنهج — الأسئلة المقالية",
-    "body": "إدارة الأعمال (بكالوريا)",
+    "id": "paper-chem_2023_trial_march",
+    "title": "تجريبي مارس ٢٠٢٣",
+    "body": "الكيمياء",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-biz-ar-review-mcq",
-    "title": "مراجعة عامة على المنهج — الاختيار من متعدد",
-    "body": "إدارة الأعمال (بكالوريا)",
+    "id": "paper-chem_2021_trial_june",
+    "title": "تجريبي يونيو ٢٠٢١",
+    "body": "الكيمياء",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-biz-ar-month-2",
-    "title": "تدريبات الشهر الثاني",
-    "body": "إدارة الأعمال (بكالوريا)",
+    "id": "paper-chem_2021_trial_may",
+    "title": "تجريبي مايو ٢٠٢١",
+    "body": "الكيمياء",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-biz-ar-month-1",
-    "title": "تدريبات الشهر الأول",
-    "body": "إدارة الأعمال (بكالوريا)",
+    "id": "paper-fr_l1_bac2_w6-cls",
+    "title": "الأسبوع 6 — مهمة الصف",
+    "body": "اللغة الفرنسية L1 (بكالوريا) — الصف الثاني الثانوي",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
