@@ -92,11 +92,13 @@ const SHORT = {
 const branch = (id, label, system, core, elective = []) => ({ id, label, system, core, elective });
 
 const BRANCHES = [
-  // الجيولوجيا مش مادة في منهج ٢٠٢٦/٢٠٢٧ (قرار ٢٣٤/٢٠٢٥ ومفيش كتاب جيولوجيا على
-  // سيرفر الوزارة للسنة دي). اللي فضل منها بقي باب جوه كتاب الأحياء. فمش في
-  // أي مسار على الموقع لحد ما أسئلتها تتنقل للدروس الصح.
+  // الجيولوجيا مادة أساسية في علمي علوم في نظام الثانوية العامة (أحياء + جيولوجيا
+  // جنب الكيمياء والفيزياء)، وأوراق ٢٠٢١–٢٠٢٣ بتاعتها محمّلة بمفتاح وزارة مطبوع.
+  // كانت متشالة من المسار فصفحتها كانت ٤٠٤ رغم إن فيها ١٨٨ سؤال — رجّعناها.
+  // ملاحظة: المادة `is_active` في القاعدة كانت `false`، ولحد ما اتحوّلت `true`
+  // مكانت بتتشال من السنابشوت خالص مهما كان سطر tracks.js موجود.
   branch('sci-bio', 'علمي علوم', 'thanaweya',
-    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.chemistry, SUBJECTS.physics]),
+    [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.biology, SUBJECTS.geology, SUBJECTS.chemistry, SUBJECTS.physics]),
   // علمي رياضة: البحتة والتطبيقية الاتنين مواد أساسية، مش اختيارية —
   // درجاتهم منفصلة في النظام (٣٠ + ٣٠).
   branch('sci-math', 'علمي رياضة', 'thanaweya',
