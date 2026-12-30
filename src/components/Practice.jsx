@@ -57,6 +57,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [note, setNote] = useState('');
   const [thanks, setThanks] = useState(false);
   const dlgRef = useRef(null);
+  const stripRef = useRef(null);
   const [ready, setReady] = useState(false);
   // لغة الشرح = لغة المادة دايماً: مادة إنجليزي بتعرض solution_en، ومادة عربي
   // بتعرض solution_ar. مفيش سويتش ولا تفضيل — الطالب بيشوف نسخة لغته بس.
@@ -144,6 +145,17 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     bumpDay();
     if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, i, String(i) === String(q.answer));
   };
+
+  // كورة السؤال الحالي تفضل ظاهرة في شريط الأرقام (الشريط بيتسحب أفقيًا)
+  useEffect(() => {
+    const box = stripRef.current;
+    if (!box) return;
+    const now = box.querySelector('.q-strip-n.is-now');
+    if (!now) return;
+    const target = now.offsetLeft - box.clientWidth / 2 + now.offsetWidth / 2;
+    if (box.scrollTo) box.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    else box.scrollLeft = Math.max(0, target);
+  }, [pos]);
 
   const go = (p) => { setPos(p); setHintOpen(false); setNoteOpen(false); setReported(''); setSolOpen(false); window.scrollTo(0, 0); };
 
@@ -390,6 +402,26 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       {chapterHref && (
         <a className="q-btn ghost q-bigalt" href={chapterHref}>{chapterName ? `أسئلة ${chapterName}` : 'أسئلة الباب'}</a>
       )}
+      {/* شريط أرقام الأسئلة: صف واحد بيتسحب، أخضر صح · أحمر غلط · رمادي لسه */}
+      <div className="q-strip" role="tablist" aria-label="أسئلة السيشن" ref={stripRef}>
+        {questions.map((qq, i) => {
+          const a = answers[qq.id];
+          const done = a !== undefined;
+          const ok = done && (qq.type === 'essay' ? Number(a) > 0 : String(a) === String(qq.answer));
+          const cls = 'q-strip-n' + (done ? (ok ? ' is-ok' : ' is-no') : '') + (i === pos ? ' is-now' : '');
+          return (
+            <button
+              key={qq.id}
+              type="button"
+              className={cls}
+              aria-current={i === pos ? 'true' : undefined}
+              onClick={() => go(i)}
+            >
+              {ar(i + 1)}
+            </button>
+          );
+        })}
+      </div>
       {!finished && (
         <button type="button" className="q-enough" onClick={() => setStopped(true)}>كفاية كدا</button>
       )}
