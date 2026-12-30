@@ -22,6 +22,10 @@ const items = list.map((q) => ({ ...qForClient(q), paperLabel: label }));
 const held = heldCountOfPaper(pid);
 // إجمالي درجات الورقة من درجات أسئلتها (لو الورقة مطبوعة بدرجات).
 const paperMarks = list.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+// الدرجة بتتعرض بس لما كل أسئلة الورقة ليها درجة مسجّلة. ورقة فيها ٣٤ سؤال
+// و٣ منهم بس عندهم درجات كان بيطلع «٣ درجة» — رقم غلط الطالب بياخده على إنه
+// درجة الورقة. الرقم الناقص أرحم من الرقم الغلط: لو الناقص واحد، منعرضش درجة.
+const marksComplete = list.length > 0 && list.every((q) => Number(q.marks) > 0);
 // الدرجة الكلية مش رسمية لما الورقة نفسها بتقول إن مفيش نموذج إجابة وزارة
 // (٢٠٢٢: نسخة مدرّس من غير صفحة تعليمات، والدرجات محسوبة من الحل). الرقم
 // بيفضل ظاهر، وبس يتقال جنبه إنه مستنتج — الطالب ما يتقالهوش رقم رسمي وهو مش رسمي.
@@ -81,7 +85,7 @@ const HELD_WHY = isEn
   )}
   {paperIsOfficial(pid) && <p class="q-sub"><span class="p-tag p-tag-off">{isEn ? 'Ministry paper' : 'ورقة وزارة'}</span></p>}
   {!paperIsOfficial(pid) && paperIsGuidanceModel(pid) && <p class="q-sub"><span class="p-tag">{isEn ? 'Guidance model' : 'نموذج استرشادي'}</span></p>}
-  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{empty ? 'PDF' : `${num(list.length, sid)} ${qWord(sid)}`}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{paperMarks > 0 ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
+  <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{empty ? 'PDF' : `${num(list.length, sid)} ${qWord(sid)}`}{held > 0 ? (isEn ? ` · ${num(held, sid)} unavailable` : ` · ${num(held, sid)} سؤال مش متاح`) : ''} · {info.name}{gradeTxt ? (isEn ? ` (${gradeTxt})` : ' ' + gradeTxt) : ''}{marksComplete ? (isEn ? ` · ${num(paperMarks, sid)} marks${marksDerived ? ' (derived)' : ''}` : ` · ${num(paperMarks, sid)} درجة${marksDerived ? ' (مستنتجة)' : ''}`) : ''}</p>
   {held > 0 && <p class="q-sub" style="margin-top:6px">{HELD_WHY}</p>}
   {!empty && (
     <p style="margin-top:12px">
