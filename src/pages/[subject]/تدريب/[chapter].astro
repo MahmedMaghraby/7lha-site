@@ -45,6 +45,7 @@ const questions = list.map((q) => ({
   storageKey={`halha:pr:${sid}:${c.id}`}
   lang={isEnglishSubject(sid) ? 'en' : 'ar'}
   chapterHref={chapterUrl(sid, c)}
+  chapterName={c.name}
   nextChapter={nextCh ? { href: practiceUrl(sid, nextCh), name: nextCh.name } : null}
 />
 </div>
@@ -76,5 +77,47 @@ const questions = list.map((q) => ({
   @media (min-width:768px){
     .prac .pq{padding:26px 28px}
     .prac .hd h1{font-size:34px}
+  }
+
+  /* ── بلوك الحل: نفس لغة كارت صفحة السؤال ────────────────────────────────
+     كارت أبيض، حد 1px، راديوس 18، ظل ناعم، خطوة مرقّمة في كارت، والإجابة
+     النهائية في بلوك منفصل. المكوّن React، فالستايل هنا global ومقصورة على
+     .prac عشان ماتسربش لصفحة تانية. */
+  .prac .sol{margin-top:16px}
+  .prac .hintbox{margin:0 0 14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-soft)}
+  .prac .hintbox b{font-size:13px;font-weight:600;color:var(--ink2)}
+  .prac .hintbox p{margin:6px 0 0;font-size:16px;line-height:1.8;color:var(--ink)}
+  .prac .verdict{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--border-strong);border-radius:14px;background:var(--surface-soft);font-size:15px;font-weight:600;color:var(--ink)}
+  .prac .verdict.good{background:var(--success-soft);border-color:var(--success);border-inline-start-color:var(--success);color:var(--success-text)}
+  .prac .verdict.bad{background:var(--danger-soft);border-color:var(--danger);border-inline-start-color:var(--danger);color:var(--danger-text)}
+  .prac .sx{margin-top:16px;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
+  .prac .sx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+  .prac .sx-head h2{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+  /* الرقم العربي-هندي الصغير كان بيبان زي الصفر، فالشيب أوضح: أكبر وأثقل وأرقام ثابتة العرض */
+  .prac .sx-n{flex:0 0 auto;padding:5px 12px;border-radius:999px;background:var(--surface-soft);color:var(--gold);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.4}
+  .prac .sx-step{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+  .prac .sx-step:first-of-type{border-top:0;padding-top:0}
+  .prac .sx-step .n{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--surface-soft);color:var(--gold);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .prac .sx-step p{margin:0;font-size:17px;line-height:1.85;color:var(--ink)}
+  .prac .sx-note{margin:0;font-size:15px;line-height:1.8;color:var(--ink2)}
+  .prac .sx-final{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-soft)}
+  .prac .sx-final b{font-size:13px;font-weight:600;color:var(--ink2)}
+  .prac .sx-final span{font-size:18px;font-weight:700;color:var(--ink)}
+  /* آخر الصفحة: كور الأرقام ← العدّاد ← «كفاية كدا»، والبار السفلي الثابت بعدهم */
+  .prac .pfoot{margin:22px 0 0}
+  .prac .q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+  .prac .q-dot{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink2);font:inherit;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .16s,background .16s,color .16s,transform .14s}
+  .prac .q-dot:hover{border-color:var(--border-strong);color:var(--ink);transform:translateY(-1px)}
+  .prac .q-dot.is-right{background:#E6F4EA;border-color:#1E7A34;color:#1E7A34}
+  .prac .q-dot.is-wrong{background:#FBEBE9;border-color:#B3261E;color:#B3261E}
+  .prac .q-dot.is-now{outline:2px solid var(--gold);outline-offset:1px}
+  .prac .pcount2{margin:14px 0 0;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .prac .q-enough{display:block;width:100%;min-height:46px;margin:12px 0 0;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .16s,background .16s}
+  .prac .q-enough:hover{border-color:var(--border-strong);background:var(--surface-soft)}
+  .prac .pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  @media (prefers-reduced-motion:reduce){.prac .q-dot,.prac .q-enough{transition:none}}
+  @media (min-width:768px){
+    .prac .sx{padding:22px 24px}
+    .prac .sx-step p{font-size:18px}
   }
 </style>

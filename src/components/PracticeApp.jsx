@@ -7,7 +7,7 @@ const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
 
-export default function PracticeApp({ questions, storageKey, chapterHref, nextChapter = null, lang = 'ar', initialMode = null, showTimer = false }) {
+export default function PracticeApp({ questions, storageKey, chapterHref, chapterName = '', nextChapter = null, lang = 'ar', initialMode = null, showTimer = false }) {
   // اللوحة بتفتح مجموعة محددة: درس معيّن، وعدد أسئلة تحدده هي (?lesson=&n=).
   // التصفية بتحصل بعد التحميل، مش في الرسم الأول، عشان الصفحة تفضل زي ما
   // اتبنت على السيرفر ومايحصلش تعارض في الترطيب (hydration).
@@ -131,6 +131,18 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
     setState(nextState);
   };
 
+  // كورة الرقم في آخر الصفحة بتوديك للسؤال: في «تحت بعض» بنمرر له، وفي «واحد»
+  // بنغيّر المكان.
+  const goTo = (i) => {
+    if (layout === 'stacked') {
+      const el = document.querySelector(`section.pq[data-id="${items[i].id}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      persist({ ...state, pos: i });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const next = (i) => {
     if (i === total - 1) persist({ ...state, fin: true });
     else if (layout === 'stacked') {
@@ -163,12 +175,8 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
   return (
     <div className="prac" data-ready={ready ? '1' : '0'}>
       <div className="pbar">
-        {/* العدّاد في سطر، ومفاتيح العرض تحته كمجموعة واحدة — مش مجموعتين على الطرفين */}
-        <span className="pmeta">
-          <span id="pcount">{state.fin ? 'خلصت الباب' : `سؤال ${ar(idx + 1)} من ${ar(total)}`}</span>
-          {/* في وضع الامتحان شريط الامتحان تحت هو اللي بيقول جاوبت كام — الشيب هنا كان بيكرر الرقم */}
-          {mode !== 'exam' && <span id="pscore">{ar(score)} صح</span>}
-        </span>
+        {/* العدّاد مش هنا: مكانه في آخر الصفحة بعد كور الأرقام، زي صفحة السؤال.
+            اللي فاضل فوق هو مبدّل الوضع بس. */}
         <span className="ptoggles">
         {/* صفحة الامتحان الكامل بتقفل الوضع، فمفيش مبدّل هنا — التدريب مكانه صفحة الورقة */}
         {!initialMode && (
@@ -194,6 +202,10 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
             const open = !!state.rev[q.id];
             const mcq = q.choices && q.choices.length > 0;
             const right = picked !== null && String(picked) === String(q.answer);
+            const steps = (q.steps || []).filter((x) => String(x || '').trim());
+            const verdictText = q.answer === undefined || q.answer === null
+              ? 'سؤال مقالي: قارن إجابتك بالخطوات'
+              : picked === null ? '' : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات';
             return (
               <section className="pq" data-id={q.id} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
                 <div className="qmeta">سؤال {ar(q.qno)}{q.paperLabel ? ' · ' + q.paperLabel : ''}</div>
@@ -224,13 +236,32 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                 )}
                 {open && (
                   <div className="sol">
-                    {q.hint && lang !== 'en' && <div className="hintbox"><b>تلميح</b><p>{q.hint}</p></div>}
-                    <p className={'verdict' + (right ? ' good' : picked === null ? '' : ' bad')}>
-                      {q.answer === undefined || q.answer === null ? 'سؤال مقالي: قارن إجابتك بالخطوات' : picked === null ? '' : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات'}
-                    </p>
-                    <div className="solh"><b>الحل خطوة بخطوة</b><span className="sm">{ar(q.steps.length)} خطوات</span></div>
-                    {q.steps.map((s, si) => (<div className="step" key={si}><h3>الخطوة {ar(si + 1)}</h3><p {...dirProps(s)}>{s}</p></div>))}
-                    <div className="ans"><b>الإجابة</b><span>{clean(q.final)}</span></div>
+                    {q.hint && lang !== 'en' && (
+                      <div className="hintbox"><b>تلميح</b><p {...dirProps(q.hint)}>{q.hint}</p></div>
+                    )}
+                    {verdictText && (
+                      <p className={'verdict' + (right ? ' good' : picked === null ? '' : ' bad')} {...dirProps(verdictText)}>{verdictText}</p>
+                    )}
+                    {/* مفيش وعد فاضي: العنوان والعدد بيظهروا بس لو فيه خطوات فعلية */}
+                    <section className="sx">
+                      {steps.length > 0 && (
+                        <div className="sx-head">
+                          <h2>الحل خطوة بخطوة</h2>
+                          <span className="sx-n">{`${ar(steps.length)} خطوات`}</span>
+                        </div>
+                      )}
+                      {steps.length > 0
+                        ? steps.map((st, si) => (
+                            <div className="sx-step" key={si}>
+                              <span className="n" aria-hidden="true">{ar(si + 1)}</span>
+                              <p {...dirProps(st)}>{st}</p>
+                            </div>
+                          ))
+                        : <p className="sx-note">الخطوات مش متاحة للسؤال ده — الإجابة النهائية تحت.</p>}
+                      {clean(q.final || '') && (
+                        <div className="sx-final"><b>الإجابة النهائية</b><span {...dirProps(String(q.final || ''))}>{clean(q.final)}</span></div>
+                      )}
+                    </section>
                   </div>
                 )}
                 <div className="pbtns">
@@ -238,10 +269,34 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                   {mode === 'exam' && i === total - 1 && <button className="btn" type="button" onClick={() => { const left = total - done; if (left > 0 && !window.confirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`)) return; submitExam(); }}>سلّم الامتحان</button>}
                   {mode === 'training' && !open && !mcq && <button className="btn" type="button" onClick={() => reveal(i)}>شوف الحل والإجابة</button>}
                   {mode === 'training' && open && <button className="btn" type="button" onClick={() => next(i)}>{i === total - 1 ? 'شوف النتيجة' : 'السؤال التالي'}</button>}
+                  {/* الزرار التاني الكبير: رجوع لأسئلة الباب نفسه — نفس مكان «التالي» في صفحة السؤال */}
+                  <a className="btn ghost2" href={chapterHref}>{chapterName ? `أسئلة ${chapterName}` : 'أسئلة الباب'}</a>
                 </div>
               </section>
             );
           })}
+        </div>
+      )}
+
+      {!state.fin && (
+        <div className="pfoot">
+          {/* كور أرقام أسئلة التدريب: أخضر صح · أحمر غلط · رمادي لسه */}
+          <div className="q-dots" dir="ltr" aria-label="أسئلة التدريب">
+            {items.map((q, i) => {
+              const p = state.a[q.id];
+              const answered = p !== undefined && p !== -1;
+              const ok = answered && String(p) === String(q.answer);
+              return (
+                <button key={q.id} type="button"
+                  className={'q-dot' + (answered ? (ok ? ' is-right' : ' is-wrong') : '') + (i === idx ? ' is-now' : '')}
+                  aria-label={`سؤال ${ar(i + 1)}`}
+                  aria-current={i === idx ? 'true' : undefined}
+                  onClick={() => goTo(i)}>{ar(i + 1)}</button>
+              );
+            })}
+          </div>
+          <p className="pcount2">{`سؤال ${ar(idx + 1)} من ${ar(total)}`}{mode !== 'exam' ? ` · ${ar(score)} صح` : ''}</p>
+          <button type="button" className="q-enough" onClick={() => { persist({ ...state, fin: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>كفاية كدا</button>
         </div>
       )}
 
