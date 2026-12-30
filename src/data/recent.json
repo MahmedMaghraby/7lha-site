@@ -1,56 +1,56 @@
 [
   {
-    "id": "paper-acc-ar-week-5-assess-3",
-    "title": "الأسبوع ٥ — تقييم أسبوعي (نموذج ج)",
+    "id": "paper-acc-ar-week-6-assess-3",
+    "title": "الأسبوع ٦ — تقييم أسبوعي (نموذج ج)",
     "body": "المحاسبة (بكالوريا)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-10-b",
-    "title": "Week 10 — Weekly Assessment (Group B)",
+    "id": "paper-acc-ar-week-6-assess-2",
+    "title": "الأسبوع ٦ — تقييم أسبوعي (نموذج ب)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-6-assess",
+    "title": "الأسبوع ٦ — تقييم أسبوعي (نموذج أ)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-6-home-2",
+    "title": "الأسبوع ٦ — أداء منزلي (الفترة الثانية)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-6-home-1",
+    "title": "الأسبوع ٦ — أداء منزلي (الفترة الأولى)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-math-en-week-11-class-1",
+    "title": "Week 11 — Class Performance 1 (The Remainder Theorem 1)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-10-c",
-    "title": "Week 10 — Weekly Assessment (Group C)",
+    "id": "paper-math-en-week-11-home-1",
+    "title": "Week 11 — Homework 1 (The Remainder Theorem 1)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-10-class-1",
-    "title": "Week 10 — Class Performance 1 (Roots and Coefficients 1)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-10-home-1",
-    "title": "Week 10 — Homework 1 (Roots and Coefficients 1)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-10-class-2",
-    "title": "Week 10 — Class Performance 2 (Roots and Coefficients 2)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-10-home-2",
-    "title": "Week 10 — Homework 2 (Roots and Coefficients 2)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-10-class-3",
-    "title": "Week 10 — Class Performance 3 (Factorisation of Quadratic Expressions)",
+    "id": "paper-math-en-week-11-class-2",
+    "title": "Week 11 — Class Performance 2 (The Remainder Theorem 2)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
