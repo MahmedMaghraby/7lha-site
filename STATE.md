@@ -34,3 +34,8 @@ Rules that came out of real failures. Each one is here because something broke w
   from the snapshot on every build, so it is gitignored and the snapshot is the only committed copy.
 - **Write the snapshot atomically.** tmp + rename in the same folder: an interrupted pull must leave
   the previous snapshot, never half a file for the next build to read.
+
+- **An unread CI setting is a design constraint, not a question for the owner.** The build command
+  in the Cloudflare dashboard could not be read from outside, so `publish` was made to pull only
+  when the snapshot is missing or over 24 hours old. Now `build` and `publish` both end up reading
+  the committed snapshot, and no deploy pulls 17 MB just to throw the result away.

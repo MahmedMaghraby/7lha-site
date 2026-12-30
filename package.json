@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "build:local": "astro build",
     "content:pull": "node tools/fetch-content.mjs",
-    "publish": "node tools/fetch-content.mjs && astro build"
+    "publish": "node tools/fetch-content.mjs --if-stale && astro build"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",

@@ -149,7 +149,26 @@ const main = async () => {
   // database sees nothing; `npm run content:pull` refreshes the snapshot. The build prints the
   // snapshot's date, so a stale one is visible instead of silent.
   const wantSnapshot = process.env.CONTENT_FROM_SNAPSHOT === '1' || process.argv.includes('--from-snapshot');
-  const preferSnapshot = process.argv.includes('--prefer-snapshot') && fs.existsSync(SNAPSHOT_FILE);
+  // `npm run publish` كان بيسحب في كل مرة، والبناء بقى بيقرا السنابشوت. عشان الأمر اللي
+  // في لوحة Cloudflare مايفرقش بين build وpublish، --if-stale بيسحب **بس** لما السنابشوت
+  // يكون مش موجود أو أقدم من ٢٤ ساعة؛ غير كده بيبني من السنابشوت زي build بالظبط.
+  // السحب اليومي بيجدد built_at، فالمدة بتتجدد من نفسها.
+  const STALE_HOURS = 24;
+  const ifStale = process.argv.includes('--if-stale');
+  let snapshotFresh = false;
+  if (ifStale && fs.existsSync(SNAPSHOT_FILE)) {
+    try {
+      const meta = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf8'));
+      const ageHours = (Date.now() - Date.parse((meta && meta.built_at) || 0)) / 36e5;
+      snapshotFresh = Number.isFinite(ageHours) && ageHours <= STALE_HOURS;
+      console.log(`[content] --if-stale: the snapshot is ${Number.isFinite(ageHours) ? Math.round(ageHours) + 'h' : 'of unknown age'} old — ${snapshotFresh ? 'using it, the database will not be read' : 'pulling, it is older than ' + STALE_HOURS + 'h'}`);
+    } catch (e) {
+      console.warn('[content] --if-stale: the snapshot could not be read, pulling instead:', e.message);
+    }
+  } else if (ifStale) {
+    console.log('[content] --if-stale: there is no snapshot yet — pulling');
+  }
+  const preferSnapshot = (process.argv.includes('--prefer-snapshot') || snapshotFresh) && fs.existsSync(SNAPSHOT_FILE);
   if (wantSnapshot || preferSnapshot) {
     if (!fs.existsSync(SNAPSHOT_FILE)) {
       console.error('[content] a snapshot build was asked for but tools/content-snapshot.json is missing; run: npm run content:pull');
