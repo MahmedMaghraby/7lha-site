@@ -29,7 +29,7 @@ export const SUBJECTS = {
   'lang1-bac2': S('lang1-bac2', 'english_l1_bac2', null, 'اللغة الأجنبية الأولى'),
   'history-bac2': S('history-bac2', 'egyptian_history_bac2', null, 'التاريخ المصري'),
   'physics-bac2': S('physics-bac2', 'physics_bac2', 'physics_bac2_en', 'الفيزياء'),
-  'math-bac2': S('math-bac2', 'math_bac2', 'math_bac2_en', 'الرياضيات'),
+  'math-bac2': S('math-bac2', 'math_bac2', null, 'الرياضيات'),
   'chemistry-bac2': S('chemistry-bac2', 'chemistry_bac2_ar', 'chemistry_bac2_en', 'الكيمياء'),
   accounting: S('accounting', null, null, 'المحاسبة'),
   'business-admin': S('business-admin', null, null, 'إدارة الأعمال'),

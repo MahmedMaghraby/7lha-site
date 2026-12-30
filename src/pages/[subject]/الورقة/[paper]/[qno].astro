@@ -205,7 +205,12 @@ const jsonld = singleQuestionLd(q, {
   });
 })();
 </script>
-<!-- العدّاد والمؤقت اتشالوا من فوق: نفس ترتيب Practice، السؤال يبدأ عالي. -->
+<div class="qc-details" dir={isEn ? 'ltr' : 'rtl'}>
+  <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
+  <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
+  <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
+  <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
+</div>
 <button type="button" class="q-enough" id="enoughBtn">{isEn ? 'That is enough' : 'كفاية كدا'}</button>
 <div class="q-enough-panel" id="enoughPanel" hidden role="status">
   <p class="q-enough-h" id="enoughTitle"></p>
