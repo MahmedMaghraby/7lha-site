@@ -2,9 +2,10 @@
 // كارت السؤال: شيبس التعريف + نص السؤال، وبعده الشكل والاختيارات والأفعال
 // كـslots. نفس الـclass names القديمة عشان سكربت الصفحة يفضل شغال.
 import { dirProps } from '../lib/bidi.js';
-const { chips = [], questionHtml, isEn = false, dispute = null } = Astro.props;
+const { chips = [], questionHtml, isEn = false, dispute = null, backHref = null, backLabel = 'ارجع' } = Astro.props;
 ---
 <article class="qc qc-card" dir={isEn ? 'ltr' : 'rtl'}>
+  {backHref && <a class="qc-back-inline" href={backHref} aria-label={backLabel} title={backLabel}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg></a>}
   <div class="qc-meta">
     {chips.map((c) => (
       c.href
@@ -24,6 +25,16 @@ const { chips = [], questionHtml, isEn = false, dispute = null } = Astro.props;
 </article>
 
 <style>
+  /* سهم الرجوع صغير ولازق، من غير شريط فاضي فوق السؤال */
+  .qc-back-inline {
+    display: inline-grid; place-items: center;
+    width: 26px; height: 26px; margin: 0 0 6px;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text-muted);
+    text-decoration: none;
+  }
+  .qc-back-inline svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .qc-back-inline:hover { color: var(--text); border-color: var(--border-strong); }
   .qc-dispute {
     margin: 6px 0 0;
     font-size: .82rem;

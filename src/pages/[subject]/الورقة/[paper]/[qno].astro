@@ -88,13 +88,11 @@ const jsonld = singleQuestionLd(q, {
   ogType="article" ogImage={img || undefined}>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 {needsTex && <link rel="stylesheet" href="/katex/katex.min.css" />}
-<div class="qc-head" dir={isEn ? 'ltr' : 'rtl'}>
-  <a class="qc-back" href={paperUrl(q.subject, q.paper)} aria-label={isEn ? 'Back to the paper' : 'ارجع للورقة'}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
-  </a>
-</div>
+
 
 <QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
+  backHref={paperUrl(q.subject, q.paper)}
+  backLabel={isEn ? 'Back to the paper' : 'ارجع للورقة'}
   dispute={q.disputed ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
   {img && (
     <Fragment slot="figure">
