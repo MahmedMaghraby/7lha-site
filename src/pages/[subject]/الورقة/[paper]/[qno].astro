@@ -91,8 +91,6 @@ const jsonld = singleQuestionLd(q, {
 
 
 <QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
-  backHref={paperUrl(q.subject, q.paper)}
-  backLabel={isEn ? 'Back to the paper' : 'ارجع للورقة'}
   dispute={q.disputed ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
   {img && (
     <Fragment slot="figure">
@@ -181,13 +179,29 @@ const jsonld = singleQuestionLd(q, {
     <a class="q-dot" href={questionUrl(x)} data-qid={x.id} aria-label={`سؤال ${num(x.qno, q.subject)}`}>{ar(x.qno)}</a>
   ))}
 </div>
-<script is:inline define:vars={{ dotPrefix: 'halha:q:' }}>
+
+<script is:inline define:vars={{ dotPrefix: 'halha:q:', paperTotal: paperQs.length }}>
 (function(){
   var bar=document.getElementById('qDots'); if(!bar) return;
   [].slice.call(bar.querySelectorAll('.q-dot')).forEach(function(a){
     var v=null; try{ v=localStorage.getItem(dotPrefix+a.getAttribute('data-qid')); }catch(e){}
     if(v==='r') a.classList.add('is-right');
     else if(v==='w') a.classList.add('is-wrong');
+  });
+  var btn=document.getElementById('enoughBtn'), panel=document.getElementById('enoughPanel');
+  var t=document.getElementById('enoughTitle'), sub=document.getElementById('enoughSub');
+  if(btn&&panel&&t&&sub) btn.addEventListener('click',function(){
+    var r=0,w=0;
+    [].slice.call(bar.querySelectorAll('.q-dot')).forEach(function(a){
+      var v=null; try{ v=localStorage.getItem(dotPrefix+a.getAttribute('data-qid')); }catch(e){}
+      if(v==='r') r++; else if(v==='w') w++;
+    });
+    var AR='٠١٢٣٤٥٦٧٨٩';
+    var ar=function(n){ return String(n).replace(/[0-9]/g,function(d){return AR[+d]}); };
+    t.textContent='جاوبت '+ar(r+w)+' من '+ar(paperTotal)+' سؤال';
+    sub.textContent='صح '+ar(r)+' · غلط '+ar(w)+' · لسه '+ar(Math.max(0,paperTotal-r-w));
+    panel.hidden=false;
+    btn.hidden=true;
   });
 })();
 </script>
@@ -197,6 +211,12 @@ const jsonld = singleQuestionLd(q, {
   <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
   <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
 </div>
+<button type="button" class="q-enough" id="enoughBtn">{isEn ? 'That is enough' : 'كفاية كدا'}</button>
+<div class="q-enough-panel" id="enoughPanel" hidden role="status">
+  <p class="q-enough-h" id="enoughTitle"></p>
+  <p class="q-enough-s" id="enoughSub"></p>
+</div>
+
 
 
 {(solBlocks.length > 0 || isEssay) ? (
@@ -413,6 +433,12 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-next:active{transform:translateY(1px)}
 .q-nav{margin-top:22px}
 /* كور أرقام أسئلة الورقة: أخضر صح · أحمر غلط · رمادي لسه */
+
+.q-enough{display:block;width:100%;margin:14px 0 0;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.q-enough:hover{border-color:var(--border-strong)}
+.q-enough-panel{margin:10px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-soft)}
+.q-enough-h{margin:0 0 4px;font-size:.95rem;font-weight:700;color:var(--ink)}
+.q-enough-s{margin:0;font-size:.85rem;color:var(--ink2)}
 .q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 2px 0;max-width:760px}
 .q-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font-size:11.5px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
 .q-dot:hover{border-color:var(--border-strong);color:var(--ink)}
