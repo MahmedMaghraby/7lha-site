@@ -1,5 +1,12 @@
 [
   {
+    "id": "paper-math_moe2025_applied_first",
+    "title": "الدور الأول ٢٠٢٥",
+    "body": "الرياضيات التطبيقية",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
     "id": "paper-math_moe2023_applied_statics_second",
     "title": "الدور الثاني ٢٠٢٣",
     "body": "الرياضيات التطبيقية",
@@ -45,13 +52,6 @@
     "id": "paper-geography_2021_first_session",
     "title": "الدور الأول ٢٠٢١",
     "body": "الجغرافيا",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-arabic_2026_first_session",
-    "title": "الدور الأول ٢٠٢٦",
-    "body": "اللغة العربية",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
