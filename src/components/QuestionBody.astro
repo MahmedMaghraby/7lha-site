@@ -19,12 +19,15 @@ const { q, chapter, paper, year = '', pos, total, prev, next, related = [], chap
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (c) => ESC[c] || c;
 // حروف/رموز بتبدأ المقطع الرياضي وتكمّله
-const CORE = /[0-9A-Za-z\u00b2\u00b3\u00b9\u2070-\u209f+\-*/=^()[\]{}<>·×÷±−≈≤≥∫√∑∏∞πθωΩΔαβγλμσφτν°′″]/;
+// نسخة مطابقة لـsrc/lib/bidi.js — الصفحة دي بتحمل نسختها المحلية والـimport ميت.
+// أي تعديل في العزل لازم يتعمل في الاتنين، وإلا الصفحة تفضل بالسلوك القديم.
+const CORE = /[0-9A-Za-z\u0660-\u0669\u06f0-\u06f9\u066b\u066c\u00b2\u00b3\u00b9\u2070-\u209f+\-*/=^()[\]{}<>·×÷±−≈≤≥∫√∑∏∞πθωΩΔαβγλμσφτν°′″]/;
 // علامات بتكمّل المقطع بس مابتبدأهوش (`.` في «4.0»، `:` بعد كلمة عربي)
 const SOFT = /[.,:;!%|_&$#@~'’"“”]/;
 const SPACE = /[ \t\u00a0]/;
 const AR_LETTER = /[\u0621-\u064a]/;
 const LATIN_OR_DIGIT = /[A-Za-z0-9]/;
+const NEEDS_ISO = /[A-Za-z0-9\u0660-\u0669\u06f0-\u06f9≤≥<>−]/;
 
 // `^` + الرمز اللي بعده، أو `^(...)` بالقوس اللي جواه. مش أس ⇒ null ويفضل زي ما هو.
 const readExp = (s, i) => {
@@ -98,7 +101,7 @@ const mathHtml = (input) => {
     let trail = '';
     while (seg.length && /[.,:;!?،؛؟]/.test(seg[seg.length - 1])) { trail = seg[seg.length - 1] + trail; seg = seg.slice(0, -1); }
     out += esc(lead);
-    if (seg) out += LATIN_OR_DIGIT.test(seg) ? '<bdi dir="ltr">' + sup(seg) + '</bdi>' : sup(seg);
+    if (seg) out += NEEDS_ISO.test(seg) ? '<bdi dir="ltr">' + sup(seg) + '</bdi>' : sup(seg);
     out += esc(trail);
     i = j;
   }
