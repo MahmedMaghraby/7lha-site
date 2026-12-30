@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-acc-en-week-1-home-2",
-    "title": "Week 1 — Home Performance (Second Period)",
-    "body": "Accounting (Baccalaureate)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-acc-en-week-1-home-1",
-    "title": "Week 1 — Home Performance (First Period)",
-    "body": "Accounting (Baccalaureate)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-phys-week-2-home-2",
-    "title": "phys-week-2-home-2",
+    "id": "paper-phys-week-15-home-2",
+    "title": "phys-week-15-home-2",
     "body": "Physics (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-phys-week-2-home-1",
-    "title": "phys-week-2-home-1",
+    "id": "paper-phys-week-15-class-2",
+    "title": "phys-week-15-class-2",
     "body": "Physics (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-phys-week-2-class-2",
-    "title": "phys-week-2-class-2",
+    "id": "paper-phys-week-15-home-1",
+    "title": "phys-week-15-home-1",
     "body": "Physics (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-phys-week-2-class-1",
-    "title": "phys-week-2-class-1",
+    "id": "paper-phys-week-15-class-1",
+    "title": "phys-week-15-class-1",
     "body": "Physics (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-fr1_book_2027_l9-1",
-    "title": "Livre de l'élève — Leçon 9",
-    "body": "اللغة الفرنسية (لغة أولى)",
+    "id": "paper-phys-week-14-home-2",
+    "title": "phys-week-14-home-2",
+    "body": "Physics (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-fr1_book_2027_l8-1",
-    "title": "Livre de l'élève — Leçon 8",
-    "body": "اللغة الفرنسية (لغة أولى)",
+    "id": "paper-phys-week-14-class-2",
+    "title": "phys-week-14-class-2",
+    "body": "Physics (Baccalaureate)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-phys-week-14-home-1",
+    "title": "phys-week-14-home-1",
+    "body": "Physics (Baccalaureate)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-phys-week-14-class-1",
+    "title": "phys-week-14-class-1",
+    "body": "Physics (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
