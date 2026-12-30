@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-statistics_2018_first_session",
-    "title": "statistics_2018_first_session",
-    "body": "الإحصاء",
+    "id": "paper-acc-en-week-1-home-2",
+    "title": "Week 1 — Home Performance (Second Period)",
+    "body": "Accounting (Baccalaureate)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-fr1_book_2027_l3-1",
-    "title": "Livre de l'élève — Leçon 3",
+    "id": "paper-acc-en-week-1-home-1",
+    "title": "Week 1 — Home Performance (First Period)",
+    "body": "Accounting (Baccalaureate)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-phys-week-2-home-2",
+    "title": "phys-week-2-home-2",
+    "body": "Physics (Baccalaureate)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-phys-week-2-home-1",
+    "title": "phys-week-2-home-1",
+    "body": "Physics (Baccalaureate)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-phys-week-2-class-2",
+    "title": "phys-week-2-class-2",
+    "body": "Physics (Baccalaureate)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-phys-week-2-class-1",
+    "title": "phys-week-2-class-1",
+    "body": "Physics (Baccalaureate)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-fr1_book_2027_l9-1",
+    "title": "Livre de l'élève — Leçon 9",
     "body": "اللغة الفرنسية (لغة أولى)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-fr1_book_2027_l2-1",
-    "title": "Cahier d'exercices — Leçon 2",
+    "id": "paper-fr1_book_2027_l8-1",
+    "title": "Livre de l'élève — Leçon 8",
     "body": "اللغة الفرنسية (لغة أولى)",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-it_l2_bac2_w09",
-    "title": "it_l2_bac2_w09",
-    "body": "اللغة الإيطالية L2 (بكالوريا) — الصف الثاني الثانوي",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-it_l2_bac2_w08",
-    "title": "it_l2_bac2_w08",
-    "body": "اللغة الإيطالية L2 (بكالوريا) — الصف الثاني الثانوي",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-it_l2_bac2_w07",
-    "title": "it_l2_bac2_w07",
-    "body": "اللغة الإيطالية L2 (بكالوريا) — الصف الثاني الثانوي",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-it_l2_bac2_w06",
-    "title": "it_l2_bac2_w06",
-    "body": "اللغة الإيطالية L2 (بكالوريا) — الصف الثاني الثانوي",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-it_l2_bac2_w05",
-    "title": "it_l2_bac2_w05",
-    "body": "اللغة الإيطالية L2 (بكالوريا) — الصف الثاني الثانوي",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }

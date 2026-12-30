@@ -474,6 +474,10 @@ const main = async () => {
   // mark scheme of its own. Hidden here, never deleted: the rows stay in the database, the old
   // links keep resolving, and taking a slug off this list puts the paper back in the next build.
   const hiddenPapers = new Set([
+    // أوراق تانية/مكررة: أسئلتها اتوزّعت على الأوراق الجديدة في نفس الأسبوع،
+    // فإظهارها بيعرض نفس السؤال مرتين على الطالب. الصفوف تفضل في الداتابيز.
+    'phys-week-4-class-2', 'phys-week-4-home-2',
+    'phys-week-5-class-2', 'phys-week-5-home-2',
     // نسخة معاد نشرها من ورقة وزارة، مالهاش مفتاح خاص بيها وبتقسّم اختيار الطالب.
     'physics_2023_first_session',
     // ورقة فاضية تمامًا (صفر سؤال): صفحة بتفتح على لا شيء أسوأ من صفحة مش موجودة.
