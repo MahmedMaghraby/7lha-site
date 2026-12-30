@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-math-en-week-16-home-4b",
-    "title": "Week 16 — Homework 4b (Circles Through Intersection Points)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-16-a",
-    "title": "Week 16 — Weekly Assessment (Group A)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-16-c",
-    "title": "Week 16 — Weekly Assessment (Group C)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-16-class-5",
-    "title": "Week 16 — Class Performance 5 (Circle Through Two Circles’ Intersections)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-16-home-5",
-    "title": "Week 16 — Homework 5 (Line Through Two Circles’ Intersections)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-16-b",
-    "title": "Week 16 — Weekly Assessment (Group B)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-acc-ar-month-2",
-    "title": "تدريبات الشهر الثاني",
+    "id": "paper-acc-ar-week-15-home-2",
+    "title": "الأسبوع ١٥ — أداء منزلي (الفترة الثانية)",
     "body": "المحاسبة (بكالوريا)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-acc-ar-week-12-assess-3",
-    "title": "الأسبوع ١٢ — تقييم أسبوعي (نموذج ج)",
+    "id": "paper-acc-ar-week-15-home-1",
+    "title": "الأسبوع ١٥ — أداء منزلي (الفترة الأولى)",
     "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-14-assess-3",
+    "title": "الأسبوع ١٤ — تقييم أسبوعي (نموذج ج)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-14-assess-2",
+    "title": "الأسبوع ١٤ — تقييم أسبوعي (نموذج ب)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-14-assess",
+    "title": "الأسبوع ١٤ — تقييم أسبوعي (نموذج أ)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-physics_2026_sample_exams_en",
+    "title": "اختبار استرشادي ٢٠٢٦ — الفيزياء",
+    "body": "Physics",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-physics_2026_first_session_en",
+    "title": "دور أول ٢٠٢٦",
+    "body": "Physics",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-physics_2025_sample_exams_en",
+    "title": "اختبار استرشادي ٢٠٢٥ — الفيزياء",
+    "body": "Physics",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
