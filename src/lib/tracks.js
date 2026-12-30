@@ -23,6 +23,11 @@ export const SUBJECTS = {
   geography: S('geography', 'geography', null, 'الجغرافيا'),
   statistics: S('statistics', 'statistics', 'statistics_en', 'الإحصاء'),
   'programming-ai': S('programming-ai', 'programming-ai', 'programming-ai_en', 'البرمجة والذكاء الاصطناعي'),
+  // الاقتصاد: مادة أساسية ١٠٠ درجة في بكالوريا مسار الأعمال (قرار ١٥٠/٢٠٢٦) ومش عندنا
+  // منها ولا سؤال. السلاج فاضي بالقصد: المادة بتظهر «قريبًا» في المسار، ومفيش
+  // صفحة بتتبني لحد ما يبقى فيه محتوى — مادة فاضية بتفتح على لا شيء أسوأ من «قريبًا».
+  // أول ما تنزل أوراقها، السلاج بيتحط هنا وتظهر لوحدها.
+  economics: S('economics', null, null, 'الاقتصاد'),
 
   // اللغات الأجنبية الثانية (ثانوية عامة) — الطالب بيختار واحدة بس، فكل لغة
   // مادة اختيارية لوحدها. اللغة مش شعبة ولا مسار، فكلها هنا بمفتاح مستقل.
@@ -119,7 +124,7 @@ const BRANCHES = [
       SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
   branch('bac-biz', 'الأعمال', 'bac2',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS.accounting, SUBJECTS['business-admin'], SUBJECTS['financial-literacy'],
+    [SUBJECTS.economics, SUBJECTS.accounting, SUBJECTS['business-admin'], SUBJECTS['financial-literacy'],
       SUBJECTS['french-first-bac2'], SUBJECTS['french-second-bac2'], SUBJECTS['italian-bac2'],
       SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2']]),
   branch('bac-arts', 'الآداب والفنون', 'bac2',
