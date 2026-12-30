@@ -1,5 +1,12 @@
 [
   {
+    "id": "paper-math_2023_second_session",
+    "title": "دور ثاني ٢٠٢٣",
+    "body": "الرياضيات البحتة",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
     "id": "paper-math_moe2026_pure_model7",
     "title": "نموذج استرشادي ٢٠٢٦ (7)",
     "body": "الرياضيات البحتة",
@@ -45,13 +52,6 @@
     "id": "paper-biology_model_1_2026",
     "title": "نموذج استرشادي ٢٠٢٦ (١)",
     "body": "الأحياء",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-arabic_2026_model2",
-    "title": "نموذج استرشادي ٢٠٢٦ (2)",
-    "body": "اللغة العربية",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
