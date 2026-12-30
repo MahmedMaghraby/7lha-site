@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-statistics_2025_first_session",
-    "title": "دور أول ٢٠٢٥",
-    "body": "الإحصاء",
+    "id": "paper-physics_en_model4",
+    "title": "اختبار تدريبي ٢٠٢٦ (٤)",
+    "body": "Physics",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-chem_2025_sample_exams_en",
-    "title": "النماذج الاسترشادية ٢٠٢٥",
-    "body": "Chemistry",
+    "id": "paper-physics_en_model5",
+    "title": "اختبار تدريبي ٢٠٢٦ (٥)",
+    "body": "Physics",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-chem_2025_sample_exams",
-    "title": "النماذج الاسترشادية ٢٠٢٥",
-    "body": "الكيمياء",
+    "id": "paper-physics_en_model8",
+    "title": "اختبار تدريبي ٢٠٢٦ (٨)",
+    "body": "Physics",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-biology_en_model3",
-    "title": "النموذج الاسترشادي الثالث ٢٠٢٦ — Biology (لغات)",
+    "id": "paper-biology_en_model4",
+    "title": "النموذج الاسترشادي الرابع ٢٠٢٦ — Biology (لغات)",
     "body": "Biology",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-chem_2023_trial_march",
-    "title": "تجريبي مارس ٢٠٢٣",
-    "body": "الكيمياء",
+    "id": "paper-de_l2_bac2_m5w9",
+    "title": "الوحدة 5/الأسبوع 9 — مهام وتقييمات",
+    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-chem_2021_trial_june",
-    "title": "تجريبي يونيو ٢٠٢١",
-    "body": "الكيمياء",
+    "id": "paper-de_l2_bac2_m5w6",
+    "title": "الوحدة 5/الأسبوع 6 — مهام وتقييمات",
+    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-chem_2021_trial_may",
-    "title": "تجريبي مايو ٢٠٢١",
-    "body": "الكيمياء",
+    "id": "paper-de_l2_bac2_m5w7",
+    "title": "الوحدة 5/الأسبوع 7 — مهام وتقييمات",
+    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-fr_l1_bac2_w6-cls",
-    "title": "الأسبوع 6 — مهمة الصف",
-    "body": "اللغة الفرنسية L1 (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-de_l2_bac2_m5w3",
+    "title": "الوحدة 5/الأسبوع 3 — مهام وتقييمات",
+    "body": "اللغة الألمانية L2 (بكالوريا) — الصف الثاني الثانوي",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
