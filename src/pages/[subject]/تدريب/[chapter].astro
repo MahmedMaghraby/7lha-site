@@ -3,7 +3,7 @@ import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import { dirProps } from '../../../lib/bidi.js';
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
-import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, chapterUrl, practiceUrl, ar, num, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
+import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, chapterUrl, practiceUrl, ar, num, unitWord, subjectPath, slug, gradeShort, paperShortLabel } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 
 export function getStaticPaths() {
@@ -16,7 +16,7 @@ const info = subjectInfo(sid);
 const chapters = chaptersOf(sid);
 const c = chapters.find((x) => x.id === chId);
 const list = chapterQuestions(sid, c.id);
-const questions = list.map(qForClient);
+const questions = list.map((q) => ({ ...qForClient(q), paperLabel: q.paper ? paperShortLabel(q.paper) : '' }));
 const isEn = isEnglishSubject(sid);
 const anyMcq = list.some((q) => q.type !== 'essay' && (q.choices || []).filter((x) => x !== null && String(x).trim() !== '').length > 0);
 ---

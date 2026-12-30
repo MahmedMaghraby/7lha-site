@@ -18,7 +18,7 @@ const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const label = paperCleanLabel(pid);
 const list = paperQuestions(pid);
-const items = list.map(qForClient);
+const items = list.map((q) => ({ ...qForClient(q), paperLabel: label }));
 const held = heldCountOfPaper(pid);
 // إجمالي درجات الورقة من درجات أسئلتها (لو الورقة مطبوعة بدرجات).
 const paperMarks = list.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);

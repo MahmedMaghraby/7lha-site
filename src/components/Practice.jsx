@@ -42,6 +42,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [started, setStarted] = useState(!gate);
   // «كفاية كدا»: الطالب بيقفل الجلسة قبل ما يخلص الورقة، فيشوف نتيجته زي ما خلّصها
   const [stopped, setStopped] = useState(false);
+  // «الشرح» كلمة تحت الاختيارات — بتفتح الكارت، مش بيظهر لوحده
+  const [solOpen, setSolOpen] = useState(false);
   // بوب أب «كمّل ولا ابدأ من جديد»: null = مفيش اختيار لسه
   const [resumeAsk, setResumeAsk] = useState(false);
   const [pos, setPos] = useState(0);
@@ -143,7 +145,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, i, String(i) === String(q.answer));
   };
 
-  const go = (p) => { setPos(p); setHintOpen(false); setNoteOpen(false); setReported(''); window.scrollTo(0, 0); };
+  const go = (p) => { setPos(p); setHintOpen(false); setNoteOpen(false); setReported(''); setSolOpen(false); window.scrollTo(0, 0); };
 
   if (!total) return <p className="q-sub">مفيش أسئلة هنا لسه.</p>;
 
@@ -231,33 +233,30 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     setTimeout(() => { closeReport(); }, 1400);
   };
 
+  // عنوان الدرس في سطر واحد + بوكسات المصدر (٣ بالكتير)
+  const lessonTitle = (q && q.lesson && q.lesson.title) ? String(q.lesson.title) : '';
+  const chips = Array.from(new Set([q && q.paperLabel, q && q.sourceLabel].filter(Boolean))).slice(0, 3);
+
   return (
     <div className="q-prac" data-ready={ready ? '1' : '0'}>
-      <div className="q-bar">
-        <span>سؤال {ar(pos + 1)} من {ar(total)}</span>
-        <span className="q-clock" aria-label="وقت الجلسة">{clock}</span>
-        <span>{ar(score)} صح</span>
+      {/* رأس خفيف: عنوان الدرس في سطر واحد، وبعده بوكسات المصدر — مفيش عدّاد
+          ولا وقت ولا شريط أرقام فوق، عشان السؤال يبدأ عالي في الشاشة. */}
+      <div className="q-head">
+        {lessonTitle && <h1 className="q-lesson" title={lessonTitle}>{lessonTitle}</h1>}
+        {chips.length > 0 && (
+          <div className="q-chips">
+            {chips.map((c) => <span className="q-chip" key={c}>{c}</span>)}
+          </div>
+        )}
       </div>
-      {/* شريط أرقام أسئلة السيشن: أخضر صح، أحمر غلط، باهت لسه */}
-      <div className="q-strip" role="tablist" aria-label="أسئلة السيشن">
-        {questions.map((qq, i) => {
-          const a = answers[qq.id];
-          const done = a !== undefined;
-          const ok = done && (qq.type === 'essay' ? Number(a) > 0 : String(a) === String(qq.answer));
-          const cls = 'q-strip-n' + (done ? (ok ? ' is-ok' : ' is-no') : '') + (i === pos ? ' is-now' : '');
-          return (
-            <button
-              key={qq.id}
-              type="button"
-              className={cls}
-              aria-current={i === pos ? 'true' : undefined}
-              onClick={() => go(i)}
-            >
-              {ar(i + 1)}
-            </button>
-          );
-        })}
-      </div>
+      {q.note ? (
+        <>
+          <button type="button" className="q-notebtn" aria-expanded={noteOpen} onClick={() => setNoteOpen(!noteOpen)}>نوت</button>
+          {noteOpen && <div className="q-notebox"><p>{q.note}</p></div>}
+        </>
+      ) : null}
+      <h2 className="q-qt" {...dirProps(q.text)} dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />
+      {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
       <div className="q-actions">
         {!hideHint && (
         <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} aria-label="تلميح" title="تلميح">
@@ -271,14 +270,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
         </button>
       </div>
-      {q.note ? (
-        <>
-          <button type="button" className="q-notebtn" aria-expanded={noteOpen} onClick={() => setNoteOpen(!noteOpen)}>نوت</button>
-          {noteOpen && <div className="q-notebox"><p>{q.note}</p></div>}
-        </>
-      ) : null}
-      <h2 className="q-qt" {...dirProps(q.text)} dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />
-      {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
+
 
       {isEssay ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -366,7 +358,10 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           {thanks && <p className="q-thanks">شكرًا — وصلنا تبليغك.</p>}
         </div>
       </dialog>
-      {(solTxt || hintTxt) && has && (
+      {has && (solTxt || hintTxt) && !solOpen && (
+        <button type="button" className="q-solbtn" onClick={() => setSolOpen(true)} aria-expanded="false">الشرح</button>
+      )}
+      {solOpen && (solTxt || hintTxt) && has && (
         <section className="q-solcard" aria-label="الشرح">
           <div className="q-solhead"><h2>الشرح</h2></div>
           {solSteps.length > 0
