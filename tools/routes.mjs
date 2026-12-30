@@ -31,3 +31,9 @@ if (!fs.existsSync(path.join(process.cwd(), 'dist'))) {
 }
 fs.writeFileSync(out, JSON.stringify(rules, null, 2) + '\n');
 console.log(`[routes] wrote ${out} — ${rules.include.length} include rules (limit 100)`);
+
+// wrangler بيرفض يرفع مجلد dist/_worker.js كأصل ثابت (حماية من تسريب كود
+// السيرفر). الملف ده بيقول له يتجاهله — وهو فعلاً مش أصل، ده السكربت نفسه.
+const ignore = path.join(process.cwd(), 'dist', '.assetsignore');
+fs.writeFileSync(ignore, '_worker.js\n_routes.json\n');
+console.log('[routes] wrote dist/.assetsignore (_worker.js, _routes.json)');
