@@ -207,8 +207,14 @@ const jsonld = singleQuestionLd(q, {
   {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : 'خلصت'}</a>}
 </div>
 <div class="q-dots" id="qDots" dir="ltr" aria-label={isEn ? 'Questions in this paper' : 'أسئلة الورقة'}>
-  {paperQs.map((x) => (
-    <a class="q-dot" href={questionUrl(x)} data-qid={x.id} aria-label={`سؤال ${num(x.qno, q.subject)}`}>{ar(x.qno)}</a>
+  {paperQs.map((x, i) => (
+    // الشبكة بترقّم بترتيب الأزرار ١..N مش برقم السؤال المخزّن. لو الورقة فيها سؤال
+    // محجوب (رقمه مقطوع في الداتابيز) الترقيم كان بيقفز ويخلص أعلى من عدد الأسئلة،
+    // فالطالب يضغط رقم ويلاقي سؤال قبله. الرقم المطبوع بيتحط في التلميح.
+    <a class="q-dot" href={questionUrl(x)} data-qid={x.id}
+      aria-label={String(x.qno) === String(i + 1) ? `سؤال ${num(i + 1, q.subject)}` : `سؤال ${num(i + 1, q.subject)} (المطبوع ${num(x.qno, q.subject)})`}
+      title={String(x.qno) === String(i + 1) ? undefined : (isEn ? `Printed as Q${x.qno}` : `المطبوع في الورقة: سؤال ${num(x.qno, q.subject)}`)}
+    >{ar(i + 1)}</a>
   ))}
 </div>
 
