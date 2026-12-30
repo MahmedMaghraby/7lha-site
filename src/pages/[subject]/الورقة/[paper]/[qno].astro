@@ -223,8 +223,6 @@ const jsonld = singleQuestionLd(q, {
   <SolutionPanel
     title={solTitle}
     closeLabel={isEn ? 'Close' : 'اقفل الشرح'}
-    skipLabel={isEn ? 'Skip' : 'تخطي'}
-    skipHref={nb.next ? questionUrl(nb.next) : ''}
     steps={stepList(solBlocks)}
     otherSteps={stepList(otherBlocks)}
     hasOther={hasAr && hasEn}
@@ -818,7 +816,7 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};
 var solEl=document.getElementById('sol');
 var solBtn=document.getElementById('solBtn');
-function syncSolBtn(open){if(!solBtn)return;solBtn.setAttribute('aria-expanded',open?'true':'false');solBtn.textContent=open?'اقفل الشرح':'شوف الشرح';}
+function syncSolBtn(open){if(!solBtn)return;const set=document.querySelector('.q-solset');const en=!!(set&&set.dataset&&set.dataset.lang==='en');solBtn.setAttribute('aria-expanded',open?'true':'false');solBtn.textContent=open?(en?'Close explanation':'اقفل الشرح'):(en?'Show explanation':'شوف الشرح');}
 if(solBtn){solBtn.addEventListener('click',function(){if(!solEl)return;var open=solEl.hidden;solEl.hidden=!open;syncSolBtn(open);});}
 var eSolBtn=document.getElementById('essaySolBtn');
 if(eSolBtn){eSolBtn.addEventListener('click',function(){if(!solEl)return;var open=solEl.hidden;solEl.hidden=!open;syncSolBtn(open);eSolBtn.setAttribute('aria-expanded',open?'true':'false');eSolBtn.textContent=open?${JSON.stringify(isEn ? 'Hide model answer' : 'اقفل الإجابة النموذجية')}:${JSON.stringify(isEn ? 'Model answer' : 'الإجابة النموذجية')};});}
