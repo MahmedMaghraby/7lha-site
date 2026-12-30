@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-arabic_2026_r1",
+    "id": "paper-math_moe2026_pure_first",
     "title": "الدور الأول ٢٠٢٦",
-    "body": "اللغة العربية",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-arabic_2023_r2",
-    "title": "الدور الثاني ٢٠٢٣",
-    "body": "اللغة العربية",
+    "id": "paper-math_moe2025_pure_first",
+    "title": "الدور الأول 2025",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-arabic_2023_model",
-    "title": "النموذج الاسترشادي ٢٠٢٣",
-    "body": "اللغة العربية",
+    "id": "paper-math_moe2024_pure_second",
+    "title": "الدور الثاني 2024",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-spanish_2021_june_practice",
-    "title": "تدريب الوزارة — يونيو ٢٠٢١ (الإسبانية لغة ثانية)",
-    "body": "اللغة الإسبانية",
+    "id": "paper-math_moe2024_pure_first",
+    "title": "الدور الأول 2024",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-german_l2_2021_june_practice",
-    "title": "تدريب الوزارة — يونيو ٢٠٢١ (الإسبانية لغة ثانية)",
-    "body": "اللغة الإسبانية",
+    "id": "paper-math_moe2022_pure_second",
+    "title": "الدور الثاني 2022",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-italian_2021_june_practice",
-    "title": "تدريب الوزارة — يونيو ٢٠٢١ (الإيطالية لغة ثانية)",
-    "body": "اللغة الإيطالية",
+    "id": "paper-math_moe2022_pure_first",
+    "title": "الدور الأول 2022",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-german_l2_2021_june_practice",
-    "title": "تدريب الوزارة — يونيو ٢٠٢١ (الألمانية لغة ثانية)",
-    "body": "اللغة الألمانية",
+    "id": "paper-math_moe2021_pure_second",
+    "title": "الدور الثاني 2021",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-arabic_2026_model10",
-    "title": "النموذج الاسترشادي (١٠) ٢٠٢٦",
-    "body": "اللغة العربية",
+    "id": "paper-math_moe2021_pure_first",
+    "title": "الدور الأول 2021",
+    "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
