@@ -46,11 +46,24 @@ const anyMcq = list.some((q) => q.type !== 'essay' && (q.choices || []).filter((
   />
 </div>
 </Quiet>
+<script is:inline>
+  // أول ما الجلسة تبدأ، عنوان الباب ووصفه بيختفوا — السؤال هو اللي ياخد الشاشة.
+  (function () {
+    var head = document.querySelector('.prac .hd');
+    if (!head) return;
+    var hide = function () { if (document.querySelector('.q-prac')) { head.style.display = 'none'; return true; } return false; };
+    if (hide()) return;
+    var mo = new MutationObserver(function () { if (hide()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
 
 <style is:global>
-  .prac .hd{padding-top:18px}
-  .prac .hd .kicker{color:var(--gold);font-size:13px;letter-spacing:.02em}
-  .prac .hd h1{font-size:30px;line-height:1.3;margin:8px 0 6px}
-  .prac .hd .sub{color:var(--ink2);font-size:15px;line-height:1.8;margin:0 0 8px}
-  @media (min-width:768px){.prac .hd h1{font-size:34px}}
+  /* رأس الصفحة بياخد مساحة السؤال: صغّرناه، وبيختفي خالص أول ما الجلسة تبدأ
+     — نفس اللي بيحصل في صفحة الورقة، فالسؤال بيبدأ عالي في الشاشة. */
+  .prac .hd{padding-top:10px}
+  .prac .hd .kicker{color:var(--gold);font-size:12px;letter-spacing:.02em}
+  .prac .hd h1{font-size:21px;line-height:1.35;margin:6px 0 4px}
+  .prac .hd .sub{color:var(--ink2);font-size:14px;line-height:1.7;margin:0 0 4px}
+  @media (min-width:768px){.prac .hd h1{font-size:24px}}
 </style>
