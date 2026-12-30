@@ -92,6 +92,7 @@ const jsonld = singleQuestionLd(q, {
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
   </a>
 </div>
+
 <QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
   dispute={q.disputed ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
   {img && (
@@ -171,12 +172,7 @@ const jsonld = singleQuestionLd(q, {
 </dialog>
 
 </QuestionCard>
-
-<div class="qc-details" dir={isEn ? 'ltr' : 'rtl'}>
-  <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
-  <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
-  <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
-  <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
+<div class="qc-navrow" dir={isEn ? 'ltr' : 'rtl'}>
   {nb.prev ? (
     <a class="qc-nav" href={questionUrl(nb.prev)} aria-label={isEn ? 'Previous question' : 'السؤال السابق'} title={isEn ? 'Previous' : 'السابق'}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
@@ -186,8 +182,15 @@ const jsonld = singleQuestionLd(q, {
     <a class="qc-nav" href={questionUrl(nb.next)} aria-label={isEn ? 'Next question' : 'السؤال التالي'} title={isEn ? 'Next' : 'التالي'}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg>
     </a>
-  ) : <span class="qc-nav is-off" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"></path></svg></span>}
+  ) : <span class="qc-nav is-off" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"></path></svg></span>}</div>
+<div class="qc-details" dir={isEn ? 'ltr' : 'rtl'}>
+  <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
+  <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
+  <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
+  <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
 </div>
+
+
 {(solBlocks.length > 0 || isEssay) ? (
   <SolutionPanel
     title={solTitle}
@@ -681,6 +684,7 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 /* ضغط أعلى صفحة الحل على الموبايل: الشريط والعداد والتايمر والنجمة في سطر
    واحد رفيع، والمسافات بين الصفوف ٨px. الهدف إن نص السؤال يبدأ قبل ١٨٠px
    وأول إجابتين يبانوا من غير سكرول — من غير ما نشيل أي عنصر. */
+.qc-navrow{display:flex;align-items:center;gap:8px;margin:12px 2px 6px;max-width:760px}
 .qc-details{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 2px 0;max-width:760px}
 /* السابق والتالي كور صغيرة جوه بار الأرقام نفسه */
 .qc-nav{flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);text-decoration:none}
@@ -702,14 +706,16 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   .qc-details{margin:8px 2px 0;gap:6px}
 }
 @media (max-width: 760px) {
-  .q-main, .q-main.q-narrow { padding-top: 2px; }
+  .q-main, .q-main.q-narrow { padding-top: 0; }
+  /* الشريط اللي فوق السؤال: سهم الرجوع بس، من غير مساحة زيادة */
   .qc-head {
-    padding: 3px 2px;
-    margin: 0 0 6px;
+    padding: 0 2px;
+    margin: 0 0 2px;
     gap: 6px;
     min-height: 0;
+    border-bottom: 0;
   }
-  .qc-head .qc-back { width: 30px; height: 30px; }
+  .qc-head .qc-back { width: 26px; height: 26px; }
   .qc-head .qc-star, .qc-head .qc-tool { width: 32px; height: 32px; flex: 0 0 32px; }
   .qc-head .qc-star svg, .qc-head .qc-tool svg { width: 17px; height: 17px; }
   .qc-count { font-size: 12.5px; }
