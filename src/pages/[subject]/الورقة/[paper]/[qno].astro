@@ -101,7 +101,11 @@ const chips = [
 // ورقة امتحان حقيقية عشان ميتلخبطش بين ٢٠٢٤ دور تاني ونموذج ٢٠٢٦.
 const paperName = String((p && (p.label || p.name)) || (q.paper ? paperShortLabel(q.paper) : '') || '').trim();
 const isModelPaper = /استرشاد|نموذج|تجريب|تدريب/.test(paperName) || /model|trial|sample|guid/i.test(String(q.paper || ''));
-const paperBadge = paperName ? { name: paperName, model: isModelPaper } : null;
+// شارة «امتحان رسمي» مينفعش تبقى الوضع الافتراضي: تمرين كتاب الوزارة كان بياخدها
+// لأن الاسم «كتاب الطالب» مش فيه كلمة نموذج. الشارة بتتقال بس لما الاسم نفسه
+// يقول إنها ورقة امتحان (دور/امتحان)؛ غير كده بنعرض الاسم لوحده بلا تصنيف.
+const isExamPaper = /دور|امتحان/.test(paperName);
+const paperBadge = paperName ? { name: paperName, model: isModelPaper, exam: isExamPaper } : null;
 const stepList = (blocks) => blocks.map((st, i) => ({ n: num(i + 1, q.subject), html: texHtml(clean(st)) }));
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const dims = img ? figureDims(img) : null;
@@ -269,8 +273,9 @@ const jsonld = singleQuestionLd(q, {
   </div>
 </div>
 {paperBadge && (
-  <div class:list={['q-paperbadge', paperBadge.model ? 'is-model' : 'is-exam']}>
-    <span class="q-pb-k">{paperBadge.model ? (isEn ? 'Guidance paper' : 'نموذج استرشادي') : (isEn ? 'Past exam' : 'امتحان رسمي')}</span>
+  <div class:list={['q-paperbadge', paperBadge.model ? 'is-model' : (paperBadge.exam ? 'is-exam' : 'is-plain')]}>
+    {paperBadge.model && <span class="q-pb-k">{isEn ? 'Guidance paper' : 'نموذج استرشادي'}</span>}
+    {!paperBadge.model && paperBadge.exam && <span class="q-pb-k">{isEn ? 'Past exam' : 'امتحان رسمي'}</span>}
     <span class="q-pb-v">{paperBadge.name}</span>
   </div>
 )}
@@ -502,6 +507,7 @@ a.qc-chip:hover{color:var(--gold-text)}
 .q-pb-k{font-weight:700;padding:.15rem .55rem;border-radius:999px;font-size:.78rem}
 .q-paperbadge.is-exam .q-pb-k{background:#eef4ff;color:#1f4fd8}
 .q-paperbadge.is-model .q-pb-k{background:#fff4e5;color:#9a5b00}
+.q-paperbadge.is-plain .q-pb-v{color:var(--ink2)}
 .q-pb-v{color:#444}
 
 .q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 2px 0;max-width:760px}
