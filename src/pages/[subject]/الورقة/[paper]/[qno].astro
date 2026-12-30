@@ -42,6 +42,19 @@ const nb = {
   total: numbers.length,
 };
 const clean = (t) => String(t).replace(/\s*—\s*/g, ' · ');
+// اختيار مرسوم مش مكتوب: الوكيل بيحط مسار الصورة بين قوسين مربعين في نص
+// الاختيار [[/figures/x.webp]] والصفحة بترسمها صورة. أي نص تاني حوالين
+// القوسين بيتعرض عادي، فالسؤال يقدر يبقى فيه نص وصورة في نفس الاختيار.
+const choiceHtml = (c) => {
+  const raw = String(c ?? '');
+  const m = raw.match(/^\s*\[\[\s*([^\]]+?)\s*\]\]\s*$/);
+  if (m && /^\/figures\/[^\s]+\.(webp|png|jpe?g|svg)$/i.test(m[1])) {
+    const src = m[1];
+    const d = figureDims(src);
+    return `<img class="qc-choice-img" src="${src}" alt="${isEn ? 'Choice image' : 'صورة الاختيار'}" loading="lazy"${d ? ` width="${d.w}" height="${d.h}"` : ''}>`;
+  }
+  return texHtml(clean(raw));
+};
 const isEssay = q.type === 'essay';
 // «قيّم نفسك» بياخد درجة السؤال الحقيقية من الداتابيز، وبيرجع لـ٥ لو الدرجة
 // مش مسجّلة. السقف ٢٠ عشان ما يتفتحش سلّم طويل على سؤال كبير.
@@ -73,7 +86,7 @@ const hasAr = solArBlocks.length > 0;
 const solFallback = isEn && !solEnBlocks.length && solArBlocks.length > 0;
 const hintTxt = isEn ? String(q.hintEn || '').trim() : String(q.hint || '').trim();
 // مادة إنجليزي من غير تلميح إنجليزي: الزرار يتخفي بدل ما يفتح عربي.
-const showHint = isEn ? !!hintTxt : true;
+const showHint = !!hintTxt;
 const okIdx = typeof q.answer === 'number' ? q.answer : -1;
 const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذجية') : (isEn ? 'Explanation' : 'الشرح');
 // الصفحة اللي فيها معادلة LaTeX بتجيب ستايل KaTeX، وغيرها مابيحمّلهوش أصلاً.
@@ -82,8 +95,13 @@ const needsTex = hasTex(q.text) || choices.some(hasTex) || solBlocks.concat(othe
 // مفيش اسم مادة، مفيش نوع سؤال — الطالب عارف هو فين من المسار فوق.
 const chips = [
   { label: isEn ? `Question ${nb.index}` : `سؤال ${num(nb.index, q.subject)}` },
-  q.paper ? { label: paperShortLabel(q.paper).replace(/\s*\/\s*/g, ' ') } : null,
 ].filter(Boolean);
+// شارة الورقة اتنقلت من الهيدر لكارت تحت زرار التسليم: الطالب بيشوف هو في
+// ورقة إيه بعد ما يسلّم، مش قبل ما يحل. وشارة «استرشادي» ليها شكل مختلف عن
+// ورقة امتحان حقيقية عشان ميتلخبطش بين ٢٠٢٤ دور تاني ونموذج ٢٠٢٦.
+const paperName = String((p && (p.label || p.name)) || (q.paper ? paperShortLabel(q.paper) : '') || '').trim();
+const isModelPaper = /استرشاد|نموذج|تجريب|تدريب/.test(paperName) || /model|trial|sample|guid/i.test(String(q.paper || ''));
+const paperBadge = paperName ? { name: paperName, model: isModelPaper } : null;
 const stepList = (blocks) => blocks.map((st, i) => ({ n: num(i + 1, q.subject), html: texHtml(clean(st)) }));
 const img = figureExists(q.img || q.image) ? (q.img || q.image) : '';
 const dims = img ? figureDims(img) : null;
@@ -132,7 +150,7 @@ const jsonld = singleQuestionLd(q, {
     <Fragment slot="options">
       <div class="q-opts qc-opts" id="opts" role="group" aria-label={isEn ? 'Choices' : 'الاختيارات'}>
         {choices.map((c, i) => (
-          <OptionRow i={i} letter={letters[i]} html={texHtml(clean(c))} correct={String(i) === String(q.answer)} />
+          <OptionRow i={i} letter={letters[i]} html={choiceHtml(c)} correct={String(i) === String(q.answer)} />
         ))}
       </div>
     </Fragment>
@@ -185,7 +203,7 @@ const jsonld = singleQuestionLd(q, {
 </QuestionCard>
 
 <div class="q-nav">
-  {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'All questions' : `أسئلة ${ch ? ch.name : s.name}`}</a>}
+  {nb.prev ? <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a> : <a class="q-btn ghost" href={subjectUrl(q.subject)}>{isEn ? 'All questions' : 'كل الأسئلة'}</a>}
   {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : 'خلصت'}</a>}
 </div>
 <div class="q-dots" id="qDots" dir="ltr" aria-label={isEn ? 'Questions in this paper' : 'أسئلة الورقة'}>
@@ -194,7 +212,7 @@ const jsonld = singleQuestionLd(q, {
   ))}
 </div>
 
-<script is:inline define:vars={{ dotPrefix: 'halha:q:', paperTotal: paperQs.length }}>
+<script is:inline define:vars={{ dotPrefix: 'halha:q:', paperTotal: paperQs.length, paperKey: q.paper || '' }}>
 (function(){
   var bar=document.getElementById('qDots'); if(!bar) return;
   [].slice.call(bar.querySelectorAll('.q-dot')).forEach(function(a){
@@ -204,32 +222,58 @@ const jsonld = singleQuestionLd(q, {
   });
   var btn=document.getElementById('enoughBtn'), panel=document.getElementById('enoughPanel');
   var t=document.getElementById('enoughTitle'), sub=document.getElementById('enoughSub');
-  if(btn&&panel&&t&&sub) btn.addEventListener('click',function(){
-    var r=0,w=0;
+  var ask=document.getElementById('enoughAsk'), yes=document.getElementById('enoughYes'), no=document.getElementById('enoughNo');
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  var ar=function(n){ return String(n).replace(/[0-9]/g,function(d){return AR[+d]}); };
+  function tally(){ var r=0,w=0;
     [].slice.call(bar.querySelectorAll('.q-dot')).forEach(function(a){
       var v=null; try{ v=localStorage.getItem(dotPrefix+a.getAttribute('data-qid')); }catch(e){}
       if(v==='r') r++; else if(v==='w') w++;
     });
-    var AR='٠١٢٣٤٥٦٧٨٩';
-    var ar=function(n){ return String(n).replace(/[0-9]/g,function(d){return AR[+d]}); };
-    t.textContent='جاوبت '+ar(r+w)+' من '+ar(paperTotal)+' سؤال';
-    sub.textContent='صح '+ar(r)+' · غلط '+ar(w)+' · لسه '+ar(Math.max(0,paperTotal-r-w));
-    panel.hidden=false;
-    btn.hidden=true;
+    return {r:r,w:w,left:Math.max(0,paperTotal-r-w)};
+  }
+  function save(c){
+    var payload={at:new Date().toISOString(),right:c.r,wrong:c.w,left:c.left,total:paperTotal};
+    try{ localStorage.setItem(dotPrefix+'submit:'+paperKey,JSON.stringify(payload)); }catch(e){}
+  }
+  // «كفاية كده» بقى زرار التسليم: بيسأل الأول، ولو الطالب قال آه بيتحفظ تقدمه.
+  if(btn&&panel&&t&&sub&&ask) btn.addEventListener('click',function(){
+    var c=tally();
+    ask.textContent=paperTotal? ('متأكد إنك عايز تسلّم؟ لسه فاضل لك '+ar(c.left)+' سؤال') : 'متأكد إنك عايز تسلّم؟';
+    panel.hidden=false; btn.hidden=true;
+  });
+  if(no) no.addEventListener('click',function(){ panel.hidden=true; if(btn) btn.hidden=false; });
+  if(yes) yes.addEventListener('click',function(){
+    var c=tally(); save(c);
+    t.textContent='سلّمت: جاوبت '+ar(c.r+c.w)+' من '+ar(paperTotal)+' سؤال';
+    sub.textContent='صح '+ar(c.r)+' · غلط '+ar(c.w)+' · لسه '+ar(c.left)+' — تقدمك اتحفظ.';
+    ask.hidden=true; yes.hidden=true; no.hidden=true;
   });
 })();
 </script>
 <!-- العدّاد والمؤقت اتشالوا: السؤال يبدأ عالي زي Practice. -->
 <button type="button" class="q-enough" id="enoughBtn">{isEn ? 'That is enough' : 'كفاية كدا'}</button>
 <div class="q-enough-panel" id="enoughPanel" hidden role="status">
+  <p class="q-enough-h" id="enoughAsk"></p>
   <p class="q-enough-h" id="enoughTitle"></p>
   <p class="q-enough-s" id="enoughSub"></p>
+  <div class="q-enough-acts">
+    <button type="button" class="q-btn sm" id="enoughYes">أيوه، سلّم</button>
+    <button type="button" class="q-btn ghost sm" id="enoughNo">لأ، كمّل</button>
+  </div>
 </div>
+{paperBadge && (
+  <div class:list={['q-paperbadge', paperBadge.model ? 'is-model' : 'is-exam']}>
+    <span class="q-pb-k">{paperBadge.model ? (isEn ? 'Guidance paper' : 'نموذج استرشادي') : (isEn ? 'Past exam' : 'امتحان رسمي')}</span>
+    <span class="q-pb-v">{paperBadge.name}</span>
+  </div>
+)}
 
 
 
 {(solBlocks.length > 0 || isEssay) ? (
-  /* كارت الشرح: نفس ماركب Practice — كارت، خطوات مرقّمة، إجابة نهائية. */
+  /* شارة الورقة تحت زرار التسليم: امتحان رسمي وشكلها مختلف عن النموذج الاسترشادي */
+/* كارت الشرح: نفس ماركب Practice — كارت، خطوات مرقّمة، إجابة نهائية. */
   <section class="q-solcard" id="sol" hidden aria-label={solTitle}>
     <div class="q-solhead">
       <h2>{solTitle}</h2>
@@ -446,7 +490,14 @@ a.qc-chip:hover{color:var(--gold-text)}
 .q-enough:hover{border-color:var(--border-strong)}
 .q-enough-panel{margin:10px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-soft)}
 .q-enough-h{margin:0 0 4px;font-size:.95rem;font-weight:700;color:var(--ink)}
-.q-enough-s{margin:0;font-size:.85rem;color:var(--ink2)}
+.q-enough-s{margin:0;font-size:.85rem;color:var(--ink2)}.q-enough-acts{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.qc-choice-img{max-width:100%;height:auto;display:block;margin:.15rem 0}
+.q-paperbadge{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1rem auto 0;max-width:42rem;padding:.7rem .9rem;border:1px solid var(--line,#e3e3e3);border-radius:.9rem;background:#fff;font-size:.9rem}
+.q-pb-k{font-weight:700;padding:.15rem .55rem;border-radius:999px;font-size:.78rem}
+.q-paperbadge.is-exam .q-pb-k{background:#eef4ff;color:#1f4fd8}
+.q-paperbadge.is-model .q-pb-k{background:#fff4e5;color:#9a5b00}
+.q-pb-v{color:#444}
+
 .q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 2px 0;max-width:760px}
 .q-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font-size:11.5px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
 .q-dot:hover{border-color:var(--border-strong);color:var(--ink)}
@@ -825,9 +876,10 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 <script is:inline set:html={`(function(){
 var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};
 var solEl=document.getElementById('sol');
+var solBody=document.querySelector('.q-solset');
 var solBtn=document.getElementById('solBtn');
 function syncSolBtn(open){if(!solBtn)return;const set=document.querySelector('.q-solset');const en=!!(set&&set.dataset&&set.dataset.lang==='en');solBtn.setAttribute('aria-expanded',open?'true':'false');solBtn.textContent=open?(en?'Close explanation':'اقفل الشرح'):(en?'Show explanation':'شوف الشرح');}
-if(solBtn){solBtn.addEventListener('click',function(){if(!solEl)return;var open=solEl.hidden;solEl.hidden=!open;syncSolBtn(open);});}
+if(solBtn){solBtn.addEventListener('click',function(){if(!solEl)return;if(solEl.hidden){solEl.hidden=false;if(solBody)solBody.hidden=false;syncSolBtn(true);return;}var open=solBody?solBody.hidden:true;if(solBody)solBody.hidden=!open;syncSolBtn(open);});}
 var eSolBtn=document.getElementById('essaySolBtn');
 if(eSolBtn){eSolBtn.addEventListener('click',function(){if(!solEl)return;var open=solEl.hidden;solEl.hidden=!open;syncSolBtn(open);eSolBtn.setAttribute('aria-expanded',open?'true':'false');eSolBtn.textContent=open?${JSON.stringify(isEn ? 'Hide model answer' : 'اقفل الإجابة النموذجية')}:${JSON.stringify(isEn ? 'Model answer' : 'الإجابة النموذجية')};});}
 var verdictEl=document.getElementById('verdict');
