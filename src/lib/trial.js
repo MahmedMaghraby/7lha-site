@@ -6,12 +6,13 @@ import { isEnglishSubject } from './subject-lang.js';
 import { qForClient } from './qa.js';
 import { figureExists } from './site.js';
 
+// سؤال واحد من كل مادة من الخمس مواد الأساسية — مش خمسة من مادتين.
 const PICKS = [
   { sid: 'biology', lang: 'ar' },
-  { sid: 'chemistry', lang: 'ar' },
   { sid: 'physics', lang: 'ar' },
-  { sid: 'biology_en', lang: 'en' },
-  { sid: 'physics_en', lang: 'en' },
+  { sid: 'chemistry', lang: 'ar' },
+  { sid: 'arabic', lang: 'ar' },
+  { sid: 'lang1', lang: 'en' },
 ];
 
 // كلمة لاتينية من ٣ حروف أو أكتر = ترجمة أو شرح إنجليزي جوه سؤال عربي.
