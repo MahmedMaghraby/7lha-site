@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { postAttempt, postReport, statsEnabled, bumpDay } from '../lib/stats.js';
 import { loadProfile } from '../lib/auth.js';
+import { dirProps } from '../lib/bidi.js';
 import { mathHtml } from '../lib/math.js';
 
 // أول سؤال لسه ما اتجاوبش — ده اللي «كمّل مكان ما كنت» بيفتح عليه
@@ -271,7 +272,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           {noteOpen && <div className="q-notebox"><p>{q.note}</p></div>}
         </>
       ) : null}
-      <h2 className="q-qt" dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />
+      <h2 className="q-qt" {...dirProps(q.text)} dangerouslySetInnerHTML={{ __html: mathHtml(clean(q.text)) }} />
       {q.image && <figure className="q-fig"><img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
 
       {isEssay ? (
@@ -325,7 +326,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
             return (
               <button key={i} type="button" className={cls} data-ok={String(i) === String(q.answer) ? '1' : '0'} onClick={() => pick(i)} disabled={has} aria-pressed={isPicked}>
                 <span className="q-l">{LETTERS[i]}</span>
-                <span className="q-c" dangerouslySetInnerHTML={{ __html: mathHtml(clean(c)) }} />
+                <span className="q-c" {...dirProps(c)} dangerouslySetInnerHTML={{ __html: mathHtml(clean(c)) }} />
                 {has && pctOf(q.stats, i) !== null && <span className="q-pct">{pctOf(q.stats, i)}٪</span>}
                 {isRight && <IconCheck />}
                 {isPicked && !isRight && <IconX />}
@@ -363,7 +364,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       {(solTxt || hintTxt) && has && (
         <details className="q-sol" open={isEssay ? essayOpen : undefined} onToggle={(e) => { if (isEssay) setEssayOpen(e.currentTarget.open); }}>
           <summary>الشرح</summary>
-          {solTxt && <p className="q-p">{clean(solTxt)}</p>}
+          {solTxt && <p className="q-p" {...dirProps(solTxt)}>{clean(solTxt)}</p>}
           {solFallback && <p className="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
         </details>
       )}

@@ -1,3 +1,4 @@
+import { dirProps } from '../lib/bidi.js';
 import { useEffect, useState } from 'react';
 import { postAttempt, statsEnabled, bumpDay } from '../lib/stats.js';
 
@@ -61,7 +62,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
       if (sub) {
         const title = (items[0] && items[0].lessonTitle) || 'الدرس';
         const n = lang === 'ar' ? ar(items.length) : items.length;
-        sub.textContent = `${n} أسئلة من ${title}. تقدمك بيتحفظ على جهازك.`;
+        sub.textContent = `${n} أسئلة من امتحانات الوزارة واختبارات تدريبية. تقدمك بيتحفظ على جهازك.`;
       }
     } catch (e) {}
   }, [items, lang]);
@@ -196,7 +197,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
             return (
               <section className="pq" data-id={q.id} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
                 <div className="qmeta">سؤال {ar(q.qno)}{q.paperLabel ? ' · ' + q.paperLabel : ''}</div>
-                <h2 className="qtext">{q.text}</h2>
+                <h2 className="qtext" {...dirProps(q.text)}>{q.text}</h2>
                 {q.img && (
                   <figure className="fig">
                     <img src={q.img} alt={q.imgAlt || `شكل سؤال ${ar(q.qno)}`} loading="lazy" decoding="async" style={{ maxHeight: '60vh', objectFit: 'contain', width: '100%', height: 'auto' }} />
@@ -213,7 +214,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                         <button key={ci} type="button" disabled={open}
                           className={'opt' + (isSel && !open ? ' sel' : '') + (isOk ? ' ok' : '') + (isBad ? ' bad' : '')}
                           onClick={() => pick(i, ci)}>
-                          <span className="l">{letters[ci]}</span><span className="tx">{clean(c)}</span><span className="mk" aria-hidden="true" />
+                          <span className="l">{letters[ci]}</span><span className="tx" {...dirProps(c)}>{clean(c)}</span><span className="mk" aria-hidden="true" />
                         </button>
                       );
                     })}
@@ -228,7 +229,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, nextCh
                       {q.answer === undefined || q.answer === null ? 'سؤال مقالي: قارن إجابتك بالخطوات' : picked === null ? '' : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات'}
                     </p>
                     <div className="solh"><b>الحل خطوة بخطوة</b><span className="sm">{ar(q.steps.length)} خطوات</span></div>
-                    {q.steps.map((s, si) => (<div className="step" key={si}><h3>الخطوة {ar(si + 1)}</h3><p>{s}</p></div>))}
+                    {q.steps.map((s, si) => (<div className="step" key={si}><h3>الخطوة {ar(si + 1)}</h3><p {...dirProps(s)}>{s}</p></div>))}
                     <div className="ans"><b>الإجابة</b><span>{clean(q.final)}</span></div>
                   </div>
                 )}

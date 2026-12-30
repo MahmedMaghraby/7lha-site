@@ -91,3 +91,26 @@ const mathHtml = (input) => {
   return out;
 };
 export { mathHtml };
+
+// ── اتجاه النص من النص نفسه، مش من اسم المادة ولا لغتها ──────────────────
+// مادة «كيمياء» عربية فيها أسئلة إنجليزية، ولما الحاوية تفضل RTL النص الإنجليزي
+// بيطلع مقلوب (علامة الاستفهام في أول السطر). القاعدة: نعدّ الحروف اللاتينية
+// والعربية في النص، واللي أكتر هو الاتجاه.
+const LATIN_RE = /[A-Za-z]/g;
+const ARABIC_RE = /[\u0600-\u06FF]/g;
+
+export const textDir = (value) => {
+  const s = String(value == null ? '' : value);
+  const latin = (s.match(LATIN_RE) || []).length;
+  const arabic = (s.match(ARABIC_RE) || []).length;
+  if (!latin && !arabic) return null; // أرقام أو رموز بس: سيبها على اتجاه الصفحة
+  return latin > arabic ? 'ltr' : 'rtl';
+};
+
+export const dirProps = (value) => {
+  const d = textDir(value);
+  if (!d) return {};
+  return d === 'ltr'
+    ? { dir: 'ltr', style: { direction: 'ltr', textAlign: 'left', unicodeBidi: 'isolate' } }
+    : { dir: 'rtl', style: { direction: 'rtl', textAlign: 'right', unicodeBidi: 'isolate' } };
+};

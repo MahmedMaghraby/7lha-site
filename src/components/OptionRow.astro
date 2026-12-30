@@ -1,11 +1,12 @@
 ---
 // صف اختيار واحد في شاشة السؤال. نفس الـDOM اللي سكربت الصفحة بيدوّر عليه
 // (data-i / data-ok / q-mark) عشان الوظايف ماتتكسرش.
+import { dirProps } from '../lib/bidi.js';
 const { i, letter, html, correct = false } = Astro.props;
 ---
 <button class="q-opt qc-opt" type="button" data-i={i} data-ok={correct ? '1' : '0'}>
   <span class="q-l qc-l">{letter}</span>
-  <span class="q-c qc-c"><Fragment set:html={html} /></span>
+  <span class="q-c qc-c" {...dirProps(html)}><Fragment set:html={html} /></span>
   <span class="q-pc" data-pc={i} aria-hidden="true"></span>
   <svg class="q-mark ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>
   <svg class="q-mark bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

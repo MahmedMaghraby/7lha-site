@@ -1,5 +1,6 @@
 ---
 import { isEnglishSubject } from '../../../lib/subject-lang.js';
+import { dirProps } from '../../../lib/bidi.js';
 import Base from '../../../layouts/Base.astro';
 import PracticeApp from '../../../components/PracticeApp.jsx';
 import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, paperOf, paperYear, paperShortLabel, questionUrl, subjectUrl, chapterUrl, practiceUrl, ar, num, unitWord, subjectPath, slug, figureExists, gradeShort } from '../../../data/index.js';
@@ -36,8 +37,8 @@ const questions = list.map((q) => ({
   crumbs={[{ href: '/', label: 'المواد' }, { href: subjectUrl(sid), label: info.name }, { href: chapterUrl(sid, c), label: unitWord(sid) + ' ' + ar(c.id) }, { label: 'تدريب' }]}
 >
 <div class="prac" id="prac">
-<div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {num(c.id, sid)}</div><h1>{c.name}</h1>
-<p class="sub">{num(list.length, sid)} أسئلة من امتحانات الوزارة واختبارات تدريبية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
+<div class="hd"><div class="kicker">تدريب · {unitWord(sid)} {num(c.id, sid)}</div><h1 {...dirProps(c.name)}>{c.name}</h1>
+<p class="sub" dir="rtl">{num(list.length, sid)} أسئلة من امتحانات الوزارة واختبارات تدريبية. {anyMcq ? 'اختار إجابتك، وبعدها افتح الحل.' : 'اكتب إجابتك على ورقة قبل ما تفتح الحل.'} تقدمك بيتحفظ على جهازك.</p></div>
 <PracticeApp
   client:load
   questions={questions}

@@ -1,6 +1,7 @@
 ---
 // كارت السؤال: شيبس التعريف + نص السؤال، وبعده الشكل والاختيارات والأفعال
 // كـslots. نفس الـclass names القديمة عشان سكربت الصفحة يفضل شغال.
+import { dirProps } from '../lib/bidi.js';
 const { chips = [], questionHtml, isEn = false, dispute = null } = Astro.props;
 ---
 <article class="qc qc-card" dir={isEn ? 'ltr' : 'rtl'}>
@@ -11,7 +12,7 @@ const { chips = [], questionHtml, isEn = false, dispute = null } = Astro.props;
         : <span class:list={['qc-chip', c.cls]} title={c.title}>{c.label}</span>
     ))}
   </div>
-  <h1 class="qc-q"><span><Fragment set:html={questionHtml} /></span></h1>
+  <h1 class="qc-q" {...dirProps(questionHtml)}><span><Fragment set:html={questionHtml} /></span></h1>
   {/* سؤال الكتاب المطبوع فيه تناقض في الأرقام: سطر هادي تحت النص، مش تحذير. */}
   {dispute && <p class="qc-dispute">{dispute}</p>}
   <slot name="figure" />
