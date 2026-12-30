@@ -105,6 +105,19 @@ const HELD_WHY = isEn
       </a>
     </p>
   )}
+  {/* صفحة الورقة كانت بتخلص عند الزرارين وتسيب نص الشاشة فاضي. الطالب بيدخل
+      هنا عشان يبدأ، فأقصر طريق للبداية إنه يشوف الأسئلة نفسها وينط لأي واحد
+      منها — بدل ما ينزل على بياض. */}
+  {!empty && list.length > 0 && (
+    <section class="p-qgrid" aria-label={isEn ? 'Questions' : 'الأسئلة'}>
+      <h2>{isEn ? 'Start from any question' : 'ابدأ من أي سؤال'}</h2>
+      <ol>
+        {list.map((q) => (
+          <li><a href={questionUrl(q)} aria-label={(isEn ? 'Question ' : 'سؤال ') + q.qno}>{num(q.qno, sid)}</a></li>
+        ))}
+      </ol>
+    </section>
+  )}
 </div>
 {empty && (
   <section class="q-pdfwrap">
@@ -157,5 +170,11 @@ const HELD_WHY = isEn
 .q-emptyline{margin-top:16px;max-width:46ch}
   .p-tag{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;border:1px solid var(--line,#DDE4EF);font-size:.78rem;font-weight:700;color:var(--ink2)}
   .p-tag-off{background:var(--primary,#2563EB);border-color:transparent;color:#fff}
+
+.p-qgrid{margin-top:22px}
+.p-qgrid h2{font-size:15px;font-weight:700;color:var(--ink2);margin:0 0 10px}
+.p-qgrid ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.p-qgrid a{display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+.p-qgrid a:hover{border-color:var(--primary);color:var(--primary)}
 </style>
 </Quiet>
