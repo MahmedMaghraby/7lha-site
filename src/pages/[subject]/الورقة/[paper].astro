@@ -122,7 +122,7 @@ const HELD_WHY = isEn
     )}
   </section>
 )}
-{!empty && <Practice client:load questions={items} storageKey={pid} lang={isEnglishSubject(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} />}
+{!empty && <Practice client:load questions={items} storageKey={pid} lang={isEnglishSubject(sid) ? 'en' : 'ar'} gate={isEn ? 'Start practice' : 'ابدأ التدريب'} backHref={subjectUrl(sid)} backLabel={info.name} chapterHref={paperUrl(sid, pid)} chapterName={label} />}
 <script is:inline>
   // أول ما الحل يبدأ (البوابة تختفي ويظهر .q-prac) بنشيل عنوان الورقة من فوق.
   (function () {
