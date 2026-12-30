@@ -59,7 +59,7 @@ export async function loadQuestion(params) {
   const [subjects, rows, numbers] = await Promise.all([
     sb(`subjects?select=id,slug&id=eq.${paper.subject_id}`),
     sb(`questions?select=*,chapters(number,name_ar)&paper_id=eq.${paper.id}&question_no=eq.${qno}`),
-    sb(`questions?select=external_id,question_no&paper_id=eq.${paper.id}&flagged=eq.false&order=question_no`),
+    sb(`questions?select=external_id,question_no,printed_number&paper_id=eq.${paper.id}&flagged=eq.false&order=question_no`),
   ]);
   const subject = subjects[0];
   const row = rows[0];
@@ -126,6 +126,12 @@ export async function loadQuestion(params) {
 
   return {
     q,
-    numbers: numbers.map((n) => ({ id: n.external_id, qno: n.question_no, subject: sid, paper: paper.slug })),
+    // الترتيب برقم الورقة المطبوعة: الأسئلة المضافة في آخر الجدول (question_no كبير)
+    // لازم تظهر في مكانها المطبوع، مش في آخر الورقة. لو printed_number فاضي نرجع
+    // لرقم السؤال — ٦٠٨ ورقة عندها printed_number فاضي، فالـfallback ضروري.
+    numbers: numbers
+      .slice()
+      .sort((a, b) => (Number(a.printed_number) || Number(a.question_no)) - (Number(b.printed_number) || Number(b.question_no)))
+      .map((n) => ({ id: n.external_id, qno: n.question_no, subject: sid, paper: paper.slug })),
   };
 }
