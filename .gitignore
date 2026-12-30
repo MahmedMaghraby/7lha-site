@@ -3,7 +3,3 @@ dist/
 .astro/
 .DS_Store
 node_modules
-
-# مولّد من tools/content-snapshot.json في كل بناء — مش متتبَّع، عشان الريبو
-# مايكبرش ١٧ ميجا مع كل سحب. لو محتاجه محليًا: npm run content:pull
-src/data/supabase/index.js
