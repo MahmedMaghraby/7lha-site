@@ -23,3 +23,19 @@ Rules that came out of real failures. Each one is here because something broke w
 - **A DB write is not on the site until a build runs after it.** The build reads content once, at
   its start; rows inserted while it was running land in the next build, not that one. Write, then
   rebuild, then read the page.
+
+- **A build that reads a file needs a guard on that file.** The pull path refused to write a short
+  bank; the build path had no check at all, so a valid-JSON snapshot with `questions: []` would have
+  published an empty site and gone green. The build now stops on a missing `built_at`, under 1000
+  questions, or under 5 subjects, and writes nothing.
+- **A snapshot nobody pulls is a site that quietly stops updating.** The daily pull is a scheduled
+  GitHub Action, not a person remembering.
+- **A generated file in git doubles the repo on every pull.** `src/data/supabase/index.js` is rebuilt
+  from the snapshot on every build, so it is gitignored and the snapshot is the only committed copy.
+- **Write the snapshot atomically.** tmp + rename in the same folder: an interrupted pull must leave
+  the previous snapshot, never half a file for the next build to read.
+
+- **An unread CI setting is a design constraint, not a question for the owner.** The build command
+  in the Cloudflare dashboard could not be read from outside, so `publish` was made to pull only
+  when the snapshot is missing or over 24 hours old. Now `build` and `publish` both end up reading
+  the committed snapshot, and no deploy pulls 17 MB just to throw the result away.
