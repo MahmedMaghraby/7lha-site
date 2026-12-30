@@ -205,12 +205,7 @@ const jsonld = singleQuestionLd(q, {
   });
 })();
 </script>
-<div class="qc-details" dir={isEn ? 'ltr' : 'rtl'}>
-  <span class="qc-count">{isEn ? `Question ${nb.index} of ${nb.total}` : `سؤال ${num(nb.index, q.subject)} من ${num(nb.total, q.subject)}`}</span>
-  <span class="qc-prog" aria-hidden="true"><i style={`width:${Math.round((nb.index / Math.max(nb.total, 1)) * 100)}%`}></i></span>
-  <span class="qc-clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg></span>
-  <span class="qc-time" id="qcTime" data-ar={isEn ? '0' : '1'} aria-hidden="true">{isEn ? '0:00' : '٠:٠٠'}</span>
-</div>
+<!-- العدّاد والمؤقت اتشالوا: السؤال يبدأ عالي زي Practice. -->
 <button type="button" class="q-enough" id="enoughBtn">{isEn ? 'That is enough' : 'كفاية كدا'}</button>
 <div class="q-enough-panel" id="enoughPanel" hidden role="status">
   <p class="q-enough-h" id="enoughTitle"></p>
@@ -220,21 +215,22 @@ const jsonld = singleQuestionLd(q, {
 
 
 {(solBlocks.length > 0 || isEssay) ? (
-  <SolutionPanel
-    title={solTitle}
-    closeLabel={isEn ? 'Close' : 'اقفل الشرح'}
-    steps={stepList(solBlocks)}
-    otherSteps={stepList(otherBlocks)}
-    hasOther={hasAr && hasEn}
-    isEn={isEn}
-    // صندوق «الإجابة النهائية» مايتعرضش لو الشرح فوقه فيه الإجابة أصلاً —
-    // في المقالي كان بيكرر نفس الموديل مرتين على الطالب. بيفضل بس للأسئلة
-    // اللي مالهاش شرح خالص (١٦ سؤال كيمياء/فيزياء إجابتهم في final_answer
-    // لوحدها)، والاختيار من متعدد زي ما هو: مفيش صندوق أصلاً.
-    finalHtml={isEssay && !solBlocks.length && String(q.final || '').trim() ? texHtml(clean(q.final)) : ''}
-    nextHref={nb.next ? questionUrl(nb.next) : ''}
-    nextLabel={isEn ? 'Next question' : 'السؤال اللي بعده'}
-  />
+  /* كارت الشرح: نفس ماركب Practice — كارت، خطوات مرقّمة، إجابة نهائية. */
+  <section class="q-solcard" id="sol" hidden aria-label={solTitle}>
+    <div class="q-solhead">
+      <h2>{solTitle}</h2>
+      <button class="q-solbtn q-solbtn-inline" id="solBtn" type="button" aria-expanded="true" aria-controls="sol">{isEn ? 'Close explanation' : 'اقفل الشرح'}</button>
+    </div>
+    <div class="q-solset" data-lang={isEn ? 'en' : 'ar'}>
+      {stepList(solBlocks).map((st) => (
+        <div class="q-step"><span class="n" aria-hidden="true">{st.n}</span><p set:html={st.html} /></div>
+      ))}
+    </div>
+    {String(q.final || '').trim() && (
+      <div class="q-final"><b>{isEn ? 'Final answer' : 'الإجابة النهائية'}</b><span set:html={texHtml(clean(q.final))} /></div>
+    )}
+    {nb.next && <a class="q-btn q-solnext" href={questionUrl(nb.next)}>{isEn ? 'Next question' : 'السؤال اللي بعده'}</a>}
+  </section>
 ) : null}
 {img && (
   <div class="q-lb" id="figLb" hidden role="dialog" aria-modal="true" aria-label="الصورة كاملة">
