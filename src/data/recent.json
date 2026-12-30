@@ -1,5 +1,47 @@
 [
   {
+    "id": "paper-biology_en_2025_guidance",
+    "title": "النموذج الاسترشادي ٢٠٢٥ — Biology (لغات)",
+    "body": "Biology",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-biology_en_2021_june_trial",
+    "title": "امتحان تجريبي يونيو ٢٠٢١ — Biology (لغات)",
+    "body": "Biology",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-biology_en_2023_trial",
+    "title": "امتحان تجريبي ٢٠٢٣ — Biology (لغات)",
+    "body": "Biology",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-biology_en_2023_second_session",
+    "title": "دور ثاني ٢٠٢٣ — Biology (لغات)",
+    "body": "Biology",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-biology_en_2025_second_session",
+    "title": "دور ثاني ٢٠٢٥ — Biology (لغات)",
+    "body": "Biology",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-biology_en_2025_first_session",
+    "title": "دور أول ٢٠٢٥ — Biology (لغات)",
+    "body": "Biology",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
     "id": "paper-math-en-week-15-home-1",
     "title": "Week 15 — Homework 1 (Equation of a Circle 2)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
@@ -9,48 +51,6 @@
   {
     "id": "paper-math-en-week-15-class-1",
     "title": "Week 15 — Class Performance 1 (Equation of a Circle 2)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-15-class-3",
-    "title": "Week 15 — Class Performance 3 (Conditions for Forming a Circle)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-15-home-2",
-    "title": "Week 15 — Homework 2 (Equation of a Circle 3)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-15-home-3",
-    "title": "Week 15 — Homework 3 (Conditions for Forming a Circle)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-15-c",
-    "title": "Week 15 — Weekly Assessment (Group C)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-15-class-2",
-    "title": "Week 15 — Class Performance 2 (Equation of a Circle 3)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-15-b",
-    "title": "Week 15 — Weekly Assessment (Group B)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
