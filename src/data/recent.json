@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-biology_en_2025_guidance",
-    "title": "النموذج الاسترشادي ٢٠٢٥ — Biology (لغات)",
-    "body": "Biology",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-biology_en_2021_june_trial",
-    "title": "امتحان تجريبي يونيو ٢٠٢١ — Biology (لغات)",
-    "body": "Biology",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-biology_en_2023_trial",
-    "title": "امتحان تجريبي ٢٠٢٣ — Biology (لغات)",
-    "body": "Biology",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-biology_en_2023_second_session",
-    "title": "دور ثاني ٢٠٢٣ — Biology (لغات)",
-    "body": "Biology",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-biology_en_2025_second_session",
-    "title": "دور ثاني ٢٠٢٥ — Biology (لغات)",
-    "body": "Biology",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-biology_en_2025_first_session",
-    "title": "دور أول ٢٠٢٥ — Biology (لغات)",
-    "body": "Biology",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-15-home-1",
-    "title": "Week 15 — Homework 1 (Equation of a Circle 2)",
+    "id": "paper-math-en-week-16-home-4b",
+    "title": "Week 16 — Homework 4b (Circles Through Intersection Points)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-15-class-1",
-    "title": "Week 15 — Class Performance 1 (Equation of a Circle 2)",
+    "id": "paper-math-en-week-16-a",
+    "title": "Week 16 — Weekly Assessment (Group A)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-math-en-week-16-c",
+    "title": "Week 16 — Weekly Assessment (Group C)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-math-en-week-16-class-5",
+    "title": "Week 16 — Class Performance 5 (Circle Through Two Circles’ Intersections)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-math-en-week-16-home-5",
+    "title": "Week 16 — Homework 5 (Line Through Two Circles’ Intersections)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-math-en-week-16-b",
+    "title": "Week 16 — Weekly Assessment (Group B)",
+    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-month-2",
+    "title": "تدريبات الشهر الثاني",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-acc-ar-week-12-assess-3",
+    "title": "الأسبوع ١٢ — تقييم أسبوعي (نموذج ج)",
+    "body": "المحاسبة (بكالوريا)",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
