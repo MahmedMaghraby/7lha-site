@@ -1,56 +1,56 @@
 [
   {
-    "id": "paper-math-en-week-8-a",
-    "title": "Week 8 — Weekly Assessment (Group A)",
+    "id": "paper-acc-ar-week-5-assess-3",
+    "title": "الأسبوع ٥ — تقييم أسبوعي (نموذج ج)",
+    "body": "المحاسبة (بكالوريا)",
+    "url": "/المواد/",
+    "published_at": "2026-12-30"
+  },
+  {
+    "id": "paper-math-en-week-10-b",
+    "title": "Week 10 — Weekly Assessment (Group B)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-8-b",
-    "title": "Week 8 — Weekly Assessment (Group B)",
+    "id": "paper-math-en-week-10-c",
+    "title": "Week 10 — Weekly Assessment (Group C)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-8-c",
-    "title": "Week 8 — Weekly Assessment (Group C)",
+    "id": "paper-math-en-week-10-class-1",
+    "title": "Week 10 — Class Performance 1 (Roots and Coefficients 1)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-8-class-2",
-    "title": "Week 8 — Class Performance 2 (Recurrence Relations 2)",
+    "id": "paper-math-en-week-10-home-1",
+    "title": "Week 10 — Homework 1 (Roots and Coefficients 1)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-8-home-2",
-    "title": "Week 8 — Homework 2 (Recurrence Relations 2)",
+    "id": "paper-math-en-week-10-class-2",
+    "title": "Week 10 — Class Performance 2 (Roots and Coefficients 2)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-8-class-3",
-    "title": "Week 8 — Class Performance 3 (Recurrence Relations 3)",
+    "id": "paper-math-en-week-10-home-2",
+    "title": "Week 10 — Homework 2 (Roots and Coefficients 2)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   },
   {
-    "id": "paper-math-en-week-8-home-3",
-    "title": "Week 8 — Homework 3 (Recurrence Relations 3)",
-    "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math-en-week-8-class-4",
-    "title": "Week 8 — Class Performance 4 (Induction for Equalities)",
+    "id": "paper-math-en-week-10-class-3",
+    "title": "Week 10 — Class Performance 3 (Factorisation of Quadratic Expressions)",
     "body": "Mathematics (Baccalaureate) — Medicine and Life Sciences Track",
     "url": "/المواد/",
     "published_at": "2026-12-30"
