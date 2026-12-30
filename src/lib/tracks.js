@@ -38,14 +38,25 @@ export const SUBJECTS = {
   'physics-bac2': S('physics-bac2', 'physics_bac2', 'physics_bac2_en', 'الفيزياء'),
   'math-bac2': S('math-bac2', 'math_bac2', 'math_bac2_en', 'الرياضيات'),
   'chemistry-bac2': S('chemistry-bac2', 'chemistry_bac2_ar', 'chemistry_bac2_en', 'الكيمياء'),
-  accounting: S('accounting', null, null, 'المحاسبة'),
-  'business-admin': S('business-admin', null, null, 'إدارة الأعمال'),
-  psychology: S('psychology', null, null, 'علم النفس'),
+  accounting: S('accounting', 'accounting_bac2_ar', 'accounting_bac2_en', 'المحاسبة'),
+  'business-admin': S('business-admin', 'business_bac2_ar', 'business_bac2_en', 'إدارة الأعمال'),
+  psychology: S('psychology', 'psychology_bac2_ar', null, 'علم النفس'),
   // علم النفس والاجتماع — ثانوية عامة (أدبي). مادة أساسية في الشعبة، ومختلفة عن
   // مادة بكالوريا ٢ اللي فوق، فليها مفتاح وسلاج مستقل.
   'psych-sec3': S('psych-sec3', 'psychology', null, 'علم النفس والاجتماع'),
   'lang2': S('lang2', null, null, 'اللغة الأجنبية الثانية'),
   philosophy: S('philosophy', null, null, 'الفلسفة والمنطق'),
+  // الثقافة المالية — مادة اختيارية في مسار الأعمال (بكالوريا ٢).
+  'financial-literacy': S('financial-literacy', 'financial_literacy_bac2_ar', 'financial_literacy_bac2_en', 'الثقافة المالية'),
+  // لغات بكالوريا ٢: اللغة الأولى والثانية اختيار للطالب، فكل لغة مادة لوحدها.
+  'french-first-bac2': S('french-first-bac2', 'french_l1_bac2', null, 'اللغة الفرنسية (لغة أولى)'),
+  'french-second-bac2': S('french-second-bac2', 'french_l2_bac2', null, 'اللغة الفرنسية (لغة ثانية)'),
+  'italian-bac2': S('italian-bac2', 'italian_l2_bac2', null, 'اللغة الإيطالية'),
+  'spanish-bac2': S('spanish-bac2', 'spanish_l2_bac2', null, 'اللغة الإسبانية'),
+  'german-bac2': S('german-bac2', 'german_l2_bac2', null, 'اللغة الألمانية'),
+  // لغات ثانوية عامة (كتاب الوزارة ٢٠٢٦/٢٠٢٧) — الفرنساوي أولى وتانية.
+  'french-first': S('french-first', 'french_l1', null, 'اللغة الفرنسية (لغة أولى)'),
+  'french-second': S('french-second', 'lang2fr', null, 'اللغة الفرنسية (لغة ثانية)'),
 };
 
 // مواد بتتدرّس بالعربي للاتنين: العربي واللغة الأولى والتاريخ. مادة التخصص
@@ -94,7 +105,7 @@ const BRANCHES = [
   // واحدة منها — عشان كده الأربع لغات اختياريات مش أساسية.
   branch('arts', 'أدبي', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics, SUBJECTS['psych-sec3']],
-    [SUBJECTS.italian, SUBJECTS.spanish, SUBJECTS.german, SUBJECTS['english-second']]),
+    [SUBJECTS.italian, SUBJECTS.spanish, SUBJECTS.german, SUBJECTS['english-second'], SUBJECTS['french-first'], SUBJECTS['french-second']]),
   // بكالوريا ٢: مواد المسار كلها إلزامية، مش اختيارية. كانت متحطّة كـelective
   // فالطالب كان بيشوف واحدة بس والباقي مختفي (الكيمياء ٣٨٩ والرياضيات ٣٤٥
   // مكانوش بيظهروا خالص). كلها بقت core.
@@ -106,10 +117,13 @@ const BRANCHES = [
       SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
   branch('bac-biz', 'الأعمال', 'bac2',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS.accounting, SUBJECTS['business-admin']]),
+    [SUBJECTS.accounting, SUBJECTS['business-admin'], SUBJECTS['financial-literacy'],
+      SUBJECTS['french-first-bac2'], SUBJECTS['french-second-bac2'], SUBJECTS['italian-bac2'],
+      SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2']]),
   branch('bac-arts', 'الآداب والفنون', 'bac2',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS.psychology, SUBJECTS.lang2]),
+    [SUBJECTS.psychology, SUBJECTS.lang2, SUBJECTS['french-first-bac2'], SUBJECTS['french-second-bac2'],
+      SUBJECTS['italian-bac2'], SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2']]),
   branch('bac3-life', 'الطب وعلوم الحياة', 'bac3',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
     [S('biology-bac3', null, null, 'الأحياء (متقدم)'), S('chemistry-bac3', null, null, 'الكيمياء (متقدم)')]),
