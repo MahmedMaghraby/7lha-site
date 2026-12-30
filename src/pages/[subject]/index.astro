@@ -173,7 +173,7 @@ const lessonsOf = (list) => {
         return (
           <a class="q-row" href={paperUrl(sid, pid)}>
             <span class="q-t">{paperTabLabel(pid)}</span>
-            <span class="q-m">{n > 0 ? num(n, sid) : (paperOf(pid) || {}).pdf_url ? 'PDF' : num(0, sid)}</span>
+            <span class="q-m">{n > 0 ? num(n, sid) : (paperOf(pid) || {}).pdf_url ? (isEn ? 'Source' : 'المصدر') : num(0, sid)}</span>
             <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
           </a>
         );

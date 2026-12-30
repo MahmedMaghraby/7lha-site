@@ -101,7 +101,7 @@ const HELD_WHY = isEn
   {!empty && pdf && (
     <p style="margin-top:12px">
       <a class="q-btn ghost" href={pdf} target="_blank" rel="noopener noreferrer">
-        {isEn ? 'Paper (PDF)' : 'الورقة'}
+        {isEn ? 'Source' : 'المصدر'}
       </a>
     </p>
   )}
@@ -113,7 +113,7 @@ const HELD_WHY = isEn
         <span class="q-pdfcard-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span>
         <span class="q-pdfcard-t">
           <b>{label}</b>
-          <small>{info.name}{gradeTxt ? ` · ${gradeTxt}` : ''} · {isEn ? 'Paper, PDF' : 'الورقة، PDF'}</small>
+          <small>{info.name}{gradeTxt ? ` · ${gradeTxt}` : ''} · {isEn ? 'Source' : 'المصدر'}</small>
         </span>
         <span class="q-pdfcard-go">{isEn ? 'Open' : 'افتح'}</span>
       </a>
