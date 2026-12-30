@@ -130,7 +130,8 @@ import Base from '../../layouts/Base.astro';
     if (prog) prog.textContent = '';
     end.hidden = false;
     endH.textContent = 'خلصت الكويز';
-    endP.textContent = 'جاوبت ' + ar(right) + ' صح من ' + ar(answered) + ' من ' + ar(qs.length) + ' سؤال.';
+    // «من X» كانت مكررة مرتين، و«سؤال» مفرد على أي عدد. النص بقى: جاوبت ٥ صح من ١٠ أسئلة.
+    endP.textContent = 'جاوبت ' + ar(right) + ' صح من ' + ar(qs.length) + (qs.length > 2 ? ' أسئلة.' : ' سؤال.');
   }
 
   if (skip) skip.addEventListener('click', next);
