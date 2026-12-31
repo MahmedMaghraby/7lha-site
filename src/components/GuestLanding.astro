@@ -38,6 +38,14 @@ const tracks = TRACKS.filter((t) => t.visible && visSystems.has(t.system)).map((
     </div>
   </div>
 
+  {/* لغات بكالوريا ٢ (L2) — مسارها بالسلاج مش بالاسم العربي، فمن غير لينك
+      مباشر الطالب مش هيلاقيها في التنقّل. الأسماء هنا نص اللينك بس، مش اسم
+      المادة، فمفيش أي URL بيتغيّر. */}
+  <div class="lp-quick" aria-label="لغات بكالوريا ٢">
+    <a class="lp-quick-a" href="/italian_l2_bac2/">اللغة الإيطالية — بكالوريا ٢</a>
+    <a class="lp-quick-a" href="/spanish_l2_bac2/">اللغة الإسبانية — بكالوريا ٢</a>
+  </div>
+
   <div class="lp-feats">
     <div class="lp-feat">
       <span class="lp-feat-n tabular">١</span>
@@ -293,6 +301,11 @@ const tracks = TRACKS.filter((t) => t.visible && visSystems.has(t.system)).map((
   .lp-seg button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
 
   .lp-list { display: flex; flex-direction: column; gap: 8px; }
+  .lp-quick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .lp-quick-a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-weight:600;
+    text-decoration:none;transition:border-color .16s,transform .16s}
+  .lp-quick-a:hover{border-color:var(--primary);transform:translateY(-1px)}
   .lp-track {
     min-height: 52px; padding: 0 16px; border-radius: var(--r-md);
     border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
