@@ -57,19 +57,44 @@ const sup = (s) => {
 // قبل أي معالجة تانية، عشان المتصفح ما يعيدش ترتيب اللي جواه.
 // الأقواس العربية بس (مفيش لاتيني جواها) مبتتلمسش خالص.
 const MIXED_PAREN = /\(([^()]{1,200})\)/g;
-const hasLatin = (t) => /[A-Za-z0-9]/.test(t);
+// «لاتيني» هنا معناه أي حاجة مش عربية: حروف لاتينية أو أرقام أو رموز حسابية.
+const hasLatin = (t) => /[A-Za-z0-9\u0660-\u0669\u06f0-\u06f9+\-*/=<>×÷√∑π]/.test(t);
 const hasArabic = (t) => /[\u0600-\u06FF]/.test(t);
-const isolateParens = (s) => s.replace(MIXED_PAREN, (m, inner) => {
-  if (!hasLatin(inner) || !hasArabic(inner)) return m;
-  // علامة LRI/PDI (U+2066 / U+2069) بتعزل المجموعة كلها من غير ما نغيّر اتجاهها
-  return '\u2066' + m + '\u2069';
-});
 
 // النص كله: العربي زي ما هو، وكل مقطع لاتيني/رياضي في عزل LTR.
 // الأس بيتاخد كوحدة واحدة جوه المقطع، عشان `^(أ+ب)` تفضل أس واحد
 // حتى لو اللي جواه عربي.
+// قوس فيه خليط عربي + لاتيني: لو سبناه لبناء المقاطع، القوس الفاتح بيدخل جزيرة
+// والقافل بيدخل جزيرة تانية، والمتصفح بيقلبهم («adverb (بآخره -ly)» بيطلع
+// «(ly-»). فالمجموعة كلها بتطلع زي ما هي جوه bdi dir=rtl، من غير أي عزل جواها.
+const mixedParenSplit = (s) => {
+  const out = [];
+  let last = 0;
+  s.replace(MIXED_PAREN, (m, inner, idx) => {
+    if (hasLatin(inner) && hasArabic(inner)) {
+      if (idx > last) out.push({ t: s.slice(last, idx), mixed: false });
+      out.push({ t: m, mixed: true });
+      last = idx + m.length;
+    }
+    return m;
+  });
+  if (last < s.length) out.push({ t: s.slice(last), mixed: false });
+  return out.length ? out : [{ t: s, mixed: false }];
+};
+
 export const mathHtml = (input) => {
-  const s = isolateParens(String(input == null ? '' : input));
+  const full = String(input == null ? '' : input);
+  const segs = mixedParenSplit(full);
+  if (segs.length > 1 || (segs[0] && segs[0].mixed)) {
+    return segs.map((g) => g.mixed
+      ? '<bdi dir="rtl">' + esc(g.t) + '</bdi>'
+      : mathHtmlPlain(g.t)).join('');
+  }
+  return mathHtmlPlain(full);
+};
+
+const mathHtmlPlain = (input) => {
+  const s = String(input == null ? '' : input);
   let out = '';
   let i = 0;
   while (i < s.length) {
