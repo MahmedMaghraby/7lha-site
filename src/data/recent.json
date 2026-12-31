@@ -1,57 +1,57 @@
 [
   {
-    "id": "paper-chem_model5_2026_en",
-    "title": "نموذج استرشادي ٥ ٢٠٢٦",
-    "body": "Chemistry",
+    "id": "paper-geo_model7_en",
+    "title": "الجيولوجيا — النموذج 7",
+    "body": "الجيولوجيا",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   },
   {
-    "id": "paper-chem_model4_2026_en",
-    "title": "نموذج استرشادي ٤ ٢٠٢٦",
-    "body": "Chemistry",
+    "id": "paper-geo_model6_en",
+    "title": "الجيولوجيا — النموذج 6",
+    "body": "الجيولوجيا",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   },
   {
-    "id": "paper-chem_model3_2026_en",
-    "title": "نموذج استرشادي ٣ ٢٠٢٦",
-    "body": "Chemistry",
+    "id": "paper-geo_model5_en",
+    "title": "الجيولوجيا — النموذج 5",
+    "body": "الجيولوجيا",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   },
   {
-    "id": "paper-statistics_2026_model10",
-    "title": "نموذج استرشادي ٢٠٢٦ (10)",
-    "body": "الإحصاء",
+    "id": "paper-geo_model4_en",
+    "title": "الجيولوجيا — النموذج 4",
+    "body": "الجيولوجيا",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   },
   {
-    "id": "paper-statistics_2026_model9",
-    "title": "نموذج استرشادي ٢٠٢٦ (9)",
-    "body": "الإحصاء",
+    "id": "paper-geo_model3_en",
+    "title": "الجيولوجيا — النموذج 3",
+    "body": "الجيولوجيا",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   },
   {
-    "id": "paper-geo_model10_2026",
-    "title": "نموذج استرشادي ٢٠٢٦ (١٠) — ناقص",
-    "body": "الجغرافيا",
+    "id": "paper-applied_math_2026_model_9",
+    "title": "رياضة تطبيقية ٢٠٢٦ — النموذج 9",
+    "body": "الرياضيات التطبيقية",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   },
   {
-    "id": "paper-geo_model4_2026",
-    "title": "نموذج استرشادي ٢٠٢٦ (٤)",
-    "body": "الجغرافيا",
+    "id": "paper-applied_math_2026_model_8",
+    "title": "رياضة تطبيقية ٢٠٢٦ — النموذج 8",
+    "body": "الرياضيات التطبيقية",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   },
   {
-    "id": "paper-geo_model3_2025",
-    "title": "geo_model3_2025",
-    "body": "الجغرافيا",
+    "id": "paper-applied_math_2026_model_7",
+    "title": "رياضة تطبيقية ٢٠٢٦ — النموذج 7",
+    "body": "الرياضيات التطبيقية",
     "url": "/المواد/",
     "published_at": "2026-12-31"
   }
