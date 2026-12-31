@@ -356,7 +356,9 @@ const jsonld = singleQuestionLd(q, {
   x.addEventListener('click',close);
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
   lbImg.addEventListener('click',function(e){e.stopPropagation();lbImg.classList.toggle('is-full');});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+  if(window.__qEsc) document.removeEventListener('keydown',window.__qEsc);
+  window.__qEsc=function(e){if(e.key==='Escape'&&!lb.hidden)close();};
+  document.addEventListener('keydown',window.__qEsc);
 })();
 </script>
 <style is:global>
@@ -877,7 +879,8 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
     el.textContent = USE_AR ? txt.replace(/[0-9]/g,function(d){return AR[+d]}) : txt;
   }
   show();
-  setInterval(function(){t+=1;show();},1000);
+  if(window.__qcTimer) clearInterval(window.__qcTimer);
+  window.__qcTimer=setInterval(function(){t+=1;show();},1000);
 })();
 </script>
 
