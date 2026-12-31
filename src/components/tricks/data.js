@@ -43,12 +43,30 @@ const mathAppliedRows = fromLessons(mathApplied, 'math');
 const statRows = fromLessons(mathStat, 'statistics');
 // القوانين: نفس الشكل لكل مادة (law_ar · symbols · when_to_use · source).
 // `kind: 'law'` هو اللي بيخلي الرندر يعرضها كارت قانون مش كارت علاقة.
-const lawRowsOf = (file, subject, chapter) => (file.laws || []).map((l) => ({
-  ...l, kind: 'law', subject, lesson: l.lesson || chapter, chapter,
-  law_ar: l.law_ar, formula_ar: l.law_ar, problem_ar: l.when_to_use, fix_ar: l.symbols,
-}));
+// ملفات المحتوى الجديدة بتيجي بأسماء حقول تانية (name_ar · formula · when_to_use_ar)،
+// فبنتقبل الشكلين ونوحّدهم هنا بدل ما نغيّر ملفات المصدر.
+const lawRowsOf = (file, subject, chapter, chapterOf) => (file.laws || []).map((l) => {
+  const law = l.law_ar || l.name_ar || '';
+  const symbols = l.symbols || l.formula || '';
+  const when = l.when_to_use || l.when_to_use_ar || '';
+  return {
+    ...l, kind: 'law', subject,
+    lesson: l.lesson || chapter,
+    chapter: (chapterOf && chapterOf(l)) || l.chapter || chapter,
+    law_ar: law, formula_ar: l.formula_ar || l.formula || '',
+    symbols, when_to_use: when,
+    problem_ar: when, fix_ar: symbols,
+  };
+});
+// باب قانون الكيمياء من رقم الدرس في `lesson` (١-١ … ٥-٣)، والأسماء نفس أبواب
+// مادة الكيمياء في الموقع — مش أسماء مخترعة.
+const CHEM_CHAPTERS = { '١': 'العناصر الانتقالية', '٢': 'التحليل الكيميائي', '٣': 'الاتزان الكيميائي', '٤': 'الكيمياء الكهربية', '٥': 'الكيمياء العضوية' };
+const chemChapterOf = (l) => {
+  const m = String((l && l.lesson) || '').match(/^([١-٥])-/);
+  return (m && CHEM_CHAPTERS[m[1]]) || 'قوانين الكيمياء';
+};
 const lawRows = lawRowsOf(mathLaws, 'statistics', 'قوانين الإحصاء');
-const chemLawRows = lawRowsOf(chemLaws, 'chemistry', 'قوانين الكيمياء');
+const chemLawRows = lawRowsOf(chemLaws, 'chemistry', 'قوانين الكيمياء', chemChapterOf);
 const physLawRows = lawRowsOf(physLaws, 'physics', 'قوانين الفيزياء');
 
 // درس → باب، من الداتا نفسها (كل علاقة فيها chapter/unit).
@@ -76,7 +94,7 @@ export const GROUPS = {
 
 export const SUBJECTS = [
   { id: 'physics',   label: 'الفيزياء',       note: `${physics.length} علاقة`,  lessons: [...new Set(physics.map((r) => r.lesson))] },
-  { id: 'chemistry', label: 'الكيمياء',       note: `${chemistry.length} علاقة`, lessons: [...new Set(chemistry.map((r) => r.lesson))] },
+  { id: 'chemistry', label: 'الكيمياء',       note: `${chemistry.length} علاقة + ${chemLawRows.length} قانون`, lessons: [...new Set(chemistry.map((r) => r.lesson))] },
   { id: 'biology',    label: 'الأحياء',        note: `${biology.length} علاقة`,  lessons: [...new Set(biology.map((r) => r.lesson))] },
   { id: 'math',       label: 'الرياضيات',      note: `${mathPureRows.length + mathAppliedRows.length} علاقة`, lessons: [...new Set(mathPureRows.concat(mathAppliedRows).map((r) => r.lesson))] },
   { id: 'statistics', label: 'الإحصاء',        note: `${statRows.length} علاقة + ${lawRows.length} قانون`, lessons: [...new Set(statRows.concat(lawRows).map((r) => r.lesson))] },
