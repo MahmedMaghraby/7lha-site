@@ -66,12 +66,15 @@ const lessons = {
         const n = document.createElementNS(SVGNS, t);
         for (const k in attrs) n.setAttribute(k, attrs[k]);
         if (text != null) n.textContent = text;
+        if (t === 'line') { n.style.stroke = 'currentColor'; n.style.strokeWidth = '1.5'; n.style.opacity = '.75'; }
+        if (t === 'text') { n.style.fill = 'currentColor'; n.style.fontSize = '12px'; n.style.opacity = '.85'; }
+        if (t === 'path') { n.style.fill = 'none'; n.style.stroke = 'var(--accent, #4a9eff)'; n.style.strokeWidth = '2.6'; }
         svg.appendChild(n); return n;
       };
-      add('line', { x1: x0, y1: y0, x2: x1, y2: y0, class: 'ax' });
-      add('line', { x1: x0, y1: y0, x2: x0, y2: y1, class: 'ax' });
+      add('line', { x1: x0, y1: y0, x2: x1, y2: y0 });
+      add('line', { x1: x0, y1: y0, x2: x0, y2: y1 });
       const P_ = [];
-      const curve = (pts) => add('path', { d: 'M ' + pts.map(([a, b]) => `${px(a).toFixed(1)} ${py(b).toFixed(1)}`).join(' L '), class: 'cv' });
+      const curve = (pts) => add('path', { d: 'M ' + pts.map(([a, b]) => `${px(a).toFixed(1)} ${py(b).toFixed(1)}`).join(' L ') });
       if (kind === 'linear_origin') curve([[0, 0], [1, 0.85]]);
       else if (kind === 'linear_offset') curve([[0, 0.25], [1, 0.95]]);
       else if (kind === 'constant') curve([[0, 0.6], [1, 0.6]]);
@@ -85,8 +88,8 @@ const lessons = {
       else if (kind === 'resonance_peak') { for (let i = 0; i <= 44; i++) { const x = i / 44; P_.push([x, 0.1 + 0.8 * Math.exp(-Math.pow((x - 0.55) / 0.14, 2))]); } curve(P_); }
       else if (kind === 'none') { svg.remove(); return null; }
       else { for (let i = 0; i <= 40; i++) { const x = i / 40; P_.push([x, 0.15 + 0.7 * x]); } curve(P_); }
-      const lx = add('text', { x: (x0 + x1) / 2, y: H - 8, class: 'lb', 'text-anchor': 'middle' }, ax.x);
-      const ly = add('text', { x: 12, y: (y0 + y1) / 2, class: 'lb', 'text-anchor': 'middle', transform: `rotate(-90 12 ${(y0 + y1) / 2})` }, ax.y);
+      const lx = add('text', { x: (x0 + x1) / 2, y: H - 8, 'text-anchor': 'middle' }, ax.x);
+      const ly = add('text', { x: 12, y: (y0 + y1) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(y0 + y1) / 2})` }, ax.y);
       return svg;
     }
 
@@ -162,24 +165,24 @@ const lessons = {
     $('tkSearch').addEventListener('input', (e) => { state.q = e.target.value; renderCards(); });
   </script>
 
-  <style>
+  <style is:global>
     .tk-step { margin-block: 1.6rem; }
     .tk-h { font-size: 1.05rem; margin-block-end: .7rem; }
     .tk-h small { font-weight: 400; opacity: .7; }
     .tk-subs, .tk-lessons { display: flex; flex-wrap: wrap; gap: .5rem; }
     .tk-sub, .tk-chip, .tk-go, .tk-reset {
-      font: inherit; cursor: pointer; border: 1px solid var(--line, #d8d8d8);
-      background: var(--card, #fff); color: inherit; border-radius: 12px; padding: .55rem .9rem;
+      font: inherit; cursor: pointer; border: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+      background: color-mix(in oklab, currentColor 7%, transparent); color: inherit; border-radius: 12px; padding: .55rem .9rem;
     }
     .tk-sub small { display: block; opacity: .65; font-size: .75rem; }
     .tk-sub.is-on, .tk-chip.is-on { border-color: var(--accent, #1f6feb); box-shadow: inset 0 0 0 1px var(--accent, #1f6feb); }
     .tk-actions { display: flex; gap: .5rem; margin-block-start: 1rem; flex-wrap: wrap; }
     .tk-go { background: var(--accent, #1f6feb); color: #fff; border-color: transparent; }
     .tk-bar { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-block-end: 1rem; }
-    .tk-search { font: inherit; padding: .6rem .8rem; border-radius: 12px; border: 1px solid var(--line, #d8d8d8); background: var(--card, #fff); color: inherit; flex: 1 1 240px; }
+    .tk-search { font: inherit; padding: .6rem .8rem; border-radius: 12px; border: 1px solid color-mix(in oklab, currentColor 22%, transparent); background: color-mix(in oklab, currentColor 5%, transparent); color: inherit; flex: 1 1 240px; }
     .tk-count { opacity: .7; font-size: .85rem; }
     .tk-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-    .tk-card { border: 1px solid var(--line, #d8d8d8); border-radius: 16px; padding: 1rem; background: var(--card, #fff); }
+    .tk-card { border: 1px solid color-mix(in oklab, currentColor 16%, transparent); border-radius: 16px; padding: 1rem; background: color-mix(in oklab, currentColor 4%, transparent); }
     .tk-card-h { font-weight: 700; margin-block-end: .35rem; }
     .tk-formula { font-size: .9rem; opacity: .85; margin: 0 0 .6rem; direction: ltr; text-align: start; }
     .tk-graph { width: 100%; height: auto; display: block; margin-block: .4rem .6rem; }
