@@ -301,7 +301,7 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 /* علامة العلامة في الهيدر: ٣٢ بكسل، ومش بديل عن الاسم. أيقونة ١٦ بتبقى كومة
    خضرا، فمش بتستخدم هنا. */
 .brand{display:inline-flex;align-items:center;gap:8px}
-.brandmark{width:32px;height:32px;border-radius:8px;flex:0 0 32px}
+.brandmark{width:44px;height:44px;min-width:44px;border-radius:8px;flex:0 0 44px}
 
 /* مفتاح طريقة العرض في صفحة التدريب: سؤال واحد أو تحت بعض. */
 .layouttoggle{display:inline-flex;gap:4px;margin-inline-start:auto}
