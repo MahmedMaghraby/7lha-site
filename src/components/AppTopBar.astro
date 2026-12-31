@@ -144,6 +144,55 @@ const arDate = (iso) => {
 <script>
 // الاسم الحقيقي من جدول البروفايل، بعد ما الصفحة ترسم (مش بنستنى الرد عشان الرسم).
 import { currentUser, loadProfile } from '../lib/auth.js';
+import { SUBJECTS as CATALOG, choiceOf, trackById } from '../lib/tracks.js';
+
+// الإشعارات حسب الشعبة: إشعار مادة مش في مسار الطالب مبيظهرش.
+// القايمة جاية من recent.json وسطرها التاني فيه اسم المادة («اللغة الصينية L2 (بكالوريا) — …»).
+// بنطابق الاسم بأطول اسم مادة في الكتالوج، ولو الإشعار مالوش مادة بنسيبه ظاهر.
+const TRACK_KEY = 'halha:track2';
+const nameOfSubject = (body) => {
+  const text = String(body || '');
+  let best = '';
+  for (const s of Object.values(CATALOG)) {
+    const label = String(s.labelAr || '');
+    if (!label) continue;
+    const short = label.split(' (')[0];
+    if (short.length > best.length && text.includes(short)) best = short;
+  }
+  return best;
+};
+(function filterNotifications() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(TRACK_KEY) || 'null'); } catch (e) {}
+  const choice = saved ? choiceOf(saved) : null;
+  const track = choice ? trackById(choice.track) : null;
+  if (!track) return; // مفيش شعبة محفوظة: نسيب كل حاجة زي ما هي
+  const mine = new Set((track.subjects || []).map((slug) => slug));
+  const myLabels = new Set();
+  for (const s of Object.values(CATALOG)) {
+    const label = String(s.labelAr || '');
+    if (!label) continue;
+    if (mine.has(s.ar) || mine.has(s.en)) myLabels.add(label.split(' (')[0]);
+  }
+  document.querySelectorAll('.app-bell-item').forEach((item) => {
+    const bodyEl = item.querySelector('.app-bell-b');
+    const subject = bodyEl ? nameOfSubject(bodyEl.textContent) : '';
+    if (!subject) return;
+    if (!myLabels.has(subject)) item.closest('li')?.remove();
+  });
+  // لو فضلت القايمة فاضية بعد الفلترة، نقول للطالب بدل ما يشوف صندوق فاضي.
+  const list = document.querySelector('.app-bell-list');
+  if (list && !list.querySelector('li')) {
+    list.remove();
+    const panel = document.querySelector('.app-bell');
+    if (panel && !panel.querySelector('.app-bell-empty')) {
+      const p = document.createElement('p');
+      p.className = 'app-bell-empty';
+      p.textContent = 'مفيش تنبيهات جديدة.';
+      panel.appendChild(p);
+    }
+  }
+})();
 const el = document.getElementById('appUser');
 if (el && currentUser()) {
   loadProfile().then((p) => {
