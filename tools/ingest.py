@@ -263,6 +263,10 @@ def main():
                         continue
                 upd += 1
             else:
+                # نفس القاعدة على دفعات الأسئلة: شرح موجود بالفعل مايتكتبش عليه
+                if str(row.get('solution_ar') or '').strip() and not a.force and str(r.get('solution_ar') or '').strip():
+                    skip += 1
+                    continue
                 a_, b_ = norm(r.get('question') or r.get('question_text')), norm(row.get('question_text'))
                 if a_ and b_ and a_ != b_:
                     conf += 1; problems.append((qno, 'نص مختلف عن الموجود'))
