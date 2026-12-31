@@ -243,6 +243,15 @@ form.addEventListener('submit', async (e) => {
 </script>
 
 <style>
+/* زرار الحفظ: كان بيفضل بشكل زرار المتصفح الافتراضي (٢٥×٢٤) لأن كلاس .btn
+   مش متعرّف في اللوحة اللي الصفحة دي بتستخدمها. */
+.prow .btn{min-height:44px;padding:0 22px;border-radius:12px;border:1px solid var(--primary,#1543B0);
+  background:var(--primary,#1543B0);color:#fff;font-size:16px;font-weight:600;font-family:inherit;
+  cursor:pointer;transition:background .15s}
+.prow .btn:hover{background:var(--primary-press,#113590)}
+.prow .btn:disabled{opacity:.55;cursor:default}
+.prow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
 .prefs{display:flex;flex-direction:column;gap:18px;max-width:560px;margin-top:16px}
 .prefs fieldset{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .prefs legend{font-size:14px;color:var(--ink2);padding:0 6px}
