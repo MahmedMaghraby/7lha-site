@@ -1,8 +1,9 @@
-# HTML at the edge: 10 minutes with stale-while-revalidate.
-# كان no-store بعد حادثة ٢٦ ديسمبر (نشر خلص والـedge فضل بيخدم HTML قديم).
-# القياس قال إن ده أغلى حاجة في الموقع: الرئيسية ٧٦٣ms وصفحة الورقة ٨٤٣ms TTFB،
-# مقابل ٤ms لصفحة السؤال اللي بتتكاش. فبقى ٦٠ ثانية متصفح + ١٠ دقايق edge مع
-# stale-while-revalidate — الصفحة بتتخدم فورًا وبتتحدّث في الخلفية. المستعجل ليه /api/purge.
+# HTML must never be served from the edge cache.
+#
+# جرّبنا ٣١ ديسمبر نخليها public/s-maxage=600 عشان السرعة (الرئيسية ٧٦٣ms وصفحة
+# الورقة ٨٤٣ms TTFB مقابل ٤ms لصفحة السؤال المكاشة) — ورجعناها no-store لأن
+# /api/purge بيمسح **رابط واحد** بكول باك PURGE_KEY، مش نشر كامل. يعني بعد أي
+# نشر الصفحات كانت هتفضل قديمة لحد ١٠ دقايق من غير طريقة نمسحها كلها.
 #
 # Every page is written as <route>/index.html and served at <route>/, so these
 # two rules cover the home page and every other page. Assets keep their default
@@ -13,10 +14,10 @@
 # HTML: the site looked like it had not shipped at all, which is exactly what
 # happened on 26 Dec 2026 with the redesign.
 /
-  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=86400
+  Cache-Control: no-store
 
 /*/
-  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=86400
+  Cache-Control: no-store
 
 # Security headers for every response.
 /*
