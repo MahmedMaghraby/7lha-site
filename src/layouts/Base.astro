@@ -1,4 +1,5 @@
 ---
+import { BUILD_ID } from '../lib/buildId.js';
 import NavBoost from '../components/NavBoost.astro';
 import '../styles/global.css';
 import '../styles/page-bg.css';
@@ -33,6 +34,7 @@ const ogImage = new URL('/share-card.png', site).href;
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="build" content={BUILD_ID} />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>

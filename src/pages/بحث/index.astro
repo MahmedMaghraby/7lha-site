@@ -15,6 +15,10 @@ const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label
   noindex
   narrow
 >
+<Fragment slot="head">
+  <!-- الفهرس ٢.٥ ميجا: بنبدأ ننزّله من الـhead بالتوازي مع ملفات الجافاسكربت. -->
+  <link rel="preload" as="fetch" href="/search-index.json" crossorigin="anonymous" />
+</Fragment>
 <p class="q-crumb"><a href="/المواد/">موادك</a> · بحث</p>
 <h1 class="q-h1">ابحث في نص الأسئلة</h1>
 <p class="q-sub">بيدور في نص السؤال، وفي عنوان الباب والورقة كمان. اكتب كلمة أو جملة.</p>
@@ -78,6 +82,20 @@ const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label
   .search-page .res .rm{display:block;margin-top:7px;font-size:12px;font-weight:600;color:var(--gold-text)}
   .search-page .res mark{background:rgba(21,67,176,.24);color:inherit;border-radius:4px;padding:0 2px}
   :root[data-theme="night"] .search-page .res mark{background:rgba(74,123,224,.26)}
+
+  /* التحميل: شريط بيتحرك + كروت رمادية، بدل سكوت ٨ ثواني. */
+  .search-page .sr-prog{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:14px}
+  .search-page .sr-prog i{display:block;height:100%;width:36%;border-radius:999px;background:var(--gold);animation:srProg 1.15s ease-in-out infinite}
+  @keyframes srProg{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+  .search-page .sr-skel{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .search-page .sr-skel-card{height:78px;border-radius:14px;border:1px solid var(--line);
+    background:linear-gradient(100deg,var(--fill,#EDF2FB) 20%,var(--surface,#FFFFFF) 40%,var(--fill,#EDF2FB) 60%);
+    background-size:220% 100%;animation:srShine 1.25s linear infinite}
+  @keyframes srShine{0%{background-position:120% 0}100%{background-position:-20% 0}}
+  @media (prefers-reduced-motion:reduce){
+    .search-page .sr-prog i{animation:none;width:100%;opacity:.45}
+    .search-page .sr-skel-card{animation:none}
+  }
 
   .search-page .emptybox{margin-top:20px;padding:24px 18px;border:1px dashed var(--line);border-radius:18px;background:var(--surface)}
   .search-page .emptybox .btn-sm{background:var(--btn,#0B1730);border-color:var(--btn,#0B1730);color:var(--btn-text,#FFFFFF)}

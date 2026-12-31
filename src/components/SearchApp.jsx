@@ -36,6 +36,13 @@ function highlight(text, tms) {
     .join('');
 }
 
+/* الفهرس ٢.٥ ميجا مضغوط: بنبدأ نجيبه أول ما الملف ده يتنفّذ، مش بعد ما
+   الرياكت يتركّب — الفرق ده ثانية أو اتنين على الموبايل. */
+const indexPromise =
+  typeof window !== 'undefined'
+    ? fetch('/search-index.json').then((r) => r.json()).catch(() => [])
+    : null;
+
 export default function SearchApp({ subjects = [], chapters = [], papers = [] }) {
   const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams('');
   const [q, setQ] = useState(params.get('q') || '');
@@ -45,11 +52,18 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
 
+  // ثانية بعد ثانية: نص بيقول للطالب إحنا فين بدل سكوت ٨ ثواني.
+  const [secs, setSecs] = useState(0);
+  useEffect(() => {
+    if (ready) return;
+    const t = setInterval(() => setSecs((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [ready]);
+
   useEffect(() => {
     let live = true;
-    fetch('/search-index.json')
-      .then((r) => r.json())
-      .then((d) => { if (live) { setItems(d); setReady(true); } })
+    const p = indexPromise || fetch('/search-index.json').then((r) => r.json());
+    p.then((d) => { if (live) { setItems(Array.isArray(d) ? d : []); setReady(true); } })
       .catch(() => { if (live) setReady(true); });
     return () => { live = false; };
   }, []);
@@ -121,12 +135,31 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
       </div>
 
       <div className="sect">
-        <b>{!ready ? 'بيحمّل…' : tms.length ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b>
-        <span className="sm">{!ready ? 'بيجيب فهرس الأسئلة' : tms.length ? (tms.length > 1 ? 'بيدور على الكلمات كلها مع بعض' : 'بيدور في نص السؤال وعنوان الباب والورقة') : 'كل الأسئلة المحمّلة'}</span>
+        <b>{!ready ? 'بنجهّز الفهرس…' : tms.length ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b>
+        <span className="sm">
+          {!ready
+            ? `بيجيب فهرس الأسئلة${secs ? ' — ' + ar(secs) + ' ث' : ''}`
+            : tms.length
+              ? (tms.length > 1 ? 'بيدور على الكلمات كلها مع بعض' : 'بيدور في نص السؤال وعنوان الباب والورقة')
+              : 'كل الأسئلة المحمّلة'}
+        </span>
       </div>
 
+      {!ready && (
+        <>
+          <div className="sr-prog" role="progressbar" aria-label="بيجهّز فهرس الأسئلة" aria-valuetext={'بيجيب الفهرس' + (secs ? ' — ' + ar(secs) + ' ث' : '')}>
+            <i />
+          </div>
+          <div className="sr-skel" aria-hidden="true">
+            <div className="sr-skel-card" />
+            <div className="sr-skel-card" />
+            <div className="sr-skel-card" />
+          </div>
+        </>
+      )}
+
       <div id="results">
-        {shown.map((it) => (
+        {ready && shown.map((it) => (
           <a className="res" key={it.id} href={it.u}>
             <span className="qt" dangerouslySetInnerHTML={{ __html: highlight(it.t, tms) }} />
             <span className="rm">{it.c} · {it.p}{it.y && String(it.p).indexOf(it.y) === -1 ? ' · ' + it.y : ''}</span>

@@ -17,6 +17,13 @@ export default function TricksTabA() {
 
   // الشعبة: موادها بس هي اللي تتعرض. مفيش شعبة محفوظة = كل المواد.
   const scope = useTrackScope();
+
+  // السكيليتون اللي في الصفحة بيتشال أول ما الكومبوننت يشتغل.
+  useEffect(() => {
+    const s = document.getElementById('trk-skel');
+    if (s) s.remove();
+  }, []);
+
   const [showAll, setShowAll] = useState(false);
   const mine = scope.keys;
   const subs = mine && !showAll ? SUBJECTS.filter((s) => mine.includes(s.id)) : SUBJECTS;

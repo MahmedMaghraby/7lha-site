@@ -34,3 +34,23 @@ import { ClientRouter } from 'astro:transitions';
   });
 })();
 </script>
+
+<script is:inline>
+// النسخة اللي التاب فاتح عليها. الـClientRouter بيبدّل الـbody بس ومش بيجيب
+// <head> جديد ولا CSS جديد — فتاب مفتوح وقت النشر بيفضل على ستايل قديم للأبد.
+// هنا بنقارن رقم النسخة في المستند الجاي، ولو اتغيّر بنعمل تحميل كامل.
+(function () {
+  var cur = (document.querySelector('meta[name="build"]') || {}).content || '';
+  if (!cur) return;
+  document.addEventListener('astro:before-swap', function (e) {
+    var nd = e.newDocument;
+    if (!nd) return;
+    var nb = (nd.querySelector('meta[name="build"]') || {}).content || '';
+    if (nb && nb !== cur) {
+      var to = nd.URL || location.href;
+      try { e.preventDefault(); } catch (_) {}
+      location.replace(to);
+    }
+  });
+})();
+</script>

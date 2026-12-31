@@ -1,4 +1,5 @@
 ---
+import { BUILD_ID } from '../lib/buildId.js';
 import AppShell from './AppShell.astro';
 import AuthGate from '../components/AuthGate.astro';
 import '../styles/home.css';
@@ -21,6 +22,7 @@ const canonical = new URL(path, site).href;
 <!doctype html>
 <html lang="ar" dir="rtl" class={sirius ? 'sx' : undefined}>
 <head>
+<meta name="build" content={BUILD_ID} />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>

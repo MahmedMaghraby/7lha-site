@@ -4,5 +4,17 @@ import TricksTabA from '../../components/tricks/TricksTabA.jsx';
 import '../../styles/tricks.css';
 ---
 <BoxPage title="تريكات" lead="العلاقات والرسومات اللي بتتكرر في الامتحان — مادة مادة." icon="M4 18 9 6m0 0 5 12M6.5 14h5M14 18l4-6 4 6M18 12V6" path="/تريكات/">
+
+  <div id="trk-skel" class="trk-skel" aria-hidden="true">
+    <div class="trk-skel-h"></div>
+    <div class="trk-skel-grid">
+      <div class="trk-skel-card"></div>
+      <div class="trk-skel-card"></div>
+      <div class="trk-skel-card"></div>
+      <div class="trk-skel-card"></div>
+      <div class="trk-skel-card"></div>
+      <div class="trk-skel-card"></div>
+    </div>
+  </div>
   <TricksTabA client:load />
 </BoxPage>
