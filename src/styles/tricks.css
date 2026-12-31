@@ -1,0 +1,102 @@
+/* تاب تريكات — على نفس توكنز الموقع (--surface · --border · --primary · --r · --shadow). */
+.trk { --gap: 14px; color: var(--ink); }
+.trk-h { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; margin: 0 0 12px; }
+.trk-h small { font-weight: 400; font-size: .8rem; color: var(--muted); }
+.trk-step { margin-block: 22px; }
+
+.trk-subs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.trk-sub {
+  display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: start;
+  padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r, 16px);
+  background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.trk-sub b { font-size: 1rem; }
+.trk-sub small { color: var(--muted); font-size: .78rem; }
+.trk-sub.is-on { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 30%, transparent); }
+.trk-sub:active { transform: scale(.985); }
+
+.trk-lessons { display: flex; flex-wrap: wrap; gap: 8px; }
+.trk-chip {
+  font: inherit; font-size: .88rem; cursor: pointer; padding: 8px 13px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink);
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.trk-chip.is-on { background: var(--primary); border-color: var(--primary); color: #08111F; font-weight: 600; }
+
+.trk-actions { display: flex; gap: 10px; margin-block-start: 14px; flex-wrap: wrap; }
+.trk-go, .trk-reset {
+  font: inherit; cursor: pointer; padding: 11px 20px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink);
+}
+.trk-go { background: var(--primary); border-color: var(--primary); color: #08111F; font-weight: 700; }
+
+.trk-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-block-end: 16px; }
+.trk-search {
+  flex: 1 1 220px; font: inherit; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+}
+.trk-search::placeholder { color: var(--muted); }
+.trk-count { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+
+.trk-cards { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .trk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.trk-card {
+  border: 1px solid var(--border); border-radius: var(--r, 16px); background: var(--surface);
+  box-shadow: var(--shadow); padding: 16px;
+}
+.trk-title { font-size: 1rem; font-weight: 700; margin: 0 0 6px; line-height: 1.5; }
+.trk-kicker { font-size: .76rem; color: var(--muted); margin: 0 0 4px; }
+.trk-formula { font-size: .85rem; color: var(--muted); margin: 0 0 8px; direction: ltr; text-align: start; }
+.trk-p { font-size: .92rem; line-height: 1.85; margin: 8px 0 0; }
+.trk-fix { color: var(--primary); }
+.trk-ex { color: var(--muted); }
+.trk-warn { font-size: .76rem; color: var(--muted); margin: 6px 0 0; }
+.trk-src { font-size: .74rem; color: var(--muted); margin: 10px 0 0; }
+.trk-empty { color: var(--muted); text-align: center; padding: 28px 0; }
+
+.trk-svg { width: 100%; height: auto; display: block; margin: 6px 0 2px; }
+.trk-ax { stroke: color-mix(in oklab, var(--ink) 45%, transparent); stroke-width: 1.4; }
+.trk-curve { fill: none; stroke-width: 2.8; stroke-linecap: round; }
+.trk-lb { fill: var(--muted); font-size: 12px; font-family: var(--sans); }
+
+/* ===== النسخة ب: الرسمة بطلة الكارت ===== */
+.trkb-hero { display: flex; flex-direction: column; gap: 10px; margin-block-end: 14px; }
+.trkb-seg {
+  display: inline-flex; gap: 4px; padding: 5px; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); align-self: flex-start; max-width: 100%; overflow-x: auto;
+}
+.trkb-segbtn {
+  position: relative; font: inherit; font-size: .9rem; cursor: pointer; padding: 9px 16px;
+  border: 0; background: none; color: var(--ink); border-radius: 999px; white-space: nowrap;
+}
+.trkb-pill { position: absolute; inset: 0; border-radius: 999px; background: var(--primary); z-index: 0; }
+.trkb-seglabel { position: relative; z-index: 1; }
+.trkb-segbtn.is-on .trkb-seglabel { color: #08111F; font-weight: 700; }
+.trkb-note { color: var(--muted); font-size: .85rem; margin: 0; }
+.trkb-controls { display: flex; flex-direction: column; gap: 12px; margin-block-end: 18px; }
+.trkb-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 780px) { .trkb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.trkb-card {
+  display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border);
+  border-radius: calc(var(--r, 16px) + 4px); background: var(--surface); box-shadow: var(--shadow);
+}
+.trkb-graph { position: relative; padding: 10px 12px 0; background: color-mix(in oklab, var(--primary) 7%, var(--surface)); }
+.trkb-formula {
+  position: absolute; inset-inline-start: 12px; inset-block-start: 10px; font-size: .78rem;
+  direction: ltr; padding: 3px 9px; border-radius: 8px; color: var(--ink);
+  background: color-mix(in oklab, var(--bg) 55%, transparent); backdrop-filter: blur(6px);
+}
+.trkb-body { padding: 14px 16px 16px; }
+.trkb-t { font-family: var(--serif); font-size: 1.02rem; font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
+.trkb-p { font-size: .9rem; line-height: 1.85; margin: 8px 0 0; }
+.trkb-fix { color: var(--primary); }
+.trkb-ex { color: var(--muted); }
+.trkb-text { padding: 16px; }
+.trkb-tag {
+  display: inline-block; font-size: .72rem; padding: 3px 10px; border-radius: 999px;
+  color: var(--primary); background: color-mix(in oklab, var(--primary) 14%, transparent); margin-block-end: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trk-sub, .trk-chip { transition: none; }
+}
