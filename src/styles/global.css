@@ -279,6 +279,17 @@ h1{font-size:22px;line-height:1.4;font-weight:600;margin-top:4px}
 .pbtns .btn:disabled:hover{background:var(--accent);border-color:var(--accent)}
 .pbtns .btn.ghost2{background:#fff;color:var(--ink);border-color:var(--line2)}
 .pbtns .btn.ghost2:hover{border-color:var(--ink2);background:#fff}
+/* الوضع الليلي: الأزرار الشفافة كانت بتفضل خلفيتها بيضا والنص يفتح — أبيض على أبيض. */
+html[data-theme="night"] .bar .btn.ghost2,html[data-theme="dark"] .bar .btn.ghost2,
+html[data-theme="night"] .pbtns .btn.ghost2,html[data-theme="dark"] .pbtns .btn.ghost2,
+html[data-theme="night"] .btn-sm.ghost,html[data-theme="dark"] .btn-sm.ghost{
+  background:#0E1526;color:#E9EFFB;border-color:#1D2942;
+}
+html[data-theme="night"] .bar .btn.ghost2:hover,html[data-theme="dark"] .bar .btn.ghost2:hover,
+html[data-theme="night"] .pbtns .btn.ghost2:hover,html[data-theme="dark"] .pbtns .btn.ghost2:hover,
+html[data-theme="night"] .btn-sm.ghost:hover,html[data-theme="dark"] .btn-sm.ghost:hover{
+  background:#16213A;border-color:#2B3A5C;
+}
 .note{font-size:14px;line-height:1.6;color:var(--ink2);margin-top:16px}
 .presult{padding-top:26px;scroll-margin-top:92px}
 .presult .big{font-size:22px;font-weight:600;margin:8px 0}
