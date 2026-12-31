@@ -1,0 +1,6 @@
+---
+// المسار القديم «ريفيجن» بقى «مكتبتي». التحويل هنا مش في _redirects عشان
+// يشتغل على الـWorker نفسه (المسارات العربية في _redirects مش مضمونة).
+export const prerender = false;
+return Astro.redirect('/مكتبتي/', 301);
+---
