@@ -59,6 +59,9 @@ export const SUBJECTS = {
   'italian-bac2': S('italian-bac2', 'italian_l2_bac2', null, 'اللغة الإيطالية'),
   'spanish-bac2': S('spanish-bac2', 'spanish_l2_bac2', null, 'اللغة الإسبانية'),
   'german-bac2': S('german-bac2', 'german_l2_bac2', null, 'اللغة الألمانية'),
+  // الصيني كان موجود في الداتابيز (١٨٢ سؤال) ومش في الخريطة خالص، فكان بيقع
+  // في «كل المواد» المطوية ومحدش بيشوفه من مسار بكالوريا ٢.
+  'chinese-bac2': S('chinese-bac2', 'chinese_l2_bac2', null, 'اللغة الصينية'),
   // لغات ثانوية عامة (كتاب الوزارة ٢٠٢٦/٢٠٢٧) — الفرنساوي أولى وتانية.
   'french-first': S('french-first', 'french_l1', null, 'اللغة الفرنسية (لغة أولى)'),
   'french-second': S('french-second', 'lang2fr', null, 'اللغة الفرنسية (لغة ثانية)'),
@@ -126,11 +129,11 @@ const BRANCHES = [
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
     [SUBJECTS.economics, SUBJECTS.accounting, SUBJECTS['business-admin'], SUBJECTS['financial-literacy'],
       SUBJECTS['french-first-bac2'], SUBJECTS['french-second-bac2'], SUBJECTS['italian-bac2'],
-      SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2']]),
+      SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2'], SUBJECTS['chinese-bac2']]),
   branch('bac-arts', 'الآداب والفنون', 'bac2',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
     [SUBJECTS.psychology, SUBJECTS.lang2, SUBJECTS['french-first-bac2'], SUBJECTS['french-second-bac2'],
-      SUBJECTS['italian-bac2'], SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2']]),
+      SUBJECTS['italian-bac2'], SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2'], SUBJECTS['chinese-bac2']]),
   branch('bac3-life', 'الطب وعلوم الحياة', 'bac3',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
     [S('biology-bac3', null, null, 'الأحياء (متقدم)'), S('chemistry-bac3', null, null, 'الكيمياء (متقدم)')]),
