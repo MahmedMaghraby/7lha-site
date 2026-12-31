@@ -9,6 +9,11 @@ html.sx .sx-auth{
   padding-block:clamp(36px,6vw,76px) clamp(44px,7vw,88px);
   min-height:calc(100vh - 250px);
 }
+/* الموبايل: الشريط السفلي ثابت بارتفاع --bottom-nav-h، فالفورم والزرار لازم
+   يخلصوا فوقه بدل ما يتقطعوا تحته. */
+@media (max-width:959px){
+  html.sx .sx-auth{padding-bottom:calc(var(--bottom-nav-h,68px) + 32px + env(safe-area-inset-bottom,0px))}
+}
 
 /* ── الكارت ── */
 html.sx .sx-auth-card{
