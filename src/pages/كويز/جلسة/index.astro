@@ -46,7 +46,8 @@ const tracks = TRACKS.map((t) => ({
   /* شريط الأرقام: محايد وهو بيحل — مفيش أخضر ولا أحمر قبل التسليم */
   .qs-strip { display: flex; flex-wrap: wrap; gap: 6px; }
   .qs-n {
-    min-width: 38px; min-height: 38px; padding: 0 6px; border-radius: 10px;
+    /* ٤٤px: أصغر هدف لمس مقبول على الموبايل */
+    min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 12px;
     border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
     font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
     font-variant-numeric: tabular-nums;

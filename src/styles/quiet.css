@@ -291,7 +291,9 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 @media (max-width:899px){.q-hd{position:static;top:auto;inset-block-start:auto;margin-block-start:10px}}
 #sol,.qc,h1,h2,.q-qt{scroll-margin-block-start:96px}
 /* --- زرار «شوف الشرح» بيفتح ويقفل --- */
-.q-solbar{margin:20px 0 0;display:flex}
+.q-solbar{margin:20px 0 0;display:flex;gap:10px}
+/* الزرار بيملا عرض الكارت، و«تخطي» بياخد عرضه الطبيعي — كان بيسيب ٧٠px فاضي على جنب */
+.q-solbar .q-solbtn:not(.q-skip){flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center}
 .q-solbar .q-solbtn{min-height:46px;padding:0 22px;border-radius:12px;font-family:inherit;font-weight:600;font-size:15px;border:1px solid var(--hair);background:var(--card,#fff);color:var(--ink);cursor:pointer;transition:background .16s,transform .06s}
 .q-solbar .q-solbtn:active{transform:translateY(1px)}
 :root[data-theme="night"] .q-solbar .q-solbtn{background:rgba(255,255,255,.06)}
