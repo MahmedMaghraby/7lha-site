@@ -225,7 +225,10 @@ export const questionTitle = (q) =>
 export const questionDescription = (q) => {
   const p = paperOf(q.paper);
   const ch = chapterById(q.subject, q.ch);
-  return `${firstClause(q.text, 70)} سؤال ${ar(q.qno)} من ${p.full}، ${ch ? ch.name : ''}. الحل خطوة بخطوة والإجابة الصحيحة.`;
+  // `p` بيرجع undefined لو الورقة لسه مش في السنابشوت (سؤال اتحمّل في الداتابيز
+  // قبل ما حد يعمل سحب). زمان كان `p.full` بيرمي ويطلع ٥٠٠ للطالب.
+  const from = p && p.full ? ` من ${p.full}` : '';
+  return `${firstClause(q.text, 70)} سؤال ${ar(q.qno)}${from}، ${ch ? ch.name : ''}. الحل خطوة بخطوة والإجابة الصحيحة.`;
 };
 
 export const subjectDescription = (sid) => {
