@@ -1,5 +1,12 @@
 [
   {
+    "id": "paper-statistics_2026_model7",
+    "title": "النموذج الاسترشادي السابع ٢٠٢٦",
+    "body": "الإحصاء",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
     "id": "paper-statistics_2026_model6",
     "title": "النموذج الاسترشادي السادس ٢٠٢٦",
     "body": "الإحصاء",
@@ -44,13 +51,6 @@
   {
     "id": "paper-math_moe2026_pure_model3",
     "title": "نموذج استرشادي ٢٠٢٦ (3)",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-31"
-  },
-  {
-    "id": "paper-math_moe2026_pure_model2",
-    "title": "نموذج استرشادي ٢٠٢٦ (2)",
     "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-31"
