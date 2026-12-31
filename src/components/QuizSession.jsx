@@ -183,7 +183,13 @@ export default function QuizSession({ subjects = [], tracks = [] }) {
       if (!list.length) { setPhase('empty'); return; }
       setItems(list);
       setAnswers(keep && keep.a ? keep.a : {});
-      setPos(0);
+      // رجوع من المتصفح أو تحديث الصفحة: نرجع لنفس السؤال (?q=) لو موجود.
+      let startAt = 0;
+      try {
+        const qp = Number(new URL(window.location.href).searchParams.get('q'));
+        if (Number.isFinite(qp) && qp > 1) startAt = Math.min(qp - 1, list.length - 1);
+      } catch (e) {}
+      setPos(startAt);
       setFin(!!(keep && keep.fin));
       setPhase('solve');
       save(keep && keep.a ? keep.a : {}, !!(keep && keep.fin), list);
@@ -260,15 +266,41 @@ export default function QuizSession({ subjects = [], tracks = [] }) {
     }
   };
 
+  // زرار الرجوع في المتصفح لازم يرجع للسؤال اللي قبله في نفس الجلسة، مش يخرج
+  // من التدريب. بنحط رقم السؤال في الـhistory مع كل تنقّل، وبنقراه لما يرجع.
+  const pushPos = (i) => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('q', String(i + 1));
+      window.history.pushState({ qsPos: i }, '', url.href);
+    } catch (e) {}
+  };
   const go = (i) => {
     if (fin) {
       const el = document.getElementById(`qsr-${i}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
+    pushPos(i);
     setPos(i);
     if (topRef.current) topRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  // رجوع/تقدم في المتصفح: بنقرا الرقم من الحالة (أو من ?q) ونقف على السؤال.
+  useEffect(() => {
+    if (fin) return undefined;
+    const onPop = (e) => {
+      let i = e.state && typeof e.state.qsPos === 'number' ? e.state.qsPos : null;
+      if (i == null) {
+        try { i = Number(new URL(window.location.href).searchParams.get('q')) - 1; } catch (err) { i = null; }
+      }
+      if (i == null || Number.isNaN(i) || i < 0) i = 0;
+      setPos(i);
+      if (topRef.current) topRef.current.scrollIntoView({ block: 'start' });
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [fin]);
 
   const openSubject = async (sid) => {
     setPickSid(sid);
