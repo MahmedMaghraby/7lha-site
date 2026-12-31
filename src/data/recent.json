@@ -1,5 +1,26 @@
 [
   {
+    "id": "paper-chemistry_2025_model_9",
+    "title": "نموذج استرشادي ٢٠٢٥ (9)",
+    "body": "الكيمياء",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
+    "id": "paper-chemistry_2025_model_8",
+    "title": "نموذج استرشادي ٢٠٢٥ (8)",
+    "body": "الكيمياء",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
+    "id": "paper-chemistry_2025_model_7",
+    "title": "نموذج استرشادي ٢٠٢٥ (7)",
+    "body": "الكيمياء",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
     "id": "paper-chemistry_2025_model_6",
     "title": "نموذج استرشادي ٢٠٢٥ (٦)",
     "body": "الكيمياء",
@@ -31,27 +52,6 @@
     "id": "paper-math_moe2026_pure_model6",
     "title": "نموذج استرشادي ٢٠٢٦ (6)",
     "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2026_pure_model5",
-    "title": "نموذج استرشادي ٢٠٢٦ (5)",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-arabic_2026_model2",
-    "title": "نموذج استرشادي ٢٠٢٦ (2)",
-    "body": "اللغة العربية",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-arabic_2026_model1",
-    "title": "نموذج استرشادي ٢٠٢٦ (1)",
-    "body": "اللغة العربية",
     "url": "/المواد/",
     "published_at": "2026-12-30"
   }
