@@ -41,6 +41,9 @@ button{font-family:inherit;color:inherit}
 
 /* المساحة */
 .q-main{max-width:var(--frame);margin:0 auto;padding:24px var(--g) 72px}
+/* الموبايل: الشريط السفلي ثابت بارتفاع --bottom-nav-h، فلازم المحتوى يخلص
+   فوقه — قبل كده زر «ابدأ التدريب» كان بيتخبى تحته بالكامل. */
+@media (max-width:959px){.q-main{padding-bottom:calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bottom,0px))}}
 .q-narrow{max-width:900px}
 .q-h1{font-family:var(--serif);font-size:34px;line-height:1.35;font-weight:700;margin:34px 0 6px;color:var(--ink)}
 @media (max-width:760px){.q-h1{font-size:26px;margin-top:26px}}

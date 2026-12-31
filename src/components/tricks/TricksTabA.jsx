@@ -155,7 +155,7 @@ export default function TricksTabA() {
                     </>
                   )}
                   {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
-                  {!isOpen && sourceLabel(r) && <p className="trk-more">دوس للمصدر</p>}
+                  {!isOpen && sourceLabel(r) && <p className="trk-more">اعرض المصدر</p>}
                 </article>
               );
             })}

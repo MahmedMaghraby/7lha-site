@@ -112,9 +112,11 @@ export const ROWS = {
   arabic: arabic.concat(tricks),
 };
 
+// أرقام سطر المصدر عربية زي باقي الواجهة («· س٣» مش «· س3»).
+const arDigits = (v) => String(v == null ? '' : v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
 export const sourceLabel = (r) => {
-  if (typeof r.source === 'string') return r.source;
-  if (r.source && r.source.paper) return r.source.paper + (r.source.printed_number ? ' · س' + r.source.printed_number : '');
+  if (typeof r.source === 'string') return arDigits(r.source);
+  if (r.source && r.source.paper) return arDigits(r.source.paper) + (r.source.printed_number ? ' · س' + arDigits(r.source.printed_number) : '');
   return '';
 };
 

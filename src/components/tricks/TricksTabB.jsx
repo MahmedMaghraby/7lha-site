@@ -139,7 +139,7 @@ export default function TricksTabB() {
                     {r.fix_ar && <p className="trkb-p trkb-fix">{r.fix_ar}</p>}
                     {r.example_ar && <p className="trkb-p trkb-ex">{r.example_ar}</p>}
                     {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
-                    {!isOpen && sourceLabel(r) && <p className="trk-more">دوس للمصدر</p>}
+                    {!isOpen && sourceLabel(r) && <p className="trk-more">اعرض المصدر</p>}
                   </div>
                 ) : (
                   <>
@@ -153,7 +153,7 @@ export default function TricksTabB() {
                       {r.spec?.needsBetter && <p className="trk-warn">الرسمة تقريبية.</p>}
                       {r.explanation_ar && <p className="trkb-p">{r.explanation_ar}</p>}
                       {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
-                      {!isOpen && sourceLabel(r) && <p className="trk-more">دوس للمصدر</p>}
+                      {!isOpen && sourceLabel(r) && <p className="trk-more">اعرض المصدر</p>}
                     </div>
                   </>
                 )}
