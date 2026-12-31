@@ -290,6 +290,9 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 /* --- الهيدر مبيغطيش المحتوى على الموبايل --- */
 @media (max-width:899px){.q-hd{position:static;top:auto;inset-block-start:auto;margin-block-start:10px}}
 #sol,.qc,h1,h2,.q-qt{scroll-margin-block-start:96px}
+/* أرقام الأسئلة: هدف لمس ٤٤×٤٤ (كانت ٢٦px) */
+.q-dots{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto}
+.q-dot{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;border-radius:999px;font-variant-numeric:tabular-nums}
 /* --- زرار «شوف الشرح» بيفتح ويقفل --- */
 .q-solbar{display:flex;gap:12px;margin-block-start:16px;width:100%}
 /* الزرار بيملا عرض الكارت، و«تخطي» بياخد عرضه الطبيعي — كان بيسيب ٧٠px فاضي على جنب */
