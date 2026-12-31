@@ -1,5 +1,26 @@
 [
   {
+    "id": "paper-chem_model5_2026_en",
+    "title": "نموذج استرشادي ٥ ٢٠٢٦",
+    "body": "Chemistry",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
+    "id": "paper-chem_model4_2026_en",
+    "title": "نموذج استرشادي ٤ ٢٠٢٦",
+    "body": "Chemistry",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
+    "id": "paper-chem_model3_2026_en",
+    "title": "نموذج استرشادي ٣ ٢٠٢٦",
+    "body": "Chemistry",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
     "id": "paper-statistics_2026_model10",
     "title": "نموذج استرشادي ٢٠٢٦ (10)",
     "body": "الإحصاء",
@@ -30,27 +51,6 @@
   {
     "id": "paper-geo_model3_2025",
     "title": "geo_model3_2025",
-    "body": "الجغرافيا",
-    "url": "/المواد/",
-    "published_at": "2026-12-31"
-  },
-  {
-    "id": "paper-geo_model9_2025",
-    "title": "geo_model9_2025",
-    "body": "الجغرافيا",
-    "url": "/المواد/",
-    "published_at": "2026-12-31"
-  },
-  {
-    "id": "paper-geo_model4_2025",
-    "title": "geo_model4_2025",
-    "body": "الجغرافيا",
-    "url": "/المواد/",
-    "published_at": "2026-12-31"
-  },
-  {
-    "id": "paper-geo_model7_2025",
-    "title": "geo_model7_2025",
     "body": "الجغرافيا",
     "url": "/المواد/",
     "published_at": "2026-12-31"
