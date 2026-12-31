@@ -81,7 +81,9 @@ const ogImage = new URL('/share-card.png', site).href;
         if (at.name === 'data-reran') continue;
         fresh.setAttribute(at.name, at.value);
       }
-      fresh.textContent = old.textContent;
+      // بنلفّها في دالة: سكربتات define:vars بتعرّف const في النطاق العام،
+      // وإعادة تنفيذها كما هي بتضرب «already been declared» وتقف.
+      fresh.textContent = '(function(){' + old.textContent + '\n})();';
       fresh.setAttribute('data-reran', '1');
       old.parentNode.replaceChild(fresh, old);
     }
