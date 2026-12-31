@@ -2,6 +2,11 @@ import phys from '../../data/tricks/physics_relations.json';
 import chem from '../../data/tricks/chem_relations.json';
 import arRel from '../../data/tricks/arabic_relations.json';
 import arTricks from '../../data/tricks/arabic_tricks.json';
+import bio from '../../data/tricks/biology_relations.json';
+import mathPure from '../../data/tricks/math_pure.json';
+import mathApplied from '../../data/tricks/math_applied.json';
+import mathStat from '../../data/tricks/math_statistics.json';
+import mathLaws from '../../data/tricks/math_laws.json';
 import { graphSpec } from '../../lib/graph-spec.js';
 
 const withSpec = (r) => ({ ...r, spec: graphSpec(r) });
@@ -16,6 +21,23 @@ const arabic = arRel.lessons.flatMap((l) =>
   (l.relationships || []).map((r) => withSpec({ ...r, lesson: l.lesson, unit: l.unit, subject: 'arabic' })));
 
 const tricks = (arTricks.tricks || []).map((t) => ({ ...t, subject: 'arabic', lesson: t.skill }));
+
+// الأحياء: lessons[] → groups[] → relations[]
+const biology = (bio.lessons || []).flatMap((l) =>
+  (l.groups || []).flatMap((g) =>
+    (g.relations || []).map((r) => withSpec({ ...r, lesson: l.title, chapter: l.chapter, group: g.title, subject: 'biology' }))));
+
+// الرياضيات والإحصاء: lessons[] → relationships[]
+const fromLessons = (file, subject) => (file.lessons || []).flatMap((l) =>
+  (l.relationships || []).map((r) => withSpec({ ...r, lesson: l.lesson, chapter: l.unit, subject })));
+
+const mathPureRows = fromLessons(mathPure, 'math');
+const mathAppliedRows = fromLessons(mathApplied, 'math');
+const statRows = fromLessons(mathStat, 'statistics');
+const lawRows = (mathLaws.laws || []).map((l) => ({
+  ...l, subject: 'statistics', lesson: l.lesson || 'قوانين', chapter: l.unit || 'قوانين الإحصاء',
+  law_ar: l.law_ar, formula_ar: l.law_ar, problem_ar: l.when_to_use, fix_ar: l.symbols,
+}));
 
 // درس → باب، من الداتا نفسها (كل علاقة فيها chapter/unit).
 const groupOf = (rows, key) => {
@@ -32,16 +54,22 @@ const groupOf = (rows, key) => {
 export const GROUPS = {
   physics: groupOf(physics, 'chapter'),
   chemistry: groupOf(chemistry, 'chapter'),
+  biology: groupOf(biology, 'chapter'),
+  math: groupOf(mathPureRows.concat(mathAppliedRows), 'chapter'),
+  statistics: groupOf(statRows.concat(lawRows), 'chapter'),
   arabic: groupOf(arabic, 'unit'),
 };
 
 export const SUBJECTS = [
   { id: 'physics',   label: 'الفيزياء',       note: `${physics.length} علاقة`,  lessons: [...new Set(physics.map((r) => r.lesson))] },
   { id: 'chemistry', label: 'الكيمياء',       note: `${chemistry.length} علاقة`, lessons: [...new Set(chemistry.map((r) => r.lesson))] },
-  { id: 'arabic',    label: 'اللغة العربية',  note: `${arabic.length + tricks.length} كارت`, lessons: [...new Set(arabic.map((r) => r.lesson))] },
+  { id: 'biology',    label: 'الأحياء',        note: `${biology.length} علاقة`,  lessons: [...new Set(biology.map((r) => r.lesson))] },
+  { id: 'math',       label: 'الرياضيات',      note: `${mathPureRows.length + mathAppliedRows.length} علاقة`, lessons: [...new Set(mathPureRows.concat(mathAppliedRows).map((r) => r.lesson))] },
+  { id: 'statistics', label: 'الإحصاء',        note: `${statRows.length} علاقة + ${lawRows.length} قانون`, lessons: [...new Set(statRows.concat(lawRows).map((r) => r.lesson))] },
+  { id: 'arabic',     label: 'اللغة العربية',  note: `${arabic.length + tricks.length} كارت`, lessons: [...new Set(arabic.map((r) => r.lesson))] },
 ];
 
-export const ROWS = { physics, chemistry, arabic: arabic.concat(tricks) };
+export const ROWS = { physics, chemistry, biology, math: mathPureRows.concat(mathAppliedRows), statistics: statRows.concat(lawRows), arabic: arabic.concat(tricks) };
 
 export const sourceLabel = (r) => {
   if (typeof r.source === 'string') return r.source;
