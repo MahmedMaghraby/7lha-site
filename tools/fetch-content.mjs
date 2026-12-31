@@ -362,6 +362,19 @@ const main = async () => {
       console.log(`[content] refetch returned ${snapshot.questions.length} questions`);
     }
   }
+  // الحجب لازم يوصل. لو السنيبشوت طلع صفر صف محجوب والداتابيز فيها محجوب،
+  // يبقى العمود مش راجع من القراءة — وده عيب صامت بيخلي كل سؤال معطوب ظاهر
+  // للطالب في اللينكات والـsitemap. نوقف البناء بدل ما ننشر ده.
+  {
+    const flaggedInSnap = snapshot.questions.filter((q) => q.flagged === true).length;
+    const flaggedInDb = (questions || []).filter((q) => q.flagged === true || q.flagged === 'true').length;
+    if (flaggedInSnap === 0 && flaggedInDb > 0) {
+      const err = new Error(`flagged: the snapshot has 0 held rows but the database has ${flaggedInDb}. The flagged column did not come back from the read — refusing to publish every broken question as visible.`);
+      err.fatal = true;
+      throw err;
+    }
+    console.log(`[content] held rows: ${flaggedInSnap} in the snapshot, ${flaggedInDb} in the database`);
+  }
   const short = (name, got, db, tol) => {
     if (db == null || Math.abs(got - db) <= tol) return;
     const err = new Error(`${name}: fetched ${got} but the database says ${db}. Refusing to publish a short bank.`);
