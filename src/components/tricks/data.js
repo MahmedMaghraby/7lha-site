@@ -17,6 +17,23 @@ const arabic = arRel.lessons.flatMap((l) =>
 
 const tricks = (arTricks.tricks || []).map((t) => ({ ...t, subject: 'arabic', lesson: t.skill }));
 
+// درس → باب، من الداتا نفسها (كل علاقة فيها chapter/unit).
+const groupOf = (rows, key) => {
+  const map = new Map();
+  for (const r of rows) {
+    const ch = (key === 'unit' ? r.unit : r.chapter) || 'عام';
+    if (!map.has(ch)) map.set(ch, new Set());
+    map.get(ch).add(r.lesson || r.skill || 'عام');
+  }
+  return [...map.entries()].map(([chapter, set]) => ({ chapter, lessons: [...set] }));
+};
+
+export const GROUPS = {
+  physics: groupOf(physics, 'chapter'),
+  chemistry: groupOf(chemistry, 'chapter'),
+  arabic: groupOf(arabic, 'unit'),
+};
+
 export const SUBJECTS = [
   { id: 'physics',   label: 'الفيزياء',       note: `${physics.length} علاقة`,  lessons: [...new Set(physics.map((r) => r.lesson))] },
   { id: 'chemistry', label: 'الكيمياء',       note: `${chemistry.length} علاقة`, lessons: [...new Set(chemistry.map((r) => r.lesson))] },
