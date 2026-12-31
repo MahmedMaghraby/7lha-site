@@ -7,6 +7,8 @@ import mathPure from '../../data/tricks/math_pure.json';
 import mathApplied from '../../data/tricks/math_applied.json';
 import mathStat from '../../data/tricks/math_statistics.json';
 import mathLaws from '../../data/tricks/math_laws.json';
+import chemLaws from '../../data/tricks/chem_laws.json';
+import physLaws from '../../data/tricks/physics_laws.json';
 import { graphSpec } from '../../lib/graph-spec.js';
 
 const withSpec = (r) => ({ ...r, spec: graphSpec(r) });
@@ -34,10 +36,15 @@ const fromLessons = (file, subject) => (file.lessons || []).flatMap((l) =>
 const mathPureRows = fromLessons(mathPure, 'math');
 const mathAppliedRows = fromLessons(mathApplied, 'math');
 const statRows = fromLessons(mathStat, 'statistics');
-const lawRows = (mathLaws.laws || []).map((l) => ({
-  ...l, subject: 'statistics', lesson: l.lesson || 'قوانين', chapter: l.unit || 'قوانين الإحصاء',
+// القوانين: نفس الشكل لكل مادة (law_ar · symbols · when_to_use · source).
+// `kind: 'law'` هو اللي بيخلي الرندر يعرضها كارت قانون مش كارت علاقة.
+const lawRowsOf = (file, subject, chapter) => (file.laws || []).map((l) => ({
+  ...l, kind: 'law', subject, lesson: l.lesson || chapter, chapter,
   law_ar: l.law_ar, formula_ar: l.law_ar, problem_ar: l.when_to_use, fix_ar: l.symbols,
 }));
+const lawRows = lawRowsOf(mathLaws, 'statistics', 'قوانين الإحصاء');
+const chemLawRows = lawRowsOf(chemLaws, 'chemistry', 'قوانين الكيمياء');
+const physLawRows = lawRowsOf(physLaws, 'physics', 'قوانين الفيزياء');
 
 // درس → باب، من الداتا نفسها (كل علاقة فيها chapter/unit).
 const groupOf = (rows, key) => {
@@ -54,8 +61,8 @@ const groupOf = (rows, key) => {
 };
 
 export const GROUPS = {
-  physics: groupOf(physics, 'chapter'),
-  chemistry: groupOf(chemistry, 'chapter'),
+  physics: groupOf(physics.concat(physLawRows), 'chapter'),
+  chemistry: groupOf(chemistry.concat(chemLawRows), 'chapter'),
   biology: groupOf(biology, 'chapter'),
   math: groupOf(mathPureRows.concat(mathAppliedRows), 'chapter'),
   statistics: groupOf(statRows.concat(lawRows), 'chapter'),
@@ -71,7 +78,14 @@ export const SUBJECTS = [
   { id: 'arabic',     label: 'اللغة العربية',  note: `${arabic.length + tricks.length} كارت`, lessons: [...new Set(arabic.map((r) => r.lesson))] },
 ];
 
-export const ROWS = { physics, chemistry, biology, math: mathPureRows.concat(mathAppliedRows), statistics: statRows.concat(lawRows), arabic: arabic.concat(tricks) };
+export const ROWS = {
+  physics: physics.concat(physLawRows),
+  chemistry: chemistry.concat(chemLawRows),
+  biology,
+  math: mathPureRows.concat(mathAppliedRows),
+  statistics: statRows.concat(lawRows),
+  arabic: arabic.concat(tricks),
+};
 
 export const sourceLabel = (r) => {
   if (typeof r.source === 'string') return r.source;

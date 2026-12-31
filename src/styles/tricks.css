@@ -129,3 +129,6 @@
 .trkb-acc { padding-inline-end: 2px; }
 .trkb-acc .trk-chh { padding: 12px 14px; }
 .trkb-acc .trk-ch { background: color-mix(in oklab, var(--primary) 4%, var(--surface)); }
+
+.trk-law { font-size: 1rem; line-height: 1.9; margin: 6px 0; padding: 10px 12px; border-radius: 10px;
+  background: color-mix(in oklab, var(--primary) 10%, transparent); direction: rtl; }

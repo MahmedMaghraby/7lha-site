@@ -94,7 +94,15 @@ export default function TricksTabA() {
               return (
                 <article key={key} className={'trk-card trk-click' + (isOpen ? ' is-open' : '')}
                   onClick={() => setExpanded(isOpen ? null : key)}>
-                  {r.problem_ar ? (
+                  {r.kind === 'law' ? (
+                    <>
+                      <p className="trk-kicker">قانون{r.chapter ? ' · ' + r.chapter : ''}</p>
+                      {r.law_ar && <p className="trk-law">{r.law_ar}</p>}
+                      {r.symbols && <p className="trk-p">{r.symbols}</p>}
+                      {r.when_to_use && <p className="trk-p trk-fix">{r.when_to_use}</p>}
+                      {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
+                    </>
+                  ) : r.problem_ar ? (
                     <>
                       <h3 className="trk-title">{r.skill || r.branch}</h3>
                       <p className="trk-p">{r.problem_ar}</p>

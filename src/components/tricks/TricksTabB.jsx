@@ -85,7 +85,15 @@ export default function TricksTabB() {
                 onClick={() => setExpanded(isOpen ? null : key)}
                 initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ ...spring, delay: Math.min(i, 12) * 0.025 }}>
-                {r.problem_ar ? (
+                {r.kind === 'law' ? (
+                  <div className="trkb-text">
+                    <span className="trkb-tag">قانون</span>
+                    {r.law_ar && <p className="trk-law">{r.law_ar}</p>}
+                    {r.symbols && <p className="trkb-p">{r.symbols}</p>}
+                    {r.when_to_use && <p className="trkb-p trkb-fix">{r.when_to_use}</p>}
+                    {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
+                  </div>
+                ) : r.problem_ar ? (
                   <div className="trkb-text">
                     <span className="trkb-tag">{r.branch || 'تريكة'}</span>
                     <h3 className="trkb-t">{r.skill}</h3>
