@@ -52,11 +52,24 @@ const sup = (s) => {
   return out;
 };
 
+// قوس بيتفتح على عربي ويتقفل على لاتيني (أو العكس) بيتقلب شكله في العربية:
+// «(بآخره -ly)» بيطلع «(ly-)». القوس الكامل اللي جواه خليط بيتعزل كوحدة واحدة
+// قبل أي معالجة تانية، عشان المتصفح ما يعيدش ترتيب اللي جواه.
+// الأقواس العربية بس (مفيش لاتيني جواها) مبتتلمسش خالص.
+const MIXED_PAREN = /\(([^()]{1,200})\)/g;
+const hasLatin = (t) => /[A-Za-z0-9]/.test(t);
+const hasArabic = (t) => /[\u0600-\u06FF]/.test(t);
+const isolateParens = (s) => s.replace(MIXED_PAREN, (m, inner) => {
+  if (!hasLatin(inner) || !hasArabic(inner)) return m;
+  // علامة LRI/PDI (U+2066 / U+2069) بتعزل المجموعة كلها من غير ما نغيّر اتجاهها
+  return '\u2066' + m + '\u2069';
+});
+
 // النص كله: العربي زي ما هو، وكل مقطع لاتيني/رياضي في عزل LTR.
 // الأس بيتاخد كوحدة واحدة جوه المقطع، عشان `^(أ+ب)` تفضل أس واحد
 // حتى لو اللي جواه عربي.
 export const mathHtml = (input) => {
-  const s = String(input == null ? '' : input);
+  const s = isolateParens(String(input == null ? '' : input));
   let out = '';
   let i = 0;
   while (i < s.length) {
