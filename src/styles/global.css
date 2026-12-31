@@ -2,6 +2,10 @@
 @font-face{font-family:"Plex Arabic";src:url("/fonts/plex-ar-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
 *{margin:0;padding:0;box-sizing:border-box}
+/* اللمس على الموبايل: مفيش وميض أزرق على الزراير واللينكات — الإحساس بالضغط
+   جاي من :active (transform) مش من هايلايت المتصفح. */
+html{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 :root{
   --ink:#0B1730;--ink2:#4B5B78;--line:#DDE4EF;--line2:#C7D3E8;--fill:#EDF2FB;
