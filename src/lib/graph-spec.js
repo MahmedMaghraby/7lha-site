@@ -1,29 +1,46 @@
-// تحديد شكل الرسمة من وصف `graph` العربي نفسه — مش من اتجاه العلاقة.
-// القاعدة: الوصف هو الحكم. لو الوصف مش واضح، الشكل `plain` وبيتعلم إنه محتاج رسمة أدق.
-const RULES = [
-  { kind: 'none',       re: /لا\s*ينطبق|لا يوجد منحنى|مفيش منحنى|توازن عددي/ },
-  { kind: 'table',      re: /جدول|قيم متقطعة|أعمدة/ },
-  { kind: 'hyperbola',  re: /قطع\s*زائد|هايبربول|hyperbola/ },
-  { kind: 'parabola',   re: /قطع\s*مكافئ|بارابول|parabola/ },
-  { kind: 'threshold',  re: /عتبة|حد أدنى معين|بعد قيمة معينة ثم/ },
-  { kind: 'saturating', re: /يقف عند حد|يشبع|بيتقوّس|بيتقوس|يتقوس|يستوي عند|يقترب من ثابت/ },
-  { kind: 'step',       re: /درجة سلم|قفزة|يتغير فجأة|مستوى ثم مستوى/ },
-  { kind: 'constant',   re: /خط أفقي|ثابت لا يتغير|موازي للمحور الأفقي/ },
-  { kind: 'inverse',    re: /(يتناقص|بيتناقص|يقل).*(ويقترب|ويقل)|علاقة عكسية|يتناسب عكسي|عكسي/ },
-  { kind: 'linear',     re: /خط مستقيم.*(نقطة الأصل|يمر بنقطة الأصل|يبدأ من الصفر)/ },
-  { kind: 'sine',       re: /جيب|جا\s|sin/ },
-  { kind: 'curve',      re: /منحنى|بيتقوس|يتقوس/ },
-  { kind: 'linear',     re: /خط مستقيم|طردي|يزيد بانتظام|يتزايد بانتظام/ },
+// شكل الرسمة بييجي جاهز من الداتا (`graph_shape` بالعربي).
+// ممنوع نستنتجه من `direction` — الاتجاه بيدّي ٤ أشكال بس، والوصف بيدّي ١٣.
+const SHAPE_MAP = {
+  'خط مستقيم من نقطة الأصل':            { kind: 'linear_origin',        needsBetter: false },
+  'قطع زائد':                            { kind: 'hyperbola',            needsBetter: false },
+  'منحنى عكسي متناقص بيقترب من الصفر':  { kind: 'inverse_decreasing',   needsBetter: false },
+  'لا يوجد منحنى':                       { kind: 'none',                 needsBetter: false },
+  'ثابت':                                { kind: 'constant',             needsBetter: false },
+  'جيب':                                 { kind: 'sine',                 needsBetter: false },
+  'خط مستقيم صاعد (لا يمر بنقطة الأصل)': { kind: 'linear_offset',        needsBetter: false },
+  'منحنى بقمة (رنين)':                   { kind: 'resonance_peak',       needsBetter: false },
+  'عتبة ثم زيادة خطية':                  { kind: 'threshold',            needsBetter: false },
+  'بيتقوّس ويقف عند حد':                 { kind: 'saturating',           needsBetter: false },
+  'منحنى أُسّي صاعد':                    { kind: 'exponential_rising',   needsBetter: false },
+  'قطع مكافئ':                           { kind: 'parabola',             needsBetter: false },
+  'منحنى عام':                           { kind: 'curve',                needsBetter: true  },
+};
+
+// احتياطي: لو علاقة جديدة وصلت من غير graph_shape.
+const FALLBACK = [
+  [/لا\s*ينطبق|لا يوجد منحنى/, 'none'],
+  [/قطع\s*زائد/, 'hyperbola'],
+  [/قطع\s*مكافئ/, 'parabola'],
+  [/عتبة/, 'threshold'],
+  [/يقف عند حد|بيتقوّس|يشبع/, 'saturating'],
+  [/خط أفقي|ثابت/, 'constant'],
+  [/جيب/, 'sine'],
+  [/يتناقص.*يقترب/, 'inverse_decreasing'],
+  [/منحنى/, 'curve'],
+  [/خط مستقيم/, 'linear_origin'],
 ];
 
 export function graphSpec(relation) {
+  const shape = String(relation?.graph_shape || '').trim();
   const text = String(relation?.graph || '').trim();
-  if (!text) return { kind: 'plain', needsBetter: true, text };
-  for (const r of RULES) if (r.re.test(text)) return { kind: r.kind, needsBetter: false, text };
-  return { kind: 'plain', needsBetter: true, text };
+  if (SHAPE_MAP[shape]) return { ...SHAPE_MAP[shape], text, shape };
+  for (const [re, kind] of FALLBACK) {
+    if (re.test(text)) return { kind, needsBetter: kind === 'curve', text, shape: shape || null };
+  }
+  return { kind: 'none', needsBetter: true, text, shape: shape || null };
 }
 
-export const AXIS_LABELS = (rel) => ({
+export const axisLabels = (rel) => ({
   x: String(rel?.var_a || '').trim(),
   y: String(rel?.var_b || '').trim(),
 });
