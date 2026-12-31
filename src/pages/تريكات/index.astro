@@ -3,6 +3,7 @@ import BoxPage from '../../components/BoxPage.astro';
 import phys from '../../data/tricks/physics_relations.json';
 import arRel from '../../data/tricks/arabic_relations.json';
 import arTricks from '../../data/tricks/arabic_tricks.json';
+import chemRel from '../../data/tricks/chem_relations.json';
 import { graphSpec } from '../../lib/graph-spec.js';
 
 const physRels = Object.entries(phys.relations_by_lesson).flatMap(([lesson, list]) =>
@@ -10,13 +11,18 @@ const physRels = Object.entries(phys.relations_by_lesson).flatMap(([lesson, list
 const arRels = arRel.lessons.flatMap((l) =>
   (l.relationships || []).map((r) => ({ ...r, lesson: l.lesson, unit: l.unit, subject: 'arabic' })));
 
+const chemRels = Object.entries(chemRel.lessons).flatMap(([chapter, arr]) =>
+  arr.map((r) => ({ ...r, chapter, subject: 'chemistry' })));
+
 const data = {
+  chemistry: chemRels.map((r) => ({ ...r, spec: graphSpec(r) })),
   physics: physRels.map((r) => ({ ...r, spec: graphSpec(r) })),
   arabic: arRels.map((r) => ({ ...r, spec: graphSpec(r) })),
   tricks: (arTricks.tricks || []).map((t) => ({ ...t, subject: 'arabic' })),
 };
 const lessons = {
   physics: [...new Set(data.physics.map((r) => r.lesson))],
+  chemistry: [...new Set(data.chemistry.map((r) => r.lesson))],
   arabic: [...new Set(data.arabic.map((r) => r.lesson))],
 };
 ---
@@ -27,6 +33,7 @@ const lessons = {
       <h2 class="tk-h">١. اختار المادة</h2>
       <div class="tk-subs" id="tkSubs">
         <button class="tk-sub" data-sub="physics" type="button">الفيزياء <small>٦١ علاقة · ٣٤ درس</small></button>
+        <button class="tk-sub" data-sub="chemistry" type="button">الكيمياء <small>٧٤ علاقة · ٥ أبواب</small></button>
         <button class="tk-sub" data-sub="arabic" type="button">اللغة العربية <small>٤٠ علاقة · ٢١ تريكة</small></button>
       </div>
     </section>
@@ -77,6 +84,7 @@ const lessons = {
       const curve = (pts) => add('path', { d: 'M ' + pts.map(([a, b]) => `${px(a).toFixed(1)} ${py(b).toFixed(1)}`).join(' L ') });
       if (kind === 'linear_origin') curve([[0, 0], [1, 0.85]]);
       else if (kind === 'linear_offset') curve([[0, 0.25], [1, 0.95]]);
+      else if (kind === 'linear_decreasing') curve([[0, 0.95], [1, 0.2]]);
       else if (kind === 'constant') curve([[0, 0.6], [1, 0.6]]);
       else if (kind === 'hyperbola') { for (let i = 0; i <= 60; i++) { const x = 0.06 + (i / 60) * 0.94; const y = Math.min(0.94, 0.055 / x); P_.push([x, y]); } curve(P_); }
       else if (kind === 'inverse_decreasing') { for (let i = 0; i <= 60; i++) { const x = i / 60; P_.push([x, 0.9 * Math.exp(-2.6 * x)]); } curve(P_); }
@@ -105,6 +113,7 @@ const lessons = {
       }
       const head = el('div', 'tk-card-h');
       head.textContent = (r.var_a || '') + ' × ' + (r.var_b || '');
+      if (r.chapter) { const ch = el('p', 'tk-src'); ch.textContent = r.chapter; c.appendChild(ch); }
       c.appendChild(head);
       if (r.formula_ar) { const f = el('p', 'tk-formula'); f.textContent = r.formula_ar; c.appendChild(f); }
       const ax = { x: r.var_a || '', y: r.var_b || '' };
@@ -114,6 +123,9 @@ const lessons = {
         const w = el('p', 'tk-warn'); w.textContent = 'الرسمة تقريبية — الوصف مش بيحدد الشكل بدقة.'; c.appendChild(w);
       }
       if (r.explanation_ar) { const e = el('p', 'tk-exp'); e.textContent = r.explanation_ar; c.appendChild(e); }
+      if (typeof r.source === 'string' && r.source.trim()) {
+        const s2 = el('p', 'tk-src'); s2.textContent = r.source; c.appendChild(s2);
+      }
       if (r.source && r.source.paper) {
         const s = el('p', 'tk-src');
         s.textContent = r.source.paper + (r.source.printed_number ? ' · س' + r.source.printed_number : '');

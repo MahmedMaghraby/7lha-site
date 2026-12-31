@@ -8,6 +8,7 @@ const SHAPE_MAP = {
   'ثابت':                                { kind: 'constant',             needsBetter: false },
   'جيب':                                 { kind: 'sine',                 needsBetter: false },
   'خط مستقيم صاعد (لا يمر بنقطة الأصل)': { kind: 'linear_offset',        needsBetter: false },
+  'خط مستقيم نازل (لا يمر بنقطة الأصل)': { kind: 'linear_decreasing',    needsBetter: false },
   'منحنى بقمة (رنين)':                   { kind: 'resonance_peak',       needsBetter: false },
   'عتبة ثم زيادة خطية':                  { kind: 'threshold',            needsBetter: false },
   'بيتقوّس ويقف عند حد':                 { kind: 'saturating',           needsBetter: false },
