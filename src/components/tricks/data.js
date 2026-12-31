@@ -45,6 +45,8 @@ const groupOf = (rows, key) => {
   for (const r of rows) {
     let ch = (key === 'unit' ? r.unit : r.chapter) || 'علاقات عامة';
     if (ch === 'عام') ch = 'علاقات عامة';
+    const m = String(ch).match(/^stat_u(\d+)\.html$/);
+    if (m) ch = 'الوحدة ' + ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'][Number(m[1]) - 1];
     if (!map.has(ch)) map.set(ch, new Set());
     map.get(ch).add(r.lesson || r.skill || 'علاقات عامة');
   }
