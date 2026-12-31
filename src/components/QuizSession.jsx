@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { postAttempt, statsEnabled } from '../lib/stats.js';
 import { mathHtml } from '../lib/math.js';
 import { QUIZ_MAX } from '../lib/quiz.js';
+import { askConfirm } from './Confirm.jsx';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
@@ -254,7 +255,7 @@ export default function QuizSession({ subjects = [], tracks = [] }) {
   const submit = async () => {
     if (fin || !doneCount) return;
     const left = items.length - doneCount;
-    if (left > 0 && !window.confirm(`فيه ${ar(left)} سؤال مش متجاوب. تسلّم برضه؟`)) return;
+    if (left > 0 && !(await askConfirm(`فيه ${ar(left)} سؤال مش متجاوب. تسلّم برضه؟`, { ok: 'سلّم', cancel: 'رجّعني' }))) return;
     setFin(true);
     save(answers, true);
     window.scrollTo(0, 0);

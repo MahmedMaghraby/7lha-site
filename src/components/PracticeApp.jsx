@@ -1,6 +1,7 @@
 import { dirProps } from '../lib/bidi.js';
 import { useEffect, useState } from 'react';
 import { postAttempt, statsEnabled, bumpDay } from '../lib/stats.js';
+import { askConfirm } from './Confirm.jsx';
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
@@ -191,7 +192,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
       {mode === 'exam' && !state.fin && (
         <div className="exambar">
           <span className="sm">{showTimer ? `الوقت ${clock} · ` : ''}جاوبت {ar(done)} من {ar(total)}. الإجابات مش بتتبعت غير لما تسلّم.</span>
-          <button className="btn-sm" type="button" onClick={() => { const left = total - done; if (left > 0 && !window.confirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`)) return; submitExam(); }}>سلّم الامتحان</button>
+          <button className="btn-sm" type="button" onClick={async () => { const left = total - done; if (left > 0 && !(await askConfirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`, { ok: 'سلّم', cancel: 'رجّعني' }))) return; submitExam(); }}>سلّم الامتحان</button>
         </div>
       )}
 
@@ -266,7 +267,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
                 )}
                 <div className="pbtns">
                   {mode === 'exam' && i !== total - 1 && <button className="btn ghost2" type="button" onClick={() => next(i)}>السؤال التالي</button>}
-                  {mode === 'exam' && i === total - 1 && <button className="btn" type="button" onClick={() => { const left = total - done; if (left > 0 && !window.confirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`)) return; submitExam(); }}>سلّم الامتحان</button>}
+                  {mode === 'exam' && i === total - 1 && <button className="btn" type="button" onClick={async () => { const left = total - done; if (left > 0 && !(await askConfirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`, { ok: 'سلّم', cancel: 'رجّعني' }))) return; submitExam(); }}>سلّم الامتحان</button>}
                   {mode === 'training' && !open && !mcq && <button className="btn" type="button" onClick={() => reveal(i)}>شوف الحل والإجابة</button>}
                   {mode === 'training' && open && <button className="btn" type="button" onClick={() => next(i)}>{i === total - 1 ? 'شوف النتيجة' : 'السؤال التالي'}</button>}
                   {/* الزرار التاني الكبير: رجوع لأسئلة الباب نفسه — نفس مكان «التالي» في صفحة السؤال */}
