@@ -52,7 +52,7 @@ export default function TricksTabB() {
             return (
               <div className={'trk-ch' + (open ? ' is-open' : '')} key={g.chapter}>
                 <button type="button" className="trk-chh" onClick={() => toggleCh(g.chapter)} aria-expanded={open}>
-                  <span className="trk-chev" aria-hidden="true">{open ? '▾' : '▸'}</span>
+                  <span className="trk-chev" aria-hidden="true" />
                   <span className="trk-cht">{g.chapter}</span>
                   <span className="trk-chn">{g.lessons.length} درس</span>
                 </button>
@@ -90,9 +90,10 @@ export default function TricksTabB() {
                     <span className="trkb-tag">{r.branch || 'تريكة'}</span>
                     <h3 className="trkb-t">{r.skill}</h3>
                     <p className="trkb-p">{r.problem_ar}</p>
-                    {isOpen && <p className="trkb-p trkb-fix">{r.fix_ar}</p>}
-                    {isOpen && r.example_ar && <p className="trkb-p trkb-ex">{r.example_ar}</p>}
-                    {isOpen ? sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p> : <p className="trk-more">دوس للتفاصيل</p>}
+                    {r.fix_ar && <p className="trkb-p trkb-fix">{r.fix_ar}</p>}
+                    {r.example_ar && <p className="trkb-p trkb-ex">{r.example_ar}</p>}
+                    {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
+                    {!isOpen && sourceLabel(r) && <p className="trk-more">دوس للمصدر</p>}
                   </div>
                 ) : (
                   <>
@@ -103,17 +104,10 @@ export default function TricksTabB() {
                     <div className="trkb-body">
                       <h3 className="trkb-t">{r.var_a} × {r.var_b}</h3>
                       {r.chapter && <p className="trk-kicker">{r.chapter}</p>}
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.24, ease }} style={{ overflow: 'hidden' }}>
-                            {r.spec?.needsBetter && <p className="trk-warn">الرسمة تقريبية.</p>}
-                            {r.explanation_ar && <p className="trkb-p">{r.explanation_ar}</p>}
-                            {sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                      {!isOpen && <p className="trk-more">دوس للتفاصيل</p>}
+                      {r.spec?.needsBetter && <p className="trk-warn">الرسمة تقريبية.</p>}
+                      {r.explanation_ar && <p className="trkb-p">{r.explanation_ar}</p>}
+                      {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
+                      {!isOpen && sourceLabel(r) && <p className="trk-more">دوس للمصدر</p>}
                     </div>
                   </>
                 )}

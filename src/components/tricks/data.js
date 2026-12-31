@@ -21,9 +21,9 @@ const tricks = (arTricks.tricks || []).map((t) => ({ ...t, subject: 'arabic', le
 const groupOf = (rows, key) => {
   const map = new Map();
   for (const r of rows) {
-    const ch = (key === 'unit' ? r.unit : r.chapter) || 'عام';
+    const ch = (key === 'unit' ? r.unit : r.chapter) || 'علاقات عامة';
     if (!map.has(ch)) map.set(ch, new Set());
-    map.get(ch).add(r.lesson || r.skill || 'عام');
+    map.get(ch).add(r.lesson || r.skill || 'علاقات عامة');
   }
   return [...map.entries()].map(([chapter, set]) => ({ chapter, lessons: [...set] }));
 };

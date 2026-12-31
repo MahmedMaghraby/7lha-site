@@ -106,12 +106,18 @@
 .trk-acc { display: flex; flex-direction: column; gap: 8px; }
 .trk-ch { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .trk-chh {
-  display: flex; align-items: center; gap: 10px; width: 100%; text-align: start;
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; text-align: start;
   font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer;
-  padding: 13px 14px; border: 0; background: none; color: var(--ink);
+  padding: 13px 14px; padding-inline-start: 40px; border: 0; background: none; color: var(--ink);
 }
 .trk-chh:active { background: color-mix(in oklab, var(--primary) 8%, transparent); }
-.trk-chev { color: var(--primary); font-size: .9rem; width: 1em; flex: 0 0 auto; }
+.trk-chev {
+  position: absolute; inset-inline-start: 15px; inset-block-start: 50%;
+  width: 0; height: 0; translate: 0 -50%;
+  border-block: 5px solid transparent; border-inline-start: 7px solid var(--primary);
+  transition: rotate .2s ease;
+}
+.trk-ch.is-open .trk-chev { rotate: 90deg; }
 .trk-cht { flex: 1 1 auto; }
 .trk-chn { color: var(--muted); font-size: .76rem; font-weight: 400; }
 .trk-chb { padding: 0 14px 14px; }

@@ -54,7 +54,7 @@ export default function TricksTabA() {
               return (
                 <div className={'trk-ch' + (open ? ' is-open' : '')} key={g.chapter}>
                   <button type="button" className="trk-chh" onClick={() => toggleCh(g.chapter)} aria-expanded={open}>
-                    <span className="trk-chev" aria-hidden="true">{open ? '▾' : '▸'}</span>
+                    <span className="trk-chev" aria-hidden="true" />
                     <span className="trk-cht">{g.chapter}</span>
                     <span className="trk-chn">{g.lessons.length} درس</span>
                   </button>
@@ -97,9 +97,9 @@ export default function TricksTabA() {
                   {r.problem_ar ? (
                     <>
                       <h3 className="trk-title">{r.skill || r.branch}</h3>
-                      <p className="trk-p trk-clamp">{r.problem_ar}</p>
-                      {isOpen && <p className="trk-p trk-fix">{r.fix_ar}</p>}
-                      {isOpen && r.example_ar && <p className="trk-p trk-ex">{r.example_ar}</p>}
+                      <p className="trk-p">{r.problem_ar}</p>
+                      {r.fix_ar && <p className="trk-p trk-fix">{r.fix_ar}</p>}
+                      {r.example_ar && <p className="trk-p trk-ex">{r.example_ar}</p>}
                     </>
                   ) : (
                     <>
@@ -108,14 +108,11 @@ export default function TricksTabA() {
                       {r.formula_ar && <p className="trk-formula">{r.formula_ar}</p>}
                       <GraphSvg kind={r.spec?.kind} xLabel={r.var_a} yLabel={r.var_b} />
                       {r.spec?.needsBetter && <p className="trk-warn">الرسمة تقريبية.</p>}
-                      {isOpen && r.explanation_ar && <p className="trk-p">{r.explanation_ar}</p>}
+                      {r.explanation_ar && <p className="trk-p">{r.explanation_ar}</p>}
                     </>
                   )}
-                  {isOpen ? (
-                    sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>
-                  ) : (
-                    <p className="trk-more">دوس للتفاصيل</p>
-                  )}
+                  {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
+                  {!isOpen && sourceLabel(r) && <p className="trk-more">دوس للمصدر</p>}
                 </article>
               );
             })}
