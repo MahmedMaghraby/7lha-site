@@ -1,0 +1,36 @@
+---
+// تنقّل زي التطبيقات: بدل ما كل لينك يعمل تحميل صفحة كاملة، Astro بيبدّل
+// الـbody بس. واللحظة اللي الصفحة الجديدة بتوصل، بنعيد تنفيذ السكربتات الـinline
+// اللي جواها — لأن المتصفح مش بينفذها لوحده بعد التبديل. بكده أي صفحة فيها
+// سكربت شغالة زي ما هي من غير ما نلمس ولا واحد منهم.
+import { ClientRouter } from 'astro:transitions';
+---
+<ClientRouter />
+<script is:inline>
+(function () {
+  var navs = 0;
+  function rerun() {
+    var list = document.querySelectorAll('body script:not([src]):not([type="application/ld+json"]):not([type="application/json"])');
+    for (var i = 0; i < list.length; i++) {
+      var old = list[i];
+      if (old.getAttribute('data-reran') === '1') continue;
+      var fresh = document.createElement('script');
+      for (var k = 0; k < old.attributes.length; k++) {
+        var at = old.attributes[k];
+        if (at.name === 'data-reran') continue;
+        fresh.setAttribute(at.name, at.value);
+      }
+      // لفّها في دالة: سكربتات define:vars بتعرّف const في النطاق العام،
+      // وإعادة تنفيذها كما هي بتضرب «already been declared» وتقف.
+      fresh.textContent = '(function(){' + old.textContent + '\n})();';
+      fresh.setAttribute('data-reran', '1');
+      old.parentNode.replaceChild(fresh, old);
+    }
+  }
+  document.addEventListener('astro:page-load', function () {
+    navs += 1;
+    if (navs === 1) return;
+    rerun();
+  });
+})();
+</script>

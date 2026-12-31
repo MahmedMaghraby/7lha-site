@@ -1,5 +1,5 @@
 ---
-import { ClientRouter } from 'astro:transitions';
+import NavBoost from '../components/NavBoost.astro';
 import '../styles/global.css';
 import '../styles/page-bg.css';
 import '../styles/motion.css';
@@ -63,38 +63,7 @@ const ogImage = new URL('/share-card.png', site).href;
 <link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/plex-ar-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="alternate" type="application/xml" href="/sitemap.xml" />
-<ClientRouter />
-<script is:inline>
-// التنقّل بقى client-side، والـbody بيتبدّل — فالسكربتات الـinline اللي في
-// الصفحة الجديدة مش بتتنفذ لوحدها. بنعيد تنفيذها بعد كل تنقّل (مش أول تحميل)،
-// فأي صفحة فيها سكربت شغالة زي ما هي من غير ما نلمسها.
-(function () {
-  var navs = 0;
-  function rerun() {
-    var list = document.querySelectorAll('body script:not([src]):not([type="application/ld+json"]):not([type="application/json"])');
-    for (var i = 0; i < list.length; i++) {
-      var old = list[i];
-      if (old.getAttribute('data-reran') === '1') continue;
-      var fresh = document.createElement('script');
-      for (var k = 0; k < old.attributes.length; k++) {
-        var at = old.attributes[k];
-        if (at.name === 'data-reran') continue;
-        fresh.setAttribute(at.name, at.value);
-      }
-      // بنلفّها في دالة: سكربتات define:vars بتعرّف const في النطاق العام،
-      // وإعادة تنفيذها كما هي بتضرب «already been declared» وتقف.
-      fresh.textContent = '(function(){' + old.textContent + '\n})();';
-      fresh.setAttribute('data-reran', '1');
-      old.parentNode.replaceChild(fresh, old);
-    }
-  }
-  document.addEventListener('astro:page-load', function () {
-    navs += 1;
-    if (navs === 1) return;
-    rerun();
-  });
-})();
-</script>
+<NavBoost />
 <script>
 // تحميل مسبق للصفحة اللي الطالب رايح لها (سؤال بعد سؤال، ورقة بعد ورقة).
 import { prefetch } from 'astro:prefetch';
