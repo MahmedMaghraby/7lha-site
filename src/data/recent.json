@@ -1,5 +1,12 @@
 [
   {
+    "id": "paper-geo_model4_2026",
+    "title": "نموذج استرشادي ٢٠٢٦ (٤)",
+    "body": "الجغرافيا",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
     "id": "paper-geo_model3_2025",
     "title": "geo_model3_2025",
     "body": "الجغرافيا",
@@ -44,13 +51,6 @@
   {
     "id": "paper-geo_model5_2025",
     "title": "geo_model5_2025",
-    "body": "الجغرافيا",
-    "url": "/المواد/",
-    "published_at": "2026-12-31"
-  },
-  {
-    "id": "paper-geo_model10_2025",
-    "title": "geo_model10_2025",
     "body": "الجغرافيا",
     "url": "/المواد/",
     "published_at": "2026-12-31"
