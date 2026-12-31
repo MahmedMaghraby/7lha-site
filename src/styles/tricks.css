@@ -120,4 +120,6 @@
 .trk-click.is-open { border-color: color-mix(in oklab, var(--primary) 55%, var(--border)); }
 .trk-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .trk-more { font-size: .74rem; color: var(--primary); margin: 8px 0 0; }
-.trkb-acc { max-height: 40vh; overflow-y: auto; padding-inline-end: 2px; }
+.trkb-acc { padding-inline-end: 2px; }
+.trkb-acc .trk-chh { padding: 12px 14px; }
+.trkb-acc .trk-ch { background: color-mix(in oklab, var(--primary) 4%, var(--surface)); }
