@@ -9,4 +9,7 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   adapter: cloudflare({ platformProxy: { enabled: false } }),
   integrations: [react()],
+  // التحميل المسبق: صفحات الأسئلة بتتسحب قبل ما الطالب يدوس «التالي».
+  // hover = أول ما الماوس/الإصبع يقرب على اللينك، tap لللمس.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });
