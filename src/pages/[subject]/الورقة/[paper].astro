@@ -1,6 +1,4 @@
 ---
-// كاش الـedge: نفس سياسة صفحة السؤال — الرئيسية وصفحة الورقة كانتا no-store فكانتا ٧٦٣/٨٤٣ms TTFB.
-Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
 import { isEnglishSubject } from '../../../lib/subject-lang.js';
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
