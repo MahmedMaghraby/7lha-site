@@ -122,7 +122,7 @@ body{background:radial-gradient(circle at top left,rgba(21,67,176,.16),transpare
 .hd-in{max-width:var(--frame);min-height:72px;height:72px;padding:10px 16px;gap:4px;border:1px solid var(--hair);border-radius:22px;background:rgba(246,248,252,.88);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 32px -14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.14)}
 .brand{font-family:var(--serif);font-size:21.6px;font-weight:700;color:var(--ink);gap:6px}
 .brand span{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--gold-text)}
-.brandmark{display:inline-block;width:44px;height:44px;min-width:44px;border-radius:8px;flex:0 0 44px}
+.hd-site .brand .brandmark,.brandmark{display:inline-block;width:44px;height:44px;min-width:44px;max-width:none;border-radius:8px;flex:0 0 44px}
 .mainnav{gap:2px}
 .mainnav a{height:40px;padding:0 16px;border-radius:11px;font-size:12.8px;font-weight:600;color:var(--warm);display:inline-flex;align-items:center}
 .mainnav a:hover{background:rgba(21,67,176,.12);color:var(--ink)}
