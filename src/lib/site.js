@@ -206,7 +206,13 @@ export function slug(text, max = 56) {
 
 export const subjectUrl = (sid) => `/${subjectPath(sid)}/`;
 export const chapterUrl = (sid, ch) => `${subjectUrl(sid)}الباب/${ch.slug || slug(ch.name)}/`;
-export const paperUrl = (sid, pid) => `${subjectUrl(sid)}الورقة/${paperOf(pid).id || slug(paperOf(pid).label)}/`;
+// الورقة ممكن تكون في الداتابيز ومش في السنابشوت (سؤال اتحمّل قبل السحب) —
+// `paperOf` بيرجع undefined، والقراءة المباشرة منه كانت بتوقع الصفحة بـ٥٠٠.
+// مقطع اللينك هو نفس السلاج، فبنستخدمه بدل ما نرمي.
+export const paperUrl = (sid, pid) => {
+  const p = paperOf(pid);
+  return `${subjectUrl(sid)}الورقة/${p ? p.id || slug(p.label) : pid}/`;
+};
 export const questionUrl = (q) => `${paperUrl(q.subject, q.paper)}${q.qno}/`;
 export const practiceUrl = (sid, ch) => `${subjectUrl(sid)}تدريب/${ch.slug || slug(ch.name)}/`;
 export const chapterPath = (sid, chId) => chapterUrl(sid, chapterById(sid, chId));
