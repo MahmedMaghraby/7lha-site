@@ -1,5 +1,12 @@
 [
   {
+    "id": "paper-chemistry_2025_model_10",
+    "title": "نموذج استرشادي ٢٠٢٥ (١٠)",
+    "body": "الكيمياء",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
     "id": "paper-chemistry_2025_model_9",
     "title": "نموذج استرشادي ٢٠٢٥ (9)",
     "body": "الكيمياء",
@@ -44,13 +51,6 @@
   {
     "id": "paper-math_moe2026_pure_model7",
     "title": "نموذج استرشادي ٢٠٢٦ (7)",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
-  },
-  {
-    "id": "paper-math_moe2026_pure_model6",
-    "title": "نموذج استرشادي ٢٠٢٦ (6)",
     "body": "الرياضيات البحتة",
     "url": "/المواد/",
     "published_at": "2026-12-30"
