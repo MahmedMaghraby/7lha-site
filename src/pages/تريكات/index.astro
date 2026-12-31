@@ -32,7 +32,7 @@ const lessons = {
     <section class="tk-step">
       <h2 class="tk-h">١. اختار المادة</h2>
       <div class="tk-subs" id="tkSubs">
-        <button class="tk-sub" data-sub="physics" type="button">الفيزياء <small>٦١ علاقة · ٣٤ درس</small></button>
+        <button class="tk-sub" data-sub="physics" type="button">الفيزياء <small>٦٥ علاقة · ٣٤ درس</small></button>
         <button class="tk-sub" data-sub="chemistry" type="button">الكيمياء <small>٧٤ علاقة · ٥ أبواب</small></button>
         <button class="tk-sub" data-sub="arabic" type="button">اللغة العربية <small>٤٠ علاقة · ٢١ تريكة</small></button>
       </div>
@@ -87,7 +87,7 @@ const lessons = {
       else if (kind === 'linear_decreasing') curve([[0, 0.95], [1, 0.2]]);
       else if (kind === 'constant') curve([[0, 0.6], [1, 0.6]]);
       else if (kind === 'hyperbola') { for (let i = 0; i <= 60; i++) { const x = 0.06 + (i / 60) * 0.94; const y = Math.min(0.94, 0.055 / x); P_.push([x, y]); } curve(P_); }
-      else if (kind === 'inverse_decreasing') { for (let i = 0; i <= 60; i++) { const x = i / 60; P_.push([x, 0.9 * Math.exp(-2.6 * x)]); } curve(P_); }
+      else if (kind === 'inverse_decreasing') { for (let i = 0; i <= 60; i++) { const x = i / 60; P_.push([x, 0.9 * (0.085 / (x + 0.085))]); } curve(P_); }
       else if (kind === 'parabola') { for (let i = 0; i <= 40; i++) { const x = i / 40; P_.push([x, 0.1 + 0.85 * x * x]); } curve(P_); }
       else if (kind === 'exponential_rising') { for (let i = 0; i <= 40; i++) { const x = i / 40; P_.push([x, 0.08 + 0.85 * Math.pow(x, 3)]); } curve(P_); }
       else if (kind === 'saturating') { for (let i = 0; i <= 40; i++) { const x = i / 40; P_.push([x, 0.9 - 0.8 * Math.exp(-3 * x)]); } curve(P_); }
