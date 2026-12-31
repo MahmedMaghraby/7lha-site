@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import GraphSvg from './GraphSvg.jsx';
 import { GROUPS, ROWS, SUBJECTS, matches, sourceLabel } from './data.js';
+import useTrackScope from './useTrackScope.js';
 
 const spring = { type: 'spring', stiffness: 260, damping: 26, mass: 0.9 };
 const ease = [0.16, 1, 0.3, 1];
@@ -15,7 +16,18 @@ export default function TricksTabB() {
   const [expanded, setExpanded] = useState(null);
   const resultsRef = useRef(null);
 
-  const active = SUBJECTS.find((s) => s.id === sub);
+  // الشعبة: موادها بس هي اللي تتعرض. مفيش شعبة محفوظة = كل المواد.
+  const scope = useTrackScope();
+  const [showAll, setShowAll] = useState(false);
+  const mine = scope.keys;
+  const subs = mine && !showAll ? SUBJECTS.filter((s) => mine.includes(s.id)) : SUBJECTS;
+
+  const active = subs.find((s) => s.id === sub) || null;
+  // المادة المختارة مش من مواد الشعبة؟ ننقل لأول مادة فيها.
+  useEffect(() => {
+    if (!scope.ready) return;
+    if (!subs.some((s) => s.id === sub)) setSub(subs[0] ? subs[0].id : null);
+  }, [scope.ready, showAll, mine]);
   const groups = GROUPS[sub] || [];
   const rows = useMemo(() => {
     let list = ROWS[sub] || [];
@@ -32,18 +44,44 @@ export default function TricksTabB() {
   return (
     <div className="trk trk-b">
       <div className="trkb-hero">
-        <div className="trkb-seg">
-          {SUBJECTS.map((s) => (
-            <button key={s.id} type="button" onClick={() => { setSub(s.id); setPicked([]); setOpenCh([]); setQ(''); }}
-              className={'trkb-segbtn' + (sub === s.id ? ' is-on' : '')}>
-              {sub === s.id && <motion.span layoutId="segpill" className="trkb-pill" transition={spring} />}
-              <span className="trkb-seglabel">{s.label}</span>
-            </button>
-          ))}
-        </div>
-        <p className="trkb-note">{rows.length} كارت · {active.note}</p>
+        {subs.length > 0 && (
+          <div className="trkb-seg">
+            {subs.map((s) => (
+              <button key={s.id} type="button" onClick={() => { setSub(s.id); setPicked([]); setOpenCh([]); setQ(''); }}
+                className={'trkb-segbtn' + (sub === s.id ? ' is-on' : '')}>
+                {sub === s.id && <motion.span layoutId="segpill" className="trkb-pill" transition={spring} />}
+                <span className="trkb-seglabel">{s.label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {active && <p className="trkb-note">{rows.length} كارت · {active.note}</p>}
+        {scope.ready && (
+          <p className="trk-scope">
+            {mine && !showAll ? (
+              <>
+                بتشوف مواد <b>{scope.track ? scope.track.label : 'شعبتك'}</b> بس. <a href="/إعدادات/">غيّر الشعبة</a>
+                {mine.length > subs.length && (
+                  <> · <button type="button" className="trk-link" onClick={() => setShowAll(true)}>اعرض كل المواد</button></>
+                )}
+              </>
+            ) : mine && showAll ? (
+              <>بتشوف كل المواد. <button type="button" className="trk-link" onClick={() => setShowAll(false)}>رجّع مواد شعبتي</button></>
+            ) : (
+              <>مفيش شعبة محفوظة، فبتشوف كل المواد. <a href="/إعدادات/">اختار شعبتك</a> عشان تشوف موادك بس.</>
+            )}
+          </p>
+        )}
       </div>
 
+      {scope.ready && subs.length === 0 && (
+        <div className="trk-none">
+          <p>مفيش تريكات لمواد {scope.track ? scope.track.label : 'شعبتك'} لسه.</p>
+          <button type="button" className="trk-link" onClick={() => setShowAll(true)}>اعرض كل المواد</button>
+        </div>
+      )}
+
+      {active && (<>
       <div className="trkb-controls">
         <input className="trk-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="دوّر على متغير أو كلمة…" />
         <div className="trk-acc trkb-acc">
@@ -125,6 +163,7 @@ export default function TricksTabB() {
         </AnimatePresence>
       </motion.div>
       {rows.length === 0 && <p className="trk-empty">مفيش حاجة مطابقة.</p>}
+      </>)}
     </div>
   );
 }

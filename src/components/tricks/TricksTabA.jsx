@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import GraphSvg from './GraphSvg.jsx';
 import { GROUPS, ROWS, SUBJECTS, matches, sourceLabel } from './data.js';
+import useTrackScope from './useTrackScope.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -13,6 +14,15 @@ export default function TricksTabA() {
   const [show, setShow] = useState(false);
   const [expanded, setExpanded] = useState(null);
   const resultsRef = useRef(null);
+
+  // الشعبة: موادها بس هي اللي تتعرض. مفيش شعبة محفوظة = كل المواد.
+  const scope = useTrackScope();
+  const [showAll, setShowAll] = useState(false);
+  const mine = scope.keys;
+  const subs = mine && !showAll ? SUBJECTS.filter((s) => mine.includes(s.id)) : SUBJECTS;
+  useEffect(() => {
+    if (mine && sub && !mine.includes(sub)) setSub(null);
+  }, [mine, sub]);
 
   const active = SUBJECTS.find((s) => s.id === sub) || null;
   const groups = sub ? GROUPS[sub] : [];
@@ -35,14 +45,39 @@ export default function TricksTabA() {
     <div className="trk trk-a">
       <section className="trk-step">
         <h2 className="trk-h">اختار المادة</h2>
-        <div className="trk-subs">
-          {SUBJECTS.map((s) => (
-            <button key={s.id} type="button" className={'trk-sub' + (sub === s.id ? ' is-on' : '')}
-              onClick={() => { setSub(s.id); setPicked([]); setOpenCh([]); setQ(''); setShow(false); }}>
-              <b>{s.label}</b><small>{s.note}</small>
-            </button>
-          ))}
-        </div>
+        {scope.ready && (
+          <p className="trk-scope">
+            {mine && !showAll ? (
+              <>
+                بتشوف مواد <b>{scope.track ? scope.track.label : 'شعبتك'}</b> بس. <a href="/إعدادات/">غيّر الشعبة</a>
+                {mine.length > subs.length && (
+                  <> · <button type="button" className="trk-link" onClick={() => setShowAll(true)}>اعرض كل المواد</button></>
+                )}
+              </>
+            ) : mine && showAll ? (
+              <>بتشوف كل المواد. <button type="button" className="trk-link" onClick={() => setShowAll(false)}>رجّع مواد شعبتي</button></>
+            ) : (
+              <>مفيش شعبة محفوظة، فبتشوف كل المواد. <a href="/إعدادات/">اختار شعبتك</a> عشان تشوف موادك بس.</>
+            )}
+          </p>
+        )}
+        {!scope.ready ? (
+          <div className="trk-subs trk-subs-load" aria-hidden="true" />
+        ) : subs.length ? (
+          <div className="trk-subs">
+            {subs.map((s) => (
+              <button key={s.id} type="button" className={'trk-sub' + (sub === s.id ? ' is-on' : '')}
+                onClick={() => { setSub(s.id); setPicked([]); setOpenCh([]); setQ(''); setShow(false); }}>
+                <b>{s.label}</b><small>{s.note}</small>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="trk-none">
+            <p>مفيش تريكات لمواد {scope.track ? scope.track.label : 'شعبتك'} لسه.</p>
+            <button type="button" className="trk-link" onClick={() => setShowAll(true)}>اعرض كل المواد</button>
+          </div>
+        )}
       </section>
 
       {active && (
