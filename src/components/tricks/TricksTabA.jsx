@@ -75,7 +75,7 @@ export default function TricksTabA() {
             })}
           </div>
           <div className="trk-actions">
-            <button type="button" className="trk-go" onClick={() => { setShow(true); setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth' }), 60); }}>اعرض النتايج</button>
+            <button type="button" className="trk-go" onClick={() => { setShow(true); setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth' }), 60); }}>اعرض العلاقات</button>
             <button type="button" className="trk-reset" onClick={() => { setPicked([]); setShow(false); }}>مسح الاختيار</button>
           </div>
         </motion.section>
