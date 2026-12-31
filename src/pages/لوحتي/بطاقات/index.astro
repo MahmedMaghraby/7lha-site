@@ -37,11 +37,14 @@ const b = boxById('cards');
           </div>
         </div>
       </button>
+      {/* الترتيب في RTL: الأول بيظهر على اليمين. «عرفتها» يمين و«مش عارفها» شمال —
+          نفس اتجاه السحب، عشان إيد الطالب ودماغه يبقوا على نفس الحكاية. */}
       <div class="fc-judge">
-        <button type="button" class="fc-wrong" id="fcWrong">غلط</button>
-        <button type="button" class="fc-right" id="fcRight">صح</button>
+        <button type="button" class="fc-right" id="fcRight">عرفتها</button>
+        <button type="button" class="fc-wrong" id="fcWrong">مش عارفها</button>
       </div>
-      <p class="fc-note fc-note-c">الكارت اللي تقول عليه «غلط» بيرجع لك تاني في نفس الجلسة.</p>
+      <p class="fc-swipe-hint" aria-hidden="true"><span>عرفتها →</span><span>← مش عارفها</span></p>
+      <p class="fc-note fc-note-c">الكارت اللي تقول عليه «مش عارفها» بيرجع لك تاني في نفس الجلسة.</p>
     </section>
 
     <section class="fc-step" id="fcDone" hidden>
@@ -223,26 +226,77 @@ const finish = () => {
   $('fcAgainWrong').hidden = uniq === 0;
 };
 
-$('fcCard').addEventListener('click', () => {
-  const card = $('fcCard');
+// ── الحكم على الكارت: عرفتها / مش عارفها ────────────────────────────────
+const judge = (known) => {
+  if (!deck.length) return;
+  if (known) {
+    deck.shift();
+    right += 1;
+  } else {
+    const c = deck.shift();
+    wrongCards.push(c);
+    deck.push(c);
+  }
+  paintCard();
+};
+
+const cardEl = $('fcCard');
+let dragging = false;
+let moved = false;
+
+cardEl.addEventListener('click', () => {
+  // سحبة بسيطة مش ضغطة: مانقلبش الكارت بعد السحب
+  if (moved) { moved = false; return; }
   flipped = !flipped;
-  card.classList.toggle('flipped', flipped);
+  cardEl.classList.toggle('flipped', flipped);
 });
 
-$('fcRight').addEventListener('click', () => {
-  if (!deck.length) return;
-  deck.shift();
-  right += 1;
-  paintCard();
+// السحب: يمين = عرفتها (صح)، شمال = مش عارفها (غلط). نفس اتجاه الزرارين.
+const THRESH = 90;
+let drag = null;
+cardEl.addEventListener('pointerdown', (e) => {
+  if (!deck.length || e.button === 2) return;
+  drag = { x0: e.clientX, y0: e.clientY, dx: 0, dy: 0 };
+  dragging = true;
+  moved = false;
+  cardEl.classList.add('dragging');
+  if (cardEl.setPointerCapture) { try { cardEl.setPointerCapture(e.pointerId); } catch (err) {} }
 });
+cardEl.addEventListener('pointermove', (e) => {
+  if (!dragging || !drag) return;
+  drag.dx = e.clientX - drag.x0;
+  drag.dy = e.clientY - drag.y0;
+  if (Math.abs(drag.dx) > 6) moved = true;
+  if (Math.abs(drag.dx) > Math.abs(drag.dy)) {
+    if (e.cancelable) e.preventDefault();
+    cardEl.style.transform = 'translateX(' + drag.dx + 'px) rotate(' + (drag.dx / 28) + 'deg)';
+    cardEl.style.opacity = String(Math.max(0.5, 1 - Math.abs(drag.dx) / 340));
+    cardEl.classList.toggle('will-right', drag.dx > THRESH);
+    cardEl.classList.toggle('will-left', drag.dx < -THRESH);
+  }
+});
+const endDrag = () => {
+  if (!dragging || !drag) return;
+  const dx = drag.dx;
+  dragging = false;
+  drag = null;
+  cardEl.classList.remove('dragging', 'will-right', 'will-left');
+  cardEl.style.transform = '';
+  cardEl.style.opacity = '';
+  if (Math.abs(dx) >= THRESH) {
+    cardEl.classList.add(dx > 0 ? 'fly-right' : 'fly-left');
+    setTimeout(() => {
+      cardEl.classList.remove('fly-right', 'fly-left');
+      judge(dx > 0);
+    }, 170);
+  }
+};
+cardEl.addEventListener('pointerup', endDrag);
+cardEl.addEventListener('pointercancel', endDrag);
+cardEl.addEventListener('pointerleave', endDrag);
 
-$('fcWrong').addEventListener('click', () => {
-  if (!deck.length) return;
-  const c = deck.shift();
-  wrongCards.push(c);
-  deck.push(c);
-  paintCard();
-});
+$('fcRight').addEventListener('click', () => judge(true));
+$('fcWrong').addEventListener('click', () => judge(false));
 
 $('fcQuit').addEventListener('click', () => { show('fcStep2'); });
 $('fcRestart').addEventListener('click', () => { show('fcStep1'); });
@@ -316,6 +370,13 @@ Promise.all([
 
 .fc-card{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;perspective:1400px;text-align:start;font:inherit}
 .fc-in{position:relative;min-height:230px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.fc-card{transition:transform .18s ease,opacity .18s ease;touch-action:pan-y}
+.fc-card.dragging{transition:none}
+.fc-card.will-right{box-shadow:0 0 0 2px var(--success,#1a7f4b) inset}
+.fc-card.will-left{box-shadow:0 0 0 2px var(--danger,#b3261e) inset}
+.fc-card.fly-right{transform:translateX(120%) rotate(9deg)!important;opacity:0}
+.fc-card.fly-left{transform:translateX(-120%) rotate(-9deg)!important;opacity:0}
+.fc-swipe-hint{display:flex;justify-content:space-between;gap:12px;margin:10px 2px 0;font-size:13px;font-weight:600;color:var(--muted,#5B6B85)}
 .fc-card.flipped .fc-in{transform:rotateY(180deg)}
 .fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px -34px rgba(11,23,48,.6);overflow:auto}
 .fc-back{transform:rotateY(180deg);background:var(--surface-2);border-color:var(--line2)}
