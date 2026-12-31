@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { postAttempt, postReport, statsEnabled, bumpDay } from '../lib/stats.js';
 import { loadProfile } from '../lib/auth.js';
 import { dirProps } from '../lib/bidi.js';
-import { mathHtml } from '../lib/math.js';
+import { mathHtml, mdHtml } from '../lib/math.js';
 
 // أول سؤال لسه ما اتجاوبش — ده اللي «كمّل مكان ما كنت» بيفتح عليه
 const firstOpenIndex = (answers, questions) => {
@@ -385,14 +385,14 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
             ? solSteps.map((st, si) => (
                 <div className="q-step" key={si}>
                   <span className="n" aria-hidden="true">{ar(si + 1)}</span>
-                  <p {...dirProps(st)}>{clean(st)}</p>
+                  <p {...dirProps(st)} dangerouslySetInnerHTML={{ __html: mdHtml(clean(st)) }} />
                 </div>
               ))
             : <p className="q-note">الخطوات مش متاحة للسؤال ده.</p>}
           {solFallback && <p className="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
           {!hasKey(q) && <p className="q-note">الإجابة النموذجية مش متاحة للسؤال ده.</p>}
           {finalTxt && (
-            <div className="q-final"><b>الإجابة النهائية</b><span {...dirProps(finalTxt)}>{clean(finalTxt)}</span></div>
+            <div className="q-final"><b>الإجابة النهائية</b><span {...dirProps(finalTxt)} dangerouslySetInnerHTML={{ __html: mdHtml(clean(finalTxt)) }} /></div>
           )}
         </section>
       )}

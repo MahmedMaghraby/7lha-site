@@ -92,3 +92,8 @@ export const mathHtml = (input) => {
   }
   return out;
 };
+
+// نجمة مزدوجة = تخين. النجمة المفردة بتتساب زي ما هي (بتستخدم كعلامة تانية)،
+// و`**` غير متزاوجة في نفس السطر بتفضل نص عادي زي ما الطالب شايفها دلوقتي.
+const BOLD = /\*\*(?=\S)([^\n*]*?[^\s*])\*\*/g;
+export const mdHtml = (input) => mathHtml(input).replace(BOLD, '<strong>$1</strong>');
