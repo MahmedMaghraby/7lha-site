@@ -30,8 +30,13 @@ const biology = (bio.lessons || []).flatMap((l) =>
     (g.relations || []).map((r) => withSpec({ ...r, lesson: l.title, chapter: l.chapter, group: g.title, subject: 'biology' }))));
 
 // الرياضيات والإحصاء: lessons[] → relationships[]
+const prettyUnit = (u) => {
+  const m = String(u || '').match(/^stat_u(\d+)\.html$/);
+  if (!m) return u;
+  return 'الوحدة ' + ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'][Number(m[1]) - 1];
+};
 const fromLessons = (file, subject) => (file.lessons || []).flatMap((l) =>
-  (l.relationships || []).map((r) => withSpec({ ...r, lesson: l.lesson, chapter: l.unit, subject })));
+  (l.relationships || []).map((r) => withSpec({ ...r, lesson: l.lesson, chapter: prettyUnit(l.unit), subject })));
 
 const mathPureRows = fromLessons(mathPure, 'math');
 const mathAppliedRows = fromLessons(mathApplied, 'math');
