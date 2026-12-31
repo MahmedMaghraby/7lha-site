@@ -28,10 +28,15 @@ const OUT = path.join(process.cwd(), 'src/data/supabase/index.js');
 const get = async (table, query = 'select=*') => {
   const out = [];
   const page = 1000; // PostgREST caps a response at 1000 rows
+  // keyset بدل offset: offset على ٢٨ ألف صف بيعمل فرز كامل كل صفحة، والقاعدة
+  // تحت الحمل بترمي statement timeout (57014). keyset بيمشي على الفهرس.
+  let lastId = null;
   for (let from = 0; ; from += page) {
     // limit/offset, not Range: PostgREST here ignores the Range header and
     // returns the first page again, which silently truncates the bank.
-    const res = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${query}&limit=${page}&offset=${from}`, {
+    const keyset = lastId ? `&id=gt.${encodeURIComponent(lastId)}` : '';
+    const pageQuery = `${query}${keyset}&limit=${page}`;
+    const res = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${pageQuery}`, {
       headers: {
         apikey: KEY,
         Authorization: `Bearer ${KEY}`,
@@ -43,13 +48,16 @@ const get = async (table, query = 'select=*') => {
     // with a short pause before believing the table ended here.
     for (let attempt = 0; !rows.length && attempt < 2; attempt += 1) {
       await new Promise((r) => setTimeout(r, 300));
-      const again = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${query}&limit=${page}&offset=${from}`, {
+      const again = await fetch(`${URL_BASE.replace(/\/$/, '')}/rest/v1/${table}?${pageQuery}`, {
         headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
       });
       if (again.ok) rows = await again.json();
     }
     out.push(...rows);
     if (rows.length < page) break;
+    const tail = rows[rows.length - 1];
+    if (!tail || tail.id == null) break; // جدول مفيهوش id: منقدرش نكمل keyset
+    lastId = tail.id;
   }
   return out;
 };
@@ -210,18 +218,15 @@ const main = async () => {
     console.log('[content] no Supabase env vars, keeping the local question files');
     return;
   }
-  const [subjects, papers, chaptersRaw, questionsRaw, lessonsRaw] = await Promise.all([
-    get('subjects', 'select=*&order=sort_order,id'),
-    get('papers', 'select=*&order=id'),
-    get('chapters', 'select=*&order=id'),
-    // No server-side order: after the paper merge the ordered scan started
-    // returning partial pages (1200 of 1964 rows) and sometimes an empty first
-    // page, which silently truncated the bank. Sort here instead.
-    get('questions', 'select=*&order=id'),
-    // الدروس: العمود lesson_id كان في الداتابيز من الأول ومحدش كان بيقراه، فالصفحة
-    // مكانت تعرف تعرض درس. بنجيب الجدول كله ونربطه في الذاكرة.
-    get('lessons', 'select=*&order=id'),
-  ]);
+  // بالترتيب مش بالتوازي: الخمس جداول مع بعض بتحمّل القاعدة أكتر من طاقتها،
+  // و`questions` كان بيرمي statement timeout (57014) والنشر بيقف.
+  const subjects = await get('subjects', 'select=*&order=sort_order,id');
+  const papers = await get('papers', 'select=*&order=id');
+  const chaptersRaw = await get('chapters', 'select=*&order=id');
+  const questionsRaw = await get('questions', 'select=*&order=id');
+  // الدروس: العمود lesson_id كان في الداتابيز من الأول ومحدش كان بيقراه، فالصفحة
+  // مكانت تعرف تعرض درس. بنجيب الجدول كله ونربطه في الذاكرة.
+  const lessonsRaw = await get('lessons', 'select=*&order=id');
 
   const chaptersSorted = chaptersRaw.slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
   const questions = questionsRaw.slice().sort((a, b) => String(a.paper_id).localeCompare(String(b.paper_id)) || (a.question_no || 0) - (b.question_no || 0));
