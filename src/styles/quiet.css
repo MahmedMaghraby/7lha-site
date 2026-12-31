@@ -354,7 +354,7 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 
 /* كارت الشرح: كارت واحد للخطوات + بلوك للإجابة النهائية + «كفاية كدا».
    نفس الشكل في صفحة الورقة وصفحة التدريب — كومبوننت واحد، ستايل واحد. */
-.q-solcard{margin-top:16px;padding:18px;border:1px solid var(--border,var(--line));border-radius:18px;background:var(--surface);box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
+.q-solcard{scroll-margin-block-start:96px;margin-top:16px;padding:18px;border:1px solid var(--border,var(--line));border-radius:18px;background:var(--surface);box-shadow:0 1px 2px rgba(11,23,48,.04),0 14px 34px -28px rgba(11,23,48,.35)}
 .q-solhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
 .q-solhead h2{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .q-step{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
