@@ -12,6 +12,8 @@ import physLaws from '../../data/tricks/physics_laws.json';
 import { graphSpec } from '../../lib/graph-spec.js';
 
 const withSpec = (r) => ({ ...r, spec: graphSpec(r) });
+// أرقام الكروت بالعربي عشان متتخلطش لاتيني في واجهة عربية («65 علاقة» جنب «٢١٦ علاقة»).
+const arNum = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
 
 const physics = Object.entries(phys.relations_by_lesson).flatMap(([lesson, list]) =>
   list.map((r) => withSpec({ ...r, lesson, subject: 'physics' })));
@@ -93,12 +95,12 @@ export const GROUPS = {
 };
 
 export const SUBJECTS = [
-  { id: 'physics',   label: 'الفيزياء',       note: `${physics.length} علاقة`,  lessons: [...new Set(physics.map((r) => r.lesson))] },
-  { id: 'chemistry', label: 'الكيمياء',       note: `${chemistry.length} علاقة + ${chemLawRows.length} قانون`, lessons: [...new Set(chemistry.map((r) => r.lesson))] },
-  { id: 'biology',    label: 'الأحياء',        note: `${biology.length} علاقة`,  lessons: [...new Set(biology.map((r) => r.lesson))] },
-  { id: 'math',       label: 'الرياضيات',      note: `${mathPureRows.length + mathAppliedRows.length} علاقة`, lessons: [...new Set(mathPureRows.concat(mathAppliedRows).map((r) => r.lesson))] },
-  { id: 'statistics', label: 'الإحصاء',        note: `${statRows.length} علاقة + ${lawRows.length} قانون`, lessons: [...new Set(statRows.concat(lawRows).map((r) => r.lesson))] },
-  { id: 'arabic',     label: 'اللغة العربية',  note: `${arabic.length + tricks.length} كارت`, lessons: [...new Set(arabic.map((r) => r.lesson))] },
+  { id: 'physics',   label: 'الفيزياء',       note: `${arNum(physics.length)} علاقة`,  lessons: [...new Set(physics.map((r) => r.lesson))] },
+  { id: 'chemistry', label: 'الكيمياء',       note: `${arNum(chemistry.length)} علاقة + ${arNum(chemLawRows.length)} قانون`, lessons: [...new Set(chemistry.map((r) => r.lesson))] },
+  { id: 'biology',    label: 'الأحياء',        note: `${arNum(biology.length)} علاقة`,  lessons: [...new Set(biology.map((r) => r.lesson))] },
+  { id: 'math',       label: 'الرياضيات',      note: `${arNum(mathPureRows.length + mathAppliedRows.length)} علاقة`, lessons: [...new Set(mathPureRows.concat(mathAppliedRows).map((r) => r.lesson))] },
+  { id: 'statistics', label: 'الإحصاء',        note: `${arNum(statRows.length)} علاقة + ${arNum(lawRows.length)} قانون`, lessons: [...new Set(statRows.concat(lawRows).map((r) => r.lesson))] },
+  { id: 'arabic',     label: 'اللغة العربية',  note: `${arNum(arabic.length + tricks.length)} كارت`, lessons: [...new Set(arabic.map((r) => r.lesson))] },
 ];
 
 export const ROWS = {
