@@ -132,6 +132,21 @@ def _load_group(path, slug, rows, d):
         print(f'!! {slug}: {len(mismatched)} صف رقمه في الملف ({mismatched[0]["question_no"]}) مش رقمه المطبوع ({mismatched[0]["printed_number"]})')
         print('   الملف مرقّم بترقيم الدفعة — الاستخدام الصح: question_no = printed_number. الرفض أفضل من الدهس.')
         return 0
+    # الدرس جزء من هوية السؤال: الصف اللي درسُه مش مطابق كان بيتكتب بـlesson_id فاضي
+    # بصمت، والسؤال بيبقى ظاهر في الداتابيز ومش بيوصل للطالب من صفحة الدرس.
+    # دلوقتي الملف بيترفض كله — نفس منطق حرّاس الترقيم والدهس فوق.
+    # الاستثناء الوحيد: ملف بيعلن صراحة `"no_lesson": true` (بنك/كتاب مالوش دروس).
+    if not (isinstance(d, dict) and d.get('no_lesson')):
+        no_ln = [r.get('question_no') for r in rows if not (r.get('lesson_number') or r.get('lesson_no'))]
+        bad_ln = sorted({str(r.get('lesson_number') or r.get('lesson_no')) for r in rows
+                         if (r.get('lesson_number') or r.get('lesson_no'))
+                         and str(r.get('lesson_number') or r.get('lesson_no')) not in lessons})
+        if no_ln or bad_ln:
+            print(f'!! {slug}: الدرس مش مطابق — الصفوف دي كانت هتتكتب بـlesson_id فاضي (مرفوض، مفيش أي كتابة)')
+            if no_ln: print(f'   {len(no_ln)} صف من غير lesson_number: س{no_ln[:8]}')
+            if bad_ln: print(f'   أرقام دروس مش موجودة في المادة: {bad_ln[:8]} — الدروس المتاحة: {sorted(lessons, key=lambda x: (len(x), x))[:12]}')
+            print('   لو الورقة فعلًا مالهاش دروس، حدّد في الملف: "no_lesson": true')
+            return 0
     ok, bad, weird = 0, [], set()
     patch_batch, post_batch = [], []
     for r in rows:
@@ -140,6 +155,9 @@ def _load_group(path, slug, rows, d):
         ln = r.get('lesson_number') or r.get('lesson_no')
         if ln and str(ln) in lessons:
             body['lesson_id'] = lessons[str(ln)]['id']; body['chapter_id'] = lessons[str(ln)]['chapter_id']
+        elif not ln:
+            # مسموح بس في الملفات اللي بتعلن "no_lesson": true (اتحرس فوق).
+            pass
         if r['question_no'] in have:
             patch_batch.append((r['question_no'], body))
         else:
