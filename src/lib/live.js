@@ -85,7 +85,9 @@ export async function loadQuestion(params) {
       })()
     : null;
   const answer = type === 'mcq' ? answerIndex(row.correct_choice) : null;
-  if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) return null;
+  // سؤال اختيار من متعدد مفيهوش مفتاح منشور (ورقة needs_key) ليه صفحة برضه:
+  // الصفحة بتعرض السؤال والاختيارات، والتصحيح بيتخطاه. الشرط الوحيد إن الاختيارات موجودة.
+  if (type === 'mcq' && choices.some((c) => !c)) return null;
 
   const text = String(row.question_text || '').trim();
   const img = String(row.image || '').trim();
