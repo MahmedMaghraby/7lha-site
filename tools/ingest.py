@@ -126,32 +126,33 @@ def is_explanation_batch(rows):
 
 
 def compose_solution(r):
-    """الأجزاء الخمسة في سلسلة واحدة مقروءة بعناوين — مش JSON خام."""
-    out = []
-    def add(title, val):
-        v = str(val or '').strip()
-        if v:
-            out.append('**%s**\n%s' % (title, v))
-    add('التحليل', r.get('analysis_ar'))
-    add('ليه الإجابة صح', r.get('answer_why_ar'))
+    """سلسلة واحدة مقروءة، **سطر لكل جزء** — لأن عارض الموقع بيعمل خطوة مرقّمة
+    من كل سطر. عنوان في سطر لوحده = خطوة مرقّمة فاضية، فالعنوان بيلزق في أول
+    سطر من نصه."""
+    def line(label, val):
+        v = ' '.join(str(val or '').split())
+        return '%s: %s' % (label, v) if v else ''
+    parts = []
+    parts.append(line('التحليل', r.get('analysis_ar')))
+    parts.append(line('ليه الإجابة صح', r.get('answer_why_ar')))
     ww = r.get('why_others_wrong_ar')
     if ww:
-        lines = []
         if isinstance(ww, dict):
             ww = [{'choice': k, 'reason': v} for k, v in ww.items()]
+        bits = []
         for item in ww:
             if isinstance(item, dict):
                 c = str(item.get('choice') or item.get('option') or '').strip()
-                why = str(item.get('reason') or item.get('why') or '').strip()
+                why = ' '.join(str(item.get('reason') or item.get('why') or '').split())
                 if c or why:
-                    lines.append('- %s%s' % (c + ': ' if c else '', why))
+                    bits.append('%s — %s' % (c, why) if c else why)
             elif str(item).strip():
-                lines.append('- ' + str(item).strip())
-        if lines:
-            add('ليه الباقي غلط', '\n'.join(lines))
-    add('أخطاء شائعة', r.get('common_mistakes_ar'))
-    add('اللي بيتغيّر', r.get('what_changes_ar'))
-    return '\n\n'.join(out)
+                bits.append(' '.join(str(item).split()))
+        if bits:
+            parts.append(line('ليه الباقي غلط', ' · '.join(bits)))
+    parts.append(line('أخطاء شائعة', r.get('common_mistakes_ar')))
+    parts.append(line('اللي بيتغيّر', r.get('what_changes_ar')))
+    return '\n'.join([x for x in parts if x])
 
 
 def paper_index():
@@ -191,6 +192,7 @@ def main():
     ap.add_argument('file')
     ap.add_argument('--commit', action='store_true')
     ap.add_argument('--paper', default=None)
+    ap.add_argument('--force', action='store_true')
     ap.add_argument('--map', action='append', default=[])
     a = ap.parse_args()
 
@@ -247,7 +249,7 @@ def main():
                 continue
             if expl:
                 # شرح موجود بالفعل ⇒ متكتبهوش تاني (وكيلين ممكن يشتغلوا على نفس الورقة)
-                if str(row.get('solution_ar') or '').strip():
+                if str(row.get('solution_ar') or '').strip() and not a.force:
                     skip += 1
                     continue
                 # stored_key لازم يطابق نص أحد الاختيارات — وإلا بنكتب شرح على السؤال الغلط
