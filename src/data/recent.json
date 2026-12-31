@@ -1,5 +1,12 @@
 [
   {
+    "id": "paper-chemistry_2025_model_3",
+    "title": "نموذج استرشادي ٢٠٢٥ (٣)",
+    "body": "الكيمياء",
+    "url": "/المواد/",
+    "published_at": "2026-12-31"
+  },
+  {
     "id": "paper-chemistry_2025_model_5",
     "title": "نموذج استرشادي ٢٠٢٥ (٥)",
     "body": "الكيمياء",
@@ -47,12 +54,5 @@
     "body": "الكيمياء",
     "url": "/المواد/",
     "published_at": "2026-12-31"
-  },
-  {
-    "id": "paper-math_2023_second_session",
-    "title": "دور ثاني ٢٠٢٣",
-    "body": "الرياضيات البحتة",
-    "url": "/المواد/",
-    "published_at": "2026-12-30"
   }
 ]
