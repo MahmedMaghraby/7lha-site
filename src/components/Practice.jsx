@@ -130,12 +130,14 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   // عربي مع اعتذار. الشرح لسه بيظهر بالعربي مع الملاحظة لو الإنجليزي ناقص.
   const hideHint = wantEn && !hintEn;
   const hintFallback = wantEn && !hintEn && !!(q && q.hint) && !hideHint;
-  const score = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;
+  // سؤال مفيهوش مفتاح منشور (ورقة needs_key): ميتحسبش صح ولا غلط، وميتصححش.
+  const hasKey = (x) => !!x && x.answer !== undefined && x.answer !== null && String(x.answer).trim() !== '';
+  const score = questions.filter((x) => hasKey(x) && answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;
   const answeredCount = questions.filter((x) => answers[x.id] !== undefined).length;
   const finished = total > 0 && (answeredCount === total || stopped);
   const elapsed = startedAt ? Math.max(0, Math.floor((now - startedAt) / 1000)) : 0;
   const clock = `${ar(Math.floor(elapsed / 60))}:${ar(String(elapsed % 60).padStart(2, '0'))}`;
-  const wrongOnes = questions.filter((x) => answers[x.id] !== undefined && String(answers[x.id]) !== String(x.answer));
+  const wrongOnes = questions.filter((x) => hasKey(x) && answers[x.id] !== undefined && String(answers[x.id]) !== String(x.answer));
 
   const pick = (i) => {
     if (!q || answers[q.id] !== undefined) return;
@@ -143,7 +145,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     setAnswers(next);
     save(next, pos);
     bumpDay();
-    if (statsEnabled() && q.type === 'mcq') postAttempt(q.id, i, String(i) === String(q.answer));
+    if (statsEnabled() && q.type === 'mcq' && hasKey(q)) postAttempt(q.id, i, String(i) === String(q.answer));
   };
 
   // كورة السؤال الحالي تفضل ظاهرة في شريط الأرقام (الشريط بيتسحب أفقيًا)
@@ -388,6 +390,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
               ))
             : <p className="q-note">الخطوات مش متاحة للسؤال ده.</p>}
           {solFallback && <p className="q-note">الشرح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
+          {!hasKey(q) && <p className="q-note">الإجابة النموذجية مش متاحة للسؤال ده.</p>}
           {finalTxt && (
             <div className="q-final"><b>الإجابة النهائية</b><span {...dirProps(finalTxt)}>{clean(finalTxt)}</span></div>
           )}
