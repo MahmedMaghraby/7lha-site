@@ -65,7 +65,7 @@ const ogImage = new URL('/share-card.png', site).href;
 <script>
 // تحميل مسبق للصفحة اللي الطالب رايح لها (سؤال بعد سؤال، ورقة بعد ورقة).
 import { prefetch } from 'astro:prefetch';
-prefetch({ prefetchAll: true, defaultStrategy: 'hover' });
+prefetch({ prefetchAll: true, defaultStrategy: 'viewport' });
 </script>
 
 <AuthGate />
