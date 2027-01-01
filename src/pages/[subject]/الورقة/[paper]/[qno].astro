@@ -30,7 +30,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=600, s
 let data = null;
 let dbDown = false;
 try {
-  data = await loadQuestion(Astro.params);
+  data = await loadQuestion(Astro.params, Astro);
 } catch (e) {
   dbDown = true;
 }

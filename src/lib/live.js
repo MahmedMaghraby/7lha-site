@@ -4,7 +4,6 @@
 // يعني الـWorker لازم يجيب السؤال من الداتابيز بنفسه: السنابشوت ١٧ ميجا ومش
 // هينفع يتحمّل مع السكربت. الشكل اللي بنرجّعه هو نفسه اللي كان بيتبني وقت
 // البناء (نفس أسماء الحقول)، عشان الصفحة والكروت ماتتغيّرش.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-public.js';
 import { CHAPTERS } from '../data/meta.generated.js';
 import { splitSteps } from './steps.js';
 import { stripEnglishGloss } from './arabic.js';
@@ -12,16 +11,22 @@ import { arabizeTerms } from './terms.js';
 import { subjectPath } from './site.js';
 import { isHiddenPaper } from './hidden-papers.js';
 
-const HDR = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
-// مهلة قصيرة: لو سوبابيز وقعت أو بطّأت، الصفحة تفشل بسرعة وتعرض رسالة بدل ما تعلّق.
-const SB_TIMEOUT_MS = 2500;
-const sb = async (path) => {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-    headers: HDR,
-    signal: AbortSignal.timeout(SB_TIMEOUT_MS),
-  });
-  if (!r.ok) throw new Error(`supabase ${r.status}: ${path.slice(0, 80)}`);
-  return r.json();
+// ملف الورقة الثابت. الـWorker بيقراه من أصول الموقع (ASSETS) — صفر سوبابيز،
+// وصفر اعتماد على الداتابيز وقت الزيارة. لو الملف مش موجود الصفحة 404 عادي.
+const readPaper = async (slug, ctx) => {
+  const path = `/qdata/${encodeURIComponent(slug)}.json`;
+  const base = (ctx && ctx.url) || 'https://7lha.site/';
+  try {
+    const env = ctx && ctx.locals && ctx.locals.runtime && ctx.locals.runtime.env;
+    if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
+      const r = await env.ASSETS.fetch(new URL(path, base));
+      return r.ok ? await r.json() : null;
+    }
+    const r = await fetch(new URL(path, base), { signal: AbortSignal.timeout(2500) });
+    return r.ok ? await r.json() : null;
+  } catch (e) {
+    return null;
+  }
 };
 
 const ANSWER_LETTERS = {
@@ -53,7 +58,7 @@ const arabicOnly = (q) => {
   };
 };
 
-export async function loadQuestion(params) {
+export async function loadQuestion(params, ctx) {
   const paperSlug = String(params.paper || '');
   const qno = Number(params.qno);
   if (!paperSlug || !Number.isFinite(qno)) return null;
@@ -61,26 +66,18 @@ export async function loadQuestion(params) {
   // ورقة مخفية = مفيش صفحة، حتى في الـSSR. الحجب في البناء لوحده ماكانش كفاية:
   // صفحة السؤال بتقرا من الداتابيز مباشرة، فكانت بتخدم أسئلة الأوراق المخفية.
   if (isHiddenPaper(paperSlug)) return null;
-  const papers = await sb(`papers?select=id,slug,subject_id&slug=eq.${encodeURIComponent(paperSlug)}`);
-  const paper = papers[0];
-  if (!paper) return null;
-
-  const [subjects, rows, numbers] = await Promise.all([
-    sb(`subjects?select=id,slug&id=eq.${paper.subject_id}`),
-    sb(`questions?select=*,chapters(number,name_ar)&paper_id=eq.${paper.id}&question_no=eq.${qno}`),
-    sb(`questions?select=external_id,question_no,printed_number&paper_id=eq.${paper.id}&flagged=eq.false&order=question_no`),
-  ]);
-  const subject = subjects[0];
-  const row = rows[0];
-  if (!subject || !row) return null;
+  const data = await readPaper(paperSlug, ctx);
+  if (!data) return null;
+  const sid = String(data.subject || '');
   // المسار في اللينك لازم يطابق المادة الصح، وإلا الصفحة دي بتتخدم من مسار تاني.
-  if (String(params.subject || '') !== subjectPath(subject.slug)) return null;
+  if (!sid || String(params.subject || '') !== subjectPath(sid)) return null;
+  const row = (data.rows || []).find((r) => Number(r.question_no) === qno);
   // السؤال المحجوب مالوش صفحة، زي ما كان وقت البناء.
-  if (row.flagged === true) return null;
+  if (!row || row.flagged === true) return null;
+  const numbers = data.numbers || [];
 
-  const sid = subject.slug;
   const chapters = CHAPTERS[sid] || [];
-  const chName = String((row.chapters && row.chapters.name_ar) || '').trim();
+  const chName = String(data.chapter_name || '').trim();
   let ch = (chapters.find((c) => String(c.name || '').trim() === chName) || {}).id;
   if (!ch) ch = chapters[0] ? chapters[0].id : 1;
 
@@ -115,7 +112,7 @@ export async function loadQuestion(params) {
     subject: sid,
     lang: 'ar',
     ch,
-    paper: paper.slug,
+    paper: paperSlug,
     qno: Number(row.question_no),
     marks: Number(row.marks || 0),
     passageId: String(row.passage_id || ''),
@@ -146,9 +143,6 @@ export async function loadQuestion(params) {
     // الترتيب برقم الورقة المطبوعة: الأسئلة المضافة في آخر الجدول (question_no كبير)
     // لازم تظهر في مكانها المطبوع، مش في آخر الورقة. لو printed_number فاضي نرجع
     // لرقم السؤال — ٦٠٨ ورقة عندها printed_number فاضي، فالـfallback ضروري.
-    numbers: numbers
-      .slice()
-      .sort((a, b) => (Number(a.printed_number) || Number(a.question_no)) - (Number(b.printed_number) || Number(b.question_no)))
-      .map((n) => ({ id: n.external_id, qno: n.question_no, subject: sid, paper: paper.slug })),
+    numbers: numbers.map((n) => ({ id: n.id, qno: n.qno, subject: sid, paper: paperSlug })),
   };
 }

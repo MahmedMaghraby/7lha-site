@@ -5,11 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node tools/fetch-content.mjs --prefer-snapshot && node tools/gen-meta.mjs && astro build && node tools/routes.mjs",
+    "build": "node tools/fetch-content.mjs --prefer-snapshot && node tools/gen-meta.mjs && node tools/gen-qdata.mjs && astro build && node tools/routes.mjs",
     "preview": "astro preview",
-    "build:local": "node tools/gen-meta.mjs && astro build",
+    "build:local": "node tools/gen-meta.mjs && node tools/gen-qdata.mjs && astro build",
     "content:pull": "node tools/fetch-content.mjs",
-    "publish": "node tools/fetch-content.mjs --if-stale && node tools/gen-meta.mjs && astro build && node tools/routes.mjs",
+    "publish": "node tools/fetch-content.mjs --if-stale && node tools/gen-meta.mjs && node tools/gen-qdata.mjs && astro build && node tools/routes.mjs",
     "meta": "node tools/gen-meta.mjs"
   },
   "dependencies": {
