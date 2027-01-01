@@ -1,0 +1,11 @@
+﻿azure_file,subject,our_paper_slug,our_mcq,gaps,verdict
+Biology_AR_3_Secondary_1,biology,bio_model1_2026,42,2,44 سؤال وزارة — كله موجود عندنا ما عدا #27 و#30
+Biology_AR_3_Secondary_2,biology,bio_model2_2026,44,0,مطابق بالكامل — صفر ناقص
+History_3_Secondary_1,history,history_all-1,44,0,44 سؤال وزارة — كله موجود
+History_3_Secondary_2,history,history_all-4,45,0,45 سؤال وزارة — كله موجود
+Applid_Math_AR_3Secondary_1,applied-math,applied_math_2026_model_1,17,1,فراغ عند #17 — لسه مستخرجش
+Applid_Math_AR_3Secondary_2,applied-math,applied_math_2026_model_2,15,3,فراغات عند #2 و#7 و#11 — لسه مستخرجش
+Physics_AR_3_Secondary_1,physics,?,0,0,طبقة النص مش شغالة — محتاج قراءة بصرية
+Physics_AR_3_Secondary_2,physics,?,0,0,نفس المشكلة
+Chemistry_AR_3_Secondary_1,chemistry,?,0,0,نفس المشكلة
+Chemistry_AR_3_Secondary_2,chemistry,?,0,0,نفس المشكلة
