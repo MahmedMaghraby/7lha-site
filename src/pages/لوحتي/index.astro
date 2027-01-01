@@ -29,6 +29,39 @@ const trackMap = Object.fromEntries(
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.11a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1z"/></svg>
 </button>
 
+<a class="sup-admin" id="supAdmin" href="/admin/" aria-label="لوحة التحكم" title="لوحة التحكم" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9.5 12.2l1.9 1.9 3.6-3.7"/></svg>
+</a>
+<script is:inline>
+(function () {
+  var ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
+  var SITE_KEY = 'halha:session';
+  var ADMIN_KEY = 'hlha-admin-session';
+  function siteSession() {
+    try { return JSON.parse(localStorage.getItem(SITE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function isAdmin() {
+    var s = siteSession();
+    var email = s && s.user && s.user.email ? String(s.user.email).toLowerCase() : '';
+    return email === ADMIN_EMAIL;
+  }
+  function paint() {
+    var btn = document.getElementById('supAdmin');
+    if (btn) btn.hidden = !isAdmin();
+  }
+  // الدوس بينقل الجلسة الحالية لجلسة اللوحة، فاللوحة تفتح من غير تسجيل دخول تاني.
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#supAdmin') : null;
+    if (!btn) return;
+    var s = siteSession();
+    if (!s || !s.access_token) return;
+    try { localStorage.setItem(ADMIN_KEY, JSON.stringify(s)); } catch (err) {}
+  });
+  paint();
+  document.addEventListener('astro:page-load', paint);
+})();
+</script>
+
 <h1 class="q-h1" id="supHi">حلّها</h1>
 <p class="q-sub">صفحة الدعم: كل حاجة تحتاجها في مكان واحد.</p>
 
@@ -278,6 +311,13 @@ if (!keep) {
 .sup-set svg{width:21px;height:21px}
 .sup-set:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-1px)}
 .sup-set:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* زرار الأدمن الطاير: جنب الترس، وبيظهر للأدمن بس — السكربت تحت بيشيل hidden. */
+.sup-admin{position:fixed;inset-inline-start:16px;bottom:calc(env(safe-area-inset-bottom, 0px) + 130px);z-index:30;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;color:var(--gold-text);background:var(--surface);border:1px solid var(--gold);box-shadow:0 10px 26px -18px rgba(11,23,48,.6);cursor:pointer;transition:border-color .16s,color .16s,transform .16s}
+.sup-admin[hidden]{display:none}
+.sup-admin svg{width:22px;height:22px}
+.sup-admin:hover{color:var(--ink);transform:translateY(-1px)}
+.sup-admin:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* رسم الأسبوع: أعمدة بسيطة بارتفاع نسبي، وبتحترم اللايت والنايت. */
 .sup-chart{margin:18px 0 6px;padding:14px 14px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}

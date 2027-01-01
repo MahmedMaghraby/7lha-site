@@ -6,4 +6,40 @@ import PrefsForm from '../../components/PrefsForm.astro';
 <div class="hd"><div class="kicker">الإعدادات</div><h1>إعداداتك</h1>
 <p class="sub">نفس اختيارات التسجيل، وتقدر تغيّرها في أي وقت.</p></div>
 <PrefsForm after="/" />
+
+<div id="acctSect" style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line)">
+  <b style="display:block;font-size:16px;font-weight:700;margin-bottom:6px">الحساب</b>
+  <p class="sub" id="acctWho" style="margin:0 0 12px">مسجّل دخول.</p>
+  <button type="button" id="signOutBtn" style="font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:11px 20px;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink2)">تسجيل خروج</button>
+</div>
+
+<script is:inline>
+(function () {
+  var SITE_KEY = 'halha:session';
+  var ADMIN_KEY = 'hlha-admin-session';
+  function email() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SITE_KEY) || 'null');
+      return (s && s.user && s.user.email) ? String(s.user.email) : '';
+    } catch (e) { return ''; }
+  }
+  function paint() {
+    var who = document.getElementById('acctWho');
+    if (!who) return;
+    var e = email();
+    who.textContent = e ? ('مسجّل دخول بحساب ' + e) : 'انت مش مسجّل دخول دلوقتي.';
+  }
+  // تفويض الدوس على المستند: بيفضل شغال حتى لو الصفحة اتغيّرت من غير إعادة تحميل.
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('#signOutBtn') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    try { localStorage.removeItem(SITE_KEY); } catch (e) {}
+    try { localStorage.removeItem(ADMIN_KEY); } catch (e) {}
+    location.href = '/';
+  });
+  paint();
+  document.addEventListener('astro:page-load', paint);
+})();
+</script>
 </Base>
