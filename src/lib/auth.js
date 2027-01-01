@@ -7,6 +7,7 @@
 // الزائر مش محتاج أي حاجة من ده: الحل والتصفح بيشتغلوا من غيره. ده بس
 // لحفظ التقدم لما الطالب يختار.
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-public.js';
+import { tfetch } from './net.js';
 
 const URL_BASE = (import.meta.env.PUBLIC_SUPABASE_URL || SUPABASE_URL || '').replace(/\/$/, '');
 const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '';
@@ -35,7 +36,7 @@ export const currentUser = () => {
 };
 
 const post = async (path, body, token) => {
-  const res = await fetch(`${URL_BASE}${path}`, {
+  const res = await tfetch(`${URL_BASE}${path}`, {
     method: 'POST',
     headers: {
       apikey: KEY,
@@ -75,7 +76,7 @@ export const accessToken = () => {
 export const saveProfile = async (profile) => {
   const token = accessToken();
   if (!token) return { ok: false, error: 'no_session' };
-  const res = await fetch(`${URL_BASE}/rest/v1/profiles`, {
+  const res = await tfetch(`${URL_BASE}/rest/v1/profiles`, {
     method: 'POST',
     headers: {
       apikey: KEY,
@@ -97,7 +98,7 @@ const loadSubjectIds = async () => {
   try {
     // select=* عشان العمود is_active ممكن يكون لسه مش موجود في بيئة قديمة؛
     // غيابه معناه «مفعّلة»، والمؤرشفة بس هي اللي بتتشال.
-    const res = await fetch(`${URL_BASE}/rest/v1/subjects?select=*`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/subjects?select=*`, {
       headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
     });
     const rows = await res.json();
@@ -118,7 +119,7 @@ export const saveSubjects = async (slugs) => {
   if (!subjectIds.length) return { ok: false, error: 'unknown_subjects:' + unknown.join(','), unknown };
   const rows = subjectIds.map((sid) => ({ user_id: user.id, subject_id: sid }));
   const send = async (body) => {
-    const res = await fetch(`${URL_BASE}/rest/v1/user_subjects`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/user_subjects`, {
       method: 'POST',
       headers: {
         apikey: KEY,
@@ -151,7 +152,7 @@ export const loadProfile = async () => {
   const user = currentUser();
   if (!token || !user) return null;
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/profiles?id=eq.${user.id}&select=name,phone,year,track`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/profiles?id=eq.${user.id}&select=name,phone,year,track`, {
       headers: { apikey: KEY, Authorization: `Bearer ${token}` },
     });
     if (!res.ok) return null;
@@ -168,7 +169,7 @@ export const loadSubjects = async () => {
   const user = currentUser();
   if (!token || !user) return null;
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/user_subjects?user_id=eq.${user.id}&select=subject_id`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/user_subjects?user_id=eq.${user.id}&select=subject_id`, {
       headers: { apikey: KEY, Authorization: `Bearer ${token}` },
     });
     if (!res.ok) return null;
@@ -193,7 +194,7 @@ export const removeSubjects = async (slugs) => {
   const ids = slugs.map((s) => map.get(s)).filter(Boolean);
   if (!ids.length) return { ok: true, removed: 0 };
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/user_subjects?user_id=eq.${user.id}&subject_id=in.(${ids.join(',')})`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/user_subjects?user_id=eq.${user.id}&subject_id=in.(${ids.join(',')})`, {
       method: 'DELETE',
       headers: { apikey: KEY, Authorization: `Bearer ${token}`, Prefer: 'return=minimal' },
     });
@@ -209,7 +210,7 @@ export const claimLocalAttempts = async () => {
   let localKey = null;
   try { localKey = localStorage.getItem('halha:user'); } catch (e) {}
   if (!token || !localKey) return 0;
-  const res = await fetch(`${URL_BASE}/rest/v1/rpc/claim_attempts`, {
+  const res = await tfetch(`${URL_BASE}/rest/v1/rpc/claim_attempts`, {
     method: 'POST',
     headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ local_key: localKey }),
@@ -247,7 +248,7 @@ export const updatePassword = async (password) => {
   if (!authEnabled()) return { ok: false, error: 'offline' };
   const token = accessToken();
   if (!token) return { ok: false, error: 'no_session' };
-  const res = await fetch(`${URL_BASE}/auth/v1/user`, {
+  const res = await tfetch(`${URL_BASE}/auth/v1/user`, {
     method: 'PUT',
     headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ password }),
@@ -264,7 +265,7 @@ export const checkReferral = async (code) => {
   const clean = String(code || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
   if (!clean) return null;
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/rpc/referral_code_exists`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/rpc/referral_code_exists`, {
       method: 'POST',
       headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ c: clean }),
@@ -284,7 +285,7 @@ export const saveReferral = async (code) => {
   const clean = String(code || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
   if (!token || !clean) return { ok: false };
   try {
-    const res = await fetch(`${URL_BASE}/auth/v1/user`, {
+    const res = await tfetch(`${URL_BASE}/auth/v1/user`, {
       method: 'PUT',
       headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ data: { referral_code: clean } }),

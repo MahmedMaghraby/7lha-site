@@ -153,6 +153,10 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
 </style>
 
 <script>
+  // كل نداء خارجي بمهلة ١.٥ ثانية: لو سوبابيز وقعت الصفحة مايفضلش فيها سبينر بيلف.
+  const TMO = (o) => { try { return Object.assign({}, o, { signal: (o && o.signal) || AbortSignal.timeout(1500) }); } catch (e) { return o; } };
+  const _fetch = window.fetch.bind(window);
+  window.fetch = (u, o) => _fetch(u, TMO(o));
   const URLB = 'https://ylsxufyurxyfojgwywbg.supabase.co';
   const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlsc3h1Znl1cnh5Zm9qZ3d5d2JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMDM5NTksImV4cCI6MjExMzc3OTk1OX0.tPqv3C4A2rwX0SSIDOURtAlfeXHLMFMJFzmIpkilviQ';
   const ADMIN = 'mahmedmostafa970@gmail.com';

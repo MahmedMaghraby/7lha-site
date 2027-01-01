@@ -5,6 +5,7 @@
 // works exactly the same without the database.
 
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-public.js';
+import { tfetch } from './net.js';
 
 const URL_BASE = (import.meta.env.PUBLIC_SUPABASE_URL || SUPABASE_URL || '').replace(/\/$/, '');
 const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '';
@@ -61,7 +62,7 @@ export const uuidFor = async (externalId) => {
   if (!statsEnabled() || !externalId) return null;
   if (idCache.has(externalId)) return idCache.get(externalId);
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/questions?select=id&external_id=eq.${encodeURIComponent(externalId)}&limit=1`, { headers: headers() });
+    const res = await tfetch(`${URL_BASE}/rest/v1/questions?select=id&external_id=eq.${encodeURIComponent(externalId)}&limit=1`, { headers: headers() });
     if (!res.ok) return null;
     const rows = await res.json();
     const id = rows[0] ? rows[0].id : null;
@@ -145,7 +146,7 @@ const queueAttempt = (externalId, chosen, isCorrect) => {
 const sendAttempt = async (id, chosen, isCorrect) => {
   const payload = { question_id: id, user_key: userKey(), user_id: userId(), chosen_choice: chosen === null || chosen === undefined ? null : 'abcd'[Number(chosen)] || null, is_correct: !!isCorrect, referral_code: readRef() };
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/attempts`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/attempts`, {
       method: 'POST',
       headers: headers({ Prefer: 'return=minimal' }),
       // the shares view counts by option letter (a-d), not by index
@@ -161,7 +162,7 @@ const sendAttempt = async (id, chosen, isCorrect) => {
     // retried without the column: a lost attribution is a missing number, a lost
     // attempt is a broken site.
     const { referral_code: _drop, user_id: _dropOwner, ...base } = payload;
-    const retry = await fetch(`${URL_BASE}/rest/v1/attempts`, {
+    const retry = await tfetch(`${URL_BASE}/rest/v1/attempts`, {
       method: 'POST',
       headers: headers({ Prefer: 'return=minimal' }),
       body: JSON.stringify(base),
@@ -212,7 +213,7 @@ export const postReport = async (externalId, reason, note) => {
   const id = await uuidFor(externalId);
   if (!id) return false;
   try {
-    const res = await fetch(`${URL_BASE}/rest/v1/reports`, {
+    const res = await tfetch(`${URL_BASE}/rest/v1/reports`, {
       method: 'POST',
       headers: headers({ Prefer: 'return=minimal' }),
       body: JSON.stringify({ question_id: id, reason, note: note || null, user_key: userKey(), user_id: userId() }),
@@ -229,8 +230,8 @@ export const fetchStats = async (externalId) => {
   if (!id) return null;
   try {
     const [totals, shares] = await Promise.all([
-      fetch(`${URL_BASE}/rest/v1/question_stats?select=*&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
-      fetch(`${URL_BASE}/rest/v1/question_option_shares?select=chosen_choice,n&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      tfetch(`${URL_BASE}/rest/v1/question_stats?select=*&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      tfetch(`${URL_BASE}/rest/v1/question_option_shares?select=chosen_choice,n&question_id=eq.${id}`, { headers: headers() }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
     ]);
     let row = totals[0] || null;
     let shareRows = shares;
@@ -238,7 +239,7 @@ export const fetchStats = async (externalId) => {
     // بيرجّع نفس الأرقام (أعداد بس) من غير أي بيانات طالب.
     if (!row) {
       try {
-        const res = await fetch(`${URL_BASE}/rest/v1/rpc/get_question_stats`, {
+        const res = await tfetch(`${URL_BASE}/rest/v1/rpc/get_question_stats`, {
           method: 'POST',
           headers: headers(),
           body: JSON.stringify({ p_question_id: id }),
