@@ -1,7 +1,11 @@
 ---
 import Quiet from '../../layouts/Quiet.astro';
 import PrefsDialog from '../../components/PrefsDialog.astro';
-import { BOXES } from '../../lib/support.js';
+import { BOXES, readSiteFlags } from '../../lib/support.js';
+
+const flags = readSiteFlags();
+const solvedBox = BOXES.find((b) => b.id === 'solved');
+const gridBoxes = BOXES.filter((b) => b.kind !== 'chart' && flags[b.id]);
 import { allSubjects } from '../../data/index.js';
 import { TRACKS, SYSTEMS } from '../../lib/tracks.js';
 
@@ -65,16 +69,18 @@ const trackMap = Object.fromEntries(
 <h1 class="q-h1" id="supHi">حلّها</h1>
 <p class="q-sub">صفحة الدعم: كل حاجة تحتاجها في مكان واحد.</p>
 
+{flags.solved && (
 <section class="sup-chart" id="supChart" aria-label="أسئلتك في آخر أسبوع">
   <div class="sup-chart-h">
-    <b>أسئلة حلّيتها</b>
-    <span id="supChartSub">آخر ٧ أيام</span>
+    <b>{solvedBox.title}</b>
+    <span id="supChartSub">{solvedBox.lead}</span>
   </div>
   <div class="sup-bars" id="supBars" aria-hidden="true"></div>
 </section>
+)}
 
 <div class="sup-grid" id="supGrid" data-dir="grid">
-  {BOXES.map((b) => (
+  {gridBoxes.map((b) => (
     <a class="sup-box" href={b.href} data-box={b.id}>
       <span class="sup-ic">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={b.icon}></svg>

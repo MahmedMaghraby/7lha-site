@@ -1,6 +1,18 @@
 // كتالوج صناديق صفحة «حلّها» (صفحة الدعم). الترتيب هو اللي محمد طلبه بالحرف.
 // كل صندوق: مسار الصفحة، العنوان بالعربي والإنجليزي، سطر قصير، وأيقونة SVG.
 export const BOXES = [
+  // «أسئلة حلّيتها» كان مكتوب بالإيد في صفحة «حلّها». بقى في الكتالوج زي الباقي،
+  // وبيرسم كرسم بياني مش كارت (kind: 'chart') عشان شكله يفضل زي ما هو.
+  {
+    id: 'solved',
+    href: '/أخطائي/',
+    kind: 'chart',
+    title: 'أسئلة حلّيتها',
+    titleEn: 'Questions you solved',
+    lead: 'آخر ٧ أيام',
+    leadEn: 'Last 7 days',
+    icon: '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-3M12 15V8M16 15v-5"/>',
+  },
   // ١ يناير ٢٠٢٧: محمد سأل «هي بندخلها منين» — التاب كان موجود ومحدش يقدر يوصله.
   // الزرار ده أول حاجة في الشبكة عشان يبان من غير سكرول على الموبايل.
   {
@@ -123,3 +135,21 @@ export const BOXES = [
 ];
 
 export const boxById = (id) => BOXES.find((b) => b.id === id);
+
+// مفاتيح تشغيل/إيقاف الأقسام: مصدرها الوحيد public/site-flags.json في الريبو.
+// البناء بيقراها، فأي قسم متقفول بيختفي من الصفحة للطلبة كلهم (مش للأدمن بس).
+// أي مفتاح مش موجود = مفتوح، عشان إضافة قسم جديد ماتحتاجش تعديل في ملف المفاتيح.
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function readSiteFlags() {
+  const out = {};
+  let raw = {};
+  try {
+    raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'site-flags.json'), 'utf8'));
+  } catch (e) {
+    raw = {};
+  }
+  for (const b of BOXES) out[b.id] = raw[b.id] !== false;
+  return out;
+}

@@ -1,5 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { BOXES } from '../../lib/support.js';
+
+// أسماء الأقسام بتيجي من الكتالوج نفسه — مفيش اسم مكتوب بالإيد هنا.
+const adminBoxes = BOXES.map((b) => ({ id: b.id, title: b.title }));
 
 // Admin console. The build carries no content: no numbers, no question text, no
 // names. Everything below is fetched from Supabase by the browser after it has a
@@ -50,6 +54,17 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
 
   <div class="sect"><b>الأرقام</b></div>
   <div id="nums" class="nums"></div>
+
+  <div class="sect"><b>أقسام صفحة «حلّها»</b><span class="sm" id="flagsMsg"></span></div>
+  <div id="flags"></div>
+  <div class="sect">
+    <label>توكن GitHub (بيتحفظ على جهازك بس)
+      <input id="ghTok" type="password" dir="ltr" placeholder="github_pat_…" autocomplete="off" />
+    </label>
+    <div class="sm">fine-grained على <span dir="ltr">MahmedMaghraby/7lha-site</span> بصلاحية <span dir="ltr">Contents: Read and write</span>. التغيير بيتكتب كوميت، والموقع بياخد ٥–٨ دقايق لحد ما يظهر.</div>
+    <button type="button" id="ghSave">احفظ التوكن</button>
+    <div class="sm" id="ghTokMsg"></div>
+  </div>
 
   <div class="sect"><b>بلاغات الطلبة</b><span class="sm" id="repcount"></span></div>
   <div id="reports"></div>
@@ -631,4 +646,88 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 </script>
+
+<script is:inline define:vars={{ adminBoxes }}>
+(function () {
+  var REPO = 'MahmedMaghraby/7lha-site';
+  var FILE = 'public/site-flags.json';
+  var TOKKEY = 'hlha-gh-token';
+  var host = document.getElementById('flags');
+  if (!host) return;
+  var msg = document.getElementById('flagsMsg');
+  var tokIn = document.getElementById('ghTok');
+  var tokMsg = document.getElementById('ghTokMsg');
+  var saveBtn = document.getElementById('ghSave');
+  var state = {};
+  var busy = false;
+
+  function say(t) { if (msg) msg.textContent = t || ''; }
+  function token() { try { return localStorage.getItem(TOKKEY) || ''; } catch (e) { return ''; } }
+
+  if (tokIn && token()) tokIn.placeholder = 'محفوظ على الجهاز ✓';
+  if (saveBtn) saveBtn.addEventListener('click', function () {
+    var v = (tokIn && tokIn.value || '').trim();
+    if (!v) { tokMsg.textContent = 'اكتب التوكن الأول.'; return; }
+    try { localStorage.setItem(TOKKEY, v); } catch (e) {}
+    tokIn.value = '';
+    tokIn.placeholder = 'محفوظ على الجهاز ✓';
+    tokMsg.textContent = 'اتحفظ على جهازك.';
+  });
+
+  function paint() {
+    host.innerHTML = '';
+    adminBoxes.forEach(function (b) {
+      var row = document.createElement('label');
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)';
+      var name = document.createElement('span');
+      name.textContent = b.title;
+      name.style.cssText = 'font-size:16px;font-weight:600';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = state[b.id] !== false;
+      cb.style.cssText = 'width:22px;height:22px;accent-color:#1543B0;cursor:pointer';
+      cb.addEventListener('change', function () {
+        if (busy) return;
+        state[b.id] = cb.checked;
+        save();
+      });
+      row.appendChild(name); row.appendChild(cb);
+      host.appendChild(row);
+    });
+  }
+
+  function b64(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function save() {
+    var t = token();
+    if (!t) { say('محتاج توكن GitHub الأول (تحت).'); paint(); return; }
+    busy = true; say('بكتب…');
+    var api = 'https://api.github.com/repos/' + REPO + '/contents/' + FILE;
+    fetch(api + '?ref=main', { headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : r.text().then(function (x) { throw new Error(r.status + ' ' + x.slice(0, 120)); }); })
+      .then(function (cur) {
+        var body = JSON.stringify({
+          message: 'site-flags: تبديل أقسام صفحة حلّها من لوحة الأدمن',
+          content: b64(JSON.stringify(state, null, 2) + '\n'),
+          sha: cur.sha,
+          branch: 'main'
+        });
+        return fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: body });
+      })
+      .then(function (r) { return r.ok ? r.json() : r.text().then(function (x) { throw new Error(r.status + ' ' + x.slice(0, 120)); }); })
+      .then(function () { busy = false; say('اتحفظ ✓ — الموقع بيتحدّث بعد البناء (٥–٨ دقايق).'); })
+      .catch(function (e) { busy = false; say('فشل الحفظ: ' + (e && e.message || e)); paint(); });
+  }
+
+  fetch('/site-flags.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { state = j || {}; paint(); })
+    .catch(function () { paint(); });
+})();
+</script>
+
 </Base>

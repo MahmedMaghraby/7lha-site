@@ -1,58 +1,58 @@
 [
   {
-    "id": "paper-chem_book_2027_taqweem",
-    "title": "كتاب الطالب",
-    "body": "الكيمياء",
+    "id": "paper-geo_ch7_biology_en_model7",
+    "title": "Geology — اختبار تدريبي ٢٠٢٦ (٧) — Biology (لغات) · earth-science section of the biology paper",
+    "body": "Geology",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   },
   {
-    "id": "paper-english_2025_first",
-    "title": "دور أول ٢٠٢٥ — اللغة الإنجليزية (لغة أولى)",
-    "body": "اللغة الإنجليزية",
+    "id": "paper-geo_ch7_biology_en_model6",
+    "title": "Geology — اختبار تدريبي ٢٠٢٦ (٦) — Biology (لغات) · earth-science section of the biology paper",
+    "body": "Geology",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   },
   {
-    "id": "paper-arabic_bac2_block1-b",
-    "title": "بلوك ١ — المجموعة (ب) — نقل من كتاب الوزارة",
-    "body": "اللغة العربية (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-geo_ch7_biology_en_model2",
+    "title": "Geology — اختبار تدريبي ٢٠٢٦ (٢) · earth-science section of the biology paper",
+    "body": "Geology",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   },
   {
-    "id": "paper-arabic_bac2_block1-a",
-    "title": "بلوك ١ — المجموعة (أ) — نقل من كتاب الوزارة",
-    "body": "اللغة العربية (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-geo_ch7_biology_en_model1",
+    "title": "Geology — اختبار تدريبي ٢٠٢٦ (١) · earth-science section of the biology paper",
+    "body": "Geology",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   },
   {
-    "id": "paper-arabic_bac2_block4-c",
-    "title": "بلوك ٤ — المجموعة (ج) — نقل من كتاب الوزارة",
-    "body": "اللغة العربية (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-geo_ch7_biology_en_2026_first_session",
+    "title": "Geology — دور أول ٢٠٢٦ — Biology and Earth Sciences (لغات) · earth-science section of the biology paper",
+    "body": "Geology",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   },
   {
-    "id": "paper-arabic_bac2_block4-b",
-    "title": "بلوك ٤ — المجموعة (ب) — نقل من كتاب الوزارة",
-    "body": "اللغة العربية (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-geo_ch7_biology_en_2025_guidance",
+    "title": "Geology — النموذج الاسترشادي ٢٠٢٥ — Biology (لغات) · earth-science section of the biology paper",
+    "body": "Geology",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   },
   {
-    "id": "paper-arabic_bac2_block4-a",
-    "title": "بلوك ٤ — المجموعة (أ) — نقل من كتاب الوزارة",
-    "body": "اللغة العربية (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-geo_ch7_biology_model_2_2026",
+    "title": "الجيولوجيا — نموذج استرشادي ٢٠٢٦ (٢) · القسم الجيولوجي من ورقة الأحياء",
+    "body": "الجيولوجيا",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   },
   {
-    "id": "paper-arabic_bac2_block3-c",
-    "title": "بلوك ٣ — المجموعة (ج) — نقل من كتاب الوزارة",
-    "body": "اللغة العربية (بكالوريا) — الصف الثاني الثانوي",
+    "id": "paper-geo_ch7_biology_model_1_2026",
+    "title": "الجيولوجيا — نموذج استرشادي ٢٠٢٦ (١) · القسم الجيولوجي من ورقة الأحياء",
+    "body": "الجيولوجيا",
     "url": "/المواد/",
-    "published_at": "2026-12-31"
+    "published_at": "2027-01-01"
   }
 ]
