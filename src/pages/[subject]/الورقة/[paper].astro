@@ -1,5 +1,6 @@
 ---
 import { isEnglishSubject } from '../../../lib/subject-lang.js';
+import { isHiddenPaper } from '../../../lib/hidden-papers.js';
 import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
 import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperIsOfficial, paperIsGuidanceModel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort, questionUrl, chapterById } from '../../../data/index.js';
@@ -17,7 +18,10 @@ const { sid, pid } = Astro.props;
 const isEn = isEnglishSubject(sid);
 const info = subjectInfo(sid);
 const label = paperCleanLabel(pid);
-const list = paperQuestions(pid);
+// الورقة المحجوبة: أسئلتها بترجع ٤٠٤ (الحجب في live.js)، فبنعرضها من غير
+// قايمة أسئلة بدل ما الطالب يدوس على لينكات ميتة.
+const hiddenPaper = isHiddenPaper(paperOf(pid).id);
+const list = hiddenPaper ? [] : paperQuestions(pid);
 const items = list.map((q) => ({ ...qForClient(q), paperLabel: label }));
 const held = heldCountOfPaper(pid);
 // إجمالي درجات الورقة من درجات أسئلتها (لو الورقة مطبوعة بدرجات).
@@ -131,7 +135,9 @@ const HELD_WHY = isEn
         <span class="q-pdfcard-go">{isEn ? 'Open' : 'افتح'}</span>
       </a>
     )}
-    <p class="q-sub q-emptyline">{isEn ? 'The questions for this paper are being added. Until then you can practise other exams in the same subject.' : 'أسئلة الورقة دي بتتضاف على الموقع — لحد ساعتها تقدر تتدرّب على امتحانات تانية في نفس المادة.'}</p>
+    <p class="q-sub q-emptyline">{hiddenPaper
+      ? (isEn ? 'This paper is hidden for now while we review its content. You can practise other exams in the same subject.' : 'الورقة دي محجوبة مؤقتًا لحد ما نراجع محتواها. تقدر تتدرّب على امتحانات تانية في نفس المادة.')
+      : (isEn ? 'The questions for this paper are being added. Until then you can practise other exams in the same subject.' : 'أسئلة الورقة دي بتتضاف على الموقع — لحد ساعتها تقدر تتدرّب على امتحانات تانية في نفس المادة.')}</p>
     {siblings.length > 0 && (
       <div class="q-list">
         {siblings.map((sp) => (
