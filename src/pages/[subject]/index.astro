@@ -120,16 +120,28 @@ const lessonsOf = (list) => {
                 <div class="q-tree">
                   {tree.groups.map((g) => {
                     const n = g.parts.reduce((sum, pt) => sum + (pt.visible || 0), 0);
-                    // لو الوحدة ملقهاش رقم درس في الخريطة، الرابط يروح للتدريب
-                    // كله بدل ما يطلع ?l=undefined ويلغي الفلتر.
-                    const href = tree.groups.length > 1 && g.lessonNo
-                      ? practiceUrl(sid, c) + '?l=' + encodeURIComponent(g.lessonNo)
+                    // تلات مستويات: نوع السؤال (الصف اللي فوق) ← الوحدة ← البارت.
+                    // الوحدة بتفتح أسئلتها كلها (?lesson)، والبارت بيفتح ورقته هو بس (?lesson&paper).
+                    const unitHref = g.lessonNo
+                      ? practiceUrl(sid, c) + '?lesson=' + encodeURIComponent(g.lessonNo)
                       : practiceUrl(sid, c);
                     return (
-                      <a class="q-part" href={href}>
-                        <span class="q-part-t">{g.lesson}</span>
-                        <span class="q-m">{n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : num(n, sid)}</span>
-                      </a>
+                      <div class="q-unit">
+                        <a class="q-part" href={unitHref}>
+                          <span class="q-part-t">{g.lesson}</span>
+                          <span class="q-m">{n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : num(n, sid)}</span>
+                        </a>
+                        {g.parts.length > 1 && (
+                          <div class="q-parts">
+                            {g.parts.map((pt) => (
+                              <a class="q-subpart" href={unitHref + '&paper=' + encodeURIComponent(pt.paper)}>
+                                <span class="q-subpart-t">{pt.label}</span>
+                                <span class="q-m">{num(pt.visible || 0, sid)}</span>
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>

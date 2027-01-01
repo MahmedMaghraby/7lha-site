@@ -352,6 +352,12 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 /* هيكل الإنجليزي: نوع السؤال ← اليونِت ← البارت (كل بارت ورقة) */
 .q-tree{display:flex;flex-direction:column;gap:10px;padding:4px 0 10px}
 .q-unit{display:flex;flex-direction:column;gap:6px}
+.q-unit{display:flex;flex-direction:column;gap:6px}
+.q-parts{display:flex;flex-direction:column;gap:4px;margin:0 0 2px;padding-inline-start:12px;border-inline-start:2px solid var(--line)}
+.q-subpart{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:6px 12px;border-radius:10px;text-decoration:none;color:var(--ink2);font-size:13px}
+.q-subpart:hover{background:var(--surface-subtle,#E3EEFA);color:var(--ink)}
+.q-subpart-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-subpart .q-m{font-variant-numeric:tabular-nums}
 .q-part{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;text-decoration:none}
 .q-part-t{flex:1;min-width:0;line-height:1.7}
 .q-part .q-m{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}

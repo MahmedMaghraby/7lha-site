@@ -40,13 +40,16 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
       if (initialMode === 'exam' || initialMode === 'training') setMode(initialMode);
       const params = new URLSearchParams(window.location.search);
       const wantLesson = params.get('lesson');
+      // ?paper= من شجرة الإنجليزي: البارت بيفتح أسئلة ورقته بس
+      const wantPaper = params.get('paper');
       // ?l= من اختيار أكتر من درس في صفحة المادة، و?lesson= من رابط درس واحد.
       const wantList = (params.get('l') || '').split(',').map((x) => x.trim()).filter(Boolean);
       const wantN = parseInt(params.get('n') || '', 10);
-      if (wantLesson || wantList.length || wantN > 0) {
+      if (wantLesson || wantList.length || wantN > 0 || wantPaper) {
         let picked = questions;
         if (wantLesson) picked = picked.filter((q) => q.lesson === wantLesson);
         else if (wantList.length) picked = picked.filter((q) => wantList.indexOf(q.lesson) !== -1);
+        if (wantPaper) picked = picked.filter((q) => q.paper === wantPaper);
         if (wantN > 0) picked = picked.slice(0, wantN);
         if (picked.length) setItems(picked);
       }

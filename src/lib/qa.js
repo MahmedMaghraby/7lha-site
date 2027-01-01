@@ -23,6 +23,8 @@ export const qForClient = (q) => {
     image: figureExists(img) ? img : '',
     imageAlt: q.imgAlt || q.image_alt || '',
     lesson: q.lesson || null,
+    // ورقة السؤال: بتحتاجها شجرة الإنجليزي عشان البارت يفتح أسئلته هو بس
+    paper: q.paper || '',
     // سبب الخلاف لو السؤال معلَّم — بيتعرض كعلامة صغيرة مع التولتيب.
     flag: q.flag || '',
     note: q.note || '',
