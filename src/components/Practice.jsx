@@ -67,13 +67,24 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const explain = subjectLang;
 
   const questions = useMemo(() => {
-    let pick = [];
-    try { pick = (new URLSearchParams(window.location.search).get('l') || '').split(',').filter(Boolean); } catch (e) {}
-    if (!pick.length) return all;
+    let sp = null;
+    try { sp = new URLSearchParams(window.location.search); } catch (e) { sp = null; }
+    if (!sp) return all;
+    const pick = (sp.get('l') || '').split(',').filter(Boolean);
+    // شجرة الإنجليزي بتبعت ?paper=<slug>: البارت يفتح أسئلته هو بس مش الباب كله.
+    const paper = sp.get('paper') || '';
     // الدرس بقى كائن {number,title}، والرابط بيشيل رقم الدرس. بنقبل الشكلين.
     const lkey = (l) => (l && typeof l === 'object' ? String(l.number ?? '') : String(l ?? ''));
-    const chosen = all.filter((q) => q.lesson && pick.indexOf(lkey(q.lesson)) !== -1);
-    return chosen.length ? chosen : all;
+    let chosen = all;
+    if (pick.length) {
+      const byLesson = chosen.filter((q) => q.lesson && pick.indexOf(lkey(q.lesson)) !== -1);
+      if (byLesson.length) chosen = byLesson;
+    }
+    if (paper) {
+      const byPaper = chosen.filter((q) => String(q.paper || '') === paper);
+      if (byPaper.length) chosen = byPaper;
+    }
+    return chosen;
   }, [all]);
 
   // مؤقت الجلسة: بيبدأ مع أول فتح للتدريب، وبيتكمل بعد الريفريش لأنه متخزن
