@@ -11,6 +11,7 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
   --ink:#0B1730;--ink2:#4B5B78;--line:#DDE4EF;--line2:#C7D3E8;--fill:#EDF2FB;
   --accent:#113590;--accent-d:#5e451b;--accent-x:#463210;
   --btn:#1543B0;--btn-text:#FFFFFF;--gold:#1543B0;
+  color-scheme:light;
 }
 html{-webkit-text-size-adjust:100%}
 body{background:#F6F8FC;color:var(--ink);font-family:"Plex Arabic","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -335,3 +336,9 @@ html[data-theme="night"] .btn-sm.ghost:hover,html[data-theme="dark"] .btn-sm.gho
 @media (max-width:899px){.hd-in a.hd-link{display:none!important}}
 
 @media (max-width:899px){.hd-site .mainnav{display:none!important}.hd-site a.q-link,.hd-site a.q-login{display:none!important}}
+
+/* الثيم بيتحكم فيه اختيار المستخدم في الموقع، مش إعداد الجهاز */
+html[data-theme="night"],html[data-theme="dark"]{color-scheme:dark}
+.logo-night{display:none}
+html[data-theme="night"] .logo-day,html[data-theme="dark"] .logo-day{display:none}
+html[data-theme="night"] .logo-night,html[data-theme="dark"] .logo-night{display:inline-block}
