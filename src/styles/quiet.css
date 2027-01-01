@@ -331,6 +331,14 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .q-optbar{position:absolute;inset-inline-start:0;bottom:0;height:3px;background:var(--accent-soft,#DCE6FA);border-radius:0 3px 3px 0;transition:width .4s ease;pointer-events:none}
 .q-firsttry{margin:12px 0 0;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 
+/* قطعة القراءة (إنجليزي): فوق السؤال، مفتوحة، بتاخد مساحتها كاملة — مش بوكس بسكرول */
+.q-passage{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0}
+.q-passage-sum{cursor:pointer;padding:12px 16px;font-size:13px;font-weight:700;color:var(--muted);list-style:none}
+.q-passage-sum::-webkit-details-marker{display:none}
+.q-passage[open] .q-passage-sum{border-bottom:1px solid var(--line)}
+.q-passage-body{padding:14px 16px 4px;font-size:15px;line-height:1.95;color:var(--ink2);font-family:inherit}
+.q-passage-body p{margin:0 0 12px}
+
 /* التايمر: سطر صغير فوق شريط الأرقام، بيعدّ من أول ما الجلسة تبدأ */
 .q-timerrow{display:flex;align-items:center;gap:10px;margin:0}
 .q-timer{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
