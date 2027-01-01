@@ -38,6 +38,8 @@ const pickOf = ({ sid, lang }) => {
       x.type !== 'essay' &&
       (x.choices || []).filter(Boolean).length >= 3 &&
       (x.steps || []).length &&
+      // التجربة من أوراق الامتحانات والنماذج بس — تدريبات الكتاب المدرسي مرفوضة هنا.
+      x.paper && !/book/i.test(String(x.paper)) &&
       (lang === 'ar' ? true : String(x.solutionEn || '').trim().length > 0) &&
       !badFigure(x)
   );
@@ -45,8 +47,14 @@ const pickOf = ({ sid, lang }) => {
   // التجربة أول انطباع: نفضّل سؤال من غير صورة، ولو مفيش، صورة موجودة ومتأكد منها.
   const noImg = cands.filter((x) => !imgOf(x));
   const pool = noImg.length ? noImg : cands;
-  // العربي: أنضف سؤال من أي كلمة إنجليزي. الإنجليزي: الأول.
-  const q = lang === 'ar' ? pool.reduce((best, x) => (score(x) < score(best) ? x : best)) : pool[0];
+  // أقصر سؤال = أسهل وأسرع للطالب الجديد. لو النصين قريبين في الطول،
+  // نختار الأنضف من الكلمات الإنجليزية (مهم في الأسئلة العربية).
+  const q = pool.reduce((best, x) => {
+    const d = String(x.text || '').length - String(best.text || '').length;
+    if (d < -20) return x;
+    if (d > 20) return best;
+    return score(x) < score(best) ? x : best;
+  });
   const name = subjectInfo(sid).name;
   return {
     id: q.id,
