@@ -12,7 +12,9 @@ html.sx .sx-auth{
 /* الموبايل: الشريط السفلي ثابت بارتفاع --bottom-nav-h، فالفورم والزرار لازم
    يخلصوا فوقه بدل ما يتقطعوا تحته. */
 @media (max-width:959px){
-  html.sx .sx-auth{padding-bottom:calc(var(--bottom-nav-h,68px) + 32px + env(safe-area-inset-bottom,0px))}
+  /* align-items:start مش center: مع center كان الكارت بيتوسّط وبيخرج من تحت
+     حتى مع الـpadding، فزرار «ادخل» كان بيدخل ١٢ بكسل تحت الشريط السفلي. */
+  html.sx .sx-auth{align-items:start;padding-bottom:calc(var(--bottom-nav-h,68px) + 48px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ── الكارت ── */
