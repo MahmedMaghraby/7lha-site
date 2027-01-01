@@ -29,9 +29,14 @@ async function loadPaperQuestion(params) {
   const qno = Number(params && params.qno);
   if (!paper || !Number.isFinite(qno)) return null;
   try {
-    const url = new URL('/qdata/' + encodeURIComponent(paper) + '.json', Astro.url);
-    const res = await fetch(url, { signal: AbortSignal.timeout(2000) });
-    if (!res.ok) return null;
+    const path = '/qdata/' + encodeURIComponent(paper) + '.json';
+    // في الـWorker: قراءة الملف من أصول الموقع نفسه (ASSETS binding) — مفيش شبكة.
+    const assets = Astro.locals && Astro.locals.runtime && Astro.locals.runtime.env
+      ? Astro.locals.runtime.env.ASSETS : null;
+    const res = assets && typeof assets.fetch === 'function'
+      ? await assets.fetch(new URL(path, Astro.url))
+      : await fetch(new URL(path, Astro.url), { signal: AbortSignal.timeout(2000) });
+    if (!res || !res.ok) return null;
     const d = await res.json();
     const q = (d.qs || []).find((x) => Number(x.qno) === qno);
     if (!q) return null;
