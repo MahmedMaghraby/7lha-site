@@ -102,6 +102,8 @@ const SUBJECT_TRACKS = {
   biology: ['science-bio'],
   biology_en: ['science-bio'],
   geology: ['science-bio'],
+  // الجيولوجيا الإنجليزية (لغات): باب ٧ من أوراق الأحياء الإنجليزي، مادة مستقلة.
+  geology_en: ['science-bio'],
   geography: ['arts'],
   math: ['science-math'],
   math_en: ['science-math'],
