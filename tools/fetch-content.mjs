@@ -755,6 +755,14 @@ const main = async () => {
       const src = path.join(figureDir, f);
       const out = path.join(figureDir, f.replace(/\.[^.]+$/, '.webp'));
       try {
+        // اتحوّل قبل كده والـwebp أحدث من الأصل؟ منعيدش التحويل. تحويل ٣٦٥ صورة
+        // في كل سحب كان بياخد دقيقتين من غير أي فايدة.
+        if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs) {
+          const fromCached = `/figures/${f}`;
+          const toCached = `/figures/${path.basename(out)}`;
+          for (const q of snapshot.questions) if (q.image === fromCached) q.image = toCached;
+          continue;
+        }
         if (!sharp) throw new Error('sharp unavailable');
         let pipe = sharp(src, { failOn: 'none' });
         const meta = await pipe.metadata();
