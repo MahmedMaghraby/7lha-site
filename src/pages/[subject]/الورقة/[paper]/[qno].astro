@@ -22,7 +22,25 @@ export const prerender = false;
 // في الخلفية. تصحيح سؤال أو حجبه بيظهر في حدود ١٠ دقايق؛ المستعجل ليه /api/purge.
 Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
 
-const data = await loadQuestion(Astro.params);
+// الداتابيز لو وقعت: مفيش ٥٠٠. الصفحة بترجّع رسالة واضحة بحالة ٢٠٠،
+// والطالب يقدر يجرّب تاني بدل ما يشوف صفحة خطأ.
+let data = null;
+let dbDown = false;
+try {
+  data = await loadQuestion(Astro.params);
+} catch (e) {
+  dbDown = true;
+}
+if (dbDown) {
+  return new Response(
+    '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش متاحة دلوقتي — حلّها</title>' +
+    '<meta name="robots" content="noindex"><body style="font:16px system-ui;padding:2rem;text-align:center;line-height:1.9">' +
+    '<p style="font-weight:700;font-size:1.1rem">الصفحة مش متاحة دلوقتي.</p>' +
+    '<p style="color:#5B6B85">في مشكلة مؤقتة في السيرفر. جرّب تحديث الصفحة بعد شوية، أو ارجع لصفحة المادة.</p>' +
+    '<p><a href="/المواد/" style="color:#1543B0;font-weight:600">كل المواد</a></p></body></html>',
+    { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } },
+  );
+}
 if (!data) {
   return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة — حلّها</title><p style="font:16px system-ui;padding:2rem;text-align:center">السؤال ده مش موجود أو اتحجب.</p></html>', {
     status: 404,

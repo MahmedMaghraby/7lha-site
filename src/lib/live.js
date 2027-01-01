@@ -12,8 +12,13 @@ import { arabizeTerms } from './terms.js';
 import { subjectPath } from './site.js';
 
 const HDR = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
+// مهلة قصيرة: لو سوبابيز وقعت أو بطّأت، الصفحة تفشل بسرعة وتعرض رسالة بدل ما تعلّق.
+const SB_TIMEOUT_MS = 2500;
 const sb = async (path) => {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: HDR });
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    headers: HDR,
+    signal: AbortSignal.timeout(SB_TIMEOUT_MS),
+  });
   if (!r.ok) throw new Error(`supabase ${r.status}: ${path.slice(0, 80)}`);
   return r.json();
 };
