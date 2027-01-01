@@ -227,6 +227,23 @@ const finish = () => {
 };
 
 // ── الحكم على الكارت: عرفتها / مش عارفها ────────────────────────────────
+// «مش عارفها» لازم تدخل سجل الأخطاء نفسه اللي /أخطائي/ بيقرا منه، مش مصفوفة
+// في الذاكرة. الصفحة دي بتقرا مفاتيح halha:p:* وhalha:p:r:* وبتحسب أي إجابة
+// مش -1 على إنها غلط، فبنكتب في مفتاح من نفس العيلة بنفس الشكل {a, ts}.
+const WRONG_KEY = 'halha:p:fc';
+const recordWrongCard = (card) => {
+  const id = card && (card.src || card.q || card.id);
+  if (!id) return;
+  try {
+    const st = JSON.parse(localStorage.getItem(WRONG_KEY) || 'null') || {};
+    st.a = st.a || {};
+    st.ts = st.ts || {};
+    st.a[id] = 0;
+    st.ts[id] = Date.now();
+    localStorage.setItem(WRONG_KEY, JSON.stringify(st));
+  } catch (e) {}
+};
+
 const judge = (known) => {
   if (!deck.length) return;
   if (known) {
@@ -235,6 +252,7 @@ const judge = (known) => {
   } else {
     const c = deck.shift();
     wrongCards.push(c);
+    recordWrongCard(c);
     deck.push(c);
   }
   paintCard();
