@@ -8,6 +8,7 @@ import SolutionPanel from '../../../../components/SolutionPanel.astro';
 import StatsPanel from '../../../../components/StatsPanel.astro';
 import { subjectInfo, chapterById, paperOf, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, paperShortLabel, figureExists, figureDims } from '../../../../lib/site.js';
 import { splitSteps } from '../../../../lib/steps.js';
+import { loadQuestion } from '../../../../lib/live.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../../lib/supabase-public.js';
 import { singleQuestionLd } from '../../../../lib/schema.js';
 import { mathHtml } from '../../../../lib/math.js';
@@ -21,33 +22,7 @@ export const prerender = false;
 // في الخلفية. تصحيح سؤال أو حجبه بيظهر في حدود ١٠ دقايق؛ المستعجل ليه /api/purge.
 Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
 
-// بيانات السؤال بقت من ملف JSON ثابت لكل ورقة، مش من سوبابيز.
-// الملف بيتبني مع الموقع (src/pages/qdata/[paper].json.js)، فالنداء ده لموقعنا
-// نفسه: مفيش داتابيز في مسار الصفحة، ومفيش طريقة إن الصفحة تبقى ٥٠٠.
-async function loadPaperQuestion(params) {
-  const paper = String((params && params.paper) || '');
-  const qno = Number(params && params.qno);
-  if (!paper || !Number.isFinite(qno)) return null;
-  try {
-    const path = '/qdata/' + encodeURIComponent(paper) + '.json';
-    // في الـWorker: قراءة الملف من أصول الموقع نفسه (ASSETS binding) — مفيش شبكة.
-    const assets = Astro.locals && Astro.locals.runtime && Astro.locals.runtime.env
-      ? Astro.locals.runtime.env.ASSETS : null;
-    const res = assets && typeof assets.fetch === 'function'
-      ? await assets.fetch(new URL(path, Astro.url))
-      : await fetch(new URL(path, Astro.url), { signal: AbortSignal.timeout(2000) });
-    if (!res || !res.ok) return null;
-    const d = await res.json();
-    const q = (d.qs || []).find((x) => Number(x.qno) === qno);
-    if (!q) return null;
-    if (String(params.subject || '') !== subjectPath(q.subject)) return null;
-    return { q, numbers: d.numbers || [] };
-  } catch (e) {
-    return null;
-  }
-}
-
-const data = await loadPaperQuestion(Astro.params);
+const data = await loadQuestion(Astro.params);
 if (!data) {
   return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة — حلّها</title><p style="font:16px system-ui;padding:2rem;text-align:center">السؤال ده مش موجود أو اتحجب.</p></html>', {
     status: 404,
@@ -975,10 +950,7 @@ var SB_URL=${JSON.stringify(SUPABASE_URL)},SB_KEY=${JSON.stringify(SUPABASE_ANON
 var crowdEl=document.getElementById('crowd');
 var MIN_ATTEMPTS=20;
 function arNum(n){var d='٠١٢٣٤٥٦٧٨٩';return ${isEn ? 'String(n)' : "String(n).replace(/[0-9]/g,function(x){return d[+x]})"};}
-// إحصائيات «إجابات الطلبة» مقفولة: كل إجابة كانت بتعمل ٣–٤ طلبات على سوبابيز.
-var CROWD_ON=false;
 function showCrowd(){
-  if(!CROWD_ON)return;
   if(!crowdEl||crowdEl.getAttribute('data-on')==='1')return;
   crowdEl.setAttribute('data-on','1');
   // سكيليتون بنفس مقاس الشريط لحد ما النداء يرجع، بدل ما الشريط يظهر فجأة.
