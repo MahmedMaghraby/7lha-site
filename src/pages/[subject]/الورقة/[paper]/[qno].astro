@@ -6,30 +6,23 @@ import OptionRow from '../../../../components/OptionRow.astro';
 import FigureBlock from '../../../../components/FigureBlock.astro';
 import SolutionPanel from '../../../../components/SolutionPanel.astro';
 import StatsPanel from '../../../../components/StatsPanel.astro';
-import { subjectInfo, subjectPath, chapterById, paperOf, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, paperShortLabel, figureExists, figureDims } from '../../../../lib/site.js';
+import { subjectInfo, chapterById, paperOf, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, paperShortLabel, figureExists, figureDims } from '../../../../lib/site.js';
 import { splitSteps } from '../../../../lib/steps.js';
-import { loadStaticQuestion } from '../../../../lib/static-question.js';
-import { allSubjects, papersOf, paperQuestions } from '../../../../data/index.js';
+import { loadQuestion } from '../../../../lib/live.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../../lib/supabase-public.js';
 import { singleQuestionLd } from '../../../../lib/schema.js';
 import { mathHtml } from '../../../../lib/math.js';
 import { texHtml, hasTex } from '../../../../lib/tex.js';
 
-// الصفحة دي بقت ثابتة زي باقي الموقع. كانت SSR وبتقرا من Supabase وقت كل
-// طلب — ٤ استعلامات للزيارة — وده كان بياكل egress الداتابيز وبيخلّي الموقع
-// واقف على سوبابيز. دلوقتي بتتبني من السنابشوت، صفر استعلامات.
-export async function getStaticPaths() {
-  const out = [];
-  for (const s of allSubjects()) {
-    const sp = subjectPath(s.id);
-    for (const pid of papersOf(s.id)) {
-      for (const q of paperQuestions(pid)) out.push({ params: { subject: sp, paper: pid, qno: String(q.qno) } });
-    }
-  }
-  return out;
-}
+// الصفحة دي هي الوحيدة اللي بتتخدم من الـWorker: الـ١٣ ألف صفحة الثابتة كانت
+// بتعدّي حد Cloudflare (٢٠٬٠٠٠ ملف). البيانات بتيجي من الداتابيز وقت الطلب.
+export const prerender = false;
 
-const data = loadStaticQuestion(Astro.params);
+// كاش قصير في المتصفح، و١٠ دقايق على الـedge، وبعدها يخدم نسخة قديمة ويحدّث
+// في الخلفية. تصحيح سؤال أو حجبه بيظهر في حدود ١٠ دقايق؛ المستعجل ليه /api/purge.
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400');
+
+const data = await loadQuestion(Astro.params);
 if (!data) {
   return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة مش موجودة — حلّها</title><p style="font:16px system-ui;padding:2rem;text-align:center">السؤال ده مش موجود أو اتحجب.</p></html>', {
     status: 404,
@@ -957,11 +950,7 @@ var SB_URL=${JSON.stringify(SUPABASE_URL)},SB_KEY=${JSON.stringify(SUPABASE_ANON
 var crowdEl=document.getElementById('crowd');
 var MIN_ATTEMPTS=20;
 function arNum(n){var d='٠١٢٣٤٥٦٧٨٩';return ${isEn ? 'String(n)' : "String(n).replace(/[0-9]/g,function(x){return d[+x]})"};}
-// إجابات الطلبة كانت بتعمل ٣–٤ طلبات على سوبابيز بعد كل إجابة. اتقفلت عشان
-// الموقع يبقى صفر اعتماد على سوبابيز. الشريط بيفضل مخفي بدل ما يفضل محمّل.
-var CROWD_ON=false;
 function showCrowd(){
-  if(!CROWD_ON)return;
   if(!crowdEl||crowdEl.getAttribute('data-on')==='1')return;
   crowdEl.setAttribute('data-on','1');
   // سكيليتون بنفس مقاس الشريط لحد ما النداء يرجع، بدل ما الشريط يظهر فجأة.
