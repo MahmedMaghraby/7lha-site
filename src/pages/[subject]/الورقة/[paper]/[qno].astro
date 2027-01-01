@@ -1,5 +1,6 @@
 ---
 import { isEnglishSubject } from '../../../../lib/subject-lang.js';
+import glossary from '../../../../data/glossary.json';
 import Quiet from '../../../../layouts/Quiet.astro';
 import QuestionCard from '../../../../components/QuestionCard.astro';
 import OptionRow from '../../../../components/OptionRow.astro';
@@ -94,6 +95,10 @@ const choices = isEssay ? [] : (q.choices || []).filter((c) => c !== null && c !
 // solutionEn وhintEn. الصفحة دي كانت بتقرا solution_ar وhint_ar على طول،
 // فطالب الفيزياء إنجليزي كان يفتح السؤال يلاقي الشرح عربي — ودي أهم صفحة في الموقع.
 const isEn = isEnglishSubject(q.subject);
+// شروح كلمة بكلمة: بتشتغل في أسئلة الإنجليزي بس، ولسؤال عنده مدخل في القاموس.
+// مفيش مدخل ⇒ مفيش كلمة قابلة للدوس، والصفحة زي ما هي.
+const glossList = isEn && glossary[q.id] ? glossary[q.id] : [];
+const glossMap = Object.fromEntries(glossList.map((g) => [String(g.word || '').toLowerCase(), String(g.ar || '')]));
 // حرف الاختيار بيتبع لغة السؤال.
 const letters = isEn ? ['A', 'B', 'C', 'D', 'E'] : ['أ', 'ب', 'ج', 'د', 'هـ'];
 // الشرح الإنجليزي بيتقرا لكل مادة (الترجمة بقت موجودة على كل سؤال)،
@@ -707,6 +712,14 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 }
 .qc-act:hover{color:var(--text);border-color:var(--border-strong);background:var(--surface-subtle)}
 .qc-act[aria-expanded="true"]{color:var(--primary);border-color:var(--primary);background:var(--primary-soft)}
+/* شروح كلمة بكلمة: الكلمة اللي ليها معنى بتتقري كزرار خفيف، والمعنى بيطلع تحتها */
+.gl{position:relative;font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed var(--primary);padding:0;cursor:pointer}
+.gl.is-on{color:var(--primary);border-bottom-style:solid}
+.gl[data-tip]::after{
+  content:attr(data-tip);position:absolute;z-index:40;top:calc(100% + 6px);inset-inline-start:50%;transform:translateX(50%);
+  background:var(--text);color:var(--surface);font-size:.8rem;line-height:1.5;padding:4px 8px;border-radius:8px;white-space:nowrap;
+  box-shadow:0 8px 20px -10px rgba(0,0,0,.5);
+}
 
 /* التلميح: بلوك سماوي هادي */
 .qc .q-hint{
@@ -929,6 +942,55 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   });
 })();
 </script>
+{glossList.length > 0 && (
+  <script is:inline define:vars={{ glossMap }}>
+  (function () {
+    var MAP = glossMap || {};
+    var root = document.querySelector('.qc-q');
+    if (!root) return;
+    // بنلف الكلمات اللي ليها معنى بس، وجوه النص العادي — مش جوه عزل رياضي ولا لينكات.
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/[A-Za-z]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        while (p && p !== root) {
+          if (p.tagName === 'A' || p.classList.contains('gl') || p.classList.contains('iso')) return NodeFilter.FILTER_REJECT;
+          p = p.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var txt = node.nodeValue;
+      var re = /[A-Za-z][A-Za-z'-]*/g, out = '', last = 0, m;
+      while ((m = re.exec(txt))) {
+        var ar = MAP[m[0].toLowerCase()];
+        if (!ar) continue;
+        out += txt.slice(last, m.index) + '<button type="button" class="gl" data-ar="' + ar.replace(/"/g, '&quot;') + '">' + m[0] + '</button>';
+        last = m.index + m[0].length;
+      }
+      if (!out) return;
+      out += txt.slice(last);
+      var span = document.createElement('span');
+      span.innerHTML = out;
+      node.parentNode.replaceChild(span, node);
+    });
+    // بوكس صغير تحت الكلمة، وواحد بس مفتوح في المرة.
+    var open = null;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.gl');
+      if (open && open !== b) { open.classList.remove('is-on'); open.removeAttribute('data-tip'); }
+      if (!b) { open = null; return; }
+      if (b.classList.contains('is-on')) { b.classList.remove('is-on'); b.removeAttribute('data-tip'); open = null; return; }
+      b.classList.add('is-on');
+      b.setAttribute('data-tip', b.getAttribute('data-ar') || '');
+      open = b;
+    });
+  })();
+  </script>
+)}
 </Quiet>
 <script is:inline set:html={`(function(){
 var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};

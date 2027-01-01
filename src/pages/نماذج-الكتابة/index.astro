@@ -1,0 +1,75 @@
+---
+// نماذج الكتابة (Writing models) — إنجليزي.
+// الصفحة بتقرا src/data/writing-models.json وقت البناء، ومفيش أي نص مكتوب هنا:
+// لما المحتوى يوصل يظهر لوحده. الصيغة: [{ type, title, body, level, question }]
+//   type: essay | email | paragraph | letter | review
+//   level: اختياري (مثلاً «مستوى متقدم»)
+import Base from '../../layouts/Base.astro';
+import modelsRaw from '../../data/writing-models.json';
+
+const models = (Array.isArray(modelsRaw) ? modelsRaw : []).filter((m) => m && m.title && m.body);
+const TYPE_LABEL = {
+  essay: 'مقال (Essay)',
+  email: 'إيميل (Email)',
+  paragraph: 'فقرة (Paragraph)',
+  letter: 'خطاب (Letter)',
+  review: 'مراجعة (Review)',
+};
+const order = ['essay', 'email', 'letter', 'paragraph', 'review'];
+const groups = order
+  .map((t) => ({ type: t, label: TYPE_LABEL[t] || t, items: models.filter((m) => (m.type || 'essay') === t) }))
+  .filter((g) => g.items.length > 0);
+---
+<Base
+  title="نماذج الكتابة — حلّها"
+  description="نماذج إجابة حقيقية لأسئلة الكتابة في الإنجليزي: مقال، إيميل، فقرة — بمستويات مختلفة."
+  path="/نماذج-الكتابة/"
+  crumbs={[{ href: '/', label: 'الرئيسية' }, { label: 'نماذج الكتابة' }]}
+>
+  <section class="wm-hero">
+    <h1 class="wm-h1">نماذج الكتابة</h1>
+    <p class="wm-sub">نماذج إجابة كاملة تقراها وتتعلم منها — مش إجابات تتحفظ.</p>
+  </section>
+
+  {models.length === 0 ? (
+    <section class="wm-empty">
+      <p class="wm-empty-t">مفيش نماذج بعد.</p>
+      <p class="wm-empty-s">بنجهّز أول النماذج، وهتلاقيها هنا أول ما تنزل.</p>
+    </section>
+  ) : (
+    groups.map((g) => (
+      <section class="wm-sec">
+        <h2 class="wm-h2">{g.label} <span class="wm-n">{g.items.length}</span></h2>
+        {g.items.map((m) => (
+          <article class="wm-card">
+            <header class="wm-head">
+              <h3 class="wm-t">{m.title}</h3>
+              {m.level && <span class="wm-level">{m.level}</span>}
+            </header>
+            {m.question && <p class="wm-q">{m.question}</p>}
+            <div class="wm-body" dir="ltr">{m.body.split('\n').map((p) => <p>{p}</p>)}</div>
+          </article>
+        ))}
+      </section>
+    ))
+  )}
+</Base>
+
+<style is:global>
+  .wm-hero { margin-bottom: 18px; }
+  .wm-h1 { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--text); }
+  .wm-sub { margin: 6px 0 0; font-size: .92rem; color: var(--text-muted); }
+  .wm-sec { margin-bottom: 22px; }
+  .wm-h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 1.02rem; font-weight: 700; color: var(--text); }
+  .wm-n { font-size: .8rem; color: var(--text-muted); }
+  .wm-card { padding: 16px 18px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: var(--r-md, 18px); background: var(--surface); }
+  .wm-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .wm-t { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
+  .wm-level { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+  .wm-q { margin: 0 0 8px; font-size: .88rem; line-height: 1.7; color: var(--text-muted); }
+  .wm-body { font-size: .95rem; line-height: 1.9; color: var(--text); }
+  .wm-body p { margin: 0 0 10px; }
+  .wm-empty { padding: 28px 20px; text-align: center; border: 1px dashed var(--border); border-radius: var(--r-md, 18px); background: var(--surface); }
+  .wm-empty-t { margin: 0; font-weight: 700; color: var(--text); }
+  .wm-empty-s { margin: 6px 0 0; font-size: .9rem; color: var(--text-muted); }
+</style>

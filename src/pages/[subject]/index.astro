@@ -88,6 +88,7 @@ const lessonsOf = (list) => {
 <p class="q-crumb"><a href="/المواد/">موادك</a></p>
 <h1 class="q-h1">{info.name}</h1>
 <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(chapters.length, sid)} {unitWord(sid, true)} · {num(qs.length, sid)} {qWord(sid)}</p>
+{isEn && <p class="q-enlink"><a href="/نماذج-الكتابة/">نماذج الكتابة (Writing)</a></p>}
 
 <div class="q-seg" role="tablist" aria-label={isEn ? 'Practice mode' : 'طريقة الحل'}>
   <button type="button" role="tab" aria-selected="true" data-panel="ch">{isEn ? unitWord(sid, true) : 'شباتر'}</button>
