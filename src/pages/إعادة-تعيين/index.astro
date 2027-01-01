@@ -37,13 +37,22 @@ form.addEventListener('submit', async (e) => {
   const btn = form.querySelector('button');
   btn.disabled = true;
   msg.textContent = 'بنحفظ…';
-  const res = await updatePassword(p1);
+  let res;
+  try {
+    res = await updatePassword(p1);
+  } catch (e) {
+    res = { ok: false, error: 'offline' };
+  }
   btn.disabled = false;
   if (res.ok) {
     msg.textContent = 'تمام، كلمة السر اتغيرت.';
     setTimeout(() => { location.href = '/دخول/'; }, 1200);
   } else {
-    msg.textContent = 'ما قدرناش نحفظ كلمة السر. جرّب تطلب لينك جديد.';
+    msg.textContent = res.error === 'timeout'
+      ? 'السيرفر بطيء دلوقتي ومردّش في الوقت. جرّب تاني بعد شوية.'
+      : res.error === 'offline'
+        ? 'مفيش اتصال بالسيرفر. اتأكد من النت وجرب تاني.'
+        : 'ما قدرناش نحفظ كلمة السر. جرّب تطلب لينك جديد.';
   }
 });
 </script>

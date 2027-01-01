@@ -30,11 +30,21 @@ form.addEventListener('submit', async (e) => {
   const btn = form.querySelector('button');
   btn.disabled = true;
   msg.textContent = 'بنبعت…';
-  const res = await requestPasswordReset(email, location.origin + '/');
+  let res;
+  try {
+    res = await requestPasswordReset(email, location.origin + '/');
+  } catch (e) {
+    res = { ok: false, error: 'offline' };
+  }
   btn.disabled = false;
+  // مفيش سكوت: الزرار يرجع شغال والسبب يتقال — ده آخر باب للطالب اللي نسي باسورده.
   msg.textContent = res.ok
     ? 'بعتنالك لينك على ' + email + '. افتحه واكتب كلمة السر الجديدة.'
-    : 'ما قدرناش نبعت اللينك دلوقتي. اتأكد من الإيميل وجرب تاني.';
+    : res.error === 'timeout'
+      ? 'السيرفر بطيء دلوقتي ومردّش في الوقت. جرّب تاني بعد شوية.'
+      : res.error === 'offline'
+        ? 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'
+        : 'ما قدرناش نبعت اللينك دلوقتي. اتأكد من الإيميل وجرب تاني.';
 });
 </script>
 </Home>

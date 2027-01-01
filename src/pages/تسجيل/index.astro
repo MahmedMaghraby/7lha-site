@@ -276,7 +276,11 @@ nextBtn.addEventListener('click', async () => {
   const f = form.elements;
   const up = await signUp(f.email.value.trim(), f.password.value);
   if (!up.ok) {
-    msg.textContent = up.error === 'offline' ? 'الحسابات مش متاحة دلوقتي.' : 'مقدرناش نعمل الحساب. اتأكد من الإيميل والباسورد (٨ حروف على الأقل).';
+    msg.textContent = up.error === 'timeout'
+      ? 'السيرفر بطيء دلوقتي ومردّش في الوقت. جرّب تاني بعد شوية.'
+      : up.error === 'offline'
+        ? 'الحسابات مش متاحة دلوقتي.'
+        : 'مقدرناش نعمل الحساب. اتأكد من الإيميل والباسورد (٨ حروف على الأقل).';
     nextBtn.disabled = false;
     return;
   }

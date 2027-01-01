@@ -15,6 +15,15 @@ const SESSION_KEY = 'halha:session';
 
 export const authEnabled = () => Boolean(URL_BASE && KEY);
 
+// طلبات الحساب (دخول/تسجيل) هي النداء الوحيد اللي بيوقف الطالب قصاد شاشة.
+// سوبابيز بترد في ~١٫٧ ثانية من نت بطيء، والمهلة العامة (net.js) ١٫٥ ثانية —
+// فكانت بتقطع الطلب والطالب يقف على «بندخل…» للأبد. المهلة دي للحساب بس،
+// وكل نداء تاني في الموقع لسه على ١٫٥ ثانية.
+export const AUTH_TIMEOUT_MS = 10000;
+
+// المهلة بتوصل كـAbortError، وفشل الشبكة كـTypeError — الاتنين ليهم رسالة مختلفة.
+const authFailure = (e) => (e && (e.name === 'TimeoutError' || e.name === 'AbortError') ? 'timeout' : 'offline');
+
 const readSession = () => {
   try {
     return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
@@ -35,8 +44,8 @@ export const currentUser = () => {
   return s && s.access_token ? s.user || null : null;
 };
 
-const post = async (path, body, token) => {
-  const res = await tfetch(`${URL_BASE}${path}`, {
+const post = async (path, body, token, timeoutMs) => {
+  const opts = {
     method: 'POST',
     headers: {
       apikey: KEY,
@@ -44,14 +53,25 @@ const post = async (path, body, token) => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(body),
-  });
+  };
+  // مهلة خاصة بالطلب ده؛ من غيرها tfetch بيستخدم مهلة الموقع العامة.
+  if (timeoutMs) {
+    try { opts.signal = AbortSignal.timeout(timeoutMs); } catch (e) { /* متصفح قديم */ }
+  }
+  const res = await tfetch(`${URL_BASE}${path}`, opts);
   const data = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, data };
 };
 
 export const signUp = async (email, password) => {
   if (!authEnabled()) return { ok: false, error: 'offline' };
-  const { ok, data } = await post('/auth/v1/signup', { email, password });
+  let out;
+  try {
+    out = await post('/auth/v1/signup', { email, password }, null, AUTH_TIMEOUT_MS);
+  } catch (e) {
+    return { ok: false, error: authFailure(e) };
+  }
+  const { ok, data } = out;
   if (!ok) return { ok: false, error: data.msg || data.error_description || data.message || 'signup_failed' };
   if (data.access_token) writeSession(data);
   return { ok: true, needsConfirm: !data.access_token, user: data.user || null };
@@ -59,7 +79,13 @@ export const signUp = async (email, password) => {
 
 export const signIn = async (email, password) => {
   if (!authEnabled()) return { ok: false, error: 'offline' };
-  const { ok, data } = await post('/auth/v1/token?grant_type=password', { email, password });
+  let out;
+  try {
+    out = await post('/auth/v1/token?grant_type=password', { email, password }, null, AUTH_TIMEOUT_MS);
+  } catch (e) {
+    return { ok: false, error: authFailure(e) };
+  }
+  const { ok, data } = out;
   if (!ok) return { ok: false, error: data.error_description || data.msg || 'signin_failed' };
   writeSession(data);
   return { ok: true, user: data.user || null };
@@ -222,10 +248,32 @@ export const claimLocalAttempts = async () => {
 
 // نسيت الباسورد: سوبابيز بيبعت لينك فيه توكن في الـhash، والصفحة بتقراه
 // وتخلي المستخدم يكتب باسورد جديد. مفيش باسورد بيتخزن عندنا في أي حالة.
+//
+// الصفحة دي آخر باب للطالب اللي نسي باسورده، فمهلتها أطول من مهلة الموقع العامة
+// (net.js = ١٫٥ ثانية) ومفيش سكوت: لو مردّش، بترجع 'timeout' والصفحة بتقولها.
+const RECOVER_TIMEOUT_MS = 10000;
+const recoverSignal = () => {
+  try { return AbortSignal.timeout(RECOVER_TIMEOUT_MS); } catch (e) { return null; }
+};
+const recoverFailure = (e) => (e && (e.name === 'TimeoutError' || e.name === 'AbortError') ? 'timeout' : 'offline');
+
 export const requestPasswordReset = async (email, redirectTo) => {
   if (!authEnabled()) return { ok: false, error: 'offline' };
-  const { ok, data } = await post('/auth/v1/recover', { email, redirect_to: redirectTo });
-  if (!ok) return { ok: false, error: data.msg || data.error_description || data.message || 'recover_failed' };
+  const opts = {
+    method: 'POST',
+    headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, redirect_to: redirectTo }),
+  };
+  const sig = recoverSignal();
+  if (sig) opts.signal = sig;
+  let res;
+  try {
+    res = await tfetch(`${URL_BASE}/auth/v1/recover`, opts);
+  } catch (e) {
+    return { ok: false, error: recoverFailure(e) };
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return { ok: false, error: data.msg || data.error_description || data.message || 'recover_failed' };
   return { ok: true };
 };
 
@@ -244,15 +292,24 @@ export const adoptRecoverySession = () => {
   } catch (e) { return false; }
 };
 
+// نفس المهلة الطويلة: ده آخر خطوة في نفس الرحلة (كتابة الباسورد الجديد).
 export const updatePassword = async (password) => {
   if (!authEnabled()) return { ok: false, error: 'offline' };
   const token = accessToken();
   if (!token) return { ok: false, error: 'no_session' };
-  const res = await tfetch(`${URL_BASE}/auth/v1/user`, {
+  const opts = {
     method: 'PUT',
     headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ password }),
-  });
+  };
+  const sig = recoverSignal();
+  if (sig) opts.signal = sig;
+  let res;
+  try {
+    res = await tfetch(`${URL_BASE}/auth/v1/user`, opts);
+  } catch (e) {
+    return { ok: false, error: recoverFailure(e) };
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) return { ok: false, error: data.msg || data.message || 'update_failed' };
   return { ok: true };

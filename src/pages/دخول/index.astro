@@ -59,14 +59,25 @@ form.addEventListener('submit', async (e) => {
   btn.disabled = true;
   msg.textContent = 'بندخل…';
   msg.classList.remove('is-err');
-  const res = await signIn(f.email.value.trim(), f.password.value);
+  let res;
+  try {
+    res = await signIn(f.email.value.trim(), f.password.value);
+  } catch (e) {
+    res = { ok: false, error: 'offline' };
+  }
   if (!res.ok) {
-    msg.textContent = 'الإيميل أو الباسورد مش مظبوطين.';
+    // السكوت هو المشكلة: أي فشل لازم يبان للطالب ويرجّعله الزرار.
+    msg.textContent = res.error === 'timeout'
+      ? 'السيرفر بطيء دلوقتي ومردّش في الوقت. جرّب تاني بعد شوية.'
+      : res.error === 'offline'
+        ? 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'
+        : 'الإيميل أو الباسورد مش مظبوطين.';
     msg.classList.add('is-err');
     btn.disabled = false;
     return;
   }
-  await claimLocalAttempts();
+  // الدخول نجح خلاص — رفع المحاولات المحلية مش شرط لتكملة الدخول.
+  try { await claimLocalAttempts(); } catch (e) {}
   location.href = '/لوحتي/';
 });
 </script>
