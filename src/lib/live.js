@@ -93,7 +93,12 @@ export async function loadQuestion(params) {
         return c;
       })()
     : null;
-  const answer = type === 'mcq' ? answerIndex(row.correct_choice) : null;
+  // مفتاح الوزارة ممكن يقبل أكتر من إجابة: "A|B". بنحفظهم كلهم في answers،
+  // وأول واحد في answer عشان أي كود قديم لسه شغال.
+  const answerList = type === 'mcq'
+    ? String(row.correct_choice || '').split(/[|,\/]+/).map((x) => answerIndex(x)).filter((i) => i >= 0)
+    : [];
+  const answer = answerList.length ? answerList[0] : null;
   // سؤال اختيار من متعدد مفيهوش مفتاح منشور (ورقة needs_key) ليه صفحة برضه:
   // الصفحة بتعرض السؤال والاختيارات، والتصحيح بيتخطاه. الشرط الوحيد إن الاختيارات موجودة.
   if (type === 'mcq' && choices.some((c) => !c)) return null;
@@ -118,6 +123,7 @@ export async function loadQuestion(params) {
     text,
     choices,
     answer,
+    answers: answerList,
     steps: splitSteps(row.solution_ar),
     final: String(row.final_answer || '').trim(),
     hint: String(row.hint_ar || '').trim(),

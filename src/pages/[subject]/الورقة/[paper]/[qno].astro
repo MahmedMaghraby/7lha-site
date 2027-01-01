@@ -113,7 +113,13 @@ const solFallback = isEn && !solEnBlocks.length && solArBlocks.length > 0;
 const hintTxt = isEn ? String(q.hintEn || '').trim() : String(q.hint || '').trim();
 // مادة إنجليزي من غير تلميح إنجليزي: الزرار يتخفي بدل ما يفتح عربي.
 const showHint = !!hintTxt;
-const okIdx = typeof q.answer === 'number' ? q.answer : -1;
+// مفتاح الوزارة ممكن يقبل أكتر من إجابة (زي english_2023_first س٣١: A و B).
+// okIdxs كل الاختيارات المقبولة، وokIdx أول واحد للعرض في سطر الشرح.
+const okIdxs = Array.isArray(q.answers) && q.answers.length
+  ? q.answers
+  : (typeof q.answer === 'number' ? [q.answer] : []);
+const okIdx = okIdxs.length ? okIdxs[0] : -1;
+const multiOk = okIdxs.length > 1;
 const solTitle = isEssay ? (isEn ? 'Model answer' : 'الإجابة النموذجية') : (isEn ? 'Explanation' : 'الشرح');
 // الصفحة اللي فيها معادلة LaTeX بتجيب ستايل KaTeX، وغيرها مابيحمّلهوش أصلاً.
 const needsTex = hasTex(q.text) || choices.some(hasTex) || solBlocks.concat(otherBlocks).some(hasTex) || hasTex(hintTxt);
@@ -155,6 +161,9 @@ const jsonld = singleQuestionLd(q, {
 
 
 <QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
+  multiAnswer={multiOk ? (isEn
+    ? 'Note: the ministry accepted both ' + okIdxs.map((i) => letters[i]).join(' and ') + '.'
+    : 'ملحوظة: الوزارة قبلت الإجابة ' + okIdxs.map((i) => letters[i]).join(' و ') + '.') : null}
   dispute={q.disputed ? (isEn ? 'The printed book gives different numbers for this problem; the version above is the one the text and the solution agree on.' : 'في النسخة المطبوعة من الكتاب اختلاف في أرقام المسألة، والصيغة المذكورة هي اللي يتفق عليها النص مع الحل.') : null}>
   {img && (
     <Fragment slot="figure">
@@ -182,7 +191,7 @@ const jsonld = singleQuestionLd(q, {
     <Fragment slot="options">
       <div class="q-opts qc-opts" id="opts" role="group" aria-label={isEn ? 'Choices' : 'الاختيارات'}>
         {choices.map((c, i) => (
-          <OptionRow i={i} letter={letters[i]} html={choiceHtml(c)} correct={String(i) === String(q.answer)} />
+          <OptionRow i={i} letter={letters[i]} html={choiceHtml(c)} correct={okIdxs.map(String).includes(String(i))} />
         ))}
       </div>
     </Fragment>
