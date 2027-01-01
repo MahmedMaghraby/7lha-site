@@ -10,6 +10,7 @@ import { splitSteps } from './steps.js';
 import { stripEnglishGloss } from './arabic.js';
 import { arabizeTerms } from './terms.js';
 import { subjectPath } from './site.js';
+import { isHiddenPaper } from './hidden-papers.js';
 
 const HDR = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
 // مهلة قصيرة: لو سوبابيز وقعت أو بطّأت، الصفحة تفشل بسرعة وتعرض رسالة بدل ما تعلّق.
@@ -57,6 +58,9 @@ export async function loadQuestion(params) {
   const qno = Number(params.qno);
   if (!paperSlug || !Number.isFinite(qno)) return null;
 
+  // ورقة مخفية = مفيش صفحة، حتى في الـSSR. الحجب في البناء لوحده ماكانش كفاية:
+  // صفحة السؤال بتقرا من الداتابيز مباشرة، فكانت بتخدم أسئلة الأوراق المخفية.
+  if (isHiddenPaper(paperSlug)) return null;
   const papers = await sb(`papers?select=id,slug,subject_id&slug=eq.${encodeURIComponent(paperSlug)}`);
   const paper = papers[0];
   if (!paper) return null;

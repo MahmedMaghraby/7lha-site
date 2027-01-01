@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { qidOf } from './qid.mjs';
+import { HIDDEN_PAPERS } from '../src/lib/hidden-papers.js';
 
 // معرّف ثابت لكل سؤال: هاش على (الورقة + النص + الاختيارات) بعد تطبيع.
 // الرقم بيتغيّر مع أي إدخال أو حذف، والهاش لأ.
@@ -570,7 +571,7 @@ const main = async () => {
   // A republished paper that duplicates a ministry one splits the reader's choice and carries no
   // mark scheme of its own. Hidden here, never deleted: the rows stay in the database, the old
   // links keep resolving, and taking a slug off this list puts the paper back in the next build.
-  const hiddenPapers = new Set([
+  const hiddenPapers = new Set([...HIDDEN_PAPERS,
     // أوراق تانية/مكررة: أسئلتها اتوزّعت على الأوراق الجديدة في نفس الأسبوع،
     // فإظهارها بيعرض نفس السؤال مرتين على الطالب. الصفوف تفضل في الداتابيز.
     // كل أسئلة كل ورقة موجودة نصًّا في الورقة الظاهرة اللي جنبها (اتأكد ٣١ ديسمبر ٢٠٢٦):
@@ -583,18 +584,14 @@ const main = async () => {
     // ── ١ يناير ٢٠٢٧: تدقيق الورق المكرر ────────────────────────────────
     // نسخ جزئية من أوراق كاملة شغالة، نفس النص. الحجب هنا مش حذف: الصفوف
     // وتقدم أي طالب عليها بيفضلوا في الداتابيز.
-    'arabic_2021_r1',            // ⊂ arabic_2021_first_session (30 من 76)
-    'arabic_2021_r2',            // ⊂ arabic_2021_second_session (32 من 87)
-    'arabic_2023_r2',            // ⊂ arabic_2023_second_session (23 من 80)
-    // نسختين ناقصتين من نموذج الوزارة ٢٠٢٦، أول سؤال فيهم ناقص فترقيمهم متزحزح
-    // (أول سؤال عندهم = س٢ الرسمي). الكاملين geo_model1_2026 و geo_model2_2026.
-    'geography_model_1_2026',
-    'geography_model_2_2026',
-    // نفس امتحان history_2023 حرفيًا (45 من 46).
-    'history_moe2023_first',
-    // نسخة الرموز العادية من نفس أسئلة moe، والـmoe بيعرض رياضة بـKaTeX.
-    'math_model1_2026',
-    'math_model3_2026',
+    //   arabic_2021_r1 → arabic_2021_first_session (30 من 76)
+    //   arabic_2021_r2 → arabic_2021_second_session (32 من 87)
+    //   arabic_2023_r2 → arabic_2023_second_session (23 من 80)
+    //   geography_model_1_2026 / geography_model_2_2026: ناقصين أول سؤال فترقيمهم
+    //     متزحزح؛ الكاملين geo_model1_2026 و geo_model2_2026.
+    //   history_moe2023_first: نفس امتحان history_2023 (45 من 46).
+    //   math_model1_2026 / math_model3_2026: نسخة رموز عادية؛ الـmoe بـKaTeX.
+    // القايمة نفسها في src/lib/hidden-papers.js — مشتركة مع الـSSR.
     // نسخة معاد نشرها من ورقة وزارة، مالهاش مفتاح خاص بيها وبتقسّم اختيار الطالب.
     // 'physics_2023_first_session',  // اتفتحت ٣١ ديسمبر ٢٠٢٦ — ٤٦ سؤال مش موجودين في أي ورقة ظاهرة
     // ورقة فاضية تمامًا (صفر سؤال): صفحة بتفتح على لا شيء أسوأ من صفحة مش موجودة.
