@@ -17,7 +17,6 @@ const papers = subs.flatMap((s) => papersOf(s.id).map((pid) => ({ id: pid, label
 >
 <Fragment slot="head">
   <!-- الفهرس ٢.٥ ميجا: بنبدأ ننزّله من الـhead بالتوازي مع ملفات الجافاسكربت. -->
-  <link rel="preload" as="fetch" href="/search-index.json" crossorigin="anonymous" />
 </Fragment>
 <p class="q-crumb"><a href="/المواد/">موادك</a> · بحث</p>
 <h1 class="q-h1">ابحث في نص الأسئلة</h1>

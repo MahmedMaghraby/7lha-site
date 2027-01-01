@@ -36,12 +36,14 @@ function highlight(text, tms) {
     .join('');
 }
 
-/* الفهرس ٢.٥ ميجا مضغوط: بنبدأ نجيبه أول ما الملف ده يتنفّذ، مش بعد ما
-   الرياكت يتركّب — الفرق ده ثانية أو اتنين على الموبايل. */
-const indexPromise =
-  typeof window !== 'undefined'
-    ? fetch('/search-index.json').then((r) => r.json()).catch(() => [])
-    : null;
+/* الفهرس ١٦ ميجا: مش بنجيبه غير لما الطالب يبدأ يكتب أو يدوس على خانة البحث.
+   قبل كده كان بيتحمّل مع فتح الصفحة، فالصفحة كانت بتفضل ميتة ٨–١٥ ثانية
+   بتحمّل فهرس محدش طلبه. */
+let indexPromise = null;
+const loadIndex = () => {
+  if (!indexPromise) indexPromise = fetch('/search-index.json').then((r) => r.json()).catch(() => []);
+  return indexPromise;
+};
 
 export default function SearchApp({ subjects = [], chapters = [], papers = [] }) {
   const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams('');
@@ -51,22 +53,24 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
   const [pid, setPid] = useState(params.get('p') || 'all');
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
+  // بنبدأ نحمّل الفهرس لما الطالب يلمس البحث، أو لو دخل على لينك فيه بحث/فلتر جاهز
+  const [started, setStarted] = useState(() => !!(params.get('q') || params.get('s') || params.get('ch') || params.get('p')));
 
   // ثانية بعد ثانية: نص بيقول للطالب إحنا فين بدل سكوت ٨ ثواني.
   const [secs, setSecs] = useState(0);
   useEffect(() => {
-    if (ready) return;
+    if (ready || !started) return;
     const t = setInterval(() => setSecs((n) => n + 1), 1000);
     return () => clearInterval(t);
-  }, [ready]);
+  }, [ready, started]);
 
   useEffect(() => {
+    if (!started) return;
     let live = true;
-    const p = indexPromise || fetch('/search-index.json').then((r) => r.json());
-    p.then((d) => { if (live) { setItems(Array.isArray(d) ? d : []); setReady(true); } })
+    loadIndex().then((d) => { if (live) { setItems(Array.isArray(d) ? d : []); setReady(true); } })
       .catch(() => { if (live) setReady(true); });
     return () => { live = false; };
-  }, []);
+  }, [started]);
 
   const tms = useMemo(() => terms(q), [q]);
 
@@ -101,7 +105,8 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
         <label className="field">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" /><path d="M15.6 15.6 20 20" /></svg>
           <input type="search" name="q" id="q" placeholder="اكتب كلمة أو جملة من السؤال" aria-label="ابحث في نص الأسئلة" enterkeyhint="search" value={q}
-            onChange={(e) => { setQ(e.target.value); syncUrl({ q: e.target.value }); }} />
+            onFocus={() => setStarted(true)}
+            onChange={(e) => { setQ(e.target.value); setStarted(true); syncUrl({ q: e.target.value }); }} />
         </label>
         <button className="sbtn" type="submit">ابحث</button>
       </form>
@@ -135,17 +140,26 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
       </div>
 
       <div className="sect">
-        <b>{!ready ? 'بنجهّز الفهرس…' : tms.length ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b>
+        <b>{!started ? 'دوّر في الأسئلة' : !ready ? 'بندوّر…' : tms.length ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b>
         <span className="sm">
-          {!ready
-            ? `بيجيب فهرس الأسئلة${secs ? ' — ' + ar(secs) + ' ث' : ''}`
+          {!started
+            ? 'اكتب كلمة من نص السؤال، أو دوس على الخانة فوق وابدأ'
+            : !ready
+            ? `بنجهّز الفهرس${secs ? ' — ' + ar(secs) + ' ث' : ''}`
             : tms.length
               ? (tms.length > 1 ? 'بيدور على الكلمات كلها مع بعض' : 'بيدور في نص السؤال وعنوان الباب والورقة')
               : 'كل الأسئلة المحمّلة'}
         </span>
       </div>
 
-      {!ready && (
+      {!started && (
+        <div className="emptybox">
+          <p>اكتب كلمة أو جملة من نص السؤال.</p>
+          <p className="sm">البحث بيدوّر في نص الأسئلة كلها — ٢٨ ألف سؤال من امتحانات الوزارة.</p>
+        </div>
+      )}
+
+      {started && !ready && (
         <>
           <div className="sr-prog" role="progressbar" aria-label="بيجهّز فهرس الأسئلة" aria-valuetext={'بيجيب الفهرس' + (secs ? ' — ' + ar(secs) + ' ث' : '')}>
             <i />
