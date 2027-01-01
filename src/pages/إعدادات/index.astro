@@ -21,11 +21,30 @@ import PrefsForm from '../../components/PrefsForm.astro';
   var ADMIN_KEY = 'hlha-admin-session';
   // الأدمن هو حساب محمد نفسه: نفس إيميل حساب الموقع، مفيش باسورد تاني.
   var ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
+  var ADM = { id: '', email: ADMIN_EMAIL };
+  fetch('/site-flags.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return;
+      if (j.adminId) ADM.id = String(j.adminId).trim();
+      if (j.adminEmail) ADM.email = String(j.adminEmail).trim();
+      paint();
+    })
+    .catch(function () {});
+  function sess() {
+    try { return JSON.parse(localStorage.getItem(SITE_KEY) || 'null'); } catch (e) { return null; }
+  }
   function email() {
-    try {
-      var s = JSON.parse(localStorage.getItem(SITE_KEY) || 'null');
-      return (s && s.user && s.user.email) ? String(s.user.email) : '';
-    } catch (e) { return ''; }
+    var s = sess();
+    return (s && s.user && s.user.email) ? String(s.user.email) : '';
+  }
+  function isAdmin() {
+    var s = sess(); var u = (s && s.user) || {};
+    var id = String(u.id || '').trim();
+    var mail = String(u.email || '').trim().toLowerCase();
+    if (ADM.id && id && id === ADM.id) return true;
+    if (ADM.email && mail && mail === ADM.email.toLowerCase()) return true;
+    return false;
   }
   function paint() {
     var who = document.getElementById('acctWho');
@@ -36,7 +55,7 @@ import PrefsForm from '../../components/PrefsForm.astro';
     // (بتقبل إيميل الأدمن بس) وفي صلاحيات الداتابيز — الزرار مجرد اختصار.
     var adm = document.getElementById('adminBtn');
     if (adm) {
-      var isAdm = !!e && e.toLowerCase() === ADMIN_EMAIL;
+      var isAdm = isAdmin();
       adm.hidden = !isAdm;
       adm.style.display = isAdm ? 'inline-flex' : 'none';
     }

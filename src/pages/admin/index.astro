@@ -177,7 +177,28 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   window.fetch = (u, o) => _fetch(u, TMO(o));
   const URLB = 'https://ylsxufyurxyfojgwywbg.supabase.co';
   const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlsc3h1Znl1cnh5Zm9qZ3d5d2JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMDM5NTksImV4cCI6MjExMzc3OTk1OX0.tPqv3C4A2rwX0SSIDOURtAlfeXHLMFMJFzmIpkilviQ';
+  // هوية الأدمن بتيجي من البيانات (public/site-flags.json) مش من الكود:
+  // adminId (user id في سوبابيز) و/أو adminEmail. لو الاتنين فاضيين بنرجع
+  // للقيمة القديمة عشان الصفحة ماتقفش.
   const ADMIN = 'mahmedmostafa970@gmail.com';
+  let ADMIN_ID = '';
+  let ADMIN_EMAIL = ADMIN;
+  const loadAdminIdentity = () => fetch('/site-flags.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      if (!j) return;
+      if (j.adminId) ADMIN_ID = String(j.adminId).trim();
+      if (j.adminEmail) ADMIN_EMAIL = String(j.adminEmail).trim();
+    })
+    .catch(() => {});
+  const isAdminUser = (u) => {
+    if (!u) return false;
+    const id = String(u.id || '').trim();
+    const mail = String(u.email || '').trim().toLowerCase();
+    if (ADMIN_ID && id && id === ADMIN_ID) return true;
+    if (ADMIN_EMAIL && mail && mail === ADMIN_EMAIL.toLowerCase()) return true;
+    return false;
+  };
   const SKEY = 'hlha-admin-session';
 
   const el = (id) => document.getElementById(id);
@@ -235,11 +256,12 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
       if (site && site.access_token) s = site;
     }
     if (!s || !s.access_token) return needLogin();
-    const email = (s.user && s.user.email) || '';
-    if (email.toLowerCase() !== ADMIN) {
+    await loadAdminIdentity();
+    const u = s.user || {};
+    if (!isAdminUser(u)) {
       session = null;
       try { localStorage.removeItem(SKEY); } catch (e) {}
-      return needLogin('الحساب اللي مسجّل دخول دلوقتي مش حساب الأدمن. سجّل دخول بحساب محمد.');
+      return needLogin('الحساب اللي مسجّل دخول دلوقتي مش حساب الأدمن: ' + (u.email || '(مفيش إيميل في الجلسة)') + ' — id: ' + (u.id || '(مفيش id)'));
     }
     session = s;
     show('app');
@@ -620,8 +642,13 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
       el('lbtn').disabled = true;
       try {
         const s = await signIn(el('lemail').value.trim(), el('lpass').value);
-        const email = (s.user && s.user.email) || '';
-        if (email.toLowerCase() !== ADMIN) { el('loginerr').textContent = 'الإيميل ده مش إيميل الأدمن.'; return; }
+        await loadAdminIdentity();
+        const u = s.user || {};
+        if (!isAdminUser(u)) {
+          el('loginerr').textContent = 'الحساب ده مش حساب الأدمن: ' + (u.email || '(مفيش إيميل)') + ' — id: ' + (u.id || '(مفيش id)');
+          return;
+        }
+        const email = u.email || u.id || '';
         localStorage.setItem(SKEY, JSON.stringify(s));
         session = s;
         hide('login'); show('app');
