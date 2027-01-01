@@ -69,7 +69,7 @@ const OUT = path.join(process.cwd(), 'src/data/supabase/index.js');
 
 const get = async (table, query = 'select=*') => {
   const out = [];
-  const page = 1000; // PostgREST caps a response at 1000 rows
+  const page = 250; // ١٠٠٠ صف = ٢ ميجا في الطلب الواحد وبتقرب من statement timeout (57014). ٢٥٠ بتخلص في ~١٫٣ ث
   // keyset بدل offset: offset على ٢٨ ألف صف بيعمل فرز كامل كل صفحة، والقاعدة
   // تحت الحمل بترمي statement timeout (57014). keyset بيمشي على الفهرس.
   let lastId = null;
