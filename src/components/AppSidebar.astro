@@ -34,3 +34,12 @@ const current = activeId(Astro.url.pathname);
     </button>
   </div>
 </aside>
+
+<style>
+  /* لوجو الوضع الليلي: نفس المقاس، شكل أبيض شفاف */
+  .logo-night{display:none}
+  :global(html[data-theme="night"]) .logo-day,
+  :global(html[data-theme="dark"]) .logo-day{display:none}
+  :global(html[data-theme="night"]) .logo-night,
+  :global(html[data-theme="dark"]) .logo-night{display:inline-block}
+</style>
