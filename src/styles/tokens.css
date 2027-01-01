@@ -9,6 +9,7 @@ html,body,button,a,[role="button"],summary,label{-webkit-tap-highlight-color:tra
    اللي لسه مااتنقلتش تفضل شغالة.
    ========================================================================== */
 :root {
+  color-scheme: light;
   /* الخط */
   --font-sans: 'IBM Plex Sans Arabic', 'Plex Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --font: var(--font-sans);
@@ -164,6 +165,7 @@ html,body,button,a,[role="button"],summary,label{-webkit-tap-highlight-color:tra
 /* الوضع الليلي: نفس اسم السمة اللي الموقع بيستخدمها (night) + dark للاحتياط */
 :root[data-theme='night'],
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg: #0B1528;
   --surface: #162645;
   --surface-2: #1B2F54;
