@@ -39,6 +39,7 @@ const anyMcq = list.some((q) => q.type !== 'essay' && (q.choices || []).filter((
     questions={questions}
     storageKey={`halha:pr:${sid}:${c.id}`}
     lang={isEn ? 'en' : 'ar'}
+    gate={isEn ? 'Start practice' : 'ابدأ التدريب'}
     backHref={chapterUrl(sid, c)}
     backLabel={`${unitWord(sid)} ${ar(c.id)}`}
     chapterHref={chapterUrl(sid, c)}

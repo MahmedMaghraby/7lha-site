@@ -409,6 +409,9 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         <a className="q-btn ghost q-bigalt" href={chapterHref}>{chapterName ? `أسئلة ${chapterName}` : 'أسئلة الباب'}</a>
       )}
       {/* شريط أرقام الأسئلة: صف واحد بيتسحب، أخضر صح · أحمر غلط · رمادي لسه */}
+      <div className="q-timerrow">
+        <span className="q-timer" aria-live="off">الوقت <b>{clock}</b></span>
+      </div>
       <div className="q-strip" role="tablist" aria-label="أسئلة السيشن" ref={stripRef}>
         {questions.map((qq, i) => {
           const a = answers[qq.id];
