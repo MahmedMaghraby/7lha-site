@@ -1,0 +1,298 @@
+{
+ "paper_slug": "physics_en_model10",
+ "source": "https://archive.org/download/drmohrezk-29.1/Physics_EN_Model_10.pdf",
+ "existing_db_rows": [
+  3,
+  6,
+  8,
+  23,
+  25,
+  26,
+  28,
+  29,
+  30,
+  31,
+  35
+ ],
+ "new_rows": 33,
+ "skipped": [],
+ "rows": [
+  {
+   "question_no": 1,
+   "page": 2,
+   "correct_choice": "د",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-1.webp"
+  },
+  {
+   "question_no": 2,
+   "page": 2,
+   "correct_choice": "د",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-2.webp"
+  },
+  {
+   "question_no": 4,
+   "page": 3,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-4.webp"
+  },
+  {
+   "question_no": 5,
+   "page": 3,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-5.webp"
+  },
+  {
+   "question_no": 7,
+   "page": 4,
+   "correct_choice": "ج",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 9,
+   "page": 5,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 10,
+   "page": 6,
+   "correct_choice": "أ",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 11,
+   "page": 7,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-11.webp"
+  },
+  {
+   "question_no": 12,
+   "page": 7,
+   "correct_choice": "ب",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 13,
+   "page": 8,
+   "correct_choice": "ج",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-13.webp"
+  },
+  {
+   "question_no": 14,
+   "page": 8,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 15,
+   "page": 9,
+   "correct_choice": "ج",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 16,
+   "page": 9,
+   "correct_choice": "أ",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 17,
+   "page": 10,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 18,
+   "page": 10,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 19,
+   "page": 11,
+   "correct_choice": "د",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 20,
+   "page": 12,
+   "correct_choice": "د",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-20.webp"
+  },
+  {
+   "question_no": 21,
+   "page": 12,
+   "correct_choice": "أ",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 22,
+   "page": 13,
+   "correct_choice": "د",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-22.webp"
+  },
+  {
+   "question_no": 24,
+   "page": 14,
+   "correct_choice": "د",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 27,
+   "page": 16,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-27.webp"
+  },
+  {
+   "question_no": 32,
+   "page": 17,
+   "correct_choice": "ب",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 33,
+   "page": 18,
+   "correct_choice": "أ",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-33.webp"
+  },
+  {
+   "question_no": 34,
+   "page": 18,
+   "correct_choice": "ب",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 36,
+   "page": 19,
+   "correct_choice": "ج",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 37,
+   "page": 20,
+   "correct_choice": "ب",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 38,
+   "page": 21,
+   "correct_choice": "ج",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 39,
+   "page": 21,
+   "correct_choice": "أ",
+   "flagged": true,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 40,
+   "page": 22,
+   "correct_choice": "أ",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 41,
+   "page": 22,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-41.webp"
+  },
+  {
+   "question_no": 42,
+   "page": 23,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 43,
+   "page": 23,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "محتاج صورة — محجوب"
+  },
+  {
+   "question_no": 44,
+   "page": 24,
+   "correct_choice": "ب",
+   "flagged": false,
+   "needs_review": true,
+   "note": "صورة مقتصة ومتحققة → image=/figures/physics_en_model10-44.webp"
+  }
+ ],
+ "figures_done": 12,
+ "figures_pending": [
+  7,
+  10,
+  12,
+  19,
+  21,
+  24,
+  32,
+  34,
+  37,
+  39
+ ]
+}
