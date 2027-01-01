@@ -79,6 +79,11 @@ for (let i = 0; i < ids.length; i += 50) {
 
 snap.questions = [...byId.values()];
 const tmp = `${SNAPSHOT}.tmp`;
+// الطابع الزمني للباتش: من غيره الملف بيتغيّر و`built_at` بيفضل قديم، فأي حد
+  // بيقرا السنابشوت بيثق في تاريخ مش صحيح. بنسيب `built_at` (تاريخ آخر سحب كامل)
+  // وبنسجّل `patched_at` جنبه.
+  snap.patched_at = new Date().toISOString();
 fs.writeFileSync(tmp, JSON.stringify(snap), 'utf8');
 fs.renameSync(tmp, SNAPSHOT);
 console.log(`added ${added} · updated ${updated} · removed ${removed} · total ${snap.questions.length}`);
+console.log(`built_at ${snap.built_at || '?'} · patched_at ${snap.patched_at}`);
