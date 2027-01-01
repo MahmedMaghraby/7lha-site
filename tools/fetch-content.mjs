@@ -203,19 +203,18 @@ const main = async () => {
   // السحب اليومي بيجدد built_at، فالمدة بتتجدد من نفسها.
   const STALE_HOURS = 24;
   const ifStale = process.argv.includes('--if-stale');
+  // ⚠️ السحب التلقائي متوقف نهائيًا: سحب البنك كله (٥٦ ميجا) ولّع كوتة سوبابيز
+  // (١٫٣ جيجا/يوم). من هنا ورايح `--if-stale` بيبني من السنابشوت زي `build`
+  // بالظبط، ومبيسحبش أبدًا — السحب يدوي بأمر: npm run content:pull
+  if (ifStale) {
+    console.log('[content] auto-pull is DISABLED — building from the committed snapshot. To refresh it run: npm run content:pull');
+  }
   let snapshotFresh = false;
   if (ifStale && fs.existsSync(SNAPSHOT_FILE)) {
-    try {
-      const meta = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf8'));
-      const ageHours = (Date.now() - Date.parse((meta && meta.built_at) || 0)) / 36e5;
-      snapshotFresh = Number.isFinite(ageHours) && ageHours <= STALE_HOURS;
-      console.log(`[content] --if-stale: the snapshot is ${Number.isFinite(ageHours) ? Math.round(ageHours) + 'h' : 'of unknown age'} old — ${snapshotFresh ? 'using it, the database will not be read' : 'pulling, it is older than ' + STALE_HOURS + 'h'}`);
-    } catch (e) {
-      console.warn('[content] --if-stale: the snapshot could not be read, pulling instead:', e.message);
-    }
-  } else if (ifStale) {
-    console.log('[content] --if-stale: there is no snapshot yet — pulling');
+    // --if-stale مبقاش بيسحب: بيعتبر السنابشوت صالح مهما كان عمره.
+    snapshotFresh = true;
   }
+
   const preferSnapshot = (process.argv.includes('--prefer-snapshot') || snapshotFresh) && fs.existsSync(SNAPSHOT_FILE);
   if (wantSnapshot || preferSnapshot) {
     if (!fs.existsSync(SNAPSHOT_FILE)) {

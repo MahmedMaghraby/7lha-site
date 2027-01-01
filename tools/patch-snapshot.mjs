@@ -39,7 +39,11 @@ for (let i = 0; i < ids.length; i += 50) {
     const paper = r.papers || {};
     const subj = paper.subjects || {};
     const ch = r.chapters || {};
+    // الصف الموجود بيتدمج مع الجديد: الباتش بيلمس حقول محددة بس، وأي حقل مش
+    // في البانية دي (زي solution_en وhint_en وlesson) كان بيتمسح من السنابشوت.
+    const prev = byId.get(r.external_id) || {};
     const row = {
+      ...prev,
       external_id: r.external_id,
       subject_slug: subj.slug || '',
       paper_slug: paper.slug || '',
@@ -58,6 +62,8 @@ for (let i = 0; i < ids.length; i += 50) {
       choice_e: r.choice_e || '',
       correct_choice: r.correct_choice,
       solution_ar: r.solution_ar || '',
+      solution_en: r.solution_en || '',
+      hint_en: r.hint_en || '',
       hint_ar: r.hint_ar || '',
       final_answer: r.final_answer || '',
       key_terms: r.key_terms || null,
