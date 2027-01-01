@@ -81,6 +81,9 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
     const pick = (sp.get('l') || '').split(',').filter(Boolean);
     // شجرة الإنجليزي بتبعت ?paper=<slug>: البارت يفتح أسئلته هو بس مش الباب كله.
     const paper = sp.get('paper') || '';
+    // شجرة الإنجليزي بتبعت ?lesson=<رقم الدرس> كمان (مش ?l= بس)، وكانت بتتجاهله
+    // فالسطر فوق بيفضل رقم الباب كله. بنقبل الشكلين.
+    const one = sp.get('lesson') || '';
     // الدرس بقى كائن {number,title}، والرابط بيشيل رقم الدرس. بنقبل الشكلين.
     const lkey = (l) => (l && typeof l === 'object' ? String(l.number ?? '') : String(l ?? ''));
     let chosen = all;
@@ -88,12 +91,26 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       const byLesson = chosen.filter((q) => q.lesson && pick.indexOf(lkey(q.lesson)) !== -1);
       if (byLesson.length) chosen = byLesson;
     }
+    if (one) {
+      const byOne = chosen.filter((q) => q.lesson && lkey(q.lesson) === String(one));
+      if (byOne.length) chosen = byOne;
+    }
     if (paper) {
       const byPaper = chosen.filter((q) => String(q.paper || '') === paper);
       if (byPaper.length) chosen = byPaper;
     }
     return chosen;
   }, [all]);
+
+  // السطر فوق (prac .sub) متولّد على السيرفر برقم الباب كله، فلازم يتحدّث بعد
+  // الفلترة — من غير الفلتر بيفضل زي ما هو (٥٦٣)، ومعه بيبقى عدد الجلسة.
+  useEffect(() => {
+    const sub = document.querySelector('.prac .sub');
+    if (!sub) return;
+    const n = questions.length;
+    const shown = lang === 'en' ? String(n) : ar(n);
+    sub.textContent = sub.textContent.replace(/^\S+/, shown);
+  }, [questions, lang]);
 
   // مؤقت الجلسة: بيبدأ مع أول فتح للتدريب، وبيتكمل بعد الريفريش لأنه متخزن
   // مع الإجابات، وبيتقفل أول ما الطالب يخلص.
