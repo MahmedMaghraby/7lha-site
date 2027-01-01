@@ -173,7 +173,7 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
 
 {passageParas.length > 0 && (
   <details class="q-passage" open>
-    <summary class="q-passage-sum">{isEn ? 'Reading passage' : 'قطعة القراءة'}</summary>
+    <summary class="q-passage-sum">القطعة</summary>
     <div class="q-passage-body" dir="ltr">
       {passageParas.map((par) => (<p>{par}</p>))}
     </div>
