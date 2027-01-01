@@ -150,7 +150,8 @@ import Base from '../../layouts/Base.astro';
   if (!id) {
     // زائر جديد جاي من لينك مباشر: بدل ما نقوله «ارجع للصفحة الأولى»، نسيبه
     // يختار شعبه هنا ويفتح الكويز على طول. نفس المفتاح اللي اللاندنج بيحفظه.
-    var OPTS = [['science-bio', 'علمي علوم'], ['science-math', 'علمي رياضة'], ['arts', 'أدبي']];
+    // نفس مفاتيح quiz.json اللي اللاندنج بيحفظها (sci-bio مش science-bio).
+    var OPTS = [['sci-bio', 'علمي علوم'], ['sci-math', 'علمي رياضة'], ['arts', 'أدبي']];
     body.innerHTML = '<p class="qz-loading">اختار شعبتك وابدأ خمس أسئلة.</p>' +
       '<div class="qz-pick">' + OPTS.map(function (o) {
         return '<button type="button" class="qz-pick-btn" data-track="' + o[0] + '">' + o[1] + '</button>';
