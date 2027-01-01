@@ -8,6 +8,7 @@ import FigureBlock from '../../../../components/FigureBlock.astro';
 import SolutionPanel from '../../../../components/SolutionPanel.astro';
 import StatsPanel from '../../../../components/StatsPanel.astro';
 import passagesRaw from '../../../../data/passages.json';
+import passagesRaw from '../../../../data/passages.json';
 import { subjectInfo, chapterById, paperOf, questionUrl, chapterUrl, paperUrl, subjectUrl, questionTitle, questionDescription, ar, num, unitWord, paperShortLabel, figureExists, figureDims } from '../../../../lib/site.js';
 import { splitSteps } from '../../../../lib/steps.js';
 import { loadQuestion } from '../../../../lib/live.js';
@@ -159,12 +160,25 @@ const jsonld = singleQuestionLd(q, {
   paperLabel: p ? p.label : '',
   about: s.name,
 });
+const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
+  .split(/\r?\n\s*\r?\n/)
+  .map((x) => x.trim())
+  .filter((x) => x);
 ---
 <Quiet title={questionTitle(q)} description={questionDescription(q)} path={questionUrl(q)} narrow dir={isEn ? 'ltr' : 'rtl'}
   ogType="article" ogImage={img || undefined}>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 {needsTex && <link rel="stylesheet" href="/katex/katex.min.css" />}
 
+
+{passageParas.length > 0 && (
+  <details class="q-passage" open>
+    <summary class="q-passage-sum">{isEn ? 'Reading passage' : 'قطعة القراءة'}</summary>
+    <div class="q-passage-body" dir="ltr">
+      {passageParas.map((par) => (<p>{par}</p>))}
+    </div>
+  </details>
+)}
 
 <QuestionCard chips={chips} questionHtml={texHtml(clean(q.text))} isEn={isEn}
   multiAnswer={multiOk ? (isEn
