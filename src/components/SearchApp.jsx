@@ -36,14 +36,11 @@ function highlight(text, tms) {
     .join('');
 }
 
-/* الفهرس ١٦ ميجا: مش بنجيبه غير لما الطالب يبدأ يكتب أو يدوس على خانة البحث.
-   قبل كده كان بيتحمّل مع فتح الصفحة، فالصفحة كانت بتفضل ميتة ٨–١٥ ثانية
-   بتحمّل فهرس محدش طلبه. */
-let indexPromise = null;
-const loadIndex = () => {
-  if (!indexPromise) indexPromise = fetch('/search-index.json').then((r) => r.json()).catch(() => []);
-  return indexPromise;
-};
+/* البحث بقى على الحافة: /api/search بيرجّع أول ٦٠ نتيجة بس (~٣٠ كيلو).
+   قبل كده الصفحة كانت بتنزّل فهرس ٢٫١ ميجا الأول، والطالب يستنى ٨–٢٠ ثانية.
+   مفيش أي فهرس بيتحمّل في المتصفح دلوقتي. */
+const MIN_CHARS = 2;
+const DEBOUNCE_MS = 300;
 
 export default function SearchApp({ subjects = [], chapters = [], papers = [] }) {
   const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams('');
@@ -58,33 +55,62 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
 
   // ثانية بعد ثانية: نص بيقول للطالب إحنا فين بدل سكوت ٨ ثواني.
   const [secs, setSecs] = useState(0);
+  const [total, setTotal] = useState(0);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (ready || !started) return;
     const t = setInterval(() => setSecs((n) => n + 1), 1000);
     return () => clearInterval(t);
   }, [ready, started]);
 
+  // debounce ٣٠٠ مللي + حد أدنى حرفين: كل ضغطة حرف مش طلب.
   useEffect(() => {
     if (!started) return;
+    const text = q.trim();
+    const filtered = sid !== 'all' || ch !== 'all' || pid !== 'all';
+    if (text.length < MIN_CHARS && !filtered) {
+      setItems([]);
+      setTotal(0);
+      setReady(true);
+      setFailed(false);
+      return;
+    }
     let live = true;
-    loadIndex().then((d) => { if (live) { setItems(Array.isArray(d) ? d : []); setReady(true); } })
-      .catch(() => { if (live) setReady(true); });
-    return () => { live = false; };
-  }, [started]);
+    const t = setTimeout(() => {
+      const p = new URLSearchParams();
+      if (text) p.set('q', text);
+      if (sid !== 'all') p.set('s', sid);
+      if (ch !== 'all') p.set('ch', ch);
+      if (pid !== 'all') p.set('p', pid);
+      setReady(false);
+      setFailed(false);
+      fetch('/api/search?' + p.toString())
+        .then((r) => {
+          if (!r.ok) throw new Error('search ' + r.status);
+          return r.json();
+        })
+        .then((d) => {
+          if (!live) return;
+          setItems(Array.isArray(d.items) ? d.items : []);
+          setTotal(d.total || 0);
+          setReady(true);
+        })
+        .catch(() => {
+          if (!live) return;
+          setItems([]);
+          setTotal(0);
+          setFailed(true);
+          setReady(true);
+        });
+    }, DEBOUNCE_MS);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [q, sid, ch, pid, started]);
 
   const tms = useMemo(() => terms(q), [q]);
-
-  const list = useMemo(() => {
-    const hay = (it) => `${it.t} ${it.c} ${it.p} ${it.s}`;
-    return items.filter((it) => {
-      if (sid !== 'all' && it.sid !== sid) return false;
-      if (ch !== 'all' && String(it.ch) !== String(ch).split(':').pop()) return false;
-      if (pid !== 'all' && it.pid !== pid) return false;
-      if (!tms.length) return true;
-      const words = hay(it).split(/\s+/).map(normWord);
-      return tms.every((t) => words.some((w) => w.includes(t)));
-    });
-  }, [items, sid, ch, pid, tms]);
+  const list = items;
 
   const syncUrl = (next) => {
     const s = { q: next.q ?? q, sid: next.sid ?? sid, ch: next.ch ?? ch, pid: next.pid ?? pid };
@@ -140,7 +166,7 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
       </div>
 
       <div className="sect">
-        <b>{!started ? 'دوّر في الأسئلة' : !ready ? 'بندوّر…' : tms.length ? ar(list.length) + ' نتيجة' : ar(list.length) + ' سؤالًا'}</b>
+        <b>{!started ? 'دوّر في الأسئلة' : !ready ? 'بندوّر…' : tms.length ? ar(total) + ' نتيجة' : ar(total) + ' سؤالًا'}</b>
         <span className="sm">
           {!started
             ? 'اكتب كلمة من نص السؤال، أو دوس على الخانة فوق وابدأ'
@@ -181,9 +207,16 @@ export default function SearchApp({ subjects = [], chapters = [], papers = [] })
         ))}
       </div>
 
-      {list.length > shown.length && <p className="sm" style={{ marginTop: 12 }}>بنعرض أول {ar(shown.length)} نتيجة من {ar(list.length)}. ضيّق البحث بالباب أو الورقة.</p>}
+      {total > shown.length && <p className="sm" style={{ marginTop: 12 }}>بنعرض أول {ar(shown.length)} نتيجة من {ar(total)}. ضيّق البحث بالباب أو الورقة.</p>}
 
-      {ready && list.length === 0 && (
+      {ready && failed && (
+        <div className="emptybox" role="alert">
+          <p>البحث مش شغال دلوقتي.</p>
+          <p className="sm">جرّب تاني بعد شوية — لو المشكلة كملت، اكتب لنا.</p>
+        </div>
+      )}
+
+      {ready && !failed && list.length === 0 && (q.trim().length >= MIN_CHARS || sid !== 'all' || ch !== 'all' || pid !== 'all') && (
         <div className="emptybox">
           <p>مفيش نتائج لـ «{q}».</p>
           <p className="sm">جرّب كلمة واحدة من نص السؤال، أو اختار المادة من فوق واتصفح الأبواب.</p>
