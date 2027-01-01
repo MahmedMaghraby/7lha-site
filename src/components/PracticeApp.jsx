@@ -57,17 +57,16 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
     setReady(true);
   }, [storageKey]);
 
-  // لو اللوحة فتحت درس معيّن، سطر العنوان بيقول الدرس وعدد أسئلته بدل عدد الباب كله.
+  // سطر العنوان بيتحسب من نفس الـarray اللي شريط الأرقام بيتبني منها — مش رقم
+  // تاني متولّد على السيرفر. لو مفيش فلتر، items = كل أسئلة الباب، فالرقم
+  // بيفضل زي ما هو (٥٦٣)؛ ولو فيه فلتر (?lesson · ?paper · ?l · ?n) بيتحدّث
+  // لنفس عدد الشريط. مستحيل يختلفوا لأن المصدر واحد.
   useEffect(() => {
     try {
-      const params = new URLSearchParams(window.location.search);
-      if (!params.get('lesson') && !params.get('l')) return;
       const sub = document.querySelector('.prac .sub');
-      if (sub) {
-        const title = (items[0] && items[0].lessonTitle) || 'الدرس';
-        const n = lang === 'ar' ? ar(items.length) : items.length;
-        sub.textContent = `${n} أسئلة من امتحانات الوزارة واختبارات تدريبية. تقدمك بيتحفظ على جهازك.`;
-      }
+      if (!sub) return;
+      const n = lang === 'ar' ? ar(items.length) : items.length;
+      sub.textContent = `${n} أسئلة من امتحانات الوزارة واختبارات تدريبية. تقدمك بيتحفظ على جهازك.`;
     } catch (e) {}
   }, [items, lang]);
 
