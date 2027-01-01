@@ -31,15 +31,18 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
 <div id="boot" hidden>
   <p class="sub">بفتح اللوحة…</p>
 </div>
+<noscript>
+  <p class="sub">الصفحة دي محتاجة جافاسكريبت شغال في المتصفح عشان تفتح. شغّله وحدّث الصفحة.</p>
+</noscript>
 
-<div id="login" hidden>
+<div id="login">
   <div class="hd">
     <div class="kicker">حلّها</div>
     <h1>دخول</h1>
     <p class="sub" id="loginerr"></p>
   </div>
   <form id="lform" class="sect" autocomplete="on">
-    <label>الإيميل <input id="lemail" type="email" name="email" required dir="ltr" /></label>
+    <label>الإيميل <input id="lemail" type="email" name="email" required dir="ltr" value={ADMIN_EMAIL} /></label>
     <label>الباسورد <input id="lpass" type="password" name="password" required dir="ltr" /></label>
     <button type="submit" id="lbtn">دخول</button>
   </form>
@@ -219,20 +222,39 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     return res.json();
   };
 
+  // جلسة الموقع نفسه (halha:session): حساب محمد على الموقع هو الأدمن، فمش
+  // محتاج باسورد تاني — لو الجلسة دي إيميل الأدمن بندخل اللوحة بيها على طول.
+  const siteSession = () => {
+    try { return JSON.parse(localStorage.getItem('halha:session') || 'null'); } catch (e) { return null; }
+  };
   const start = async () => {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { s = null; }
+    if (!s || !s.access_token) {
+      const site = siteSession();
+      if (site && site.access_token) s = site;
+    }
     if (!s || !s.access_token) return needLogin();
-    session = s;
     const email = (s.user && s.user.email) || '';
-    if (email.toLowerCase() !== ADMIN) { session = null; localStorage.removeItem(SKEY); return gone(); }
+    if (email.toLowerCase() !== ADMIN) {
+      session = null;
+      try { localStorage.removeItem(SKEY); } catch (e) {}
+      return needLogin('الحساب اللي مسجّل دخول دلوقتي مش حساب الأدمن. سجّل دخول بحساب محمد.');
+    }
+    session = s;
     show('app');
+    hide('login');
     el('who').textContent = email;
-    await Promise.all([numbers(), reports(), held(), codes(), payments()]);
+    // لو سوبابيز وقعت أو الشبكة قطعت: اللوحة تفضل ظاهرة والأرقام تفضل فاضية —
+    // مش نطلّع المستخدم بره الصفحة.
+    await Promise.all([numbers(), reports(), held(), codes(), payments()]).catch(() => {});
   };
 
   const gone = () => { hide('boot'); hide('login'); hide('app'); show('gone'); };
-  const needLogin = () => { hide('boot'); hide('app'); hide('gone'); show('login'); };
+  const needLogin = (msg) => {
+    hide('boot'); hide('app'); hide('gone'); show('login');
+    if (msg) { try { el('loginerr').textContent = msg; } catch (e) {} }
+  };
 
   const numbers = async () => {
     const [total, published, flagged, nokey, badkey, papers, subjects] = await Promise.all([
@@ -636,10 +658,14 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     });
 
     show('boot');
-    start().catch(() => { gone(); });
+    hide('login');
+    start().catch((err) => {
+      console.error('admin start failed', err);
+      needLogin('حصل خطأ في تحميل اللوحة — حدّث الصفحة وجرّب تاني.');
+    });
     } catch (err) {
       console.error('admin init failed', err);
-      gone();
+      needLogin('حصل خطأ في تحميل اللوحة — حدّث الصفحة وجرّب تاني.');
     }
   };
 

@@ -12,12 +12,15 @@ import PrefsForm from '../../components/PrefsForm.astro';
   <p class="sub" style="margin:0 0 10px"><a href="/اشتراك/" style="color:var(--primary);font-weight:700">الاشتراك والباقات</a> — شوف الباقة المناسبة واشترك من هنا.</p>
   <p class="sub" id="acctWho" style="margin:0 0 12px">مسجّل دخول.</p>
   <button type="button" id="signOutBtn" style="font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:11px 20px;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink2)">تسجيل خروج</button>
+  <a id="adminBtn" href="/admin/" hidden style="display:none;margin-top:10px;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:11px 20px;text-decoration:none;background:var(--btn);color:#fff">لوحة التحكم</a>
 </div>
 
 <script is:inline>
 (function () {
   var SITE_KEY = 'halha:session';
   var ADMIN_KEY = 'hlha-admin-session';
+  // الأدمن هو حساب محمد نفسه: نفس إيميل حساب الموقع، مفيش باسورد تاني.
+  var ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   function email() {
     try {
       var s = JSON.parse(localStorage.getItem(SITE_KEY) || 'null');
@@ -29,6 +32,14 @@ import PrefsForm from '../../components/PrefsForm.astro';
     if (!who) return;
     var e = email();
     who.textContent = e ? ('مسجّل دخول بحساب ' + e) : 'انت مش مسجّل دخول دلوقتي.';
+    // زرار اللوحة بيظهر لحساب الأدمن بس. الحماية الحقيقية في صفحة /admin/ نفسها
+    // (بتقبل إيميل الأدمن بس) وفي صلاحيات الداتابيز — الزرار مجرد اختصار.
+    var adm = document.getElementById('adminBtn');
+    if (adm) {
+      var isAdm = !!e && e.toLowerCase() === ADMIN_EMAIL;
+      adm.hidden = !isAdm;
+      adm.style.display = isAdm ? 'inline-flex' : 'none';
+    }
   }
   // تفويض الدوس على المستند: بيفضل شغال حتى لو الصفحة اتغيّرت من غير إعادة تحميل.
   document.addEventListener('click', function (ev) {
