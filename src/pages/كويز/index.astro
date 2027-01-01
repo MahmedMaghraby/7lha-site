@@ -148,8 +148,20 @@ import Base from '../../layouts/Base.astro';
 
   var id = trackId();
   if (!id) {
-    body.innerHTML = '<p class="qz-loading">اختار شعبتك الأول من <a href="/">الصفحة الأولى</a>.</p>';
+    // زائر جديد جاي من لينك مباشر: بدل ما نقوله «ارجع للصفحة الأولى»، نسيبه
+    // يختار شعبه هنا ويفتح الكويز على طول. نفس المفتاح اللي اللاندنج بيحفظه.
+    var OPTS = [['science-bio', 'علمي علوم'], ['science-math', 'علمي رياضة'], ['arts', 'أدبي']];
+    body.innerHTML = '<p class="qz-loading">اختار شعبتك وابدأ خمس أسئلة.</p>' +
+      '<div class="qz-pick">' + OPTS.map(function (o) {
+        return '<button type="button" class="qz-pick-btn" data-track="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div>';
     if (skip) skip.hidden = true;
+    Array.prototype.forEach.call(body.querySelectorAll('.qz-pick-btn'), function (b) {
+      b.addEventListener('click', function () {
+        try { localStorage.setItem('halha:track2', JSON.stringify({ track: b.getAttribute('data-track') })); } catch (e) {}
+        location.reload();
+      });
+    });
     return;
   }
   fetch('/quiz.json')
@@ -175,6 +187,8 @@ import Base from '../../layouts/Base.astro';
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
     font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer;
   }
+  .qz-pick { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+  .qz-pick-btn { min-height: 48px; padding: 0 20px; border-radius: var(--r-full); border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
   .qz-reg {
     min-height: 40px; padding: 0 16px; border-radius: var(--r-full); display: inline-flex; align-items: center;
     background: var(--primary); color: var(--primary-contrast); text-decoration: none;

@@ -30,7 +30,11 @@ const tracks = TRACKS.filter((t) => t.visible && visSystems.has(t.system)).map((
       كل سؤال في المنهج محلول خطوة بخطوة، بالشرح اللي بيجيب الدرجة.
       مش إجابة تتحفظ — حل بتفهمه.
     </p>
-    <button class="lp-btn lp-btn-primary lp-btn-xl" type="button" id="lpStart">ابدأ حلّها</button>
+    <div class="lp-cta-row">
+      <button class="lp-btn lp-btn-primary lp-btn-xl" type="button" id="lpStart">ابدأ حلّها</button>
+      {/* مدخل مباشر للكويز المجاني: من غير ما يعدّي على بوب أب اللغة والشعبة. */}
+      <a class="lp-btn lp-btn-ghost lp-btn-xl" href="/كويز/">جرّب ٥ أسئلة من غير تسجيل</a>
+    </div>
     <div class="lp-stats">
       <div class="lp-stat"><b class="tabular">{ar(questions)}</b><span>سؤال محلول</span></div>
       <div class="lp-stat"><b class="tabular">{ar(papers)}</b><span>ورقة امتحان</span></div>
@@ -234,6 +238,8 @@ const tracks = TRACKS.filter((t) => t.visible && visSystems.has(t.system)).map((
     cursor: pointer;
   }
   .lp-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
+  .lp-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .lp-btn-ghost { background: transparent; border-color: var(--line2, var(--border)); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; }
   .lp-btn-xl { min-height: 56px; padding: 0 34px; font-size: 1.05rem; align-self: flex-start; margin-top: var(--s-2); }
 
   .lp-hero { display: flex; flex-direction: column; gap: var(--s-3); padding-top: var(--s-4); }
