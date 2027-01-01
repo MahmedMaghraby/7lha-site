@@ -2,6 +2,7 @@
 // To move the questions into a database later, change these functions to query
 // it — nothing else in src/ reads content.js directly.
 import { QUESTIONS, CHAPTERS, PAPERS, SUBJECT_INFO, SUBJECTS, HELD, STATS } from './content.js';
+import { isHiddenPaper } from '../lib/hidden-papers.js';
 import * as S from '../lib/site.js';
 
 export * from '../lib/site.js';
@@ -40,7 +41,12 @@ export const chapterBySlug = (sid, s) => chaptersOf(sid).find((c) => S.slug(c.na
 // ورقة ليها أسئلة، أو ورقة ليها لينك PDF أصلي: الاتنين ليهم صفحة.
 // ورقة من غير ولا سؤال ظاهر مالهاش صفحة خالص — لا في القايمة ولا صفحة بتفتح
 // وتقول «٠ سؤال». صفحة موجودة وبترجع 404 أو فاضية أوهم الطالب إن الموقع بايظ.
-export const papersOf = (sid) => (SUBJECT_INFO[sid] ? SUBJECT_INFO[sid].papers.filter((pid) => paperQuestions(pid).length > 0) : []);
+// الأوراق المحجوبة بتتشال من كل القوايم من هنا — مكان واحد بيغطي صفحة المادة
+// والبحث والـsitemap والـHomeDash وquiz.json. الحجب في القايمة مش كفاية لوحده:
+// صفحة الورقة وصفحات أسئلتها لازم يبقوا ٤٠٤ كمان.
+export const papersOf = (sid) => (SUBJECT_INFO[sid]
+  ? SUBJECT_INFO[sid].papers.filter((pid) => paperQuestions(pid).length > 0 && !isHiddenPaper(pid))
+  : []);
 export const paperOf = (pid) => S.paperOf(pid);
 export const paperYear = (pid) => (PAPERS[pid] && PAPERS[pid].year) || '٢٠٢٦';
 
