@@ -6,6 +6,47 @@
 // files in src/data/questions/.
 import fs from 'node:fs';
 import path from 'node:path';
+import { qidOf } from './qid.mjs';
+
+// معرّف ثابت لكل سؤال: هاش على (الورقة + النص + الاختيارات) بعد تطبيع.
+// الرقم بيتغيّر مع أي إدخال أو حذف، والهاش لأ.
+const contentQid = (q) => qidOf(
+  String(q.paper_slug || ''),
+  String(q.question_text || '') + '\u0001' +
+    [q.choice_a, q.choice_b, q.choice_c, q.choice_d, q.choice_e].map((x) => String(x || '')).join('|'),
+);
+
+// كل صف بياخد qid، والتكرار الحرفي بياخد -2 و -3 بترتيب ظهوره.
+const ensureQids = (rows) => {
+  const seen = new Map();
+  for (const r of rows) {
+    if (!r.qid) r.qid = contentQid(r);
+    const n = (seen.get(r.qid) || 0) + 1;
+    seen.set(r.qid, n);
+    if (n > 1) r.qid = r.qid.replace(/-\d+$/, '') + '-' + n;
+  }
+  return rows;
+};
+
+// append-only: المعرّف بيدخل مرة واحدة ورقمه مايتغيّرش، والسؤال اللي بيتشال بيفضل.
+const updateManifest = (rows) => {
+  const MAN = path.join(process.cwd(), 'src/data/qid-manifest.json');
+  let man = { version: 1, next: 0, ids: {} };
+  try {
+    const prev = JSON.parse(fs.readFileSync(MAN, 'utf8'));
+    if (prev && prev.ids && typeof prev.next === 'number') man = prev;
+  } catch (e) {}
+  let added = 0;
+  for (const q of rows) {
+    if (!q.qid) continue;
+    if (!(q.qid in man.ids)) { man.ids[q.qid] = man.next++; added += 1; }
+  }
+  const tmp = `${MAN}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(man), 'utf8');
+  fs.renameSync(tmp, MAN);
+  console.log(`[content] qid manifest: ${Object.keys(man.ids).length} ids (${added} new)`);
+  return man;
+};
 
 // The anon key is public by design — it already ships in the browser bundle
 // (src/lib/supabase-public.js) — so the build reads it from there when the
@@ -202,6 +243,16 @@ const main = async () => {
       process.exitCode = 1;
       return;
     }
+    ensureQids(saved.questions);
+    updateManifest(saved.questions);
+    // المعرّف بيتكتب جوه السنابشوت نفسه، فالصفحات بتقراه من غير ما تحسبه تاني.
+    try {
+      const tmpSnap = `${SNAPSHOT_FILE}.tmp`;
+      fs.writeFileSync(tmpSnap, JSON.stringify(saved), 'utf8');
+      fs.renameSync(tmpSnap, SNAPSHOT_FILE);
+    } catch (e) {
+      console.warn('[content] could not write qids back into the snapshot:', e.message);
+    }
     writeOutputs(saved);
     const ageHours = (Date.now() - Date.parse(saved.built_at || 0)) / 36e5;
     const age = Number.isFinite(ageHours) ? Math.round(ageHours) : null;
@@ -239,6 +290,19 @@ const main = async () => {
   const chapterById = new Map(chaptersSorted.map((c) => [c.id, c]));
   const lessonById = new Map((lessonsRaw || []).map((l) => [l.id, l]));
 
+  // التكرار الحرفي (نفس النص ونفس الاختيارات) بيدّي نفس الهاش. بنديله لاحقة
+  // -2 و -3 بترتيب ظهوره، عشان كل سؤال يبقى له معرّف واحد.
+  const finalizeQids = (rows) => {
+    const seen = new Map();
+    for (const r of rows) {
+      const base = r.qid;
+      const n = (seen.get(base) || 0) + 1;
+      seen.set(base, n);
+      if (n > 1) r.qid = base + '-' + n;
+    }
+    return rows;
+  };
+
   const mapQuestions = (rows) => rows.map((q) => {
     const p = paperById.get(q.paper_id);
     const c = chapterById.get(q.chapter_id);
@@ -247,8 +311,14 @@ const main = async () => {
     // والنقل النصّي (paper_id اتغيّر وsubject_id لأ) بيعرض ٣٠ صف تحت مادة غلط
     // من غير ما حد ياخد باله. الورقة هي المصدر، والسؤال fallback لو مالوش ورقة.
     const s = subjById.get(p ? p.subject_id : q.subject_id);
+    // معرّف ثابت مبني على المحتوى، مش على الترتيب. الرقم بيتغيّر مع أي إدخال،
+    // والهاش لأ — وده اللي بيخلي تقدم الطالب مايتزحزحش.
+    const choicesKey = [q.choice_a, q.choice_b, q.choice_c, q.choice_d, q.choice_e]
+      .map((x) => String(x || '')).join('|');
+    const contentQid = qidOf(p ? p.slug : '', String(q.question_text || '') + '\u0001' + choicesKey);
     return {
       external_id: q.external_id || q.id,
+      qid: q.qid || contentQid,
       subject_slug: s ? s.slug : '',
       paper_slug: p ? p.slug : '',
       chapter_number: c ? (c.number ?? c.sort_order ?? 0) : 0,
@@ -338,7 +408,7 @@ const main = async () => {
         name_ar: c.name_ar || '',
       };
     }),
-    questions: mapQuestions(questions),
+    questions: ensureQids(mapQuestions(questions)),
   };
 
   // Counts, printed and checked. A fetch that quietly returns part of a table is
@@ -794,6 +864,8 @@ const main = async () => {
   fs.writeFileSync(tmpFile, JSON.stringify(snapshot), 'utf8');
   fs.renameSync(tmpFile, SNAPSHOT_FILE);
   console.log('[content] snapshot saved for cached builds: tools/content-snapshot.json');
+
+  updateManifest(snapshot.questions);
   // مواد موجودة في القاعدة ومش موجودة في خريطة الكتالوج (tracks.js) = مواد
   // بتتحمّل ومش بتظهر للطالب، ومحدش بيعرف. بنقولها بصوت عالي في كل بناء.
   try {

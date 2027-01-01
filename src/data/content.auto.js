@@ -489,6 +489,8 @@ export function buildFromSnapshot(snap) {
     const text = String(q.question_text || '').trim();
     questions.push({
       id: q.external_id,
+      // معرّف ثابت مبني على المحتوى (مش على الترتيب). بيتولد في fetch-content.
+      qid: q.qid || '',
       subject: sid,
       lang: 'ar',
       ch,
