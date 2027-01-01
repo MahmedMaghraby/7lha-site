@@ -7,7 +7,12 @@ const { title, lead, icon = '', path, titleEn = '' } = Astro.props;
 <p class="q-crumb"><a href="/لوحتي/">حلّها</a></p>
 <div class="bp-head">
   <span class="bp-ic">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon}></svg>
+    {/* الأيقونة ممكن تيجي كبيانات مسار خام ("M4 18 9 6…") أو كماركب (<path d=…/>).
+        set:html على نص خام بيحطه كنص جوّه الـsvg فالمتصفح مبيرسمش حاجة — عشان كده
+        بنلفّها في <path d> لما تكون بيانات مسار. */}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      {icon.includes('<') ? <Fragment set:html={icon} /> : <path d={icon} />}
+    </svg>
   </span>
   <div class="bp-tx">
     <h1 class="q-h1">{title}</h1>
