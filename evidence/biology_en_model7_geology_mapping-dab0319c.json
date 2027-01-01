@@ -1,0 +1,94 @@
+{
+ "paper_slug": "biology_en_model7",
+ "note": "الورقة ترقّم الجيولوجيا 24–32·43·44، الداتابيز ترقّمها +12 (36–42·45·46). النصوص والإجابات متطابقة 9/9.",
+ "rows": [
+  {
+   "paper_question_no": 24,
+   "existing_db_question_no": 36,
+   "paper_key": "a",
+   "db_correct_choice": "a",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 25,
+   "existing_db_question_no": 37,
+   "paper_key": "c",
+   "db_correct_choice": "c",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 26,
+   "existing_db_question_no": 38,
+   "paper_key": "a",
+   "db_correct_choice": "a",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 27,
+   "existing_db_question_no": 39,
+   "paper_key": "a",
+   "db_correct_choice": "a",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 28,
+   "existing_db_question_no": 40,
+   "paper_key": "b",
+   "db_correct_choice": "b",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 29,
+   "existing_db_question_no": 41,
+   "paper_key": "b",
+   "db_correct_choice": "b",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 30,
+   "existing_db_question_no": 42,
+   "paper_key": "a",
+   "db_correct_choice": "a",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 31,
+   "existing_db_question_no": null,
+   "paper_key": "a",
+   "db_correct_choice": null,
+   "agree": null,
+   "action": "ناقص فعلاً — يتضاف"
+  },
+  {
+   "paper_question_no": 32,
+   "existing_db_question_no": null,
+   "paper_key": "b",
+   "db_correct_choice": null,
+   "agree": null,
+   "action": "ناقص فعلاً — يتضاف"
+  },
+  {
+   "paper_question_no": 43,
+   "existing_db_question_no": 45,
+   "paper_key": "a",
+   "db_correct_choice": "a",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  },
+  {
+   "paper_question_no": 44,
+   "existing_db_question_no": 46,
+   "paper_key": "a",
+   "db_correct_choice": "a",
+   "agree": true,
+   "action": "موجود بالفعل — مش محتاج إضافة، بس تصحيح رقم"
+  }
+ ]
+}
