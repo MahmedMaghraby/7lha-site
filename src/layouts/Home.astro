@@ -50,9 +50,11 @@ const canonical = new URL(path, site).href;
 <script is:inline>
 (function () {
   try {
-    var t = localStorage.getItem('halha:theme');
-    if (t === 'dark') t = 'night';
-    if (t !== 'night') t = 'light';
+    var t = 'light';
+    try {
+      var s = localStorage.getItem('halha:theme');
+      if (s === 'dark' || s === 'night') t = 'night';
+    } catch (e) {}
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();

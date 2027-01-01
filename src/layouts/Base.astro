@@ -60,7 +60,7 @@ const ogImage = new URL('/share-card.png', site).href;
 <meta name="theme-color" content="#ffffff" />
 <script is:inline>
 (function(){try{if(localStorage.getItem('halha:ref'))return;var q=new URLSearchParams(location.search),c=q.get('c')||q.get('ref');if(!c&&/^\/c\/[^\/]+\/?$/.test(location.pathname)){c=decodeURIComponent(location.pathname.split('/')[2]||'')}if(c){c=String(c).trim().toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40);if(c)localStorage.setItem('halha:ref',c)}}catch(e){}})();
-(function(){try{var t=localStorage.getItem('halha:theme');if(t==='dark'){t='night'}if(t!=='night'){t='light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+(function(){var t='light';try{var s=localStorage.getItem('halha:theme');if(s==='dark'||s==='night')t='night'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
 </script>
 <link rel="preload" href="/fonts/plex-ar-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/plex-ar-SemiBold.woff2" as="font" type="font/woff2" crossorigin />

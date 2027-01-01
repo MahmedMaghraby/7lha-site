@@ -87,12 +87,4 @@ h1 em{font-style:normal;color:var(--primary)}
 footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 
 /* لو المستخدم مش مختار ثيم بنفسه، نحترم إعداد النظام. */
-@media (prefers-color-scheme: dark){
-  html:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="night"]){
-    --bg:#070C18;--surface:#0E1526;--border:#1D2942;--field:#586B94;--ink:#E9EFFB;--muted:#9AA9C2;
-    --primary:#7FA6FF;--primary-press:#6B93F5;--accent:#132A5E;--accent-ink:#A9C4FF;
-    --ok:#4ADE9B;--ok-bg:#0C2A22;--bad:#FF8A80;--bad-bg:#2A1416;--track:#1B2740;
-    --on-primary:#08111F;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
-  }
-  html:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="night"]) body{background:var(--bg);color:var(--ink)}
-}
+
