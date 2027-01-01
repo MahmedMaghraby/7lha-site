@@ -371,6 +371,7 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
 )}
 <script is:inline>
 (function(){
+  var __R=window.__hlSigs=window.__hlSigs||{};if(__R.fig)__R.fig.abort();__R.fig=new AbortController();var SIG={signal:__R.fig.signal};
   var fig=document.querySelector('.q-fig img');
   var lb=document.getElementById('figLb');
   if(!fig||!lb)return;
@@ -403,9 +404,8 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
   x.addEventListener('click',close);
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
   lbImg.addEventListener('click',function(e){e.stopPropagation();lbImg.classList.toggle('is-full');});
-  if(window.__qEsc) document.removeEventListener('keydown',window.__qEsc);
   window.__qEsc=function(e){if(e.key==='Escape'&&!lb.hidden)close();};
-  document.addEventListener('keydown',window.__qEsc);
+  document.addEventListener('keydown',window.__qEsc,SIG);
 })();
 </script>
 <style is:global>
@@ -960,6 +960,7 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 {glossList.length > 0 && (
   <script is:inline define:vars={{ glossMap }}>
   (function () {
+    var __R=window.__hlSigs=window.__hlSigs||{};if(__R.gloss)__R.gloss.abort();__R.gloss=new AbortController();var SIG={signal:__R.gloss.signal};
     var MAP = glossMap || {};
     var root = document.querySelector('.qc-q');
     if (!root) return;
@@ -1002,12 +1003,13 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
       b.classList.add('is-on');
       b.setAttribute('data-tip', b.getAttribute('data-ar') || '');
       open = b;
-    });
+    }, SIG);
   })();
   </script>
 )}
 </Quiet>
 <script is:inline set:html={`(function(){
+var __R=window.__hlSigs=window.__hlSigs||{};if(__R.qmain)__R.qmain.abort();__R.qmain=new AbortController();var SIG={signal:__R.qmain.signal};
 var qid=${JSON.stringify(q.id)},subj=${JSON.stringify(q.subject)};
 var solEl=document.getElementById('sol');
 var solBody=document.querySelector('.q-solset');
@@ -1151,7 +1153,7 @@ if(wallBlocked()){
       e.preventDefault();
       showWall();
     }
-  },true);
+  },{capture:true,signal:SIG.signal});
 }
 var opts=document.getElementById('opts');
 if(opts){
