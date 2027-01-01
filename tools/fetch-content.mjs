@@ -303,6 +303,30 @@ const main = async () => {
     return rows;
   };
 
+  // حقول بنكتبها في السنابشوت من غير ما تروح القاعدة (هينتات، شروح إنجليزي،
+  // نص بديل للصورة). السحب الكامل بيعيد بناء السنابشوت من القاعدة، فمن غير الدمج
+  // ده أي `content:pull` بيمسح الشغل ده ويضيّعه. القاعدة هي اللي تكسب لو عندها
+  // قيمة؛ السنابشوت بيمسك القيمة بس لو القاعدة رجّعت فاضي.
+  const PRESERVE_IF_EMPTY = ['hint_ar', 'hint_en', 'solution_en', 'image_alt'];
+  const prevQuestions = (() => {
+    try {
+      const prev = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf8'));
+      return new Map((prev.questions || []).map((x) => [x.external_id, x]));
+    } catch (e) {
+      return new Map();
+    }
+  })();
+  const keepSnapshotOnlyFields = (row) => {
+    const prev = prevQuestions.get(row.external_id);
+    if (!prev) return row;
+    for (const f of PRESERVE_IF_EMPTY) {
+      const now = String(row[f] == null ? '' : row[f]).trim();
+      const before = String(prev[f] == null ? '' : prev[f]).trim();
+      if (!now && before) row[f] = prev[f];
+    }
+    return row;
+  };
+
   const mapQuestions = (rows) => rows.map((q) => {
     const p = paperById.get(q.paper_id);
     const c = chapterById.get(q.chapter_id);
@@ -316,7 +340,7 @@ const main = async () => {
     const choicesKey = [q.choice_a, q.choice_b, q.choice_c, q.choice_d, q.choice_e]
       .map((x) => String(x || '')).join('|');
     const contentQid = qidOf(p ? p.slug : '', String(q.question_text || '') + '\u0001' + choicesKey);
-    return {
+    const row = {
       external_id: q.external_id || q.id,
       qid: q.qid || contentQid,
       subject_slug: s ? s.slug : '',
@@ -356,6 +380,7 @@ const main = async () => {
       // بالشكل «note: …» عشان مايتلخبطش مع الـprovenance العادي.
       answer_provenance: q.answer_provenance || '',
     };
+    return keepSnapshotOnlyFields(row);
   });
 
   const snapshot = {
