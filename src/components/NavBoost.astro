@@ -9,7 +9,27 @@ import { ClientRouter } from 'astro:transitions';
 <script is:inline>
 (function () {
   var navs = 0;
+  // الـlisteners اللي سكربتات الصفحة بتحطها على document/window: بنمسح اللي
+  // الجيل اللي فات حطّه قبل ما نعيد التنفيذ. من غير كده كل تنقّل بيضيف نسخة
+  // جديدة، والعدد بيكبر مع كل سؤال — كل ضغطة بتشغّل ٤٧ handler بدل ٢.
+  var tracked = [];
+  var addOrig = EventTarget.prototype.addEventListener;
+  var remOrig = EventTarget.prototype.removeEventListener;
+  var collecting = false;
+  EventTarget.prototype.addEventListener = function (t, f, o) {
+    if (collecting && (this === document || this === window)) { tracked.push([this, t, f, o]); }
+    return addOrig.call(this, t, f, o);
+  };
+  function untrack() {
+    for (var i = 0; i < tracked.length; i++) {
+      try { remOrig.call(tracked[i][0], tracked[i][1], tracked[i][2], tracked[i][3]); } catch (e) {}
+    }
+    tracked = [];
+  }
   function rerun() {
+    untrack();
+    collecting = true;
+    try {
     var list = document.querySelectorAll('body script:not([src]):not([type="application/ld+json"]):not([type="application/json"])');
     for (var i = 0; i < list.length; i++) {
       var old = list[i];
@@ -26,6 +46,7 @@ import { ClientRouter } from 'astro:transitions';
       fresh.setAttribute('data-reran', '1');
       old.parentNode.replaceChild(fresh, old);
     }
+    } finally { collecting = false; }
   }
   document.addEventListener('astro:page-load', function () {
     navs += 1;
