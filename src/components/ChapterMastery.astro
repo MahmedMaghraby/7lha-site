@@ -18,8 +18,11 @@ const KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '';
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
 
+// صفر اعتماد على سوبابيز: المكوّن بيعرض الحالة الافتراضية (صفر إتقان) بدل
+// ما يعمل نداء. الحساب المحلي لسه بيشتغل من localStorage.
+const SB_OFF = true;
 const box = document.getElementById('mastery');
-if (box && URL_BASE && KEY) {
+if (box && !SB_OFF && URL_BASE && KEY) {
   const qids = JSON.parse(box.dataset.qids || '[]');
   let userKey = null;
   try { userKey = localStorage.getItem('halha:user'); } catch (e) {}

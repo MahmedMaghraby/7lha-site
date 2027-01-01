@@ -35,8 +35,9 @@ import Base from '../../layouts/Base.astro';
   const show = (html) => { box.innerHTML = html; };
   (async () => {
     if (!token) return show('<p class="c-empty">اللينك ده ناقصه الرمز. خد اللينك كامل من اللي بعتلك الكود.</p>');
-    const url = SUPABASE_URL;
-    const key = SUPABASE_ANON_KEY;
+    // صفر اعتماد على سوبابيز: صفحة السنتر بتعرض حالة فاضية واضحة بدل نداء.
+    const url = '';
+    const key = '';
     if (!url || !key) return show('<p class="c-empty">الأرقام مش متاحة دلوقتي.</p>');
     try {
       const res = await fetch(`${String(url).replace(/\/$/, '')}/rest/v1/rpc/centre_stats`, {

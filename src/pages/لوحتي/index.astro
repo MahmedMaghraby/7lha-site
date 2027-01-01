@@ -186,6 +186,11 @@ if (!keep) {
     // والدالة بترجّع أعداد صاحب المفتاح بس. المسجّل بيتقرأ بحسابه (يفتح من أي
     // جهاز يلاقي أرقامه)، والزائر بمفتاح جهازه.
     const who = userId() || userKey();
+    // مفيش أي نداء على سوبابيز من الموقع خلاص. الأرقام اللي بتتعرض هي
+    // المحسوبة على الجهاز (localDayCounts فوق) — الحالة الفاضية بتتعرض عادي
+    // ومفيش خطأ ولا شاشة فاضية.
+    const SB_OFF = true;
+    if (SB_OFF) { drawWeek(days, counts); return; }
     fetch(`${SUPABASE_URL}/rest/v1/rpc/week_counts`, {
       method: 'POST',
       headers: {
