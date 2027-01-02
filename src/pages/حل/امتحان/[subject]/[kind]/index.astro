@@ -1,0 +1,36 @@
+---
+// الخطوة ٣: السنة (مثال: استرشادي → ٢٥ / ٢٦).
+import Quiet from '../../../../../layouts/Quiet.astro';
+import { allSubjects, paperTree, paperGroup, ar, subjectPath, subjectInfo } from '../../../../../data/index.js';
+
+export function getStaticPaths() {
+  const out = [];
+  for (const s of allSubjects().filter((x) => !x.id.endsWith('_en'))) {
+    const kinds = new Set(paperTree(s.id).flatMap((y) => y.papers.map((p) => paperGroup(p.pid))));
+    for (const k of kinds) out.push({ params: { subject: subjectPath(s.id), kind: k }, props: { sid: s.id, kind: k } });
+  }
+  return out;
+}
+const { sid, kind } = Astro.props;
+const info = subjectInfo(sid);
+const KIND_LABEL = { guidance: 'استرشادي', session: 'السنين', training: 'تجريبية', other: 'مجمّعة' };
+const yearOrder = (y) => (y ? parseInt(String(y).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10) : 0);
+const years = paperTree(sid)
+  .map((y) => ({ year: y.year, papers: y.papers.filter((p) => paperGroup(p.pid) === kind) }))
+  .filter((y) => y.papers.length > 0)
+  .sort((a, b) => yearOrder(b.year) - yearOrder(a.year));
+const base = '/حل/امتحان/' + subjectPath(sid) + '/' + kind + '/';
+---
+<Quiet title={`امتحان كامل — ${info.name} · ${KIND_LABEL[kind] || kind}`} description={`امتحانات ${info.name} (${KIND_LABEL[kind] || kind}) بالسنة.`} path={base} noindex narrow>
+<p class="q-crumb"><a href="/حل/امتحان/">امتحان كامل</a> · <a href={'/حل/امتحان/' + subjectPath(sid) + '/'}>{info.name}</a> · {KIND_LABEL[kind] || kind}</p>
+<h1 class="q-h1">{KIND_LABEL[kind] || kind}</h1>
+<p class="q-sub">اختار السنة.</p>
+<div class="q-list">
+  {years.map((y) => (
+    <a class="q-row" href={base + (y.year || 'none') + '/'}>
+      <span class="q-t">{y.year || 'بدون سنة'}</span>
+      <span class="q-m">{ar(y.papers.length)} ورقة</span>
+      <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+    </a>
+  ))}
+</div>

@@ -409,3 +409,14 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
    وبادج الورقة تحته على طول، والسؤال يبدأ عالي. */
 .q-prac{padding-top:0}
 .q-prac .q-qt{margin-top:10px}
+
+/* «امتحان كامل» — اختيار الورقة (radio) وزرار البدء */
+.ex-pick{cursor:pointer}
+.ex-pick input[type=radio]{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:0 0 20px;margin:0;border:1.5px solid var(--ink3);border-radius:50%;display:grid;place-content:center;background:var(--surface);cursor:pointer}
+.ex-pick input[type=radio]:checked{border-color:var(--gold-text)}
+.ex-pick input[type=radio]:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold-text)}
+.ex-pick:has(input:checked){border-color:var(--gold-text);box-shadow:0 10px 26px -20px rgba(50,43,31,.55)}
+.ex-actions{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin-top:18px;display:flex;gap:10px}
+.ex-actions .btn{flex:1;min-height:52px;border-radius:14px;font-size:16px;font-weight:600}
+.btn-primary{border:1px solid var(--gold-text);background:var(--gold-text);color:#fff;cursor:pointer}
+.btn-primary[disabled]{opacity:.45;cursor:not-allowed}

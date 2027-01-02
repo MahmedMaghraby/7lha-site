@@ -1,0 +1,70 @@
+---
+// الخطوة ٤: الورقة + زرار «ابدأ». ولا ورقة متحددة من الأول، والزرار مقفول
+// لحد ما الطالب يختار. الاختيار بيتحفظ في history.state عشان الرجوع يرجعله.
+import Quiet from '../../../../../../layouts/Quiet.astro';
+import { allSubjects, paperTree, paperGroup, ar, subjectPath, subjectInfo, paperUrl } from '../../../../../../data/index.js';
+
+export function getStaticPaths() {
+  const out = [];
+  for (const s of allSubjects().filter((x) => !x.id.endsWith('_en'))) {
+    for (const y of paperTree(s.id)) {
+      const byKind = {};
+      for (const p of y.papers) (byKind[paperGroup(p.pid)] ||= []).push(p);
+      for (const k of Object.keys(byKind)) {
+        out.push({ params: { subject: subjectPath(s.id), kind: k, year: y.year || 'none' }, props: { sid: s.id, kind: k, year: y.year || null } });
+      }
+    }
+  }
+  return out;
+}
+const { sid, kind, year } = Astro.props;
+const info = subjectInfo(sid);
+const KIND_LABEL = { guidance: 'استرشادي', session: 'السنين', training: 'تجريبية', other: 'مجمّعة' };
+const papers = (paperTree(sid).find((y) => (y.year || null) === year)?.papers || [])
+  .filter((p) => paperGroup(p.pid) === kind)
+  .map((p) => ({ pid: p.pid, label: p.label, count: p.count, href: paperUrl(sid, p.pid) + 'امتحان/' }));
+const base = '/حل/امتحان/' + subjectPath(sid) + '/' + kind + '/' + (year || 'none') + '/';
+---
+<Quiet title={`امتحان كامل — ${info.name} ${year || ''}`} description={`اختار ورقة ${info.name} ${year || ''} وابدأ الامتحان كامل.`} path={base} noindex narrow>
+<p class="q-crumb"><a href="/حل/امتحان/">امتحان كامل</a> · <a href={'/حل/امتحان/' + subjectPath(sid) + '/'}>{info.name}</a> · <a href={'/حل/امتحان/' + subjectPath(sid) + '/' + kind + '/'}>{KIND_LABEL[kind] || kind}</a> · {year || 'بدون سنة'}</p>
+<h1 class="q-h1">{year || 'بدون سنة'}</h1>
+<p class="q-sub">اختار الورقة اللي عايز تمتحنها.</p>
+<div class="q-list" id="paperList">
+  {papers.map((p) => (
+    <label class="q-row ex-pick" data-href={p.href}>
+      <input type="radio" name="paper" value={p.pid} />
+      <span class="q-t">{p.label}</span>
+      <span class="q-m">{ar(p.count)} سؤال</span>
+    </label>
+  ))}
+</div>
+<div class="ex-actions">
+  <button class="btn btn-primary" id="startBtn" type="button" disabled>ابدأ الامتحان</button>
+</div>
+<script is:inline>
+(function () {
+  var list = document.getElementById('paperList');
+  var btn = document.getElementById('startBtn');
+  if (!list || !btn) return;
+  function go() {
+    var picked = list.querySelector('input[type=radio]:checked');
+    if (!picked) return;
+    var row = picked.closest('[data-href]');
+    if (row) location.href = row.getAttribute('data-href');
+  }
+  list.addEventListener('change', function () { btn.disabled = !list.querySelector('input[type=radio]:checked'); });
+  btn.addEventListener('click', go);
+  // الرجوع من صفحة الامتحان بيرجّع الاختيار
+  try {
+    var st = history.state && history.state.paper;
+    if (st) {
+      var el = list.querySelector('input[value="' + st.replace(/"/g, '') + '"]');
+      if (el) { el.checked = true; btn.disabled = false; }
+    }
+  } catch (e) {}
+  list.addEventListener('change', function () {
+    var p = list.querySelector('input[type=radio]:checked');
+    try { history.replaceState({ paper: p ? p.value : null }, ''); } catch (e) {}
+  });
+})();
+</script>

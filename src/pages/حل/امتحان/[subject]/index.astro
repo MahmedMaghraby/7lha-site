@@ -1,0 +1,33 @@
+---
+// الخطوة ٢: نوع الورقة (استرشادي · السنين · تدريبي).
+import Quiet from '../../../../layouts/Quiet.astro';
+import { allSubjects, paperTree, paperGroup, ar, subjectPath, subjectInfo } from '../../../../data/index.js';
+
+export function getStaticPaths() {
+  return allSubjects()
+    .filter((s) => !s.id.endsWith('_en'))
+    .map((s) => ({ params: { subject: subjectPath(s.id) }, props: { sid: s.id } }));
+}
+const { sid } = Astro.props;
+const info = subjectInfo(sid);
+const KIND_LABEL = { guidance: 'استرشادي', session: 'السنين', training: 'تجريبية', other: 'مجمّعة' };
+const KIND_ORDER = ['guidance', 'session', 'training', 'other'];
+const years = paperTree(sid);
+const kinds = KIND_ORDER
+  .map((k) => ({ k, label: KIND_LABEL[k], papers: years.reduce((n, y) => n + y.papers.filter((p) => paperGroup(p.pid) === k).length, 0) }))
+  .filter((x) => x.papers > 0);
+const base = '/حل/امتحان/' + subjectPath(sid) + '/';
+---
+<Quiet title={`امتحان كامل — ${info.name}`} description={`امتحانات ${info.name} كاملة: اختار النوع بعدين السنة بعدين الورقة.`} path={base} noindex narrow>
+<p class="q-crumb"><a href="/حل/امتحان/">امتحان كامل</a> · {info.name}</p>
+<h1 class="q-h1">{info.name}</h1>
+<p class="q-sub">اختار نوع الورقة.</p>
+<div class="q-list">
+  {kinds.map((x) => (
+    <a class="q-row" href={base + x.k + '/'}>
+      <span class="q-t">{x.label}</span>
+      <span class="q-m">{ar(x.papers)} ورقة</span>
+      <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+    </a>
+  ))}
+</div>

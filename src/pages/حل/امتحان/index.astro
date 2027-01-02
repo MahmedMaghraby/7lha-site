@@ -1,75 +1,67 @@
 ---
+// الخطوة ١ من تدفق «امتحان كامل»: قايمة المواد.
+// المواد بتتفلتر في المتصفح حسب مسار الطالب (المسار متخزن في localStorage،
+// والسيرفر مش شايفه) — فبنطلّع خريطة المسار ← المواد جوه الصفحة.
 import Quiet from '../../../layouts/Quiet.astro';
-import { allSubjects, paperTree, paperQuestions, ar } from '../../../data/index.js';
-const subs = allSubjects().filter((s) => (s.id.endsWith('_en') ? false : true));
-const trees = subs.map((s) => ({ s, years: paperTree(s.id) })).filter((x) => x.years.length > 0);
-const yearOrder = (y) => (y.year ? parseInt(String(y.year).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10) : 0);
-const paperCount = trees.reduce((n, t) => n + t.years.reduce((m, y) => m + y.papers.length, 0), 0);
-const qCount = trees.reduce((n, t) => n + t.years.reduce((m, y) => m + y.papers.reduce((k, p) => k + (p.count || 0), 0), 0), 0);
+import { allSubjects, paperTree, ar, subjectPath } from '../../../data/index.js';
+import { TRACKS } from '../../../lib/tracks.js';
+
+const subs = allSubjects()
+  .filter((s) => !s.id.endsWith('_en'))
+  .map((s) => {
+    const years = paperTree(s.id);
+    const papers = years.reduce((n, y) => n + y.papers.length, 0);
+    return { id: s.id, name: s.name, slug: subjectPath(s.id), years: years.length, papers };
+  })
+  .filter((x) => x.papers > 0)
+  .sort((a, b) => b.papers - a.papers);
+
+// الخريطة بالسلاجات الأساسية: مسار «علمي علوم (لغات)» سلاجاته
+// biology_en/chemistry_en… فبنشيل لاحقة _en عشان الصفحة العربية للمادة هي المعروضة.
+const base = (s) => String(s).replace(/_en$/, '');
+const trackMap = {};
+for (const tr of TRACKS) {
+  const ids = [...new Set((tr.subjects || []).map(base).filter(Boolean))];
+  if (ids.length) trackMap[tr.id] = ids;
+}
+const TRACK_KEY = 'halha:track2';
 ---
-<Quiet
-  title="امتحان كامل — نماذج الوزارة والاختبارات التدريبية | حلّها ٣ث"
-  description="الامتحان الكامل: نماذج الوزارة ٢٠٢٦ و٢٠٢٥، والسنوات القديمة بالدور الأول والتاني، والاختبارات التدريبية — ورقة كاملة محلولة."
-  path="/حل/امتحان/"
-  noindex
-  narrow
->
-<p class="q-crumb"><a href="/حل/">حل</a> · امتحان كامل</p>
-<h1 class="q-h1">الورقة كاملة</h1>
-<p class="q-sub">اختار المادة، وبعدها السنة، وبعدها الورقة. كل ورقة بسؤالها ورقمها زي الأصل.</p>
-<p class="ex-tally"><span>{ar(trees.length)} مواد</span><i></i><span>{ar(paperCount)} ورقة</span><i></i><span>{ar(qCount)} سؤال</span></p>
+<Quiet title="امتحان كامل — اختار المادة | حلّها" description="امتحان كامل ورقة ورقة: اختار المادة، بعدها نوع الورقة، وبعدها السنة، وبعدها الورقة." path="/حل/امتحان/" noindex narrow>
+<p class="q-crumb"><a href="/مكتبتي/">مكتبتي</a> · امتحان كامل</p>
+<h1 class="q-h1">امتحان كامل</h1>
+<p class="q-sub">اختار المادة الأول.</p>
 
-{trees.map(({ s, years }) => (
-  <section class="ex-subj">
-    <header class="ex-sh">
-      <h2>{s.name}</h2>
-      <span class="ex-n">{ar(years.reduce((n, y) => n + y.papers.length, 0))} ورقة</span>
-    </header>
-    {years.sort((a, b) => yearOrder(b) - yearOrder(a)).map((y) => (
-      <div class="ex-year">
-        <div class="ex-yh">
-          <span class="ex-y">{y.year || 'نماذج بدون سنة'}</span>
-          <span class="ex-yn">{ar(y.papers.length)} {y.papers.length === 1 ? 'ورقة' : 'أوراق'}</span>
-        </div>
-        <div class="q-list">
-          {y.papers.map((p) => (
-            <a class="q-row" href={p.url}>
-              <span class="q-t">{p.label}</span>
-              {p.official && <span class="ex-tag ex-tag-off">ورقة وزارة</span>}
-              {p.guidance && <span class="ex-tag">نموذج استرشادي</span>}
-              {p.unofficial && <span class="ex-tag">غير رسمية</span>}
-              <span class="q-m">{ar(p.count)} سؤالًا</span>
-              <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
-            </a>
-          ))}
-        </div>
-      </div>
-    ))}
-  </section>
-))}
+<div class="q-list ex-steps" id="subjList">
+  {subs.map((s) => (
+    <a class="q-row" href={'/حل/امتحان/' + s.slug + '/'} data-sid={s.id}>
+      <span class="q-t">{s.name}</span>
+      <span class="q-m">{ar(s.papers)} ورقة</span>
+      <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
+    </a>
+  ))}
+</div>
+<p class="q-sub" id="noTrack" hidden>مفيش ورقة في مسارك هنا.</p>
 
-<p class="ex-note">السنوات القديمة (الدور الأول والنموذج التجريبي) هتظهر هنا أول ما نماذجها تتضاف. اللي موجود دلوقتي هو اللي بنيناه من نماذج الوزارة المتاحة.</p>
-
-<style>
-  .ex-tally{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;font-size:12.5px;font-weight:600;color:var(--gold-text);font-variant-numeric:tabular-nums}
-  .ex-tally i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.45}
-  .ex-subj{margin-block-start:30px;border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:18px 18px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-  .ex-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block-end:12px;border-block-end:1px solid var(--line)}
-  .ex-sh h2{margin:0;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.4;color:var(--ink)}
-  .ex-n{font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .ex-year{margin-block-start:14px}
-  .ex-yh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 4px 8px}
-  .ex-y{font-size:12.5px;font-weight:700;color:var(--gold-text);letter-spacing:normal;font-variant-numeric:tabular-nums}
-  .ex-yn{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
-  .ex-year .q-list{margin-top:0;gap:8px}
-  .ex-tag{font-size:10.5px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
-  .ex-tag-off{background:var(--primary,#2563EB);color:#fff;border-color:transparent}
-  .ex-note{margin-block-start:26px;padding:16px 18px;border:1px dashed var(--line);border-radius:16px;font-size:12.5px;line-height:1.8;color:var(--ink2);background:transparent}
-  @media (max-width:600px){
-    .ex-subj{margin-block-start:22px;padding:14px 12px 4px;border-radius:18px}
-    .ex-sh h2{font-size:19px}
-    .ex-year .q-row{min-height:56px;padding:13px 14px;gap:10px}
-    .ex-year .q-row .q-t{font-size:15px}
-  }
-</style>
-</Quiet>
+<script is:inline define:vars={{ trackMap, TRACK_KEY }}>
+(function () {
+  var list = document.getElementById('subjList');
+  if (!list) return;
+  var mine = null;
+  try {
+    var t = JSON.parse(localStorage.getItem(TRACK_KEY) || 'null');
+    var id = t && (t.track || t.id);
+    if (id === 'bac' && t.bac) id = t.bac;
+    mine = id && trackMap[id] ? trackMap[id] : null;
+  } catch (e) { mine = null; }
+  if (!mine) return; // مفيش مسار متخزن: بنعرض كل المواد
+  var shown = 0;
+  [].slice.call(list.children).forEach(function (row) {
+    var sid = String(row.getAttribute('data-sid') || '').replace(/_en$/, '');
+    var ok = mine.indexOf(sid) !== -1;
+    row.hidden = !ok;
+    if (ok) shown += 1;
+  });
+  var none = document.getElementById('noTrack');
+  if (none) none.hidden = shown > 0;
+})();
+</script>
