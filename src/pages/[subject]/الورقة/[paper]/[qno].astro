@@ -277,14 +277,12 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
 </QuestionCard>
 
 <div class="q-nav">
-  {/* «التالي» أول عنصر في الشريط — يعني ملزوق في اليمين دايمًا، و«السابق» في الآخر
-      على الشمال. الترتيب ده مقصود: الزرار مايتحركش لما «السابق» يظهر. */}
-  {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : 'خلصت'}</a>}
-  {/* زرار إنهاء ثانوي جنب «التالي»: بيسأل الطالب قبل ما يخرج، والتقدم محفوظ
-      زي ما هو (الإجابات بتتسجل أول ما يجاوب، مش عند الخروج). */}
-  <button type="button" class="q-btn q-finish" id="qFinish" aria-haspopup="dialog">{isEn ? 'Finish' : 'إنهاء'}</button>
-  {/* أول سؤال مفيش «السابق» — ولما يبقى موجود بينزل الشمال في مكانه. */}
+  {/* الترتيب من اليمين للشمال: السابق · التالي · إنهاء. «التالي» جنب «السابق»
+      لأنه الإجراء الأساسي، و«إنهاء» معزول في الطرف عشان ميتدوسش بالغلط. */}
   {nb.prev && <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a>}
+  {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : 'خلصت'}</a>}
+  {/* خروج ثانوي: بيسأل الطالب قبل ما يخرج، والتقدم محفوظ زي ما هو. */}
+  <button type="button" class="q-btn q-finish" id="qFinish" aria-haspopup="dialog">{isEn ? 'Finish' : 'إنهاء'}</button>
 </div>
 
 <dialog id="qFinishDlg" class="q-finish-dlg" aria-labelledby="qFinishT">
@@ -546,8 +544,9 @@ a.qc-chip:hover{color:var(--gold-text)}
 :root[data-theme="night"] #solNext,:root[data-theme="dark"] .qc-next{border-color:var(--line);color:var(--ink)}
 .qc-next:active{transform:translateY(1px)}
 .q-nav{margin-top:22px;position:static;bottom:auto;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;background:transparent;box-shadow:none}
-.q-nav .q-btn{min-width:0;padding-inline:12px;white-space:nowrap}
-.q-nav .q-btn:not(.ghost):not(.q-finish){margin-inline-end:auto}
+.q-nav .q-btn{min-width:92px;padding-inline:14px;white-space:nowrap;text-align:center}
+/* «إنهاء» معزول في الطرف الشمال — بعيد عن الاتنين التانيين. */
+.q-nav .q-finish{margin-inline-end:auto}
 /* محمد: هوامش البوكس على الموبايل ٨px بس — الكلام يكسب عرض */
 @media (max-width:600px){
   .app-main{padding-inline:0}
@@ -557,8 +556,8 @@ a.qc-chip:hover{color:var(--gold-text)}
   .q-nav{margin-inline:8px}
 }
 /* زرار الإنهاء: ثانوي، صغير، مش بينافس «التالي». */
-.q-finish{flex:0 0 auto;min-width:0;padding-inline:14px;font-size:14px;font-weight:600;
-  background:var(--surface);color:var(--ink2);border:1px solid var(--line)}
+.q-finish{flex:0 0 auto;min-width:0;padding-inline:10px;font-size:12.5px;font-weight:600;
+  background:var(--surface-soft,#eef0f4);color:var(--ink2);border:1px solid var(--line)}
 .q-finish:hover{border-color:var(--border-strong);color:var(--ink)}
 .q-finish-dlg{max-width:340px;margin:auto;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface);color:var(--ink)}
 .q-finish-dlg::backdrop{background:rgba(15,23,42,.45)}

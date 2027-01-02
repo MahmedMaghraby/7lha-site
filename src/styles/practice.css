@@ -222,10 +222,11 @@ dialog.q-finish-dlg{margin:auto}
 .q-finish-row{display:flex;gap:10px;flex-wrap:wrap}
 .q-finish-row .q-btn,.q-finish-row .btn{flex:1 1 auto;min-width:110px;text-align:center}
 
-.q-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.q-nav .q-btn{flex:0 1 auto;width:auto;min-width:0;padding-inline:12px;white-space:nowrap}
-/* «التالي» في أول الشريط = ملزوق في اليمين دايمًا، و«السابق» في آخره = الشمال. */
-.q-nav .q-btn:not(.ghost):not(.q-finish){margin-inline-end:auto}
+.q-nav{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+/* السابق والتالي بنفس الحجم بالظبط — «التالي» أساسي بس مش أكبر. */
+.q-nav .q-btn{flex:0 0 auto;width:auto;min-width:92px;padding-inline:14px;white-space:nowrap;text-align:center}
+/* «إنهاء» أصغر ومعزول في الطرف الشمال. */
+.q-nav .q-finish{min-width:0;margin-inline-end:auto;font-size:12.5px;padding-inline:10px}
 /* على الديسكتوب السايدبار على اليمين — الزرار العايم يتحرك للشمال عشان ما يغطيهوش */
 @media (min-width:960px){
   html.q-focus .q-enough{inset-inline-start:auto;inset-inline-end:calc(var(--sidebar-w, 0px) + 24px)}
