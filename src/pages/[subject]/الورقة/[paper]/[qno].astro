@@ -938,6 +938,16 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   .qc-opts { gap: 8px; }
   .q-opt, .qc-opt { min-height: 52px; padding: 10px 12px; }
 }
+
+/* ── ٢ يناير (محمد): القواعد دي كانت بتتغلب من ورقة ستايل تانية بنفس المخصصات
+   وبنفس الترتيب المحسوب (padding الكارت فضل ١٢px، وإنهاء فضل أزرق بنفس الحجم).
+   عشان كده بقيت !important — أقوى من أي ترتيب أوراق. */
+@media (max-width:600px){ html .qc-card{padding-inline:0!important} }
+.q-nav .q-btn:not(.q-finish){flex:1 1 0!important;min-width:0!important}
+.q-nav .q-btn.q-finish{flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  padding-inline:12px!important;font-size:12.5px!important;font-weight:600!important;
+  background:var(--surface-soft,#eef0f4)!important;color:var(--ink2,#5b6472)!important;
+  border:1px solid var(--line)!important;box-shadow:none!important}
 </style>
 <script is:inline>
 (function(){
