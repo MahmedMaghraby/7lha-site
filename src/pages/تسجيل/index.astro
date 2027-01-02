@@ -23,7 +23,7 @@ const tracks = TRACKS.map((t) => {
 });
 ---
 <script type="application/json" id="subNames" set:html={JSON.stringify(Object.fromEntries(subjects.map((x) => [x.id, x.name])))} />
-<Home sirius title="إنشاء حساب — حلّها" description="سجّل عشان نحفظ تقدمك وتكمّل من حيث وقفت. الحل والتصفح شغالين من غير حساب." path="/تسجيل/" noindex>
+<Home sirius title="إنشاء حساب — حلّها" description="سجّل عشان نحفظ تقدمك وتكمّل من حيث وقفت، وتقدر ترجع لنفس السؤال من أي جهاز." path="/تسجيل/" noindex>
 <div class="sx-auth">
 
   <section class="sx-auth-card">
@@ -89,7 +89,7 @@ const tracks = TRACKS.map((t) => {
     <p class="sx-auth-tag">حسابك</p>
     <h1 class="sx-auth-h1">امشي <em>طريقك.</em></h1>
     <p class="sx-auth-lede">
-      الحل والتصفح شغالين من غير حساب. الحساب بس عشان نحفظ تقدمك،
+      أول ٥ أسئلة بتحلها من غير حساب. بعد كده بتعمل حساب مجاني عشان نحفظ تقدمك،
       ونعرف نرجّعك لنفس السؤال اللي وقفت عنده، على أي جهاز.
     </p>
     <a class="sx-auth-try" href="/المواد/">
