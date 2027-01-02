@@ -423,9 +423,9 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .btn-primary[disabled]{opacity:.45;cursor:not-allowed}
 
 /* ── وضع الحل: البارين يختفوا وانت بتحل، و«كفاية كدا» يفضل ثابت في المتناول ── */
-html.q-focus .app-topbar,
-html.q-focus .app-bottomnav{display:none!important}
-html.q-focus .q-prac{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* في وضع الحل: البار اللي فوق بس هو اللي بيختفي. البار اللي تحت بيفضل ظاهر. */
+html.q-focus .app-topbar{display:none!important}
+html.q-focus .q-prac{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html.q-focus .q-enough{position:fixed;inset-inline:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:auto;max-width:420px;margin-inline:auto;box-shadow:0 10px 26px -18px rgba(50,43,31,.55)}
 /* الباجد تحت الاختيارات بدل فوق */
 .q-chips-under{margin-top:12px}
@@ -461,7 +461,7 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-tool:hover{color:var(--ink);border-color:var(--gold)}
 .qc-star svg{fill:currentColor;stroke:none}
 .qc-star[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--surface-soft)}
-.qc-q{margin:0 0 14px;font-size:21px;line-height:1.6;font-weight:600;min-height:3.4em;display:flex;align-items:center;white-space:pre-wrap}
+.qc-q{margin:0 0 12px;font-size:17px;line-height:1.7;font-weight:500;display:block;white-space:pre-wrap}
 .qc-opts{display:flex;flex-direction:column;gap:10px;margin:0}
 .qc-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .15s,transform .12s}
 .qc-opt:hover:not(:disabled){border-color:var(--border-strong);transform:translateY(-1px)}
@@ -619,3 +619,5 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 .q-act.is-on,
 .qc-tool[aria-expanded="true"]{color:#C9971A;border-color:#E8C14A;background:#FFF8E1}
 .q-act.is-on svg{fill:currentColor;fill-opacity:.22}
+/* خط السؤال: خطوة أوضح لتحت — ١٧px موبايل / ١٩px ديسكتوب، ووزن ٥٠٠ مش ٦٠٠ */
+@media (min-width:760px){.qc-q{font-size:19px}}
