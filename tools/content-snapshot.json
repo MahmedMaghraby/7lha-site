@@ -836075,10 +836075,10 @@
    "key_terms": [],
    "image": "/figures/physics_model2_2026-25.webp?v=3ce1515401",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
    "needs_answer_key": true,
-   "answer_provenance": "ناقص من النموذج — printed_q=25 (الرقم ٢٥ مشغول عندنا فدخل على أول رقم فاضي) · المصدر مفيهوش مفتاح",
+   "answer_provenance": "flag_reason: نفس سؤال المطبوع ٢٥ الموجود عندنا (تشابه نصي ٠.٧٦، نفس الجدول) — مكرر، محجوب | ناقص من النموذج — printed_q=25 (الرقم ٢٥ مشغول عندنا فدخل على أول رقم فاضي) · المصدر مفيهوش مفتاح",
    "qid": ""
   },
   {
