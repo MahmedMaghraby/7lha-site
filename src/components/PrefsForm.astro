@@ -285,9 +285,12 @@ form.addEventListener('submit', async (e) => {
 .prefs input[type=radio],.prefs input[type=checkbox]{accent-color:var(--gold,#1543B0);width:18px;height:18px;flex:0 0 18px}
 .prefs .muted{opacity:.6}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}
-/* مواد الشعبة: قايمة مقفولة، شكل شرائح مش checkboxes */
-.subjlock{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.subjlock li{font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface-subtle,#f4f6fa);color:var(--ink,#1a1f2b)}
+
 .prow{display:flex;align-items:center;gap:12px}
 .amsg{font-size:14px;color:var(--ink2)}
+</style>
+<style is:global>
+/* الشرائح بتتبني بالجافاسكريبت، فمش بتاخد data-astro-cid — لازم تبقى global. */
+.subjlock{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.subjlock li{font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line2,#dde3ee);background:var(--surface-subtle,#f4f6fa);color:var(--ink,#1a1f2b)}
 </style>
