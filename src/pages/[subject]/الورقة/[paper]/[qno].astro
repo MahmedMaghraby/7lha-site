@@ -952,6 +952,10 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 /* الهوامش: body عند x=15 وده اللي مخلّي المحتوى عند 24. صفر على الموبايل
    عشان الكارت يبدأ من 8 والاختيارات تاخد 374. */
 @media (max-width:600px){ html{padding-inline:0!important} }
+
+/* بار أرقام الأسئلة يلزق في أول المحتوى — الفراغ اللي فوقه (١٦px) اتشال.
+   التوب بار (٦٠px) لسه فوقه؛ شيله قرار منفصل لأن فيه تنقّل الموقع. */
+@media (max-width:600px){ .q-strip{padding-top:0!important} .q-dots{margin-top:0!important} .q-strip>*{margin-top:0!important} }
 </style>
 <script is:inline>
 (function(){
