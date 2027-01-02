@@ -851,7 +851,12 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   .qc-details{margin:8px 2px 0;gap:6px}
 }
 @media (max-width: 760px) {
-  .q-main, .q-main.q-narrow { padding-top: 0; }
+  /* كارت السؤال أعرض: كان ٣١٠px من ٣٩٠ بسبب ٢٤px هامش على كل جنب.
+     ١٦px بيخلي الكارت ٣٥٨px — نفس عرض كارت شاشة الامتحان. */
+  /* specificity أعلى من .q-main في quiet.css: الاتنين بنفس الوزن والترتيب بيحسم،
+     فالقاعدة القديمة كانت بتكسب والكارت يفضل ٣١٠. */
+  .q-main.q-narrow, .q-main { padding-top: 0; padding-inline: 16px; }
+  .q-main.q-narrow { padding-inline: 16px; }
   /* الشريط اللي فوق السؤال: سهم الرجوع بس، من غير مساحة زيادة */
   .qc-head {
     padding: 0 2px;
