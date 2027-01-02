@@ -956,6 +956,10 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 /* بار أرقام الأسئلة يلزق في أول المحتوى — الفراغ اللي فوقه (١٦px) اتشال.
    التوب بار (٦٠px) لسه فوقه؛ شيله قرار منفصل لأن فيه تنقّل الموقع. */
 @media (max-width:600px){ .q-strip{padding-top:0!important} .q-dots{margin-top:0!important} .q-strip>*{margin-top:0!important} }
+
+/* السبب الحقيقي للفراغ فوق بار الأرقام: .app-main{padding-top:16px} — مش .q-strip.
+   قست السلسلة: app-main top=60 (تحت التوب بار) والبار top=76 ⇒ 16px. */
+@media (max-width:600px){ .app-main{padding-top:0!important} .q-dots{padding-top:4px!important} }
 </style>
 <script is:inline>
 (function(){
