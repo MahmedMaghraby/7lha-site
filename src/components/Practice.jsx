@@ -306,6 +306,27 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           {noteOpen && <div className="q-notebox"><p>{q.note}</p></div>}
         </>
       ) : null}
+      {/* شريط أرقام الأسئلة بقى أول حاجة فوق السؤال (قرار محمد ٢ يناير) */}
+      <div className="q-strip" role="tablist" aria-label="أسئلة السيشن" ref={stripRef}>
+        {questions.map((qq, i) => {
+          const a = answers[qq.id];
+          const done = a !== undefined;
+          const ok = done && (qq.type !== 'mcq' ? Number(a) > 0 : String(a) === String(qq.answer));
+          const cls = 'q-strip-n' + (done ? (ok ? ' is-ok' : ' is-no') : '') + (i === pos ? ' is-now' : '');
+          return (
+            <button
+              key={qq.id}
+              type="button"
+              className={cls}
+              aria-current={i === pos ? 'true' : undefined}
+              onClick={() => go(i)}
+            >
+              {ar(i + 1)}
+            </button>
+          );
+        })}
+      </div>
+
       <QuestionView
         chips={[]}
         isEn={lang === 'en'}
@@ -458,25 +479,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       {/* شريط أرقام الأسئلة: صف واحد بيتسحب، أخضر صح · أحمر غلط · رمادي لسه */}
       <div className="q-timerrow">
         <span className="q-timer" aria-live="off">الوقت <b>{clock}</b></span>
-      </div>
-      <div className="q-strip" role="tablist" aria-label="أسئلة السيشن" ref={stripRef}>
-        {questions.map((qq, i) => {
-          const a = answers[qq.id];
-          const done = a !== undefined;
-          const ok = done && (qq.type !== 'mcq' ? Number(a) > 0 : String(a) === String(qq.answer));
-          const cls = 'q-strip-n' + (done ? (ok ? ' is-ok' : ' is-no') : '') + (i === pos ? ' is-now' : '');
-          return (
-            <button
-              key={qq.id}
-              type="button"
-              className={cls}
-              aria-current={i === pos ? 'true' : undefined}
-              onClick={() => go(i)}
-            >
-              {ar(i + 1)}
-            </button>
-          );
-        })}
       </div>
       {chips.length > 0 && (
         <div className="q-chips q-chips-under">

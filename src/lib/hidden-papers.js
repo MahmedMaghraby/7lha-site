@@ -2,6 +2,15 @@
 // الصفوف نفسها بتفضل في الداتابيز — ده حجب عرض، مش حذف.
 // السبب لكل ورقة مكتوب في fetch-content.mjs جنب القايمة.
 export const HIDDEN_PAPERS = new Set([
+  // ٢ يناير ٢٠٢٧ (قرار محمد): الجيولوجيا بتفضل جوّه ورقة الأحياء، فالأوراق
+  // الـ١٨ بتاعة geo_ch7_* تكرار — بتتشال من العرض والصفوف بتفضل في الداتا.
+  'geo_ch7_biology_model_4_2026', 'geo_ch7_biology_model_5_2026',
+  'geo_ch7_bio_model1_2026', 'geo_ch7_bio_model2_2026', 'geo_ch7_bio_model3_2026',
+  'geo_ch7_bio_model4_2026', 'geo_ch7_bio_model5_2026', 'geo_ch7_bio_model6_2026', 'geo_ch7_bio_model7_2026',
+  'geo_ch7_biology_model_2_2026', 'geo_ch7_biology_model_5_2026',
+  'geo_ch7_biology_en_model1', 'geo_ch7_biology_en_model2', 'geo_ch7_biology_en_model6', 'geo_ch7_biology_en_model7',
+  'geo_ch7_biology_en_2026_first_session',
+  'geo_ch7_biology_model_1_2026', 'geo_ch7_biology_model_3_2026',
   'phys-week-4-class-2', 'phys-week-4-home-2',
   'phys-week-5-class-2', 'phys-week-5-home-2',
   'geo_2026_first_session',
