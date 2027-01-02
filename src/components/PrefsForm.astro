@@ -120,10 +120,9 @@ const showTracks = (sys) => {
   const visible = trackLabels.filter((l) => !l.hidden);
   const checked = form.querySelector('input[name=track]:checked');
   // لو المسار المختار مش تابع للنظام الجديد، نختار أول مسار فيه.
-  if (!checked || checked.closest('[data-sys-track]').hidden) {
-    const first = visible.length ? visible[0].querySelector('input[name=track]') : null;
-    if (first) { first.checked = true; }
-  }
+  // ممنوع نعلّم شعبة من عندنا: التعليم التلقائي كان بيخلي «حفظ» من غير اختيار
+  // يكتب مسار الطالب غلط. الطالب هو اللي يختار.
+  if (checked && checked.closest('[data-sys-track]').hidden) checked.checked = false;
   const now = form.querySelector('input[name=track]:checked');
   if (now) checkSubjects((now.dataset.subs || '').split(',').filter(Boolean));
   if (typeof paintElectives === 'function') paintElectives();
