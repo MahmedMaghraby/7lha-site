@@ -98,6 +98,39 @@ export const accessToken = () => {
   return s && s.access_token ? s.access_token : null;
 };
 
+// التوكن بيعيش ساعة، ومفيش حاجة كانت بتجدده: بعد ساعة كل قراءة للبروفايل
+// أو المواد بترجع 401، والميزة بتقع بصمت (فلترة المسار كانت بتعرض كل المواد).
+// دي بتاخد refresh_token وتجيب توكن جديد قبل ما ينتهي.
+export const freshToken = async () => {
+  const s = readSession();
+  if (!s || !s.access_token) return null;
+  const now = Math.floor(Date.now() / 1000);
+  const exp = Number(s.expires_at || 0);
+  if (exp && exp - now > 90) return s.access_token;
+  if (!s.refresh_token) return s.access_token;
+  try {
+    const res = await tfetch(`${URL_BASE}/auth/v1/token?grant_type=refresh_token`, {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token }),
+      ...slowSignal(AUTH_TIMEOUT_MS),
+    });
+    if (!res.ok) return s.access_token;
+    const d = await res.json();
+    if (!d || !d.access_token) return s.access_token;
+    writeSession({
+      ...s,
+      access_token: d.access_token,
+      refresh_token: d.refresh_token || s.refresh_token,
+      expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + Number(d.expires_in || 3600)),
+      user: d.user || s.user,
+    });
+    return d.access_token;
+  } catch (e) {
+    return s.access_token;
+  }
+};
+
 // البروفايل: الاسم والموبايل والسنة والشعبة. صف واحد لكل مستخدم.
 export const saveProfile = async (profile) => {
   const token = accessToken();
@@ -192,7 +225,7 @@ export const loadProfile = async () => {
 
 // المواد المحفوظة، بترجع سلاجات (زي الفورم) مش uuid.
 export const loadSubjects = async (opts = {}) => {
-  const token = accessToken();
+  const token = await freshToken();
   const user = currentUser();
   if (!token || !user) return null;
   try {
