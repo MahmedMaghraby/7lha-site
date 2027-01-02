@@ -1,5 +1,6 @@
 import { dirProps } from '../lib/bidi.js';
 import { useEffect, useState } from 'react';
+import QuestionView from './qview/QuestionView.jsx';
 import { postAttempt, statsEnabled, bumpDay } from '../lib/stats.js';
 import { askConfirm } from './Confirm.jsx';
 
@@ -229,29 +230,33 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
               : picked === null ? '' : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات';
             return (
               <section className="pq" data-id={q.id} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
-                <h2 className="qtext" {...dirProps(q.text)}>{q.text}</h2>
-                {q.img && (
-                  <figure className="fig">
-                    <img src={q.img} alt={q.imgAlt || `شكل سؤال ${ar(q.qno)}`} loading="lazy" decoding="async" style={{ maxHeight: '60vh', objectFit: 'contain', width: '100%', height: 'auto' }} />
-                  </figure>
-                )}
-                {!q.img && /الشكل|يوضح|الأشكال/.test(q.text) && <p className="fig-note">السؤال ده بيتكلم عن شكل، ومفيش شكل متاح ليه هنا.</p>}
-                <div className="q-actions q-actions-bar">
-                  <button type="button" className="q-act" aria-pressed={savedQ.indexOf(q.id) !== -1} aria-label="احفظ السؤال" title="احفظ"
+                <QuestionView
+                  chips={[]}
+                  questionHtml={clean(q.text)}
+                  figure={q.img ? (
+                    <figure className="fig">
+                      <img src={q.img} alt={q.imgAlt || `شكل سؤال ${ar(q.qno)}`} loading="lazy" decoding="async" style={{ maxHeight: '60vh', objectFit: 'contain', width: '100%', height: 'auto' }} />
+                    </figure>
+                  ) : (!q.img && /الشكل|يوضح|الأشكال/.test(q.text) ? <p className="fig-note">السؤال ده بيتكلم عن شكل، ومفيش شكل متاح ليه هنا.</p> : null)}
+                  tools={(
+            <div className="q-actions q-actions-bar">
+                    <button type="button" className="q-act" aria-pressed={savedQ.indexOf(q.id) !== -1} aria-label="احفظ السؤال" title="احفظ"
                     onClick={() => { const on = savedQ.indexOf(q.id) !== -1; const next = on ? savedQ.filter((x) => x !== q.id) : savedQ.concat([q.id]); setSavedQ(next); try { localStorage.setItem('halha:bm', JSON.stringify(next)); } catch (e) {} }}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
                   </button>
-                  <button type="button" className="q-act" aria-label="معلومات عن السؤال" title="معلومات" aria-pressed={infoQ === q.id}
+                    <button type="button" className="q-act" aria-label="معلومات عن السؤال" title="معلومات" aria-pressed={infoQ === q.id}
                     onClick={() => setInfoQ(infoQ === q.id ? null : q.id)}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path></svg>
                   </button>
-                  {q.hint && lang !== 'en' && (
-                    <button type="button" className="q-act" aria-label="تلميح" title="تلميح" aria-expanded={hintQ === q.id}
+                    {q.hint && lang !== 'en' && (
+                      <button type="button" className="q-act" aria-label="تلميح" title="تلميح" aria-expanded={hintQ === q.id}
                       onClick={() => setHintQ(hintQ === q.id ? null : q.id)}>
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
                     </button>
                   )}
                 </div>
+                  )}
+                />
                 {infoQ === q.id && <p className="q-info-line">سؤال {ar(q.qno)}{q.paperLabel ? ' · ' + q.paperLabel : ''}</p>}
                 {mcq ? (
                   <div className="opts" role="group" aria-label="الاختيارات">
