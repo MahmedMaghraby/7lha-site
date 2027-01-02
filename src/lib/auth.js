@@ -93,6 +93,23 @@ export const signIn = async (email, password) => {
 
 export const signOut = () => writeSession(null);
 
+// الخروج الحقيقي: نمسح الجلسة محليًا ونسيب طلب إلغاء للتوكن على سوبابيز.
+// keepalive عشان الطلب يكمّل بعد التحويل — من غير كده المتصفح بيلغيه والجلسة
+// بتفضل صالحة على السيرفر لحد ما التوكن ينتهي (ساعة).
+export const signOutEverywhere = () => {
+  const s = readSession();
+  const t = s && s.access_token;
+  writeSession(null);
+  if (!t) return;
+  try {
+    fetch(`${URL_BASE}/auth/v1/logout`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { apikey: KEY, Authorization: `Bearer ${t}` },
+    }).catch(() => {});
+  } catch (e) {}
+};
+
 export const accessToken = () => {
   const s = readSession();
   return s && s.access_token ? s.access_token : null;
