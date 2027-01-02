@@ -87,8 +87,16 @@ export const initExamFilter = async () => {
     return;
   }
 
+  // النداءين مع بعض بمهلة ٨ ثواني: ١٫٥ ثانية بتاعة الموقع بتفشل على نت
+  // بطيء، وساعتها الفلترة بتقع ويرجع الطالب يشوف كل المواد.
   let profTrack = null;
-  try { const prof = await loadProfile(); profTrack = (prof && prof.track) || null; } catch (e) { profTrack = null; }
+  let slugs = null;
+  const [prof, saved] = await Promise.all([
+    loadProfile({ timeoutMs: 8000 }).catch(() => null),
+    loadSubjects({ timeoutMs: 8000 }).catch(() => null),
+  ]);
+  profTrack = (prof && prof.track) || null;
+  slugs = saved;
   if (profTrack) {
     const res = applyTrackFilter({ list, map, trackId: profTrack, emptyNote });
     mark('Source', 'profile:' + profTrack);
@@ -96,8 +104,6 @@ export const initExamFilter = async () => {
     return;
   }
 
-  let slugs = null;
-  try { slugs = await loadSubjects(); } catch (e) { slugs = null; }
   const inferred = inferTrackId(map, slugs || []);
   if (inferred) {
     const res = applyTrackFilter({ list, map, trackId: inferred, emptyNote });

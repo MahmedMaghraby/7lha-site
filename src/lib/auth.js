@@ -180,6 +180,7 @@ export const loadProfile = async () => {
   try {
     const res = await tfetch(`${URL_BASE}/rest/v1/profiles?id=eq.${user.id}&select=name,phone,year,track`, {
       headers: { apikey: KEY, Authorization: `Bearer ${token}` },
+      ...(opts.timeoutMs ? slowSignal(opts.timeoutMs) : {}),
     });
     if (!res.ok) return null;
     const rows = await res.json();
@@ -190,13 +191,14 @@ export const loadProfile = async () => {
 };
 
 // المواد المحفوظة، بترجع سلاجات (زي الفورم) مش uuid.
-export const loadSubjects = async () => {
+export const loadSubjects = async (opts = {}) => {
   const token = accessToken();
   const user = currentUser();
   if (!token || !user) return null;
   try {
     const res = await tfetch(`${URL_BASE}/rest/v1/user_subjects?user_id=eq.${user.id}&select=subject_id`, {
       headers: { apikey: KEY, Authorization: `Bearer ${token}` },
+      ...(opts.timeoutMs ? slowSignal(opts.timeoutMs) : {}),
     });
     if (!res.ok) return null;
     const rows = await res.json();
