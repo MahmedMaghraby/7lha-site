@@ -149,9 +149,20 @@ export const freshToken = async () => {
 };
 
 // البروفايل: الاسم والموبايل والسنة والشعبة. صف واحد لكل مستخدم.
+// البروفايل بيتحفظ على الجهاز دايمًا (ودي النسخة اللي الموقع بيعتمد عليها)،
+// ومحاولة الكتابة على سوبابيز بتبقى best-effort من غير ما تعطّل التسجيل.
+// السبب: جدول profiles بيرجّع 401 permission denied للدور anon، وأي فشل كان
+// بيسيب الطالب على الفورم برسالة «حفظ بياناتك لسه مش متاح».
+const PROFILE_KEY = 'halha:profile';
+
+const readLocalProfile = () => {
+  try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); } catch (e) { return null; }
+};
+
 export const saveProfile = async (profile) => {
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
   const token = accessToken();
-  if (!token) return { ok: false, error: 'no_session' };
+  if (!token) return { ok: true, local: true };
   const res = await tfetch(`${URL_BASE}/rest/v1/profiles`, {
     method: 'POST',
     headers: {
@@ -162,7 +173,8 @@ export const saveProfile = async (profile) => {
     },
     body: JSON.stringify({ ...profile, id: (currentUser() || {}).id }),
   });
-  return { ok: res.ok, error: res.ok ? null : await res.text() };
+  // لو الكتابة على القاعدة فشلت، البيانات محفوظة على الجهاز — مش خطأ للطالب.
+  return res.ok ? { ok: true } : { ok: true, local: true, remote_error: await res.text() };
 };
 
 // المواد في الموقع معرّفة بالسلاج (physics)، والقاعدة معرّفاها بـuuid.
@@ -232,11 +244,12 @@ export const loadProfile = async () => {
       headers: { apikey: KEY, Authorization: `Bearer ${token}` },
       ...(opts.timeoutMs ? slowSignal(opts.timeoutMs) : {}),
     });
-    if (!res.ok) return null;
+    if (!res.ok) return readLocalProfile();
     const rows = await res.json();
-    return Array.isArray(rows) && rows.length ? rows[0] : null;
+    if (Array.isArray(rows) && rows.length) return rows[0];
+    return readLocalProfile();
   } catch (e) {
-    return null;
+    return readLocalProfile();
   }
 };
 
