@@ -233,11 +233,12 @@ const lessonsOf = (list) => {
         var href = base;
         if (!anyPlain && picked.length) href = base + '?l=' + encodeURIComponent(picked.join(','));
         start.setAttribute('href', href);
-        // مفيش درس متحدد = مفيش حاجة نبدأها: الزرار بيقفل بدل ما يفتح الباب كله.
+        // مفيش درس متحدد: الزرار بيفتح الباب كله بدل ما يقفل ويبقى الضغط من غير نتيجة.
+        // (كان بيقفل بـpointer-events:none فمحمد بيدوس ومفيش أي رد فعل.)
         var none = !anyPlain && !picked.length;
-        start.classList.toggle('is-off', none);
-        if (none) start.setAttribute('aria-disabled', 'true');
-        else start.removeAttribute('aria-disabled');
+        start.classList.toggle('is-off', false);
+        start.classList.toggle('is-whole', none);
+        start.removeAttribute('aria-disabled');
       };
       acc.addEventListener('change', sync);
       sync();
@@ -280,6 +281,7 @@ const lessonsOf = (list) => {
 .q-lesson > span:not(.q-m){flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
 .q-lesson .q-m{flex:0 0 auto;white-space:nowrap;margin-inline-start:12px}
 .q-btn.is-off{opacity:.45;pointer-events:none}
+.q-btn.is-whole{opacity:.85}
 
 /* ── دفعة التصميم: صفحة المادة ─────────────────────────────────────────
    نفس توكنز اللاندنج على صفوف الفصول والأوراق: حد 1px #DDE4EF، راديوس 18،
