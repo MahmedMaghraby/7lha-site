@@ -948,6 +948,10 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   padding-inline:12px!important;font-size:12.5px!important;font-weight:600!important;
   background:var(--surface-soft,#eef0f4)!important;color:var(--ink2,#5b6472)!important;
   border:1px solid var(--line)!important;box-shadow:none!important}
+
+/* الهوامش: body عند x=15 وده اللي مخلّي المحتوى عند 24. صفر على الموبايل
+   عشان الكارت يبدأ من 8 والاختيارات تاخد 374. */
+@media (max-width:600px){ html{padding-inline:0!important} }
 </style>
 <script is:inline>
 (function(){
