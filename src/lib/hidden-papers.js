@@ -17,6 +17,10 @@ export const HIDDEN_PAPERS = new Set([
   'arabic_2021_r1',
   'arabic_2021_r2',
   'arabic_2023_r2',
+  // ٢ يناير ٢٠٢٧ (قرار محمد): نسخة PDF ناقصة (٢٤ سؤال من ٥٥) من نفس ورقة
+  // العربي ٢٠٢٦ دور أول — النسخة الكاملة موجودة في arabic_2026_first_session،
+  // فالطالب كان بيشوف ورقة ناقصة نصها.
+  'arabic_2026_r1',
   'geography_model_1_2026',
   'geography_model_2_2026',
   'history_moe2023_first',
