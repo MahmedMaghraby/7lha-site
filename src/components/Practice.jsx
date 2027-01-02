@@ -453,16 +453,16 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </section>
       )}
 
+      {/* الوقت فوق زرار التالي: الزرار sticky فلو كان بعده كان بيغطيه. */}
+      <div className="q-timerrow">
+        <span className="q-timer" aria-live="off">الوقت <b>{clock}</b></span>
+      </div>
       <div className="q-nav">
         {/* على أول سؤال مفيش زرار رجوع — محمد شال زرار «باب ٧» خالص. */}
         {pos > 0 && <button type="button" className="q-btn ghost" onClick={() => go(pos - 1)}>السابق</button>}
         {last
           ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
           : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
-      </div>
-      {/* شريط أرقام الأسئلة: صف واحد بيتسحب، أخضر صح · أحمر غلط · رمادي لسه */}
-      <div className="q-timerrow">
-        <span className="q-timer" aria-live="off">الوقت <b>{clock}</b></span>
       </div>
       {chips.length > 0 && (
         <div className="q-chips q-chips-under">
