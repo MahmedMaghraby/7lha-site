@@ -1,26 +1,14 @@
 ---
-// صفحة التريكات: هيدر مضغوط (تريكات ← السطر التوضيحي ← اختار المادة) بدون
-// «حلّها» فوقها وبدون مساحات مهدرة، زي صفحة المادة.
+// صفحة القوانين والعلاقات والتريكات: تاب واحد بثلاث أقسام، وكل قسم بنفس التدفق
+// (مادة ← باب ← درس/دروس ← «ابدأ» ← صفحة الجرافات).
 import Quiet from '../../layouts/Quiet.astro';
-import TricksTabA from '../../components/tricks/TricksTabA.jsx';
+import TricksTabs from '../../components/tricks/TricksTabs.jsx';
 import '../../styles/tricks.css';
 ---
-<Quiet title="تريكات — حلّها" description="التريكات اللي بتتكرر في الامتحانات — مادة مادة." path="/تريكات/" noindex>
+<Quiet title="تريكات — حلّها" description="قوانين وعلاقات وتريكات المواد — مادة مادة، بالشكل المعتمد للجراف." path="/تريكات/" noindex>
   <header class="trk-head">
     <h1 class="q-h1 trk-h1">تريكات</h1>
-    <p class="trk-lead">التريكات اللي بتتكرر في الامتحانات — مادة مادة</p>
+    <p class="trk-lead">القوانين والعلاقات والتريكات اللي بتتكرر في الامتحانات — مادة مادة</p>
   </header>
-
-  <div id="trk-skel" class="trk-skel" aria-hidden="true">
-    <div class="trk-skel-h"></div>
-    <div class="trk-skel-grid">
-      <div class="trk-skel-card"></div>
-      <div class="trk-skel-card"></div>
-      <div class="trk-skel-card"></div>
-      <div class="trk-skel-card"></div>
-      <div class="trk-skel-card"></div>
-      <div class="trk-skel-card"></div>
-    </div>
-  </div>
-  <TricksTabA client:load />
+  <TricksTabs client:load />
 </Quiet>

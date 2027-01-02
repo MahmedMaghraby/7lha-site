@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import GraphSvg from './GraphSvg.jsx';
 import GrammarCard from './GrammarCard.jsx';
+import GraphCard from './GraphCard.jsx';
 import { GROUPS, ROWS, SUBJECTS, matches, sourceLabel } from './data.js';
 import useTrackScope from './useTrackScope.js';
 
@@ -123,6 +124,8 @@ export default function TricksTabA() {
               const isOpen = expanded === key;
               // تريكة نحوية بمثال وإعراب: ليها كارت لوحده (مثال + هايلايت + بوب أب).
               if (Array.isArray(r.i3rab) && r.i3rab.length) return <GrammarCard key={key} r={r} />;
+              // علاقة بمتغيرين = كارت الجراف المعتمد
+              if (r.var_a && r.var_b) return <GraphCard key={key} r={r} />;
               return (
                 <article key={key} className={'trk-card trk-click' + (isOpen ? ' is-open' : '')}
                   onClick={() => setExpanded(isOpen ? null : key)}>
@@ -141,16 +144,7 @@ export default function TricksTabA() {
                       {r.fix_ar && <p className="trk-p trk-fix">{r.fix_ar}</p>}
                       {r.example_ar && <p className="trk-p trk-ex">{r.example_ar}</p>}
                     </>
-                  ) : (
-                    <>
-                      {r.chapter && <p className="trk-kicker">{r.chapter}</p>}
-                      <h3 className="trk-title">{r.var_a} × {r.var_b}</h3>
-                      {r.formula_ar && <p className="trk-formula">{r.formula_ar}</p>}
-                      <GraphSvg kind={r.spec?.kind} xLabel={r.var_a} yLabel={r.var_b} />
-                      {r.spec?.needsBetter && <p className="trk-warn">الرسمة تقريبية.</p>}
-                      {r.explanation_ar && <p className="trk-p">{r.explanation_ar}</p>}
-                    </>
-                  )}
+                  ) : null}
                   {isOpen && sourceLabel(r) && <p className="trk-src">{sourceLabel(r)}</p>}
                   {!isOpen && sourceLabel(r) && <p className="trk-more">اعرض المصدر</p>}
                 </article>

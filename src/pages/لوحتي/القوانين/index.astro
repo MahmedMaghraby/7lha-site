@@ -4,7 +4,10 @@ import BoxPage from '../../../components/BoxPage.astro';
 import { boxById } from '../../../lib/support.js';
 import { relationSubjects, countItems } from '../../../data/relations.js';
 const b = boxById('laws');
-const subs = relationSubjects();
+// «قوانين» بس: المواد اللي فيها عناصر قانون. المواد اللي مالهاش قوانين
+// (عربي/إنجليزي) مبتظهرش هنا خالص.
+const hasLaw = (it) => it && (it.kind === 'law' || it.law_ar);
+const subs = relationSubjects().filter((s) => (s.chapters || []).some((c) => (c.sections || []).some((sec) => (sec.items || []).some(hasLaw))));
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (v) => String(v ?? '').replace(/[0-9]/g, (d) => AR[+d]);
 ---

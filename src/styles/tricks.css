@@ -195,3 +195,40 @@
   .trk-lead{font-size:14px}
   .trk-step{margin-block:12px}
 }
+
+/* ── كارت الجراف المعتمد ── */
+.gcard{cursor:default;display:flex;flex-direction:column;gap:10px}
+.gcard-rule{margin:0;font-size:14.5px;font-weight:600;color:var(--gold-text)}
+.gcard-p{margin:0;font-size:15px;line-height:1.85;color:var(--ink2)}
+.gcard-trap{background:#FDECEC;border:1px solid #F5C9C9;border-radius:14px;padding:12px 14px}
+.gcard-trap b{display:block;margin:0 0 4px;font-size:13.5px;color:#B3261E}
+.gcard-trap p{margin:0;font-size:14.5px;line-height:1.85;color:#5F2320}
+.gcard-q{background:#EAF1FB;border:1px solid #CBDDF5;border-radius:14px;padding:12px 14px}
+.gcard-q b{display:block;margin:0 0 4px;font-size:13.5px;color:#1B4C8F}
+.gcard-q p{margin:0;font-size:14.5px;line-height:1.85;color:#1F3557}
+.gcard-src{margin:0;font-size:12px;color:var(--ink3)}
+
+/* ── صفحة الجرافات + زرار ابدأ العايم ── */
+.gf-start{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;
+  max-width:420px;margin-inline:auto;min-height:52px;border-radius:16px;border:1px solid var(--gold-text);
+  background:var(--gold-text);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;
+  box-shadow:0 18px 34px -22px rgba(50,43,31,.7)}
+.gp{padding-bottom:24px}
+.gp-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 0;background:var(--surface);border-bottom:1px solid var(--line)}
+.gp-idx{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.gp-idx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gp-count{margin-inline-start:auto;font-size:13px;color:var(--ink3)}
+.gp-drawer{position:fixed;inset:0;z-index:60;background:rgba(10,14,13,.42);display:flex;justify-content:flex-start}
+.gp-sheet{width:min(320px,86%);height:100%;background:var(--surface);padding:16px;overflow:auto;box-shadow:var(--shadow)}
+.gp-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gp-x{border:0;background:transparent;font-size:24px;line-height:1;color:var(--ink3);cursor:pointer}
+.gp-list{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:8px}
+.gp-list a{color:var(--ink);font-size:14.5px;text-decoration:none}
+.gp-list a:hover{color:var(--gold-text)}
+.gp-cards{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.gp-item{scroll-margin-block-start:70px}
+
+/* تابات الأقسام */
+.tt-tabs{display:flex;gap:6px;margin:10px 0 4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tt-tab{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tt-tab.is-on{background:var(--surface-soft);color:var(--ink);box-shadow:0 6px 16px -14px rgba(50,43,31,.6)}

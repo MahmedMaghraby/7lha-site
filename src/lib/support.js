@@ -72,10 +72,10 @@ export const BOXES = [
   {
     id: 'laws',
     href: '/لوحتي/القوانين/',
-    title: 'القوانين والعلاقات',
-    titleEn: 'Laws & relationships',
-    lead: 'علاقات المواد مرسومة: الجراف، والفخ الشائع، وسؤال من الموقع.',
-    leadEn: 'Relationships drawn out: the graph, the common trap, and a real question.',
+    title: 'قوانين',
+    titleEn: 'Laws',
+    lead: 'قوانين المواد: الصيغة، رموزها، وإمتى تستخدمها.',
+    leadEn: 'Subject laws: the formula, its symbols, and when to use it.',
     icon: '<path d="M12 4v16M6 8h12"/><path d="M6 8l-3 6h6z"/><path d="M18 8l-3 6h6z"/><path d="M9 20h6"/>',
   },
   {
