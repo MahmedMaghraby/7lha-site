@@ -23,7 +23,7 @@ const tracks = TRACKS.map((t) => {
 });
 ---
 <script type="application/json" id="subNames" set:html={JSON.stringify(Object.fromEntries(subjects.map((x) => [x.id, x.name])))} />
-<Home sirius title="إنشاء حساب — حلّها" description="سجّل عشان نحفظ تقدمك وتكمّل من حيث وقفت، وتقدر ترجع لنفس السؤال من أي جهاز." path="/تسجيل/" noindex>
+<Home sirius title="إنشاء حساب — حلّها" description="سجّل عشان تفتح باقي الأسئلة وتحفظ تقدمك وتكمّل من أي جهاز. التسجيل مجاني." path="/تسجيل/" noindex>
 <div class="sx-auth">
 
   <section class="sx-auth-card">
@@ -89,10 +89,10 @@ const tracks = TRACKS.map((t) => {
     <p class="sx-auth-tag">حسابك</p>
     <h1 class="sx-auth-h1">امشي <em>طريقك.</em></h1>
     <p class="sx-auth-lede">
-      أول ٥ أسئلة بتحلها من غير حساب. بعد كده بتعمل حساب مجاني عشان نحفظ تقدمك،
-      ونعرف نرجّعك لنفس السؤال اللي وقفت عنده، على أي جهاز.
+      التسجيل مجاني. الحساب بيفتح لك باقي الأسئلة بعد الخمسة المجانية،
+      وبينقل تقدمك معاك على أي جهاز، ويرجّعك لنفس السؤال اللي وقفت عنده.
     </p>
-    <a class="sx-auth-try" href="/المواد/">
+    <a class="sx-auth-try" href="/كويز/">
       <span class="sx-auth-try-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg></span>
       <span>
         <b>جرّب الموقع الأول</b>

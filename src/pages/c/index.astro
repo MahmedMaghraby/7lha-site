@@ -6,8 +6,8 @@
 // to the site. The centre page never reads a code from the path, so a code can
 // never be mistaken for a token: the token arrives in ?t= only.
 //
-// There are no accounts on this site, and a code like khaled1626 is printed on a
-// poster — it is a share code, not a secret. The token is the secret: long,
+// Accounts exist now, but a code like khaled1626 is still printed on a poster —
+// it is a share code, not a secret. The token is the secret: long,
 // random, in no link a student ever sees, and revocable by rotation. The page
 // asks the database for the one row belonging to that token and can reach no
 // other, because the function takes a token and nothing else.
@@ -20,7 +20,7 @@ import Base from '../../layouts/Base.astro';
 </div>
 <div class="c-note">
   <p><b>العدد ده أجهزة، مش طلبة.</b> جهازين = ٢، ولو الطالب مسح بيانات الموقع يبقى ٣.</p>
-  <p>والجهاز بيتحسب أول ما الطالب يجاوب سؤال على الموقع، مش لما يسجل.</p>
+  <p>والجهاز بيتحسب أول ما حد يجاوب سؤال على الموقع، مش لما يعمل حساب.</p>
 </div>
 <script>
   import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../lib/supabase-public.js';
