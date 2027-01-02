@@ -58,6 +58,13 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [answers, setAnswers] = useState({});
   const [saved, setSaved] = useState([]);
   const [hintOpen, setHintOpen] = useState(false);
+
+  // وضع الحل: البارين (فوق وتحت) يختفوا وانت بتحل ويرجعوا أول ما تخرج.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('q-focus');
+    return () => root.classList.remove('q-focus');
+  }, []);
   // نوت السؤال (اتنين صح / تصحيح اختيارات): بيبان بس للسؤال اللي عنده نوت.
   const [noteOpen, setNoteOpen] = useState(false);
   const [reported, setReported] = useState('');
@@ -295,12 +302,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       {/* رأس خفيف: عنوان الدرس في سطر واحد، وبعده بوكسات المصدر — مفيش عدّاد
           ولا وقت ولا شريط أرقام فوق، عشان السؤال يبدأ عالي في الشاشة. */}
       <div className="q-head">
-        {lessonTitle && <h1 className="q-lesson" title={lessonTitle}>{lessonTitle}</h1>}
-        {chips.length > 0 && (
-          <div className="q-chips">
-            {chips.map((c) => <span className="q-chip" key={c}>{c}</span>)}
-          </div>
-        )}
+
       </div>
       {q.note ? (
         <>
@@ -329,6 +331,11 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
         </button>
       </div>
+      {chips.length > 0 && (
+        <div className="q-chips q-chips-under">
+          {chips.map((c) => <span className="q-chip" key={c}>{c}</span>)}
+        </div>
+      )}
 
 
       {isEssay ? (

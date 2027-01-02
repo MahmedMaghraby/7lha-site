@@ -420,3 +420,14 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 .ex-actions .btn{flex:1;min-height:52px;border-radius:14px;font-size:16px;font-weight:600}
 .btn-primary{border:1px solid var(--gold-text);background:var(--gold-text);color:#fff;cursor:pointer}
 .btn-primary[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ── وضع الحل: البارين يختفوا وانت بتحل، و«كفاية كدا» يفضل ثابت في المتناول ── */
+html.q-focus .app-topbar,
+html.q-focus .app-bottomnav{display:none!important}
+html.q-focus .q-prac{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.q-focus .q-enough{position:fixed;inset-inline:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:auto;max-width:420px;margin-inline:auto;box-shadow:0 10px 26px -18px rgba(50,43,31,.55)}
+/* الباجد تحت الاختيارات بدل فوق */
+.q-chips-under{margin-top:12px}
+/* خط السؤال: أصغر وأخف */
+.q-qt{font-size:18px;line-height:1.75;font-weight:500}
+@media (max-width:600px){.q-qt{font-size:17px;font-weight:500}}
