@@ -1,32 +1,52 @@
 [
- {
-  "type": "essay",
-  "title": "Should Students Wear School Uniforms?",
-  "body": "Many schools require students to wear uniforms. Some people agree with this rule, while others do not. I believe students should wear uniforms.\n\nFirstly, uniforms help students focus on learning, not fashion.\n\nSecondly, they make everyone feel equal, no matter how much money their family has.\n\nSome people say uniforms limit personal expression. However, students can still show personality in other ways, such as through hobbies or how they act.\n\nIn conclusion, school uniforms are helpful for focus and fairness. That's why I think all schools should use them.",
-  "level": "الصف الثالث الثانوي — الترم الأول"
- },
- {
-  "type": "essay",
-  "title": "A Beach at Sunset",
-  "body": "The sun is going down slowly, and the sky is full of orange, pink, and purple colors. I stand on the soft sand and feel the cool evening wind on my face. The waves move in and out, making a gentle sound that is calm and relaxing. The sea shines with light, like glass reflecting fire. Small children play near the water, laughing as their footprints disappear under the waves. Some people walk quietly along the beach, enjoying the peaceful view. The air smells of salt and also of food from a small café nearby. Fishermen bring their boats back to the shore after a long day. At last, the sun goes down completely, and the sky turns dark blue. The first stars appear. The beach becomes quiet, and I feel peaceful as I watch the night begin.",
-  "level": "الصف الثالث الثانوي — الترم الأول"
- },
- {
-  "type": "paragraph",
-  "title": "My Unwelcome Visitor: A Recent Cold Experience",
-  "body": "Hello everyone! I want to share something that happened to me recently. About two weeks ago, I started to feel a little tired. I also had a small cough. I didn't think it was very serious at first. But then, the symptoms got much worse. My throat was very sore, and my nose was running all the time. I also had a bad headache and felt very tired. It was difficult to sleep at night because of the cough. I felt really miserable and uncomfortable. After a few days, I decided I needed to see a doctor.\n\nSo, I called my clinic and made an appointment. When I arrived, the waiting room was full of other people who also looked sick. After a short wait, the doctor called my name. He asked me many questions about my symptoms and how long I had felt bad. Then, he checked my throat, listened to my chest with a stethoscope, and took my temperature. He said I had a severe viral cold.\n\nThe doctor gave me a prescription for some medicine to help with the symptoms. He also told me to rest a lot and drink many warm liquids like tea. I went home, took the medicine, and tried to sleep as much as possible. Slowly, after about three or four days, I started to feel much better.\n\nNow, I am healthy again, and I feel very happy about it! This experience reminded me how important our health is. It's also good to know that doctors are there to help us when we need them. Have you ever had a very bad cold? How do you usually recover? Let me know in the comments!",
-  "level": "الصف الثالث الثانوي — الترم الأول"
- },
- {
-  "type": "paragraph",
-  "title": "Review: The Olive Tree – Great Food, Poor Service",
-  "body": "Last weekend, I visited The Olive Tree, an Italian restaurant in Giza. While the food was excellent, the service was disappointing.\n\nWhen we arrived, the waiter took a long time to greet us. After we ordered, it took over 30 minutes to get our drinks. However, when the food arrived, it was hot and delicious. The waiter was polite but seemed very busy and didn't check on us during the meal.\n\nOverall, I enjoyed the food, but I expected better service for the price.\n\nI wouldn't recommend this restaurant for a special occasion, but it might be okay for a quick dinner if you're not in a hurry.",
-  "level": "الصف الثالث الثانوي — الترم الأول"
- },
- {
-  "type": "paragraph",
-  "title": "Dear Diary — unexpected kindness",
-  "body": "Dear Diary,\nToday I met a local family when I was lost at the bus station. They helped me find my way and even invited me to their home. I stayed with them for the night. They were so kind. They made me food and smiled the whole time. I felt very lucky and grateful for their help.",
-  "level": "الصف الثالث الثانوي — الترم الأول"
- }
+  {
+    "type": "paragraph",
+    "title": "Descriptive paragraph: my mother's last smile",
+    "body": "My mother's last smile to me wasn't a sunset. It was an eclipse, the last eclipse. It was noon dying away to darkness where there would be no dawn. Mum passed away taking love, care and warmth with her to her grave.",
+    "level": "ثانوية عامة",
+    "source": "مذكرة Writing Skills — مستر أحمد عبد الجواد، ص ١٧ (نموذج فقرة وصفية)",
+    "source_url": "https://www.droos4online.com/2021/05/writing-skills-3rd-sec-2021.html"
+  },
+  {
+    "type": "paragraph",
+    "title": "Narrative paragraph: a busy day",
+    "body": "Sama has had a busy day. In the morning, she went to school where she had six lessons. After returning home, she quickly had lunch and soon she started to help her mother with the housework. As soon as they had finished it, Sama started doing her homework. Sama is dead tired now. She intends to have a light supper, shower and go to bed.",
+    "level": "ثانوية عامة",
+    "source": "مذكرة Writing Skills — مستر أحمد عبد الجواد، ص ١٨ (نموذج فقرة سردية)",
+    "source_url": "https://www.droos4online.com/2021/05/writing-skills-3rd-sec-2021.html"
+  },
+  {
+    "type": "paragraph",
+    "title": "Expository paragraph: my best friend",
+    "body": "My sister Heba is my best friend for many reasons. First, she is always helpful. After I had a baby, I was really tired, so she came over to hold the baby while I took a rest. Also, she is a good listener. Whenever I have a problem, she hears my worries and helps me decide. Finally, she is funny! Heba always tells me the funniest jokes that make me laugh. All in all, I can't dream of a better friend than Heba.",
+    "level": "ثانوية عامة",
+    "source": "مذكرة Writing Skills — مستر أحمد عبد الجواد، ص ١٨ (نموذج فقرة تفسيرية)",
+    "source_url": "https://www.droos4online.com/2021/05/writing-skills-3rd-sec-2021.html"
+  },
+  {
+    "type": "paragraph",
+    "title": "Persuasive paragraph: every student should learn to use the internet",
+    "body": "In this age of technology, all students should learn Internet use, and there should be a course to teach it. The first reason is going to school. In the twenty-first century, almost all classes require some computer use. Secondly, it's getting almost impossible to find a job that doesn't require computer skills of some sort. If people don't have computer skills, they will fail in the job market and in life.",
+    "level": "ثانوية عامة",
+    "source": "مذكرة Writing Skills — مستر أحمد عبد الجواد، ص ١٨ (نموذج فقرة إقناعية)",
+    "source_url": "https://www.droos4online.com/2021/05/writing-skills-3rd-sec-2021.html"
+  },
+  {
+    "type": "email",
+    "title": "An email giving holiday advice",
+    "question": "جانيت بتسأل صاحبتها صني عن أهم حاجات تعملها في سنغافورة مع طفلين (٦ و٨ سنين) في أسبوع — والنموذج ده رد صني عليها.",
+    "body": "Hi Janet!\n\nLovely to hear from you and how exciting that you're coming!\n\nYou've picked a great area to stay in as it's right next to a must-see attraction, Gardens by the Bay. They light them up at night and the kids will love it. Another place to take the little ones is the zoo, and the Night Safari is really worth doing. The animals are much more active at night than during the day, so it's pretty special.\n\nAs for food, there's quite a variety here. I'd recommend trying laksa and kaya toast – they're both really typical Singaporean foods. You can also eat well and cheaply at street markets. You should definitely check them out.\n\nCan't wait to see you all!\n\nSunny",
+    "level": "B1",
+    "source": "British Council — LearnEnglish, Writing B1: An email giving holiday advice (نص النموذج المنشور على الصفحة)",
+    "source_url": "https://learnenglish.britishcouncil.org/free-resources/writing/b1/email-giving-holiday-advice"
+  },
+  {
+    "type": "essay",
+    "title": "Will we still need to remember anything?",
+    "question": "Information will soon be so easy to find on the internet that people will not need to remember anything. Do you agree?",
+    "body": "Nowadays all the information we could ever need is available online and some people say that means the end of having to learn anything.\n\nIt is true that these days everything you want to know is a few clicks away as long as you have internet access. However, not everyone has working internet all the time, for example in certain buildings or remote locations, so we do need to be able to remember information. Moreover, it takes time to look up everything you need to know online, whereas remembering something is immediate. The human memory is a much more efficient system.\n\nAnother problem is the quality of the information online. How do we know if it is accurate or reliable? We need to think about other facts we know and remember how to compare information from different websites. Knowing (and remembering) how to find certain information will be more important than knowing the information itself.\n\nFinally, the internet is a good tool but it is not a useful replacement for our brains. If we did not remember anything, we would all spend even more time on our phones and computers than we already do, which is not good for society.\n\nIn conclusion, the internet offers us many things but it is still important to use our knowledge and memories. We need our memories to function without the internet and we also need to know how to use the internet properly.",
+    "level": "B2",
+    "source": "British Council — LearnEnglish, Writing B2: An opinion essay (نص النموذج المنشور على الصفحة)",
+    "source_url": "https://learnenglish.britishcouncil.org/free-resources/writing/b2/opinion-essay"
+  }
 ]
