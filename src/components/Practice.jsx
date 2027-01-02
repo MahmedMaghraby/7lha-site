@@ -48,14 +48,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   // بوب أب «كمّل ولا ابدأ من جديد»: null = مفيش اختيار لسه
   const [resumeAsk, setResumeAsk] = useState(false);
   const [pos, setPos] = useState(0);
-  // تكبير صورة السؤال: الـCSS كان بيقول cursor:zoom-in بس مفيش أي كود بيفتحها.
-  const [zoom, setZoom] = useState('');
-  useEffect(() => {
-    if (!zoom) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setZoom(''); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [zoom]);
   const [answers, setAnswers] = useState({});
   const [saved, setSaved] = useState([]);
   const [hintOpen, setHintOpen] = useState(false);
@@ -333,8 +325,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         questionHtml={mathHtml(clean(q.text))}
         figure={q.image ? (
           <figure className="q-fig">
-            <img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" role="button" tabIndex={0}
-              onClick={() => setZoom(q.image)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoom(q.image); } }} />
+            <img src={q.image} alt={q.imageAlt || ''} loading="lazy" decoding="async" />
           </figure>
         ) : null}
         tools={(
@@ -356,13 +347,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           </div>
         )}
       />
-      {zoom ? (
-        <div className="q-lb" role="dialog" aria-modal="true" aria-label="الصورة كاملة" onClick={() => setZoom('')}>
-          <button type="button" className="q-lb-x" aria-label="اقفل الصورة" onClick={(e) => { e.stopPropagation(); setZoom(''); }}>×</button>
-          <img className="q-lb-img" src={zoom} alt="" onClick={(e) => e.stopPropagation()} />
-        </div>
-      ) : null}
-
       {isEssay ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {/* المقالي مش بيتكتب على الموقع: الطالب بيشوف نموذج الإجابة ويقيّم نفسه */}

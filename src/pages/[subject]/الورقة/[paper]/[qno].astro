@@ -189,7 +189,7 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
     <Fragment slot="figure">
       <FigureBlock src={img} alt={q.image_alt || `شكل سؤال ${num(q.qno, q.subject)}`}
         width={dims ? dims.w : undefined} height={dims ? dims.h : undefined}
-        zoomLabel={isEn ? 'Tap the figure to enlarge' : 'دوس على الصورة تكبّرها'} />
+/>
     </Fragment>
   )}
   <Fragment slot="tools">
@@ -363,51 +363,7 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
     {nb.next && <a class="q-btn q-solnext" href={questionUrl(nb.next)}>{isEn ? 'Next question' : 'السؤال اللي بعده'}</a>}
   </section>
 ) : null}
-{img && (
-  <div class="q-lb" id="figLb" hidden role="dialog" aria-modal="true" aria-label="الصورة كاملة">
-    <button type="button" class="q-lb-x" id="figLbX" aria-label="اقفل الصورة">×</button>
-    <img class="q-lb-img" id="figLbImg" alt="" />
-  </div>
-)}
-<script is:inline>
-(function(){
-  var __R=window.__hlSigs=window.__hlSigs||{};if(__R.fig)__R.fig.abort();__R.fig=new AbortController();var SIG={signal:__R.fig.signal};
-  var fig=document.querySelector('.q-fig img');
-  var lb=document.getElementById('figLb');
-  if(!fig||!lb)return;
-  var lbImg=document.getElementById('figLbImg');
-  var hint=document.getElementById('figZoom');
-  var x=document.getElementById('figLbX');
-  var lastFocus=null;
-  function open(){
-    lastFocus=document.activeElement;
-    lbImg.src=fig.currentSrc||fig.src;
-    lbImg.alt=fig.alt||'';
-    lbImg.classList.remove('is-full');
-    lb.hidden=false;
-    lb.scrollTop=0;lb.scrollLeft=0;
-    document.documentElement.style.overflow='hidden';
-    x.focus();
-  }
-  function close(){
-    lb.hidden=true;
-    lbImg.classList.remove('is-full');
-    document.documentElement.style.overflow='';
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
-  }
-  fig.setAttribute('tabindex','0');
-  fig.setAttribute('role','button');
-  fig.setAttribute('aria-label','اعرض الصورة كاملة');
-  fig.addEventListener('click',open);
-  fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
-  if(hint)hint.addEventListener('click',open);
-  x.addEventListener('click',close);
-  lb.addEventListener('click',function(e){if(e.target===lb)close();});
-  lbImg.addEventListener('click',function(e){e.stopPropagation();lbImg.classList.toggle('is-full');});
-  window.__qEsc=function(e){if(e.key==='Escape'&&!lb.hidden)close();};
-  document.addEventListener('keydown',window.__qEsc,SIG);
-})();
-</script>
+
 <style is:global>
 
 .qc{max-width:760px;margin:0 auto}
@@ -683,7 +639,6 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   border-radius:var(--r-md);
   background:var(--surface);
 }
-.q-zoomhint{border-radius:var(--r-full);border-color:var(--border);color:var(--text-muted);font-size:.76rem}
 
 /* الاختيارات */
 .qc-opts{gap:var(--s-2);margin-top:0}

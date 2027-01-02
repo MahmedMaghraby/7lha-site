@@ -1,7 +1,7 @@
 ---
-// شكل السؤال: الصورة بس. مفيش زرار تكبير — الصورة تفضل زي ما هي،
-// والضغط عليها بيفتحها كاملة (الـlightbox في صفحة السؤال).
-const { src, alt, width, height, zoomLabel = 'دوس على الصورة تكبّرها' } = Astro.props;
+// شكل السؤال: الصورة بس. مفيش زرار تكبير ومفيش تكبير بالضغط —
+// محمد رفضها («مش عاوز لما ادوس الصورة تكبر»)، فالصورة ثابتة في مكانها.
+const { src, alt, width, height } = Astro.props;
 ---
 <figure class="q-fig">
   <img src={src} alt={alt} loading="lazy" decoding="async" width={width} height={height} />

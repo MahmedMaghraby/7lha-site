@@ -110,19 +110,9 @@ button{font-family:inherit;color:inherit}
 .q-qt{font-size:21px;line-height:1.7;font-weight:600;margin:14px 0 0;text-align:start;letter-spacing:normal;white-space:pre-wrap}
 html,body{overflow-x:clip}
 .q-fig{margin:16px 0 0}
-.q-fig img{display:block;max-width:100%;height:auto;max-height:52vh;object-fit:contain;border-radius:8px;cursor:zoom-in}
+.q-fig img{display:block;max-width:100%;height:auto;max-height:52vh;object-fit:contain;border-radius:8px}
 .q-fig img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.q-zoomhint{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink2);font:inherit;font-size:12.5px;line-height:1.5;cursor:zoom-in}
-.q-zoomhint:hover{color:var(--ink);border-color:var(--ink3)}
-.q-zoomhint svg{width:14px;height:14px;flex:0 0 14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
 /* عرض الصورة كاملة */
-.q-lb{position:fixed;inset:0;z-index:120;background:rgba(10,8,5,.94);display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px;touch-action:pinch-zoom;overscroll-behavior:contain}
-.q-lb[hidden]{display:none}
-.q-lb-img{display:block;max-width:100%;max-height:calc(100vh - 48px);width:auto;height:auto;border-radius:10px;background:#fff;cursor:zoom-out;touch-action:pinch-zoom}
-.q-lb-img.is-full{max-width:none;max-height:none;width:auto;height:auto}
-.q-lb-x{position:fixed;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(7,12,24,.7);color:#E9EFFB;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.q-lb-x:hover{background:rgba(40,34,25,.9)}
-@media (max-width:600px){.q-lb{padding:12px}.q-lb-img{max-height:calc(100vh - 24px)}.q-lb-x{top:8px;inset-inline-end:8px}}
 .q-opts{margin-top:20px;display:flex;flex-direction:column;gap:8px}
 .q-opt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:start;font:inherit;font-size:16px;line-height:1.55;cursor:pointer;transition:border-color .16s,box-shadow .16s}
 .q-opt:hover{border-color:var(--gold);box-shadow:0 10px 26px -20px rgba(50,43,31,.45)}
@@ -288,7 +278,7 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 /* شكل عريض أوي (نسبة العرض للطول > ٦): بيتعرض بحجم مقروء وبيتسحب أفقيًا
    جوه إطاره، بدل ما يتصغّر لشريط مش مقروء على الموبايل. */
 .q-fig.is-wide{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:6px;direction:ltr}
-.q-fig.is-wide img{max-width:none;max-height:none;height:132px;width:auto;cursor:zoom-in}
+.q-fig.is-wide img{max-width:none;max-height:none;height:132px;width:auto}
 
 /* --- الهيدر مبيغطيش المحتوى على الموبايل --- */
 @media (max-width:899px){.q-hd{position:static;top:auto;inset-block-start:auto;margin-block-start:10px}}
