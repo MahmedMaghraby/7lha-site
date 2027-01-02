@@ -550,8 +550,10 @@ a.qc-chip:hover{color:var(--gold-text)}
 .q-nav .q-btn:not(.ghost):not(.q-finish){margin-inline-end:auto}
 /* محمد: هوامش البوكس على الموبايل ٨px بس — الكلام يكسب عرض */
 @media (max-width:600px){
+  .q-main{padding-inline:0}
   .qc{max-width:none;margin-inline:8px}
   .qc-card{padding:14px 10px 12px}
+  .q-nav{margin-inline:8px}
 }
 /* زرار الإنهاء: ثانوي، صغير، مش بينافس «التالي». */
 .q-finish{flex:0 0 auto;min-width:0;padding-inline:14px;font-size:14px;font-weight:600;
@@ -853,7 +855,7 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
   border-top:1px solid var(--border);
 }
 .q-nav .q-btn{
-  flex:0 1 auto;min-width:120px;min-height:48px;
+  flex:0 1 auto;min-width:0;padding-inline:10px;white-space:nowrap;min-height:48px;
   border-radius:var(--r-md);
   border:1px solid var(--primary);
   background:var(--primary);
