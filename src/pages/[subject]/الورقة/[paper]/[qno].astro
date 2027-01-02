@@ -837,6 +837,10 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 .qc-nav:hover{border-color:var(--border-strong);color:var(--ink)}
 .qc-nav.is-off{opacity:.35;pointer-events:none}
 /* صف أيقونات صغير بين آخر السؤال وأول اختيار */
+/* أسطر الحل والمعادلات: كل سطر بياخد اتجاهه من أول حرف قوي فيه (unicode-bidi:
+   plaintext)، فالسطر اللي بيبدأ بحرف عربي بيفضل RTL، والسطر اللي معادلة بترتيبه
+   يفضل صح. الحاوية نفسها بتفضل عربي — مفيش dir=ltr على أي عنصر عربي. */
+.step p, .stepone, .qc-steps p, .qc-exp p, .q-hintbox, .q-sol p, .qc-sol p, .hintbox p, .qc-final span, .ans span, .q-opt .q-t, .qc-opt .q-t{unicode-bidi: plaintext}
 .qc-tools{display:flex;align-items:center;gap:8px;margin:0 0 10px}
 .qc-tools .qc-tool{display:grid;place-items:center;width:32px;height:32px;min-width:32px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
 .qc-tools .qc-tool svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
