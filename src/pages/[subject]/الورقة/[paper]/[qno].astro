@@ -280,7 +280,32 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
   {/* أول سؤال مفيش «السابق» ومفيش زرار بديل — محمد طلب الزرار ده يتشال خالص. */}
   {nb.prev && <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a>}
   {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : 'خلصت'}</a>}
+  {/* زرار إنهاء ثانوي جنب «التالي»: بيسأل الطالب قبل ما يخرج، والتقدم محفوظ
+      زي ما هو (الإجابات بتتسجل أول ما يجاوب، مش عند الخروج). */}
+  <button type="button" class="q-btn q-finish" id="qFinish" aria-haspopup="dialog">{isEn ? 'Finish' : 'إنهاء'}</button>
 </div>
+
+<dialog id="qFinishDlg" class="q-finish-dlg" aria-labelledby="qFinishT">
+  <p id="qFinishT">{isEn ? 'We save your progress. Leave or keep solving?' : 'إحنا هنحفظ تقدمك، عايز تخرج ولا تكمّل حل؟'}</p>
+  <div class="q-finish-row">
+    <button type="button" class="q-btn ghost" id="qFinishStay">{isEn ? 'Keep solving' : 'أكمّل حل'}</button>
+    <a class="q-btn" id="qFinishGo" href={subjectUrl(q.subject)}>{isEn ? 'Leave' : 'أخرج'}</a>
+  </div>
+</dialog>
+
+<script is:inline>
+(function () {
+  var btn = document.getElementById('qFinish');
+  var dlg = document.getElementById('qFinishDlg');
+  if (!btn || !dlg) return;
+  btn.addEventListener('click', function () {
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+  });
+  var stay = document.getElementById('qFinishStay');
+  if (stay) stay.addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+})();
+</script>
 
 
 <script is:inline define:vars={{ dotPrefix: 'halha:q:', paperTotal: paperQs.length, paperKey: q.paper || '' }}>
@@ -519,6 +544,15 @@ a.qc-chip:hover{color:var(--gold-text)}
 :root[data-theme="night"] #solNext,:root[data-theme="dark"] .qc-next{border-color:var(--line);color:var(--ink)}
 .qc-next:active{transform:translateY(1px)}
 .q-nav{margin-top:22px}
+/* زرار الإنهاء: ثانوي، صغير، مش بينافس «التالي». */
+.q-finish{flex:0 0 auto;min-width:0;padding-inline:14px;font-size:14px;font-weight:600;
+  background:var(--surface);color:var(--ink2);border:1px solid var(--line)}
+.q-finish:hover{border-color:var(--border-strong);color:var(--ink)}
+.q-finish-dlg{max-width:340px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface);color:var(--ink)}
+.q-finish-dlg::backdrop{background:rgba(15,23,42,.45)}
+.q-finish-dlg p{margin:0 0 14px;font-size:15px;line-height:1.8}
+.q-finish-row{display:flex;gap:10px;flex-wrap:wrap}
+.q-finish-row .q-btn{flex:1 1 auto;min-width:110px}
 /* كور أرقام أسئلة الورقة: أخضر صح · أحمر غلط · رمادي لسه */
 
 .q-enough{display:block;width:100%;margin:14px 0 0;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
