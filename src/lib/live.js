@@ -1,3 +1,4 @@
+import { hintPair, isEnglishSubject } from './hint.js';
 // بيانات صفحة السؤال وقت الطلب.
 //
 // صفحة السؤال بقت SSR (عشان الـ١٣ ألف ملف الثابت كانوا بيعدّوا حد Cloudflare).
@@ -123,9 +124,8 @@ export async function loadQuestion(params, ctx) {
     answers: answerList,
     steps: splitSteps(row.solution_ar),
     final: String(row.final_answer || '').trim(),
-    hint: String(row.hint_ar || '').trim(),
+    ...hintPair(row, isEnglishSubject(sid)),
     solutionEn: String(row.solution_en || '').trim(),
-    hintEn: String(row.hint_en || '').trim(),
     keyTerms: Array.isArray(row.key_terms) ? row.key_terms : [],
     lesson: null,
     source: '',

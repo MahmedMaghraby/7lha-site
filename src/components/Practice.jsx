@@ -155,17 +155,14 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   // العربي ونقول له إنه لسه ما اتترجمش — الفراغ أسوأ من لغة تانية.
   const wantEn = explain === 'en';
   const solEn = (q && q.solutionEn) || '';
-  const hintEn = (q && q.hintEn) || '';
   const solTxt = wantEn ? (solEn || (q && q.solution) || '') : ((q && q.solution) || '');
-  const hintTxt = wantEn ? (hintEn || (q && q.hint) || '') : ((q && q.hint) || '');
+  // الهينت جاي مطبّع من طبقة البيانات (hint_en || hint_ar للإنجليزي)، فمفيش
+  // مسار تاني هنا: نفس الحقل لكل المواد.
+  const hintTxt = (q && q.hint) || '';
   const solFallback = wantEn && !solEn && !!(q && q.solution);
   // الشرح مخزّن كنص واحد؛ سطوره هي الخطوات. مفيش سطور = خطوة واحدة.
   const solSteps = String(solTxt || '').split(/\n{2,}|\n/).map((x) => x.trim()).filter(Boolean);
   const finalTxt = (q && (q.finalAnswer || q.final)) || '';
-  // مادة إنجليزي ومفيش تلميح إنجليزي للسؤال: الزرار بيتخفي بدل ما يفتح تلميح
-  // عربي مع اعتذار. الشرح لسه بيظهر بالعربي مع الملاحظة لو الإنجليزي ناقص.
-  const hideHint = wantEn && !hintEn;
-  const hintFallback = wantEn && !hintEn && !!(q && q.hint) && !hideHint;
   // سؤال مفيهوش مفتاح منشور (ورقة needs_key): ميتحسبش صح ولا غلط، وميتصححش.
   const hasKey = (x) => !!x && x.answer !== undefined && x.answer !== null && String(x.answer).trim() !== '';
   const score = questions.filter((x) => hasKey(x) && answers[x.id] !== undefined && String(answers[x.id]) === String(x.answer)).length;

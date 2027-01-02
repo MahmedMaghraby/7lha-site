@@ -1,3 +1,4 @@
+import { hintPair, isEnglishSubject } from '../lib/hint.js';
 // Subjects built from the question files.
 //
 // Every JSON file in ./questions/ is one paper, or one bank of past-paper
@@ -303,9 +304,8 @@ export function buildAuto() {
         answer,
         steps: splitSteps(r.solution_ar),
         final: String(r.final_answer || '').trim(),
-        hint: String(r.hint_ar || '').trim(),
+        ...hintPair(r, isEnglishSubject(sid)),
         solutionEn: String(r.solution_en || '').trim(),
-        hintEn: String(r.hint_en || '').trim(),
         lesson: r.lesson || null,
         keyTerms: Array.isArray(r.key_terms)
           ? r.key_terms.map((x) => String(x).trim()).filter(Boolean)
@@ -504,9 +504,8 @@ export function buildFromSnapshot(snap) {
       answer,
       steps: splitSteps(q.solution_ar),
       final: String(q.final_answer || '').trim(),
-      hint: String(q.hint_ar || '').trim(),
+      ...hintPair(q, isEnglishSubject(sid)),
       solutionEn: String(q.solution_en || '').trim(),
-      hintEn: String(q.hint_en || '').trim(),
       keyTerms: Array.isArray(q.key_terms) ? q.key_terms : [],
       // الدرس اللي السؤال تابع له، لو اللودر جابه. الشابتر بيقسم بيه.
       lesson: q.lesson || null,

@@ -117,7 +117,8 @@ const hasEn = solEnBlocks.length > 0;
 const hasAr = solArBlocks.length > 0;
 // مفيش شرح إنجليزي للسؤال ده؟ نعرض العربي ومعاه سطر بيقول كده، زي مسار التدريب.
 const solFallback = isEn && !solEnBlocks.length && solArBlocks.length > 0;
-const hintTxt = isEn ? String(q.hintEn || '').trim() : String(q.hint || '').trim();
+// الهينت مطبّع في طبقة البيانات (hint_en || hint_ar للإنجليزي) — نفس الحقل للكل.
+const hintTxt = String(q.hint || '').trim();
 // مادة إنجليزي من غير تلميح إنجليزي: الزرار يتخفي بدل ما يفتح عربي.
 const showHint = !!hintTxt;
 // مفتاح الوزارة ممكن يقبل أكتر من إجابة (زي english_2023_first س٣١: A و B).
