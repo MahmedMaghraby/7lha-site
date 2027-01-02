@@ -194,4 +194,10 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 /* في وضع الحل: البار اللي فوق بس بيختفي، واللي تحت بيفضل */
 html.q-focus .app-topbar{display:none!important}
 html.q-focus .q-prac{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-html.q-focus .q-enough{position:fixed;inset-inline-start:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:auto;max-width:none;padding:0 14px;min-height:40px;font-size:14px;border-radius:12px;box-shadow:0 10px 26px -18px rgba(50,43,31,.55)}
+html.q-focus .q-enough{position:fixed;inset-inline-start:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:auto;max-width:none;padding:0 14px;min-height:40px;font-size:14px;border-radius:12px;box-shadow:0 10px 26px -18px rgba(50,43,31,.55)}/* «التالي» و«السابق» جنب بعض، مش زرار عريض بعرض الشاشة */
+.q-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.q-nav .q-btn{flex:0 0 auto;min-width:120px}
+/* على الديسكتوب السايدبار على اليمين — الزرار العايم يتحرك للشمال عشان ما يغطيهوش */
+@media (min-width:960px){
+  html.q-focus .q-enough{inset-inline-start:auto;inset-inline-end:calc(var(--sidebar-w, 0px) + 24px)}
+}
