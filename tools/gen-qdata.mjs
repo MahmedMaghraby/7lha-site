@@ -30,7 +30,25 @@ for (const q of snap.questions) {
   p.numbers.push({ id: q.external_id, qno: q.question_no, pn: q.printed_number });
 }
 
-fs.rmSync(OUT, { recursive: true, force: true });
+// حذف المجلد بيقع بـENOTEMPTY على مجلدات كبيرة (٢٣٠٠+ ملف) لما rimraf بيلاقي
+// ملف اتكتب في نص الحذف. بنكرّر بمحاولات، ولو لسه بيفشل بنفضّي محتواه ملف ملف.
+const clearDir = (dir) => {
+  if (!fs.existsSync(dir)) return;
+  try {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 120 });
+    return;
+  } catch (e) {
+    console.warn(`qdata: حذف ${dir} فشل (${e.code || e.message}) — بنفضّي المحتوى ملف ملف`);
+  }
+  for (const name of fs.readdirSync(dir)) {
+    try {
+      fs.rmSync(path.join(dir, name), { recursive: true, force: true, maxRetries: 10, retryDelay: 120 });
+    } catch (e) {
+      console.warn(`qdata: ${name} ما اتحذفش (${e.code || e.message})`);
+    }
+  }
+};
+clearDir(OUT);
 fs.mkdirSync(OUT, { recursive: true });
 let bytes = 0;
 for (const [slug, p] of byPaper) {
