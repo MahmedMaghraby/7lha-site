@@ -195,3 +195,6 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 html.q-focus .app-topbar{display:none!important}
 html.q-focus .q-prac{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html.q-focus .q-enough{position:fixed;inset-inline-start:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:auto;max-width:none;padding:0 14px;min-height:40px;font-size:14px;border-radius:12px;box-shadow:0 10px 26px -18px rgba(50,43,31,.55)}
+/* قاعدة قديمة في app.css بتخفي البار السفلي مع body.focus-mode — محمد عايزه ظاهر،
+   فبنكسبها بالـspecificity بدل ما نلمس app.css (مستخدمة في صفحات تانية). */
+html.q-focus body .app-bottomnav{display:flex!important}
