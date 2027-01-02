@@ -238,12 +238,23 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
 </div>
 {isEssay && (
   <div class="qc-essay" id="essayScore">
-    <p class="qc-essay-q">{isEn ? `How many marks would you give yourself? (0–${essayMarks})` : `قيّم نفسك من ٠ لـ${ar(essayMarks)}`}</p>
-    <div class="qc-essay-row" id="essayBtns">
-      {Array.from({ length: essayMarks + 1 }, (_, i) => (
-        <button type="button" class="qc-score" data-score={String(i)} aria-pressed="false">{ar(i)}</button>
-      ))}
-    </div>
+    {/* محمد (٢ يناير): أرقام ٠ و١ كانت بتتقري «ا» و«.» — بقت كلمتين.
+        الدرجة الفعلية بتتحسب في الخلفية من data-score، مش من النص الظاهر. */}
+    {essayMarks <= 1 ? (
+      <div class="qc-essay-row" id="essayBtns">
+        <button type="button" class="qc-score qc-score-word" data-score="0" aria-pressed="false">{isEn ? 'I did not earn it' : 'مخدتش الدرجة'}</button>
+        <button type="button" class="qc-score qc-score-word" data-score={String(essayMarks)} aria-pressed="false">{isEn ? 'I earned the mark' : 'أخدت الدرجة'}</button>
+      </div>
+    ) : (
+      <div class="qc-essay-scale">
+        <p class="qc-essay-q">{isEn ? `Marks you earned (0–${essayMarks})` : `الدرجة اللي تستحقها من ٠ لـ${ar(essayMarks)}`}</p>
+        <div class="qc-essay-row" id="essayBtns">
+          {Array.from({ length: essayMarks + 1 }, (_, i) => (
+            <button type="button" class="qc-score" data-score={String(i)} aria-pressed="false">{ar(i)}</button>
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 )}
 
@@ -431,6 +442,7 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-essay-q{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink2)}
 .qc-essay-row{display:flex;flex-wrap:wrap;gap:6px}
 .qc-score{min-width:40px;min-height:40px;border-radius:999px;border:1.5px solid var(--line,#DDE4EF);background:var(--surface,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.qc-score-word{min-width:0;padding-inline:16px;min-height:44px;border-radius:12px;font-size:14px;font-weight:600}
 .qc-score[aria-pressed="true"]{background:var(--primary,#2563EB);border-color:var(--primary,#2563EB);color:#fff}
 .qc-verdict{margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600}
 .qc-verdict{background:var(--surface-soft);border:1px solid var(--line);border-inline-start:3px solid var(--border-strong);color:var(--ink)}
