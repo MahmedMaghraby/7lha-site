@@ -29,7 +29,7 @@ const { after = '/' } = Astro.props;
   <fieldset>
     <legend>الشعبة</legend>
     {tracks.map((t) => (<label class="inline" data-sys-track={t.system} hidden={t.system !== 'thanaweya'}><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} data-missing={t.missing.join('|')}
-           data-electives={JSON.stringify(electivesOfTrack(t.id))} checked={t.id === 'sci-bio'} /> {t.label}{t.missing.length > 0 && <span class="muted"> — فيه مواد لسه «قريبًا»</span>}</label>))}
+           data-electives={JSON.stringify(electivesOfTrack(t.id))} checked={false} /> {t.label}{t.missing.length > 0 && <span class="muted"> — فيه مواد لسه «قريبًا»</span>}</label>))}
     <p class="muted" id="bacnote" hidden style="font-size:13px;margin:4px 0 0"></p>
   </fieldset>
 
@@ -197,7 +197,8 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = form.elements;
   const trackEl = form.querySelector('input[name=track]:checked');
-  const track = trackEl ? trackEl.value : 'sci-bio';
+  // ممنوع نخترع مسار: لو الطالب مختارش، مفيش مسار بيتحفظ ولا بيتفلتر بيه.
+  const track = trackEl ? trackEl.value : '';
   const systemEl = form.querySelector('input[name=system]:checked');
   const system = systemEl ? systemEl.value : 'thanaweya';
   const layout = f.layout.value || 'stacked';
@@ -210,7 +211,8 @@ form.addEventListener('submit', async (e) => {
   try {
     // المسار نفسه بيتحفظ للزائر كمان: فهرس المواد والرئيسية بيقروا من هنا.
     // بنكتب الشكل الجديد ومعه id، عشان أي كود لسه بيقرا id يشتغل زي الأول.
-    localStorage.setItem('halha:track2', JSON.stringify({ system, track, id: track, ...(elective ? { elective } : {}) }));
+    if (track) localStorage.setItem('halha:track2', JSON.stringify({ system, track, id: track, ...(elective ? { elective } : {}) }));
+    else localStorage.removeItem('halha:track2');
     localStorage.setItem('halha:system', system);
     localStorage.setItem('halha:prefsSeen', '1');
     localStorage.setItem('halha:layout', layout);
@@ -224,7 +226,7 @@ form.addEventListener('submit', async (e) => {
     msg.textContent = 'بنحفظ…';
     const before = await loadSubjects();
     const subjects = checkedSubjects();
-    const prof = await saveProfile({ year: f.year.value, track, explain_lang: explain });
+    const prof = await saveProfile({ year: f.year.value, track: track || null, explain_lang: explain });
     const subs = await saveSubjects(subjects);
     // اللي كان محفوظ ومش مختار دلوقتي بيتشال، وإلا القاعدة بتفضل فيها مواد
     // الطالب شالها بنفسه.
