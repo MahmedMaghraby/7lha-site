@@ -248,7 +248,7 @@ dialog.q-finish-dlg{margin:auto}
 @media (max-width:600px){
   .q-prac{padding-inline:6px}
   .q-main{padding-inline:6px}
-  .qc-card{padding:14px 12px 12px;border-radius:18px}
+  .qc-card{padding:14px 0 12px;border-radius:18px}
   .q-opts{gap:8px}
   .q-opt{min-height:52px}
 }
