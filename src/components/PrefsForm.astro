@@ -7,18 +7,14 @@ const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLab
 const nameOf = (id) => (subs.find((s) => s.id === id) || {}).name || id;
 // خطوتين: النظام الأول، وبعدها مساراته. المواد المشتركة بتبع النظام.
 const systems = visibleSystems();
-// الاختيار الحقيقي = لغة أجنبية واحدة. باقي اللي في elective في الداتا
-// (اقتصاد · محاسبة · إدارة أعمال · ثقافة مالية · علم نفس) مواد مسار إلزامية
-// اتحطّت elective بالغلط — بتتحسب مع الثابت، وإلا الطالب بيختار واحدة ويفقد الباقي.
-const LANG_KEY_RE = /^(italian|spanish|german|chinese|english-second|lang2|french-first|french-second)(-bac2)?$/;
+// الاختيار في tracks.js بقى مطابق للقرار الوزاري: مادة تخصصية واحدة لكل مسار
+// (رياضة/فيزياء · كيمياء/برمجة · محاسبة/إدارة · نفس/لغة)، واللغة التانية في أدبي.
+// اللي مش في elective ثابت مالوش لازمة يختاره الطالب.
 const tracks = TRACKS.map((t) => {
   const electives = electivesOfTrack(t.id);
-  const languageElectives = electives.filter((e) => LANG_KEY_RE.test(e.key));
-  const requiredElectives = electives.filter((e) => !LANG_KEY_RE.test(e.key));
-  const reqSlugs = requiredElectives.map((e) => e.slug).filter(Boolean);
   const elSlugs = electives.map((e) => e.slug).filter(Boolean);
-  // المواد الثابتة = كل مواد الشعبة ناقص اختيارات اللغة. الطالب مش بيقدر يلغيها.
-  const core = t.subjects.filter((sl) => !elSlugs.includes(sl)).concat(reqSlugs);
+  // المواد الثابتة = كل مواد الشعبة ناقص الاختيار. الطالب مش بيقدر يلغيها.
+  const core = t.subjects.filter((sl) => !elSlugs.includes(sl));
   return {
     id: t.id,
     label: t.label,
@@ -28,7 +24,7 @@ const tracks = TRACKS.map((t) => {
     elective: t.elective || [],
     subjects: t.withShared,
     core,
-    electives: languageElectives,
+    electives,
     subjNames: t.subjects.map(nameOf).join(' + '),
     missing: t.missing || [],
   };

@@ -116,24 +116,23 @@ const BRANCHES = [
   branch('arts', 'أدبي', 'thanaweya',
     [SUBJECTS.arabic, SUBJECTS.lang1, SUBJECTS.history, SUBJECTS.geography, SUBJECTS.statistics, SUBJECTS['psych-sec3']],
     [SUBJECTS.italian, SUBJECTS.spanish, SUBJECTS.german, SUBJECTS['english-second'], SUBJECTS['french-first'], SUBJECTS['french-second']]),
-  // بكالوريا ٢: مواد المسار كلها إلزامية، مش اختيارية. كانت متحطّة كـelective
-  // فالطالب كان بيشوف واحدة بس والباقي مختفي (الكيمياء ٣٨٩ والرياضيات ٣٤٥
-  // مكانوش بيظهروا خالص). كلها بقت core.
+  // بكالوريا ٢ — قرار ١٥٠/٢٠٢٦ (تأكيد محمد ٢ يناير ٢٠٢٧):
+  // إجباري لكل المسارات: العربي + الأجنبية الأولى + التاريخ المصري،
+  // ومعه الثقافة المالية (مادة نجاح ورسوب، مش في المجموع).
+  // ومادة تخصصية واحدة بس يختارها الطالب حسب مساره.
   branch('bac-life', 'الطب وعلوم الحياة', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'],
-      SUBJECTS['physics-bac2'], SUBJECTS['chemistry-bac2'], SUBJECTS['math-bac2']]),
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'], SUBJECTS['financial-literacy']],
+    [SUBJECTS['math-bac2'], SUBJECTS['physics-bac2']]),
   branch('bac-eng', 'الهندسة وعلوم الحاسب', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'],
-      SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'], SUBJECTS['financial-literacy']],
+    [SUBJECTS['chemistry-bac2'], SUBJECTS['programming-ai']]),
   branch('bac-biz', 'الأعمال', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS.economics, SUBJECTS.accounting, SUBJECTS['business-admin'], SUBJECTS['financial-literacy'],
-      SUBJECTS['french-first-bac2'], SUBJECTS['french-second-bac2'], SUBJECTS['italian-bac2'],
-      SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2'], SUBJECTS['chinese-bac2']]),
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'], SUBJECTS['financial-literacy']],
+    [SUBJECTS.accounting, SUBJECTS['business-admin']]),
   branch('bac-arts', 'الآداب والفنون', 'bac2',
-    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2']],
-    [SUBJECTS.psychology, SUBJECTS.lang2, SUBJECTS['french-first-bac2'], SUBJECTS['french-second-bac2'],
-      SUBJECTS['italian-bac2'], SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2'], SUBJECTS['chinese-bac2']]),
+    [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2'], SUBJECTS['history-bac2'], SUBJECTS['financial-literacy']],
+    [SUBJECTS.psychology, SUBJECTS['french-second-bac2'], SUBJECTS['italian-bac2'],
+      SUBJECTS['spanish-bac2'], SUBJECTS['german-bac2'], SUBJECTS['chinese-bac2']]),
   branch('bac3-life', 'الطب وعلوم الحياة', 'bac3',
     [SUBJECTS['arabic-bac2'], SUBJECTS['lang1-bac2']],
     [S('biology-bac3', null, null, 'الأحياء (متقدم)'), S('chemistry-bac3', null, null, 'الكيمياء (متقدم)')]),
