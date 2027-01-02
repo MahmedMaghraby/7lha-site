@@ -447,9 +447,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
           : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
       </div>
-      {chapterHref && (
-        <a className="q-btn ghost q-bigalt" href={chapterHref}>{chapterName ? `أسئلة ${chapterName}` : 'أسئلة الباب'}</a>
-      )}
       {/* شريط أرقام الأسئلة: صف واحد بيتسحب، أخضر صح · أحمر غلط · رمادي لسه */}
       <div className="q-timerrow">
         <span className="q-timer" aria-live="off">الوقت <b>{clock}</b></span>
