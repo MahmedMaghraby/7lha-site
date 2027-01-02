@@ -41,7 +41,7 @@ const IconX = () => (<svg className="q-mark bad" viewBox="0 0 24 24" aria-hidden
 // مفيش صندوق إجابة تحت: الحالة في الخيار نفسه، والشرح زرار لوحده.
 export default function Practice({ questions: all = [], storageKey = 'x', gate = '', backHref = '/', backLabel = 'رجوع', chapterHref = '', chapterName = '', lang = 'ar' }) {
   const [started, setStarted] = useState(!gate);
-  // «كفاية كدا»: الطالب بيقفل الجلسة قبل ما يخلص الورقة، فيشوف نتيجته زي ما خلّصها
+  // «كفاية كده»: الطالب بيقفل الجلسة قبل ما يخلص الورقة، فيشوف نتيجته زي ما خلّصها
   const [stopped, setStopped] = useState(false);
   // «الشرح» كلمة تحت الاختيارات — بتفتح الكارت، مش بيظهر لوحده
   const [solOpen, setSolOpen] = useState(false);
@@ -448,9 +448,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       )}
 
       <div className="q-nav">
-        {pos > 0
-          ? <button type="button" className="q-btn ghost" onClick={() => go(pos - 1)}>السابق</button>
-          : <a className="q-btn ghost" href={backHref}>{backLabel}</a>}
+        {/* على أول سؤال مفيش زرار رجوع — محمد شال زرار «باب ٧» خالص. */}
+        {pos > 0 && <button type="button" className="q-btn ghost" onClick={() => go(pos - 1)}>السابق</button>}
         {last
           ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
           : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
@@ -484,7 +483,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </div>
       )}
       {!finished && (
-        <button type="button" className="q-enough" onClick={() => setStopped(true)}>كفاية كدا</button>
+        <button type="button" className="q-enough" onClick={() => setStopped(true)}>كفاية كده</button>
       )}
       {finished && (
         <div className="q-result" role="region" aria-label="نتيجة التدريب">

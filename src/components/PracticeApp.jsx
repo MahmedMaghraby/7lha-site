@@ -341,7 +341,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
             })}
           </div>
           <p className="pcount2">{`سؤال ${ar(idx + 1)} من ${ar(total)}`}{mode !== 'exam' && <span className="sc">{`${ar(score)} صح`}</span>}</p>
-          <button type="button" className="q-enough" onClick={() => { persist({ ...state, fin: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>كفاية كدا</button>
+          <button type="button" className="q-enough" onClick={() => { persist({ ...state, fin: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>كفاية كده</button>
         </div>
       )}
 
