@@ -210,7 +210,8 @@ html.q-focus .q-enough{position:fixed;inset-inline-start:16px;bottom:calc(14px +
 .q-prac[dir="ltr"] .q-opt .q-c, .q-prac[dir="ltr"] .qc-opt .q-c,
 .pq[dir="ltr"] .opt .q-c{text-align:left;unicode-bidi:isolate}
 /* الوقت: ما يتقطعش */
-.q-timerrow .q-timer{white-space:nowrap;overflow:visible}
+.q-timerrow .q-timer{white-space:nowrap;overflow:visible;display:inline-block;min-width:max-content;text-align:start}
+.q-timerrow{display:flex;justify-content:flex-start}
 /* النص الإنجليزي: من الشمال، وعلامة الاستفهام تفضل في آخر السطر */
 .q-prac[dir="ltr"] .qc-q, .pq[dir="ltr"] .qtext, .q-prac[dir="ltr"] .qc-q *{text-align:left;direction:ltr;unicode-bidi:isolate}
 /* كارت السؤال أعرض على الموبايل + شريط الأرقام sticky فوق + التالي sticky تحت */
