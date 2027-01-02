@@ -318,25 +318,19 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           <img className="q-lb-img" src={zoom} alt="" onClick={(e) => e.stopPropagation()} />
         </div>
       ) : null}
-      <div className="q-actions">
+      <div className="q-actions q-actions-bar">
+        <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved} aria-label="احفظ السؤال" title="احفظ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
+        </button>
+        <button type="button" className="q-act" onClick={openReport} aria-haspopup="dialog" aria-label={reported ? 'تم التبليغ' : 'معلومات عن السؤال'} aria-pressed={reported ? 'true' : 'false'} title="معلومات">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+        </button>
         {!hideHint && (
         <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} aria-label="تلميح" title="تلميح">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
         </button>
         )}
-        <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved} aria-label="احفظ السؤال" title="احفظ">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"></path></svg>
-        </button>
-        <button type="button" className="q-act" onClick={openReport} aria-haspopup="dialog" aria-label={reported ? 'تم التبليغ' : 'بلّغ عن مشكلة'} aria-pressed={reported ? 'true' : 'false'} title="بلّغ">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"></path></svg>
-        </button>
       </div>
-      {chips.length > 0 && (
-        <div className="q-chips q-chips-under">
-          {chips.map((c) => <span className="q-chip" key={c}>{c}</span>)}
-        </div>
-      )}
-
 
       {isEssay ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

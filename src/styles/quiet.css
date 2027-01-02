@@ -431,3 +431,10 @@ html.q-focus .q-enough{position:fixed;inset-inline:16px;bottom:calc(14px + env(s
 /* خط السؤال: أصغر وأخف */
 .q-qt{font-size:18px;line-height:1.75;font-weight:500}
 @media (max-width:600px){.q-qt{font-size:17px;font-weight:500}}
+/* شريط أدوات السؤال: ٣ أزرار دايرية في سطر لوحدهم، على اليمين، بين الصورة والاختيارات */
+.q-actions-bar{display:flex;gap:10px;justify-content:flex-start;margin:14px 0 10px;padding:0}
+.q-actions-bar .q-act{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink2)}
+.q-actions-bar .q-act svg{width:18px;height:18px}
+.q-actions-bar .q-act[aria-pressed=true]{color:var(--gold-text);border-color:var(--gold)}
+.q-actions-bar .q-act[aria-pressed=true] svg{fill:currentColor;fill-opacity:.16}
+.q-info-line{margin:0 0 10px;font-size:12.5px;color:var(--ink3)}
