@@ -43,6 +43,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const [started, setStarted] = useState(!gate);
   // «كفاية كده»: الطالب بيقفل الجلسة قبل ما يخلص الورقة، فيشوف نتيجته زي ما خلّصها
   const [stopped, setStopped] = useState(false);
+  const [exitAsk, setExitAsk] = useState(false);
   // «الشرح» كلمة تحت الاختيارات — بتفتح الكارت، مش بيظهر لوحده
   const [solOpen, setSolOpen] = useState(false);
   // بوب أب «كمّل ولا ابدأ من جديد»: null = مفيش اختيار لسه
@@ -460,7 +461,18 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         {last
           ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
           : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
+        {/* خروج ثانوي: بيسأل الأول، والتقدم محفوظ أصلاً لأن الإجابات بتتسجل وقتها. */}
+        <button type="button" className="q-btn q-finish" onClick={() => setExitAsk(true)}>إنهاء</button>
       </div>
+      {exitAsk && (
+        <div className="q-finish-dlg" role="dialog" aria-modal="true">
+          <p>إحنا هنحفظ تقدمك، عايز تخرج ولا تكمّل حل؟</p>
+          <div className="q-finish-row">
+            <button type="button" className="q-btn ghost" onClick={() => setExitAsk(false)}>أكمّل حل</button>
+            <a className="q-btn" href={backHref || chapterHref || '/'}>أخرج</a>
+          </div>
+        </div>
+      )}
       {chips.length > 0 && (
         <div className="q-chips q-chips-under">
           {chips.map((c) => <span className="q-chip" key={c}>{c}</span>)}

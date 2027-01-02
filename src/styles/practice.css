@@ -206,6 +206,22 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 html.q-focus .app-topbar{display:none!important}
 html.q-focus .q-prac{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html.q-focus .q-enough{position:fixed;inset-inline-start:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:auto;max-width:none;padding:0 14px;min-height:40px;font-size:14px;border-radius:12px;box-shadow:0 10px 26px -18px rgba(50,43,31,.55)}/* «التالي» و«السابق» جنب بعض، مش زرار عريض بعرض الشاشة */
+
+/* زرار «إنهاء» الثانوي + بوب أب الخروج — نفس الشكل في كل القشور. */
+.q-finish{flex:0 0 auto;min-width:0;padding-inline:14px;font-size:14px;font-weight:600;
+  background:var(--surface,#fff);color:var(--ink2,#5b6472);border:1px solid var(--line)}
+.q-finish:hover{border-color:var(--border-strong);color:var(--ink,#1a1f2b)}
+/* البوب أب في القشور React بيتحط في النص: div بـposition:fixed ومargin:auto.
+   الـ<dialog> في صفحة السؤال بيتوسّط لوحده — فالقاعدة دي على div بس عشان
+   ماتسحبش الـdialog لأعلى الشاشة. */
+div.q-finish-dlg{position:fixed;inset:0;z-index:60;margin:auto;height:fit-content;
+  max-width:340px;border:1px solid var(--line);border-radius:16px;padding:16px;
+  background:var(--surface,#fff);color:var(--ink,#1a1f2b);box-shadow:0 24px 60px -30px rgba(15,23,42,.5)}
+dialog.q-finish-dlg{margin:auto}
+.q-finish-dlg p{margin:0 0 12px;font-size:15px;line-height:1.8}
+.q-finish-row{display:flex;gap:10px;flex-wrap:wrap}
+.q-finish-row .q-btn,.q-finish-row .btn{flex:1 1 auto;min-width:110px;text-align:center}
+
 .q-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .q-nav .q-btn{flex:0 0 auto;width:auto;min-width:120px}
 /* على الديسكتوب السايدبار على اليمين — الزرار العايم يتحرك للشمال عشان ما يغطيهوش */

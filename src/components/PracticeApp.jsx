@@ -17,6 +17,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
   const total = items.length;
   const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
+  const [exitAsk, setExitAsk] = useState(false);
   // شريط أدوات السؤال: ★ حفظ · ⓘ معلومات · 💡 تلميح (نفس ترتيب شاشة الحل)
   const [savedQ, setSavedQ] = useState(() => {
     try { return typeof localStorage === 'undefined' ? [] : JSON.parse(localStorage.getItem('halha:bm') || '[]'); } catch (e) { return []; }
@@ -315,12 +316,23 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
                   {mode === 'exam' && i === total - 1 && <button className="btn" type="button" onClick={async () => { const left = total - done; if (left > 0 && !(await askConfirm(`فيه ${left} سؤال مش متجاوب. تسلّم برضه؟`, { ok: 'سلّم', cancel: 'رجّعني' }))) return; submitExam(); }}>سلّم الامتحان</button>}
                   {mode === 'training' && !open && !mcq && <button className="btn" type="button" onClick={() => reveal(i)}>شوف الحل والإجابة</button>}
                   {mode === 'training' && open && <button className="btn" type="button" onClick={() => next(i)}>{i === total - 1 ? 'شوف النتيجة' : 'السؤال التالي'}</button>}
+                  <button className="btn ghost2 q-finish" type="button" onClick={() => setExitAsk(true)}>إنهاء</button>
                   {/* الزرار التاني الكبير: رجوع لأسئلة الباب نفسه — نفس مكان «التالي» في صفحة السؤال */}
                   <a className="btn ghost2" href={chapterHref}>{chapterName ? `أسئلة ${chapterName}` : 'أسئلة الباب'}</a>
                 </div>
               </section>
             );
           })}
+        </div>
+      )}
+
+      {exitAsk && (
+        <div className="q-finish-dlg" role="dialog" aria-modal="true">
+          <p>إحنا هنحفظ تقدمك، عايز تخرج ولا تكمّل حل؟</p>
+          <div className="q-finish-row">
+            <button type="button" className="btn ghost2" onClick={() => setExitAsk(false)}>أكمّل حل</button>
+            <a className="btn" href={chapterHref || '/'}>أخرج</a>
+          </div>
         </div>
       )}
 
