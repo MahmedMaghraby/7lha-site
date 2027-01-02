@@ -1,9 +1,15 @@
 ---
-import BoxPage from '../../components/BoxPage.astro';
+// صفحة التريكات: هيدر مضغوط (تريكات ← السطر التوضيحي ← اختار المادة) بدون
+// «حلّها» فوقها وبدون مساحات مهدرة، زي صفحة المادة.
+import Quiet from '../../layouts/Quiet.astro';
 import TricksTabA from '../../components/tricks/TricksTabA.jsx';
 import '../../styles/tricks.css';
 ---
-<BoxPage title="تريكات" lead="العلاقات والرسومات اللي بتتكرر في الامتحان — مادة مادة." icon="M4 18 9 6m0 0 5 12M6.5 14h5M14 18l4-6 4 6M18 12V6" path="/تريكات/">
+<Quiet title="تريكات — حلّها" description="التريكات اللي بتتكرر في الامتحانات — مادة مادة." path="/تريكات/" noindex>
+  <header class="trk-head">
+    <h1 class="q-h1 trk-h1">تريكات</h1>
+    <p class="trk-lead">التريكات اللي بتتكرر في الامتحانات — مادة مادة</p>
+  </header>
 
   <div id="trk-skel" class="trk-skel" aria-hidden="true">
     <div class="trk-skel-h"></div>
@@ -17,4 +23,4 @@ import '../../styles/tricks.css';
     </div>
   </div>
   <TricksTabA client:load />
-</BoxPage>
+</Quiet>
