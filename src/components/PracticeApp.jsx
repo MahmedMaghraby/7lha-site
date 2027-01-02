@@ -18,16 +18,11 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
   const [state, setState] = useState({ pos: 0, a: {}, rev: {}, ts: {}, fin: false });
   const [ready, setReady] = useState(false);
   // شريط أدوات السؤال: ★ حفظ · ⓘ معلومات · 💡 تلميح (نفس ترتيب شاشة الحل)
-  const [savedQ, setSavedQ] = useState(() => { try { return JSON.parse(localStorage.getItem('halha:bm') || '[]'); } catch (e) { return []; } });
+  const [savedQ, setSavedQ] = useState(() => {
+    try { return typeof localStorage === 'undefined' ? [] : JSON.parse(localStorage.getItem('halha:bm') || '[]'); } catch (e) { return []; }
+  });
   const [infoQ, setInfoQ] = useState(null);
   const [hintQ, setHintQ] = useState(null);
-
-  // شريط الأرقام بيتسحب أفقيًا، وبيزحف لوحده لحد السؤال الحالي.
-  useEffect(() => {
-    const bar = document.querySelector('.q-dots');
-    const now = bar && bar.querySelector('[aria-current="true"]');
-    if (bar && now) bar.scrollTo({ left: now.offsetLeft - bar.clientWidth / 2 + now.clientWidth / 2, behavior: 'smooth' });
-  }, [state.pos, layout]);
 
   // وضع التركيز: البارين يختفوا وانت بتحل/بتمتحن ويرجعوا لما تخرج.
   useEffect(() => {
@@ -38,6 +33,14 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
   // إعداد العرض: «تحت بعض» هو الافتراضي، والتبديل بقى من الإعدادات مش من هنا.
   // للجهاز، ومش بيغيّر أي حاجة في الحفظ: الإجابة بتتحفظ زي ما هي في الحالتين.
   const [layout, setLayout] = useState('stacked');
+
+  // شريط الأرقام بيتسحب أفقيًا، وبيزحف لوحده لحد السؤال الحالي.
+  // (بعد تعريف layout — استخدامه قبل كده بيكسر الـSSR بـTDZ.)
+  useEffect(() => {
+    const bar = document.querySelector('.q-dots');
+    const now = bar && bar.querySelector('[aria-current="true"]');
+    if (bar && now) bar.scrollTo({ left: now.offsetLeft - bar.clientWidth / 2 + now.clientWidth / 2, behavior: 'smooth' });
+  }, [state.pos, layout]);
   // الوضع: تدريب (تصحيح فوري) أو امتحان (الإجابات بتتجمع وبتتبعت عند التسليم).
   const [mode, setMode] = useState('training');
   // عدّاد وقت بيعدّ لفوق في صفحة الامتحان: مفيش مدة رسمية في الداتا، فبنقول
