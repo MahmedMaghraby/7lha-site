@@ -49,7 +49,7 @@ import '../../styles/auth.css';
 </div>
 </Home>
 <script>
-import { signIn, claimLocalAttempts } from '../../lib/auth.js';
+import { signIn, claimLocalAttempts, saveProfile } from '../../lib/auth.js';
 const form = document.getElementById('signin');
 const msg = document.getElementById('msg');
 form.addEventListener('submit', async (e) => {
@@ -78,6 +78,14 @@ form.addEventListener('submit', async (e) => {
   }
   // الدخول نجح خلاص — رفع المحاولات المحلية مش شرط لتكملة الدخول.
   try { await claimLocalAttempts(); } catch (e) {}
+  // بروفايل اتسجّل وقت التسجيل وفشلت كتابته؟ بنحاول تاني دلوقتي بقى فيه جلسة.
+  try {
+    const pend = JSON.parse(localStorage.getItem('halha:pending_profile') || 'null');
+    if (pend) {
+      const saved = await saveProfile(pend);
+      if (saved && saved.ok) localStorage.removeItem('halha:pending_profile');
+    }
+  } catch (e) {}
   location.href = '/لوحتي/';
 });
 </script>

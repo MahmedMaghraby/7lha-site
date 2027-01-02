@@ -297,17 +297,20 @@ nextBtn.addEventListener('click', async () => {
     localStorage.setItem(ELECT_KEY, JSON.stringify(state.electives));
   } catch (e) {}
 
-  const prof = await saveProfile({
+  const profilePayload = {
     name: f.name.value.trim(),
     phone: f.phone.value.trim(),
     track: state.track || null,
     year: String(f.year.value || '') || null,
     explain_lang: state.lang === 'en' ? 'en' : 'ar',
-  });
+  };
+  const prof = await saveProfile(profilePayload);
   if (!prof.ok) {
-    msg.textContent = 'الحساب اتعمل بس حفظ بياناتك لسه مش متاح. جرّب تاني بعد شوية.';
-    nextBtn.disabled = false;
-    return;
+    // الحساب اتعمل والجلسة موجودة، بس كتابة صف البروفايل فشلت (صلاحيات جدول
+    // profiles أو شبكة). مش بنسيب الطالب واقف على الفورم: بنكمّل الدخول،
+    // وبنحفظ البيانات على الجهاز لحد ما الكتابة تنجح في أول دخول.
+    try { localStorage.setItem('halha:pending_profile', JSON.stringify(profilePayload)); } catch (e) {}
+    msg.textContent = 'الحساب اتعمل ودخلت. حفظ بياناتك هيكتمل أول ما تدخل تاني.';
   }
   // كود الدعوة: اللي الطالب كتبه بيكسب على اللي جاي من الرابط.
   try {
