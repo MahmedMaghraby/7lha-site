@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import GraphSvg from './GraphSvg.jsx';
+import GrammarCard from './GrammarCard.jsx';
 import { GROUPS, ROWS, SUBJECTS, matches, sourceLabel } from './data.js';
 import useTrackScope from './useTrackScope.js';
 
@@ -133,6 +134,8 @@ export default function TricksTabA() {
             {rows.map((r, i) => {
               const key = (r.var_a || r.skill || '') + (r.var_b || '') + i;
               const isOpen = expanded === key;
+              // تريكة نحوية بمثال وإعراب: ليها كارت لوحده (مثال + هايلايت + بوب أب).
+              if (Array.isArray(r.i3rab) && r.i3rab.length) return <GrammarCard key={key} r={r} />;
               return (
                 <article key={key} className={'trk-card trk-click' + (isOpen ? ' is-open' : '')}
                   onClick={() => setExpanded(isOpen ? null : key)}>

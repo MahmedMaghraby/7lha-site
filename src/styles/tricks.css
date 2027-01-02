@@ -162,3 +162,24 @@
 @media (prefers-reduced-motion: reduce) {
   .trk-skel-h, .trk-skel-card { animation: none; }
 }
+
+/* ── كارت التريكة النحوية: مثال + إعراب + هايلايت + بوب أب ── */
+.gq-card{cursor:default}
+.gq-kicker{margin:0 0 6px;font-size:12px;color:var(--ink3)}
+.gq-sentence{margin:0 0 12px;font-size:18px;line-height:1.9;font-weight:600}
+.gq-sentence-lg{font-size:20px}
+.gq-mark{background:#fde68a;color:inherit;border-radius:5px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gq-i3rab{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.gq-i3rab li{font-size:15px;line-height:1.7;color:var(--ink2);padding-inline-start:12px;position:relative}
+.gq-i3rab li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--ink3)}
+.gq-i3rab li.is-asked{color:var(--ink);font-weight:600}
+.gq-i3rab li.is-asked::before{background:var(--gold-text)}
+.gq-years{margin:0 0 10px;font-size:12.5px;color:var(--ink3)}
+.gq-more{align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.gq-more:hover{border-color:var(--gold-text);color:var(--gold-text)}
+.gq-dlg{border:0;padding:0;margin:auto;background:transparent;max-width:min(560px,calc(100% - 20px));width:100%;max-height:calc(100% - 40px)}
+.gq-dlg::backdrop{background:rgba(10,14,13,.42);backdrop-filter:blur(1px)}
+.gq-sheet{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);max-height:calc(100vh - 60px);overflow:auto}
+.gq-x{position:absolute;inset-inline-end:10px;top:8px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--ink3);cursor:pointer;padding:6px}
+.gq-why{margin:10px 0 0;font-size:15px;line-height:1.9;color:var(--ink2)}
+.gq-src{margin:10px 0 0;font-size:12px;color:var(--ink3)}
