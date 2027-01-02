@@ -238,7 +238,9 @@ const recordWrongCard = (card) => {
     const st = JSON.parse(localStorage.getItem(WRONG_KEY) || 'null') || {};
     st.a = st.a || {};
     st.ts = st.ts || {};
-    st.a[id] = 0;
+    // -٢ مش إجابة: /أخطائي/ بيقارن القيمة بالإجابة الصح، فلو كتبنا ٠ بيطلع
+    // «صح» لأي سؤال إجابته (أ) والسؤال يختفي من القايمة. -١ مستخدمة كـ«متجاوبش».
+    st.a[id] = -2;
     st.ts[id] = Date.now();
     localStorage.setItem(WRONG_KEY, JSON.stringify(st));
   } catch (e) {}
