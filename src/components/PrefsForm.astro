@@ -7,17 +7,25 @@ const subs = allSubjects().map((s) => ({ id: s.id, name: s.name, lang: s.langLab
 const nameOf = (id) => (subs.find((s) => s.id === id) || {}).name || id;
 // خطوتين: النظام الأول، وبعدها مساراته. المواد المشتركة بتبع النظام.
 const systems = visibleSystems();
-const tracks = TRACKS.map((t) => ({
-  id: t.id,
-  label: t.label,
-  system: t.system,
-  hasLang: t.hasLang,
-  lang: t.lang,
-  elective: t.elective || [],
-  subjects: t.withShared,
-  subjNames: t.subjects.map(nameOf).join(' + '),
-  missing: t.missing || [],
-}));
+const tracks = TRACKS.map((t) => {
+  const electives = electivesOfTrack(t.id);
+  const elSlugs = electives.map((e) => e.slug).filter(Boolean);
+  // المواد الثابتة = كل مواد الشعبة ناقص الاختيارات. الطالب مش بيقدر يلغيها.
+  const core = t.subjects.filter((sl) => !elSlugs.includes(sl));
+  return {
+    id: t.id,
+    label: t.label,
+    system: t.system,
+    hasLang: t.hasLang,
+    lang: t.lang,
+    elective: t.elective || [],
+    subjects: t.withShared,
+    core,
+    electives,
+    subjNames: t.subjects.map(nameOf).join(' + '),
+    missing: t.missing || [],
+  };
+});
 const { after = '/' } = Astro.props;
 ---
 <form class="prefs" id="prefs" data-after={after}>
@@ -28,8 +36,8 @@ const { after = '/' } = Astro.props;
 
   <fieldset>
     <legend>الشعبة</legend>
-    {tracks.map((t) => (<label class="inline" data-sys-track={t.system} hidden={t.system !== 'thanaweya'}><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} data-missing={t.missing.join('|')}
-           data-electives={JSON.stringify(electivesOfTrack(t.id))} checked={false} /> {t.label}{t.missing.length > 0 && <span class="muted"> — فيه مواد لسه «قريبًا»</span>}</label>))}
+    {tracks.map((t) => (<label class="inline" data-sys-track={t.system} hidden={t.system !== 'thanaweya'}><input type="radio" name="track" value={t.id} data-subs={t.subjects.join(',')} data-core={t.core.join(',')} data-missing={t.missing.join('|')}
+           data-electives={JSON.stringify(t.electives)} checked={false} /> {t.label}{t.missing.length > 0 && <span class="muted"> — فيه مواد لسه «قريبًا»</span>}</label>))}
     <p class="muted" id="bacnote" hidden style="font-size:13px;margin:4px 0 0"></p>
   </fieldset>
 
@@ -60,11 +68,10 @@ const { after = '/' } = Astro.props;
     <label class="inline"><input type="radio" name="mode" value="browse" /> بصمجة — الإجابة والشرح ظاهرين على طول</label>
   </fieldset>
 
-  <fieldset>
-    <legend>موادك (تقدر تعدّل)</legend>
-    <div class="subgrid">
-      {subs.map((s) => (<label class="inline"><input type="checkbox" name="subject" value={s.id} checked={s.lang === 'عربي'} /> {s.name} — {s.lang}</label>))}
-    </div>
+  <fieldset id="subjField" hidden>
+    <legend>موادك</legend>
+    <ul class="subjlock" id="subjLocked" data-names={JSON.stringify(Object.fromEntries(subs.map((x) => [x.id, x.name])))}></ul>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">مواد شعبتك كلها جوه، ومفيش حاجة تختارها غير لو شعبتك فيها اختيار.</p>
   </fieldset>
 
   <div class="prow"><button class="btn" type="submit" id="psave" disabled>تمام</button><span class="amsg" id="pmsg" aria-live="polite"></span></div>
@@ -84,8 +91,28 @@ const setRadio = (name, value) => {
   const el = form.querySelector(`input[name=${name}][value="${value}"]`);
   if (el) el.checked = true;
 };
-const checkedSubjects = () => [...form.querySelectorAll('input[name=subject]:checked')].map((i) => i.value);
-const allSubjects = () => [...form.querySelectorAll('input[name=subject]')].map((i) => i.value);
+// المواد مش اختيار: الشعبة بتحددها. اللي بيتحسب = الثابت + الاختيار المختار.
+const currentTrack = () => form.querySelector('input[name=track]:checked');
+const subjectsFor = (el) => {
+  if (!el) return [];
+  const core = (el.dataset.core || '').split(',').filter(Boolean);
+  let list = [];
+  try { list = JSON.parse(el.getAttribute('data-electives') || '[]'); } catch (e) {}
+  const picked = form.querySelector('input[name=elective]:checked');
+  const choice = picked ? list.find((o) => o.key === picked.value) : null;
+  return choice && choice.slug ? core.concat([choice.slug]) : core;
+};
+const paintSubjects = () => {
+  const field = document.getElementById('subjField');
+  const box = document.getElementById('subjLocked');
+  if (!field || !box) return;
+  // أسماء المواد بتيجي من السيرفر في data-names — nameOf سيرفر-سايد ومش موجود هنا.
+  let names = {};
+  try { names = JSON.parse(box.getAttribute('data-names') || '{}'); } catch (e) {}
+  const slugs = subjectsFor(currentTrack());
+  box.innerHTML = slugs.map((sl) => '<li>' + (names[sl] || sl) + '</li>').join('');
+  field.hidden = slugs.length === 0;
+};
 
 // الصفحة بتقرا الأول. اللي اتحفظ هو اللي بيتعرض، مش القيم الافتراضية.
 if (currentUser()) {
@@ -96,23 +123,14 @@ if (currentUser()) {
       // بروفايل قديم ممكن يكون فيه 'bac' لوحده: نودّيه على مسار بكالوريا.
       setRadio('track', prof.track === 'bac' ? 'bac-eng' : prof.track);
     }
-    if (saved && saved.length) {
-      // لو الطالب مختار مواد، دي اختياره: نشيل الافتراضي ونحط اللي اتحفظ.
-      form.querySelectorAll('input[name=subject]').forEach((i) => { i.checked = false; });
-      saved.forEach((slug) => {
-        const el = form.querySelector(`input[name=subject][value="${slug}"]`);
-        if (el) el.checked = true;
-      });
-    }
+    // المواد بقت محسوبة من الشعبة مش محفوظة كاختيار، فمفيش checkboxes نرجّعها.
+    // القايمة المعروضة بتتبني من المسار المختار + الاختيار المحفوظ.
 
   })();
 }
 
 // اختيار المسار بيحدد مواده تلقائيًا، والطالب يقدر يعدّل بعدها.
 const bacNote = document.getElementById('bacnote');
-const checkSubjects = (ids) => {
-  form.querySelectorAll('input[name=subject]').forEach((i) => { i.checked = ids.includes(i.value); });
-};
 // الشعبة بتتغير حسب النظام: ثانوية عامة ليها ٣ مسارات وبكالوريا ليها ٤.
 const trackLabels = [...form.querySelectorAll('[data-sys-track]')];
 const showTracks = (sys) => {
@@ -124,8 +142,8 @@ const showTracks = (sys) => {
   // يكتب مسار الطالب غلط. الطالب هو اللي يختار.
   if (checked && checked.closest('[data-sys-track]').hidden) checked.checked = false;
   const now = form.querySelector('input[name=track]:checked');
-  if (now) checkSubjects((now.dataset.subs || '').split(',').filter(Boolean));
   if (typeof paintElectives === 'function') paintElectives();
+  paintSubjects();
 };
 const noteFor = (radio) => {
   if (!bacNote) return;
@@ -138,9 +156,9 @@ form.querySelectorAll('input[name=system]').forEach((r) => {
 });
 form.querySelectorAll('input[name=track]').forEach((r) => {
   r.addEventListener('change', () => {
-    checkSubjects((r.dataset.subs || '').split(',').filter(Boolean));
     noteFor(r);
     paintElectives();
+    paintSubjects();
   });
 });
 
@@ -169,6 +187,7 @@ function paintElectives() {
 }
 form.addEventListener('change', function (e) {
   if (e.target && e.target.name === 'track') paintElectives();
+  if (e.target && (e.target.name === 'elective' || e.target.name === 'track')) paintSubjects();
 });
 // الزائر كمان: اختياره المحفوظ في المتصفح هو اللي بيتعرض (شكل جديد {system,track} أو قديم {id,bac}).
 try {
@@ -191,6 +210,7 @@ try {
 showTracks((form.querySelector('input[name=system]:checked') || {}).value || 'thanaweya');
 noteFor(form.querySelector('input[name=track]:checked'));
 paintElectives();
+paintSubjects();
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -224,7 +244,7 @@ form.addEventListener('submit', async (e) => {
   if (currentUser()) {
     msg.textContent = 'بنحفظ…';
     const before = await loadSubjects();
-    const subjects = checkedSubjects();
+    const subjects = subjectsFor(trackEl);
     const prof = await saveProfile({ year: f.year.value, track: track || null, explain_lang: explain });
     const subs = await saveSubjects(subjects);
     // اللي كان محفوظ ومش مختار دلوقتي بيتشال، وإلا القاعدة بتفضل فيها مواد
@@ -262,6 +282,9 @@ form.addEventListener('submit', async (e) => {
 .prefs input[type=radio],.prefs input[type=checkbox]{accent-color:var(--gold,#1543B0);width:18px;height:18px;flex:0 0 18px}
 .prefs .muted{opacity:.6}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}
+/* مواد الشعبة: قايمة مقفولة، شكل شرائح مش checkboxes */
+.subjlock{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.subjlock li{font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface-subtle,#f4f6fa);color:var(--ink,#1a1f2b)}
 .prow{display:flex;align-items:center;gap:12px}
 .amsg{font-size:14px;color:var(--ink2)}
 </style>
