@@ -166,6 +166,12 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 .qc-details>*{min-width:0}
 
 /* ── زرار التلميح: اللمبة بتنوّر وبوكس صغير بيطلع تحته وبيزق الاختيارات لتحت ── */
+/* أزرار السؤال (حفظ/معلومات/تلميح): قواعدها كانت في quiet.css، والصفحة دي مش
+   بتحمّله، فكانت بتطلع بعرض ٤px — شريط أبيض فاضي بأيقونات مخفية. */
+.q-actions{display:flex;gap:2px;margin-inline-start:auto}
+.q-act{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid transparent;border-radius:12px;background:none;color:var(--ink2,#5b6472);cursor:pointer}
+.q-act:hover{color:var(--ink,#1a1f2b);background:var(--surface);border-color:var(--line)}
+.q-act svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .q-tools-wrap{margin:0}
 .q-hintbox{position:relative;margin:10px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
   background:var(--surface-soft,#F7F9FC);font-size:14.5px;line-height:1.85;color:var(--ink2);
