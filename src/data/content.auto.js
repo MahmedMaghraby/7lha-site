@@ -266,8 +266,12 @@ export function buildAuto() {
         .map((k) => String(r[k] ?? '').trim());
       while (rawChoices.length && !rawChoices[rawChoices.length - 1]) rawChoices.pop();
       const choices = type === 'mcq' ? rawChoices : null;
-      const answer = type === 'mcq' ? answerIndex(r.correct_choice) : null;
-      if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) continue;
+      const rawAnswer = type === 'mcq' ? answerIndex(r.correct_choice) : null;
+      // اختيار فاضي = سؤال مكسور، بيتشال. لكن سؤال اختيار من متعدد **مفيهوش
+      // مفتاح منشور** بيفضل ظاهر كتدريب من غير تصحيح — كان بيتشال، فأي ورقة
+      // مفتاحها مش منشور كانت بتختفي من الموقع بدل ما تظهر بلا تصحيح.
+      if (type === 'mcq' && choices.some((c) => !c)) continue;
+      const answer = type === 'mcq' && rawAnswer < 0 ? null : rawAnswer;
 
       const chapterIsNumber = typeof r.chapter === 'number' || /^\d+$/.test(String(r.chapter || '').trim());
       const rawChapter = chapterIsNumber
@@ -467,13 +471,14 @@ export function buildFromSnapshot(snap) {
           return c;
         })()
       : null;
-    const answer = type === 'mcq' ? answerIndex(q.correct_choice) : null;
-    // A row that fails these two rules never reaches a page. It used to leave
-    // silently, so a subject could lose questions and no one would see it.
-    if (type === 'mcq' && (answer < 0 || choices.some((c) => !c))) {
+    const rawAnswer = type === 'mcq' ? answerIndex(q.correct_choice) : null;
+    // اختيار فاضي = صف مكسور: بيتشال ويتسجل. سؤال من غير مفتاح منشور بيفضل
+    // ظاهر من غير تصحيح (زي مسار الداتا الحيّة).
+    if (type === 'mcq' && choices.some((c) => !c)) {
       dropped.push(q.external_id);
       continue;
     }
+    const answer = type === 'mcq' && rawAnswer < 0 ? null : rawAnswer;
     const chName = String(q.chapter_name || '').trim();
     const chKey = `${sid}|${chName}`;
     // الشابتر بيتحدد باسم الباب. لو الاسم مش مطابق بالحرف كان السؤال بيروح
