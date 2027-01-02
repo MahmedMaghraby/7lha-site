@@ -467,7 +467,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </div>
       )}
       {!finished && (
-        <button type="button" className="q-enough" onClick={() => setStopped(true)}>كفاية كده</button>
+        <button type="button" className="q-enough" onClick={() => setStopped(true)}>خلّص واعرض النتيجة</button>
       )}
       {finished && (
         <div className="q-result" role="region" aria-label="نتيجة التدريب">
