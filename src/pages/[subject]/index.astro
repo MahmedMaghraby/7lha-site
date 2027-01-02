@@ -85,7 +85,6 @@ const lessonsOf = (list) => {
     : `أسئلة ${info.name} مقسمة على ${unitWord(sid, true)} كتاب الوزارة، ${num(qs.length, sid)} سؤالًا محلولًا.`}
   path={subjectUrl(sid)}
 >
-<p class="q-crumb"><a href="/المواد/">موادك</a></p>
 <h1 class="q-h1">{info.name}</h1>
 <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(chapters.length, sid)} {unitWord(sid, true)} · {num(qs.length, sid)} {qWord(sid)}</p>
 
@@ -269,6 +268,11 @@ const lessonsOf = (list) => {
 })();
 </script>
 <style>
+/* الصفحة تبدأ قريبة من الهيدر: شيلنا الـbreadcrumb، فالعنوان ياخد مكانه
+   والفراغ اللي فوقه يبقى ٨px بدل ٣٤px. */
+.q-h1{margin-top:8px;margin-bottom:4px}
+.q-sub{margin-bottom:10px}
+
 /* عنوان الدرس بيلتف على سطرين بدل ما يتقطع من أوله (RTL) — والمسافة
    بين العنوان والرقم والـcheckbox تفضل ثابتة. */
 .q-lesson{align-items:flex-start;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5;padding:8px 0}
