@@ -13,7 +13,10 @@ for (const t of TRACKS) {
   const list = [];
   for (const slug of slugs) {
     if (list.length >= PER_TRACK) break;
-    const pid = papersOf(slug).find((p) => paperQuestions(p).length);
+    // الكويز المجاني بياخد من أوراق الامتحانات بس: أسئلة الكتاب المدرسي
+    // (arabic_book_*) مقفولة كمنتج، وأول ورقة في العربي كانت بتخلي الكويز
+    // يجيب ٥ أسئلة نحو من الكتاب بدل ورقة امتحان.
+    const pid = papersOf(slug).find((p) => paperQuestions(p).length && !/^arabic_book_/.test(String(p)));
     if (!pid) continue;
     for (const q of paperQuestions(pid)) {
       if (list.length >= PER_TRACK) break;

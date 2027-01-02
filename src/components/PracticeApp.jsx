@@ -252,7 +252,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
                     onClick={() => setInfoQ(infoQ === q.id ? null : q.id)}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path></svg>
                   </button>
-                    {q.hint && lang !== 'en' && (
+                    {q.hint && (
                       <button type="button" className={'q-act' + (hintQ === q.id ? ' is-on' : '')} aria-label="تلميح" title="تلميح" aria-expanded={hintQ === q.id}
                       onClick={() => setHintQ(hintQ === q.id ? null : q.id)}>
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
