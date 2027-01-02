@@ -42,26 +42,8 @@ const TRACK_KEY = 'halha:track2';
 </div>
 <p class="q-sub" id="noTrack" hidden>مفيش ورقة في مسارك هنا.</p>
 
-<script is:inline define:vars={{ trackMap, TRACK_KEY }}>
-(function () {
-  var list = document.getElementById('subjList');
-  if (!list) return;
-  var mine = null;
-  try {
-    var t = JSON.parse(localStorage.getItem(TRACK_KEY) || 'null');
-    var id = t && (t.track || t.id);
-    if (id === 'bac' && t.bac) id = t.bac;
-    mine = id && trackMap[id] ? trackMap[id] : null;
-  } catch (e) { mine = null; }
-  if (!mine) return; // مفيش مسار متخزن: بنعرض كل المواد
-  var shown = 0;
-  [].slice.call(list.children).forEach(function (row) {
-    var sid = String(row.getAttribute('data-sid') || '').replace(/_en$/, '');
-    var ok = mine.indexOf(sid) !== -1;
-    row.hidden = !ok;
-    if (ok) shown += 1;
-  });
-  var none = document.getElementById('noTrack');
-  if (none) none.hidden = shown > 0;
-})();
+<script type="application/json" id="trackMap" set:html={JSON.stringify(trackMap)}></script>
+<script>
+  import { initExamFilter } from '../../../lib/exam-filter.js';
+  initExamFilter();
 </script>
