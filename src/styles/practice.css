@@ -201,3 +201,9 @@ html.q-focus .q-enough{position:fixed;inset-inline-start:16px;bottom:calc(14px +
 @media (min-width:960px){
   html.q-focus .q-enough{inset-inline-start:auto;inset-inline-end:calc(var(--sidebar-w, 0px) + 24px)}
 }
+/* المحتوى الإنجليزي: كله LTR — النص من الشمال وحروف الاختيارات على الشمال */
+.q-prac[dir="ltr"], .pq[dir="ltr"]{text-align:left}
+.q-prac[dir="ltr"] .q-opt{flex-direction:row-reverse}
+.pq[dir="ltr"] .opt{flex-direction:row-reverse;text-align:left}
+/* الوقت: ما يتقطعش */
+.q-timerrow .q-timer{white-space:nowrap;overflow:visible}

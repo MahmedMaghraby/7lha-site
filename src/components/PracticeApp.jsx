@@ -232,9 +232,10 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
               ? 'سؤال مقالي: قارن إجابتك بالخطوات'
               : picked === null ? '' : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات';
             return (
-              <section className="pq" data-id={q.id} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
+              <section className="pq" data-id={q.id} dir={lang === 'en' ? 'ltr' : 'rtl'} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
                 <QuestionView
                   chips={[]}
+                  isEn={lang === 'en'}
                   questionHtml={clean(q.text)}
                   figure={q.img ? (
                     <figure className="fig">
@@ -258,7 +259,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
                     </button>
                   )}
             </div>
-            {q.hint && lang !== 'en' && hintQ === q.id && <div className="q-hintbox" {...dirProps(q.hint)}>{q.hint}</div>}
+            {hintQ === q.id && <div className="q-hintbox" {...dirProps(q.hint || 'الهينت لسه مش متاح للسؤال ده.')}>{q.hint || 'الهينت لسه مش متاح للسؤال ده.'}</div>}
             </div>
                   )}
                 />

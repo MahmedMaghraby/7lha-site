@@ -180,7 +180,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const answeredCount = questions.filter((x) => answers[x.id] !== undefined).length;
   const finished = total > 0 && (answeredCount === total || stopped);
   const elapsed = startedAt ? Math.max(0, Math.floor((now - startedAt) / 1000)) : 0;
-  const clock = `${ar(Math.floor(elapsed / 60))}:${ar(String(elapsed % 60).padStart(2, '0'))}`;
+  const clock = `${ar(String(Math.floor(elapsed / 60)).padStart(2, '0'))}:${ar(String(elapsed % 60).padStart(2, '0'))}`;
   const wrongOnes = questions.filter((x) => hasKey(x) && answers[x.id] !== undefined && String(answers[x.id]) !== String(x.answer));
 
   const pick = (i) => {
@@ -299,7 +299,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
   const chips = Array.from(new Set([q && q.paperLabel, q && q.sourceLabel].filter(Boolean))).slice(0, 3);
 
   return (
-    <div className="q-prac" data-ready={ready ? '1' : '0'}>
+    <div className="q-prac" data-ready={ready ? '1' : '0'} dir={lang === 'en' ? 'ltr' : 'rtl'}>
       {q.note ? (
         <>
           <button type="button" className="q-notebtn" aria-expanded={noteOpen} onClick={() => setNoteOpen(!noteOpen)}>نوت</button>
@@ -308,6 +308,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       ) : null}
       <QuestionView
         chips={[]}
+        isEn={lang === 'en'}
         questionHtml={mathHtml(clean(q.text))}
         figure={q.image ? (
           <figure className="q-fig">
@@ -324,13 +325,13 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
             <button type="button" className="q-act" onClick={openReport} aria-haspopup="dialog" aria-label={reported ? 'تم التبليغ' : 'معلومات عن السؤال'} aria-pressed={reported ? 'true' : 'false'} title="معلومات">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path></svg>
             </button>
-            {!hideHint && (
+            {true && (
               <button type="button" className={'q-act' + (hintOpen ? ' is-on' : '')} onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} aria-label="تلميح" title="تلميح">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
               </button>
             )}
           </div>
-          {hintOpen && <div className="q-hintbox">{hintTxt || 'مفيش تلميح للسؤال ده.'}</div>}
+          {hintOpen && <div className="q-hintbox">{hintTxt || 'الهينت لسه مش متاح للسؤال ده.'}</div>}
           </div>
         )}
       />
