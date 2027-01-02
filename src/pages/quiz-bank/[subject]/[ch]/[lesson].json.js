@@ -10,10 +10,14 @@ export function getStaticPaths() {
     const seen = new Set();
     for (const x of questionsOf(s.id)) {
       if (!quizReady(x)) continue;
-      const k = `${x.ch}|${lessonKeyOf(x)}`;
+      // السؤال اللي مالوش درس ميتحطّش في المسار: Astro بيرفض باراميتر اختياري
+      // بقيمة '' وبيوقّع البناء كله (Missing parameter: lesson).
+      const lk = lessonKeyOf(x);
+      if (!lk) continue;
+      const k = `${x.ch}|${lk}`;
       if (seen.has(k)) continue;
       seen.add(k);
-      paths.push({ params: { subject: s.id, ch: String(x.ch), lesson: lessonKeyOf(x) }, props: { sid: s.id, ch: x.ch, lesson: lessonKeyOf(x) } });
+      paths.push({ params: { subject: s.id, ch: String(x.ch), lesson: lk }, props: { sid: s.id, ch: x.ch, lesson: lk } });
     }
   }
   return paths;
