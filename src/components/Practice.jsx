@@ -405,11 +405,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         </div>
       )}
 
-      {chips.length > 0 && (
-        <div className="q-chips q-chips-under">
-          {chips.map((c) => <span className="q-chip" key={c}>{c}</span>)}
-        </div>
-      )}
       {has && q.stats && q.stats.n >= MIN_SAMPLE && (
         <p className="q-firsttry">{`${Math.round((q.stats.ok / q.stats.n) * 100)}٪ حلّوه صح من أول مرة · ${q.stats.n} محاولة`}</p>
       )}
@@ -430,8 +425,8 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           {thanks && <p className="q-thanks">شكرًا — وصلنا تبليغك.</p>}
         </div>
       </dialog>
-      {has && (solTxt || hintTxt) && !solOpen && (
-        <button type="button" className="q-solbtn" onClick={() => setSolOpen(true)} aria-expanded="false">الشرح</button>
+      {has && (solTxt || hintTxt) && (
+        <button type="button" className="q-solbtn" onClick={() => setSolOpen(!solOpen)} aria-expanded={solOpen}>الشرح</button>
       )}
       {solOpen && (solTxt || hintTxt) && has && (
         <section className="q-solcard" aria-label="الشرح">
@@ -483,6 +478,11 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           );
         })}
       </div>
+      {chips.length > 0 && (
+        <div className="q-chips q-chips-under">
+          {chips.map((c) => <span className="q-chip" key={c}>{c}</span>)}
+        </div>
+      )}
       {!finished && (
         <button type="button" className="q-enough" onClick={() => setStopped(true)}>كفاية كدا</button>
       )}
