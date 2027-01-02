@@ -438,3 +438,7 @@ html.q-focus .q-enough{position:fixed;inset-inline:16px;bottom:calc(14px + env(s
 .q-actions-bar .q-act[aria-pressed=true]{color:var(--gold-text);border-color:var(--gold)}
 .q-actions-bar .q-act[aria-pressed=true] svg{fill:currentColor;fill-opacity:.16}
 .q-info-line{margin:0 0 10px;font-size:12.5px;color:var(--ink3)}
+/* وضع الامتحان: نفس تنضيف شاشة الحل — خط أصغر، الباجد تحت الاختيارات */
+.pq .qtext{font-size:18px;line-height:1.75;font-weight:500}
+.qmeta-under{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}
+@media (max-width:600px){.pq .qtext{font-size:17px}}

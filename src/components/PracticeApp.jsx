@@ -20,6 +20,13 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
   const [savedQ, setSavedQ] = useState(() => { try { return JSON.parse(localStorage.getItem('halha:bm') || '[]'); } catch (e) { return []; } });
   const [infoQ, setInfoQ] = useState(null);
   const [hintQ, setHintQ] = useState(null);
+
+  // وضع التركيز: البارين يختفوا وانت بتحل/بتمتحن ويرجعوا لما تخرج.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('q-focus');
+    return () => root.classList.remove('q-focus');
+  }, []);
   // إعداد العرض: «تحت بعض» هو الافتراضي، والتبديل بقى من الإعدادات مش من هنا.
   // للجهاز، ومش بيغيّر أي حاجة في الحفظ: الإجابة بتتحفظ زي ما هي في الحالتين.
   const [layout, setLayout] = useState('stacked');
@@ -215,7 +222,6 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
               : picked === null ? '' : right ? 'إجابتك صح' : 'إجابتك مش صح، شوف الخطوات';
             return (
               <section className="pq" data-id={q.id} hidden={layout === 'one' ? i !== idx : false} key={q.id}>
-                <div className="qmeta">سؤال {ar(q.qno)}{q.paperLabel ? ' · ' + q.paperLabel : ''}</div>
                 <h2 className="qtext" {...dirProps(q.text)}>{q.text}</h2>
                 {q.img && (
                   <figure className="fig">
@@ -258,6 +264,7 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
                 ) : (
                   <p className="note">سؤال مقالي: اكتب إجابتك على ورقة قبل ما تفتح الحل.</p>
                 )}
+                <div className="qmeta qmeta-under">سؤال {ar(q.qno)}{q.paperLabel ? ' · ' + q.paperLabel : ''}</div>
                 {open && (
                   <div className="sol">
                     {q.hint && lang !== 'en' && hintQ === q.id && (
