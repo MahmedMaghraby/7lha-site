@@ -99,6 +99,34 @@ const { trackData, subStats } = JSON.parse(document.getElementById('sbData').tex
   };
 
 
+  // مفتاح الأدمن «اعرض كل الشعب» (بيتظبط من /admin/): بيفتح كل المواد على
+  // المتصفح ده. الطالب العادي المفتاح مش موجود عنده أصلاً، وبنطلب كمان إن
+  // الحساب يكون إيميل أدمن من site-flags.json — مش أي حد يكتب المفتاح.
+  var showAll = false;
+  try {
+    var flagOn = localStorage.getItem('halha:admin:allbranches') === '1';
+    var sess = JSON.parse(localStorage.getItem('halha:session') || 'null');
+    var mail = String((sess && sess.user && sess.user.email) || '').trim().toLowerCase();
+    var admins = ['mahmedmostafa970@gmail.com'];
+    if (flagOn && mail) {
+      showAll = true; // المفتاح موجود + فيه حساب مسجّل؛ التأكيد النهائي من site-flags تحت
+      fetch('/site-flags.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j) return;
+          var list2 = Array.isArray(j.adminEmails) ? j.adminEmails.slice() : [];
+          if (j.adminEmail) list2.push(j.adminEmail);
+          admins = list2.map(function (e) { return String(e).trim().toLowerCase(); }).filter(Boolean);
+          if (admins.indexOf(mail) === -1) {
+            showAll = false;
+            localStorage.removeItem('halha:admin:allbranches');
+            location.reload();
+          }
+        })
+        .catch(function () {});
+    }
+  } catch (e) {}
+
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('halha:track2') || 'null'); } catch (e) {}
   if (!saved) { renderCount(); return; }
@@ -121,6 +149,14 @@ const { trackData, subStats } = JSON.parse(document.getElementById('sbData').tex
     var st = subStats[c.getAttribute('data-slug')];
     if (!st || !(st.q > 0)) c.parentNode.removeChild(c);
   });
+
+  if (showAll) {
+    // الأدمن: كل المواد بكل الشعب، مرتّبة زي ما هي. مفيش فلترة شعبة ولا لغة.
+    var headEl = document.getElementById('sbTrackName');
+    if (headEl) headEl.textContent = 'كل المواد (عرض الأدمن)';
+    renderCount();
+    return;
+  }
 
   var cards = Array.prototype.slice.call(list.querySelectorAll('[data-slug]'));
   var bySlug = {};

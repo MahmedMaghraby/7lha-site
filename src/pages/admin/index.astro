@@ -55,6 +55,15 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     <p class="sub" id="who"></p>
   </div>
 
+  <div class="sect"><b>عرض كل الشعب</b></div>
+  <div class="sect">
+    <label style="display:flex;align-items:center;gap:10px">
+      <input id="allBranches" type="checkbox" />
+      <span>اعرض كل المواد بكل الشعب في <a href="/المواد/">صفحة المواد</a> (على المتصفح ده بس)</span>
+    </label>
+    <div class="sm">لما تقفله ترجع تشوف مواد شعبتك زي أي طالب.</div>
+  </div>
+
   <div class="sect"><b>الأرقام</b></div>
   <div id="nums" class="nums"></div>
 
@@ -182,13 +191,16 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
   // للقيمة القديمة عشان الصفحة ماتقفش.
   const ADMIN = 'mahmedmostafa970@gmail.com';
   let ADMIN_ID = '';
-  let ADMIN_EMAIL = ADMIN;
+  let ADMIN_EMAILS = [ADMIN];
   const loadAdminIdentity = () => fetch('/site-flags.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
       if (!j) return;
       if (j.adminId) ADMIN_ID = String(j.adminId).trim();
-      if (j.adminEmail) ADMIN_EMAIL = String(j.adminEmail).trim();
+      const list = Array.isArray(j.adminEmails) ? j.adminEmails.slice() : [];
+      if (j.adminEmail) list.push(j.adminEmail);
+      const clean = list.map((e) => String(e).trim().toLowerCase()).filter(Boolean);
+      if (clean.length) ADMIN_EMAILS = clean;
     })
     .catch(() => {});
   const isAdminUser = (u) => {
@@ -196,10 +208,11 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     const id = String(u.id || '').trim();
     const mail = String(u.email || '').trim().toLowerCase();
     if (ADMIN_ID && id && id === ADMIN_ID) return true;
-    if (ADMIN_EMAIL && mail && mail === ADMIN_EMAIL.toLowerCase()) return true;
+    if (mail && ADMIN_EMAILS.indexOf(mail) !== -1) return true;
     return false;
   };
   const SKEY = 'hlha-admin-session';
+  const ALL_BRANCHES_KEY = 'halha:admin:allbranches';
 
   const el = (id) => document.getElementById(id);
   const show = (id) => { el(id).hidden = false; };
@@ -267,6 +280,17 @@ const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
     show('app');
     hide('login');
     el('who').textContent = email;
+    // مفتاح «عرض كل الشعب»: بيحفظ على المتصفح ده، وصفحة المواد بتقراه.
+    const ab = el('allBranches');
+    if (ab) {
+      try { ab.checked = localStorage.getItem(ALL_BRANCHES_KEY) === '1'; } catch (e) {}
+      ab.onchange = () => {
+        try {
+          if (ab.checked) localStorage.setItem(ALL_BRANCHES_KEY, '1');
+          else localStorage.removeItem(ALL_BRANCHES_KEY);
+        } catch (e) {}
+      };
+    }
     // لو سوبابيز وقعت أو الشبكة قطعت: اللوحة تفضل ظاهرة والأرقام تفضل فاضية —
     // مش نطلّع المستخدم بره الصفحة.
     await Promise.all([numbers(), reports(), held(), codes(), payments()]).catch(() => {});

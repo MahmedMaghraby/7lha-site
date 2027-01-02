@@ -12,5 +12,9 @@
   "grade-calc": true,
   "my-plan": true,
   "my-lessons": true,
-  "encourage": true
+  "encourage": true,
+  "adminEmails": [
+    "mahmedmostafa970@gmail.com",
+    "zxcvzxcv@gmail.com"
+  ]
 }

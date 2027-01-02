@@ -21,13 +21,18 @@ import PrefsForm from '../../components/PrefsForm.astro';
   var ADMIN_KEY = 'hlha-admin-session';
   // الأدمن هو حساب محمد نفسه: نفس إيميل حساب الموقع، مفيش باسورد تاني.
   var ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
-  var ADM = { id: '', email: ADMIN_EMAIL };
+  // قايمة إيميلات الأدمن: محمد بيغيّر الأكونت من غير بناء، والقايمة بتسمح
+  // بإن الاتنين يبقوا أدمن في نفس الوقت لحد ما الجديد يتأكد.
+  var ADM = { id: '', emails: [ADMIN_EMAIL] };
   fetch('/site-flags.json', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j) return;
       if (j.adminId) ADM.id = String(j.adminId).trim();
-      if (j.adminEmail) ADM.email = String(j.adminEmail).trim();
+      var list = Array.isArray(j.adminEmails) ? j.adminEmails.slice() : [];
+      if (j.adminEmail) list.push(j.adminEmail);
+      list = list.map(function (e) { return String(e).trim().toLowerCase(); }).filter(Boolean);
+      if (list.length) ADM.emails = list;
       paint();
     })
     .catch(function () {});
@@ -43,7 +48,7 @@ import PrefsForm from '../../components/PrefsForm.astro';
     var id = String(u.id || '').trim();
     var mail = String(u.email || '').trim().toLowerCase();
     if (ADM.id && id && id === ADM.id) return true;
-    if (ADM.email && mail && mail === ADM.email.toLowerCase()) return true;
+    if (mail && ADM.emails.indexOf(mail) !== -1) return true;
     return false;
   }
   function paint() {
@@ -53,6 +58,8 @@ import PrefsForm from '../../components/PrefsForm.astro';
     who.textContent = e ? ('مسجّل دخول بحساب ' + e) : 'انت مش مسجّل دخول دلوقتي.';
     // زرار اللوحة بيظهر لحساب الأدمن بس. الحماية الحقيقية في صفحة /admin/ نفسها
     // (بتقبل إيميل الأدمن بس) وفي صلاحيات الداتابيز — الزرار مجرد اختصار.
+    var so = document.getElementById('signOutBtn');
+    if (so) so.style.display = e ? 'inline-block' : 'none';
     var adm = document.getElementById('adminBtn');
     if (adm) {
       var isAdm = isAdmin();
@@ -61,16 +68,32 @@ import PrefsForm from '../../components/PrefsForm.astro';
     }
   }
   // تفويض الدوس على المستند: بيفضل شغال حتى لو الصفحة اتغيّرت من غير إعادة تحميل.
+  // الخروج لازم يخلّي الصفحة guest بجد: الجلسة + أي بيانات حساب محفوظة محليًا.
+  // تفضيلات الجهاز (الثيم/الخط/اللغة/الشعبة/طريقة العرض) بتفضل — دي مش بتاعة الحساب.
+  var DROP_KEYS = [SITE_KEY, ADMIN_KEY, 'halha:user', 'halha:acc', 'halha:name', 'halha:bm', 'halha:clearedAt', 'halha:trialDone', 'halha:trial', 'halha:ref'];
+  var DROP_PREFIX = ['halha:p:', 'halha:q:', 'solved:'];
   document.addEventListener('click', function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest('#signOutBtn') : null;
     if (!btn) return;
     ev.preventDefault();
-    try { localStorage.removeItem(SITE_KEY); } catch (e) {}
-    try { localStorage.removeItem(ADMIN_KEY); } catch (e) {}
+    try {
+      if (window.__halhaSignOut) window.__halhaSignOut();
+      Object.keys(localStorage).forEach(function (k) {
+        var drop = DROP_KEYS.indexOf(k) !== -1;
+        if (!drop) drop = DROP_PREFIX.some(function (p) { return k.indexOf(p) === 0; });
+        if (drop) localStorage.removeItem(k);
+      });
+      sessionStorage.clear();
+    } catch (e) {}
     location.href = '/';
   });
   paint();
   document.addEventListener('astro:page-load', paint);
 })();
+</script>
+<script>
+  import { signOutEverywhere } from '../../lib/auth.js';
+  // الإلغاء على السيرفر بيبدأ قبل ما الصفحة تحوّل، والطلب ماشي بـkeepalive.
+  window.__halhaSignOut = signOutEverywhere;
 </script>
 </Base>
