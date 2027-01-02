@@ -102,6 +102,11 @@ prefetch({ prefetchAll: true, defaultStrategy: 'viewport' });
 </script>
 <div id="pendingBar" class="pendingbar" role="status" hidden>فيه إجابات لسه مش متحفظة على الجهاز — هتترفع لما النت يرجع.</div>
 <script>
+// الإظهار/الإخفاء: البناء بيحط data-vkey، وهنا بنطبّق تعديلات الأدمن الحيّة.
+import { initVisibility } from '../lib/reveal.js';
+initVisibility();
+</script>
+<script>
 import { flushPendingAttempts, pendingAttemptCount } from '../lib/stats.js';
 (function(){
   var bar=document.getElementById('pendingBar');

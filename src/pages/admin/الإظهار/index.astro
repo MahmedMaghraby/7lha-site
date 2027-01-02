@@ -1,0 +1,219 @@
+---
+// لوحة الإظهار/الإخفاء والجدولة. بتفتح لحساب الأدمن بس.
+//
+// الإعدادات بتتحفظ في Supabase في جدول `admin_settings` (مفتاح `visibility`)،
+// وبتتقرا في المتصفح على كل صفحة (`src/lib/reveal.js`) — يعني التغيير بيبان
+// للطلبة على طول من غير بناء. الملف `src/data/visibility.json` هو النسخة
+// المطبوخة وقت البناء: بيستخدمها الأدمن لو حب يثبّت الحالة في الريبو.
+import Base from '../../../layouts/Base.astro';
+import { allSubjects, chaptersOf, chapterQuestions, subjectPath } from '../../../data/index.js';
+import { BOXES } from '../../../lib/support.js';
+
+const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
+
+const catalog = [];
+for (const b of BOXES) catalog.push({ key: 'box:' + b.id, kind: 'صندوق', label: b.title, href: b.href });
+for (const s of allSubjects()) {
+  const slug = subjectPath(s.id);
+  catalog.push({ key: 'tab:chapters:' + s.id, kind: 'تاب', label: s.name + ' — شباتر', href: '/' + slug + '/' });
+  catalog.push({ key: 'tab:exam:' + s.id, kind: 'تاب', label: s.name + ' — امتحان كامل', href: '/' + slug + '/' });
+  for (const c of chaptersOf(s.id)) {
+    const list = chapterQuestions(s.id, c.id);
+    catalog.push({ key: 'chapter:' + s.id + ':' + c.id, kind: 'باب', label: s.name + ' · ' + c.name, href: '/' + slug + '/', count: list.length });
+    const seen = new Set();
+    for (const q of list) {
+      const l = String(q.lesson || '').trim();
+      if (!l || seen.has(l)) continue;
+      seen.add(l);
+      catalog.push({ key: 'lesson:' + s.id + ':' + c.id + ':' + l, kind: 'درس', label: s.name + ' · ' + c.name + ' · ' + l, href: '/' + slug + '/' });
+    }
+  }
+}
+const CATALOG = catalog;
+const TOTAL = catalog.length;
+---
+<Base title="الإظهار والجدولة — لوحة التحكم" description="إظهار وإخفاء وجدولة عناصر الموقع." path="/admin/الإظهار/" noindex={true} crumbs={[{ href: '/', label: 'المواد' }, { href: '/admin/', label: 'لوحة التحكم' }, { label: 'الإظهار والجدولة' }]}>
+<div id="gone" hidden>
+  <div class="hd"><div class="kicker">حلّها</div><h1>الصفحة دي مش متاحة</h1><p class="sub"><a href="/">كل المواد</a></p></div>
+</div>
+<div id="boot" hidden><p class="sub">بفتح اللوحة…</p></div>
+<div id="login" hidden>
+  <div class="hd"><div class="kicker">حلّها</div><h1>الإظهار والجدولة</h1><p class="sub" id="loginerr">الصفحة دي لحساب الأدمن.</p></div>
+</div>
+
+<div id="app" hidden>
+  <div class="hd">
+    <div class="kicker">لوحة التحكم</div>
+    <h1>الإظهار والجدولة</h1>
+    <p class="sub">إخفاء العنصر مش بيحذفه: الصفوف والدروس بتفضل في الداتا. لو حطيت تاريخ نزول، العنصر يظهر لوحده في التاريخ ده من غير ما تعمل أي حاجة.</p>
+  </div>
+
+  <div class="v-bar">
+    <input id="q" type="search" placeholder="دوّر باسم المادة أو الباب أو الدرس…" />
+    <select id="kind">
+      <option value="">كل الأنواع</option>
+      <option value="باب">أبواب</option>
+      <option value="درس">دروس</option>
+      <option value="تاب">تابات</option>
+      <option value="صندوق">صناديق</option>
+    </select>
+    <label class="v-chk"><input type="checkbox" id="onlyHidden" /> المخفي بس</label>
+    <span id="count" class="v-count"></span>
+  </div>
+
+  <p id="msg" class="v-msg"></p>
+  <div id="list" class="v-list"></div>
+
+  <div class="v-actions">
+    <button type="button" id="save">احفظ</button>
+    <button type="button" id="export">طلّع JSON للريبو</button>
+  </div>
+  <textarea id="out" rows="6" hidden></textarea>
+</div>
+
+<script type="application/json" id="catalog" set:html={JSON.stringify(CATALOG)}></script>
+<script>
+  import { currentUser } from '../../../lib/auth.js';
+  import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../../lib/supabase-public.js';
+  import { tfetch } from '../../../lib/net.js';
+
+  const ADMIN_EMAIL = 'mahmedmostafa970@gmail.com';
+  const SETTINGS_KEY = 'visibility';
+  const el = (id) => document.getElementById(id);
+  const show = (id) => { el(id).hidden = false; };
+  const hide = (id) => { el(id).hidden = true; };
+
+  let catalog = [];
+  try { catalog = JSON.parse(el('catalog').textContent || '[]'); } catch (e) { catalog = []; }
+  let items = {};      // { key: {hidden, releaseAt} }
+  let session = null;
+
+  const sessionOf = () => {
+    try { return JSON.parse(localStorage.getItem('halha:session') || 'null'); } catch (e) { return null; }
+  };
+  const isAdmin = (u) => !!u && String(u.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+
+  const apiGet = async () => {
+    const res = await tfetch(`${SUPABASE_URL}/rest/v1/admin_settings?key=eq.${SETTINGS_KEY}&select=value`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + (session ? session.access_token : SUPABASE_ANON_KEY) },
+      signal: (() => { try { return AbortSignal.timeout(8000); } catch (e) { return undefined; } })(),
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    const v = rows && rows[0] && rows[0].value;
+    return v && typeof v === 'object' ? v : null;
+  };
+
+  const apiSave = async () => {
+    const body = { key: SETTINGS_KEY, value: { items, updated_at: new Date().toISOString() } };
+    const res = await tfetch(`${SUPABASE_URL}/rest/v1/admin_settings`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + session.access_token,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify(body),
+      signal: (() => { try { return AbortSignal.timeout(10000); } catch (e) { return undefined; } })(),
+    });
+    return { ok: res.ok, error: res.ok ? null : (await res.text()).slice(0, 200) };
+  };
+
+  const fmt = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+  };
+
+  const rowHtml = (it) => {
+    const v = items[it.key] || {};
+    const hidden = v.hidden === true;
+    return `<div class="v-row" data-key="${it.key}">
+      <div class="v-t"><b>${it.kind}</b> ${it.label}${it.count != null ? ` <span class="v-n">${it.count} سؤال</span>` : ''}</div>
+      <label class="v-chk"><input type="checkbox" data-hide ${hidden ? 'checked' : ''}/> مخفي</label>
+      <input type="datetime-local" data-rel value="${fmt(v.releaseAt)}" />
+    </div>`;
+  };
+
+  const render = () => {
+    const q = el('q').value.trim();
+    const kind = el('kind').value;
+    const onlyHidden = el('onlyHidden').checked;
+    const rows = catalog.filter((it) => {
+      if (kind && it.kind !== kind) return false;
+      if (onlyHidden && !(items[it.key] && items[it.key].hidden)) return false;
+      if (q && !it.label.includes(q) && !it.key.includes(q)) return false;
+      return true;
+    });
+    el('list').innerHTML = rows.slice(0, 400).map(rowHtml).join('') || '<p class="sub">مفيش نتايج.</p>';
+    el('count').textContent = `${rows.length} عنصر من ${catalog.length}` + (rows.length > 400 ? ' — بيظهر أول ٤٠٠، ضيّق البحث' : '');
+  };
+
+  const readDom = () => {
+    el('list').querySelectorAll('.v-row').forEach((r) => {
+      const key = r.getAttribute('data-key');
+      const hideBox = r.querySelector('[data-hide]').checked;
+      const relVal = r.querySelector('[data-rel]').value;
+      if (!hideBox && !relVal) { delete items[key]; return; }
+      items[key] = { hidden: hideBox || !!relVal };
+      if (relVal) items[key].releaseAt = new Date(relVal).toISOString();
+      else delete items[key].releaseAt;
+    });
+  };
+
+  const boot = async () => {
+    let s = sessionOf();
+    if (!s || !s.access_token) { hide('boot'); show('gone'); return; }
+    session = s;
+    const u = currentUser();
+    if (!isAdmin(u)) { hide('boot'); show('login'); return; }
+    hide('login'); hide('gone'); show('app');
+    const live = await apiGet();
+    items = (live && live.items) || {};
+    render();
+  };
+
+  el('q').addEventListener('input', render);
+  el('kind').addEventListener('change', render);
+  el('onlyHidden').addEventListener('change', render);
+
+  el('save').addEventListener('click', async () => {
+    readDom();
+    el('msg').textContent = 'بنحفظ…';
+    const res = await apiSave();
+    el('msg').textContent = res.ok ? 'اتحفظ ✓ — التغيير باين على الموقع دلوقتي.' : 'ما اتحفظش: ' + (res.error || '');
+    render();
+  });
+
+  el('export').addEventListener('click', () => {
+    readDom();
+    const out = el('out');
+    out.hidden = false;
+    out.value = JSON.stringify({ updated_at: new Date().toISOString(), items }, null, 2);
+    out.select();
+  });
+
+  boot().catch(() => { hide('boot'); show('gone'); });
+</script>
+
+<style>
+.v-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.v-bar input[type=search]{flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit}
+.v-bar select{min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit}
+.v-chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2)}
+.v-count{font-size:13px;color:var(--ink2)}
+.v-list{display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-inline-end:4px}
+.v-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.v-t{flex:1 1 auto;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.v-t b{font-weight:700;color:var(--ink2);margin-inline-end:6px;font-size:12.5px}
+.v-n{font-size:12px;color:var(--ink2)}
+.v-row input[type=datetime-local]{min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:inherit;font-size:13px}
+.v-actions{display:flex;gap:10px;margin:14px 0 8px}
+.v-actions button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.v-actions button#export{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.v-msg{font-size:14px;color:var(--ink2);min-height:20px}
+#out{width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;font-family:ui-monospace,monospace;font-size:12px;direction:ltr}
+</style>

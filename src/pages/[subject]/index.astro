@@ -1,6 +1,7 @@
 ---
 import { isEnglishSubject } from '../../lib/subject-lang.js';
 import Quiet from '../../layouts/Quiet.astro';
+import { vSkip, vProps } from '../../lib/visibility.js';
 import { num, qWord, allSubjects, subjectInfo, chaptersOf, chapterQuestions, papersOf, paperQuestions, paperOf, questionsOf, paperCleanLabel, paperGroup, paperTabLabel, paperSortKey, practiceUrl, ar, subjectUrl, chapterUrl, paperUrl, unitWord, subjectPath, gradeShort } from '../../data/index.js';
 import partMap from '../../data/part-map.json';
 
@@ -89,17 +90,17 @@ const lessonsOf = (list) => {
 <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(chapters.length, sid)} {unitWord(sid, true)} · {num(qs.length, sid)} {qWord(sid)}</p>
 
 <div class="q-seg" role="tablist" aria-label={isEn ? 'Practice mode' : 'طريقة الحل'}>
-  <button type="button" role="tab" aria-selected="true" data-panel="ch">{isEn ? unitWord(sid, true) : 'شباتر'}</button>
-  <button type="button" role="tab" aria-selected="false" data-panel="ex">{isEn ? 'Full exam' : 'امتحان كامل'}</button>
+  <button type="button" role="tab" aria-selected="true" data-panel="ch" {...vProps('tab:chapters:' + sid)}>{isEn ? unitWord(sid, true) : 'شباتر'}</button>
+  <button type="button" role="tab" aria-selected="false" data-panel="ex" {...vProps('tab:exam:' + sid)}>{isEn ? 'Full exam' : 'امتحان كامل'}</button>
 </div>
 
 <section class="q-panel" id="panel-ch" role="tabpanel">
   <div id="chapters">
-{chapters.map((c) => {
+{chapters.filter((c) => !vSkip('chapter:' + sid + ':' + c.id)).map((c) => {
   const list = chapterQuestions(sid, c.id);
   const lessons = lessonsOf(list);
   return (
-    <div class="q-acc" data-acc>
+    <div class="q-acc" data-acc {...vProps('chapter:' + sid + ':' + c.id)}>
       <button class="q-row" type="button" aria-expanded="false">
         <span class="q-n">{num(c.id, sid)}</span>
         <span class="q-t">{c.name}</span>
@@ -125,7 +126,7 @@ const lessonsOf = (list) => {
                       ? practiceUrl(sid, c) + '?lesson=' + encodeURIComponent(g.lessonNo)
                       : practiceUrl(sid, c);
                     return (
-                      <div class="q-unit">
+                      <div class="q-unit" {...vProps('unit:' + sid + ':' + c.id + ':' + (g.lessonNo || g.lesson))}>
                         <a class="q-part" href={unitHref}>
                           <span class="q-part-t">{g.lesson}</span>
                           <span class="q-m">{n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : num(n, sid)}</span>
@@ -148,7 +149,7 @@ const lessonsOf = (list) => {
             })() : lessons.length > 0 ? lessons.map((l, i) => (
               <>
                 {l.group && l.group !== (lessons[i - 1] || {}).group ? <p class="q-lgroup">{l.group}</p> : null}
-                <label class="q-lesson">
+                <label class="q-lesson" {...vProps('lesson:' + sid + ':' + c.id + ':' + l.key)}>
                   <input type="checkbox" value={l.key} data-lesson />
                   <span>{l.title}</span>
                   <span class="q-m">{num(list.filter((q) => lkeyOf(q.lesson) === l.key).length, sid)}</span>

@@ -613,3 +613,6 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 .q-act.is-on svg{fill:currentColor;fill-opacity:.22}
 /* خط السؤال: خطوة أوضح لتحت — ١٧px موبايل / ١٩px ديسكتوب، ووزن ٥٠٠ مش ٦٠٠ */
 @media (min-width:760px){.qc-q{font-size:19px}}
+
+.v-new{display:inline-flex;align-items:center;margin:4px 0 0;padding:3px 10px;border-radius:999px;background:#0B6653;color:#fff;font-size:11.5px;font-weight:700;line-height:1.6;white-space:nowrap}
+[data-vkey][hidden]{display:none !important}
