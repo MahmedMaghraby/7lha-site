@@ -21,6 +21,13 @@ export default function PracticeApp({ questions, storageKey, chapterHref, chapte
   const [infoQ, setInfoQ] = useState(null);
   const [hintQ, setHintQ] = useState(null);
 
+  // شريط الأرقام بيتسحب أفقيًا، وبيزحف لوحده لحد السؤال الحالي.
+  useEffect(() => {
+    const bar = document.querySelector('.q-dots');
+    const now = bar && bar.querySelector('[aria-current="true"]');
+    if (bar && now) bar.scrollTo({ left: now.offsetLeft - bar.clientWidth / 2 + now.clientWidth / 2, behavior: 'smooth' });
+  }, [state.pos, layout]);
+
   // وضع التركيز: البارين يختفوا وانت بتحل/بتمتحن ويرجعوا لما تخرج.
   useEffect(() => {
     const root = document.documentElement;
