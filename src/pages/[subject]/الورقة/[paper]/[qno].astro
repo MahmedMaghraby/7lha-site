@@ -863,8 +863,11 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
      ١٦px بيخلي الكارت ٣٥٨px — نفس عرض كارت شاشة الامتحان. */
   /* specificity أعلى من .q-main في quiet.css: الاتنين بنفس الوزن والترتيب بيحسم،
      فالقاعدة القديمة كانت بتكسب والكارت يفضل ٣١٠. */
-  .q-main.q-narrow, .q-main { padding-top: 0; padding-inline: 16px; }
-  .q-main.q-narrow { padding-inline: 16px; }
+  /* صفر: الحاوية الأم (app-main-inner) عرضها ٣٥٨ وفيها هامش ١٦ من برّه أصلاً،
+     فالكارت بيبقى من ١٦ لـ٣٧٤ على شاشة ٣٩٠ — نفس كارت الامتحان بالظبط.
+     الكلاس ده مستخدم في صفحة السؤال بس (اتأكدت: مفيش صفحة تانية بتستخدمه). */
+  .q-main.q-narrow, .q-main { padding-top: 0; padding-inline: 0; }
+  .q-main.q-narrow { padding-inline: 0; }
   /* الشريط اللي فوق السؤال: سهم الرجوع بس، من غير مساحة زيادة */
   .qc-head {
     padding: 0 2px;
