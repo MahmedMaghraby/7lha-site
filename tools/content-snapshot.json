@@ -48465,9 +48465,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q25f9dd6de0c4"
   },
   {
@@ -48601,9 +48601,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q1c8a0c6823c2"
   },
   {
@@ -48737,9 +48737,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q29dae8a5a868"
   },
   {
@@ -64751,9 +64751,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qb39882725ecd"
   },
   {
@@ -64887,9 +64887,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q7b84dc32f5c2"
   },
   {
@@ -65023,9 +65023,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q6a8094883180"
   },
   {
@@ -71837,9 +71837,9 @@
    ],
    "image": "",
    "image_alt": "كرتان كتلتاهما ٧ و٥ كجم تتحركان في اتجاهين متضادين وتلتحمان بعد التصادم، والمطلوب السرعة المشتركة.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | provenance_not_recorded",
    "qid": "q07ebf147fb6e"
   },
   {
@@ -71875,9 +71875,9 @@
    ],
    "image": "/figures/applied_math_2023_dynamics-09.webp?v=6776c899e9",
    "image_alt": "شكل يوضح جسمًا (أ) يسقط من أعلى وجسمًا (ب) يُقذف لأعلى من سطح الأرض.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | provenance_not_recorded",
    "qid": "q8bc6898442ea"
   },
   {
@@ -95191,9 +95191,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ورقة الدور الثاني ٢٠٢١ (٦٠ سؤالًا موضوعيًا). راجع الوكيل الستين بنفسه: وافق ٥٦، وأكمل #٩ و#٣٧، واستبعد #٢٢ و#٤٤ و#٦٠ لأسباب مكتوبة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ورقة الدور الثاني ٢٠٢١ (٦٠ سؤالًا موضوعيًا). راجع الوكيل الستين بنفسه: وافق ٥٦، وأكمل #٩ و#٣٧، واستبعد #٢٢ و#٤٤ و#٦٠ لأسباب مكتوبة.",
    "qid": "q5951e3ad4b6c-2"
   },
   {
@@ -100131,9 +100131,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "النموذج الاسترشادي ٢٠٢٣ (٦٠ سؤالًا: ٥٦ موضوعيًا + ٣ مقالية + سؤال مفقود). راجع الوكيل الستين بنفسه: وافق ٤٢ على إجابة المصدر، وأكمل ١٣ (#٤، #١٧، #٢٥، #٢٧، #٢٨، #٣٥، #٤١، #٤٣، #٤٨، #٥٠، #٥١، #٥٦، #٥٩)، واستبعد #٣٦ و#٦٠ لسببين مكتوبين.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | النموذج الاسترشادي ٢٠٢٣ (٦٠ سؤالًا: ٥٦ موضوعيًا + ٣ مقالية + سؤال مفقود). راجع الوكيل الستين بنفسه: وافق ٤٢ على إجابة المصدر، وأكمل ١٣ (#٤، #١٧، #٢٥، #٢٧، #٢٨، #٣٥، #٤١، #٤٣، #٤٨، #٥٠، #٥١، #٥٦، #٥٩)، واستبعد #٣٦ و#٦٠ لسببين مكتوبين.",
    "qid": "q8a7c1b16907e"
   },
   {
@@ -100403,9 +100403,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "النموذج الاسترشادي ٢٠٢٣ (٦٠ سؤالًا: ٥٦ موضوعيًا + ٣ مقالية + سؤال مفقود). راجع الوكيل الستين بنفسه: وافق ٤٢ على إجابة المصدر، وأكمل ١٣ (#٤، #١٧، #٢٥، #٢٧، #٢٨، #٣٥، #٤١، #٤٣، #٤٨، #٥٠، #٥١، #٥٦، #٥٩)، واستبعد #٣٦ و#٦٠ لسببين مكتوبين.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | النموذج الاسترشادي ٢٠٢٣ (٦٠ سؤالًا: ٥٦ موضوعيًا + ٣ مقالية + سؤال مفقود). راجع الوكيل الستين بنفسه: وافق ٤٢ على إجابة المصدر، وأكمل ١٣ (#٤، #١٧، #٢٥، #٢٧، #٢٨، #٣٥، #٤١، #٤٣، #٤٨، #٥٠، #٥١، #٥٦، #٥٩)، واستبعد #٣٦ و#٦٠ لسببين مكتوبين.",
    "qid": "qad45214d26b7"
   },
   {
@@ -105738,9 +105738,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ورقة الدور الثاني ٢٠٢٣ (٥٥ سؤالًا: ٥١ موضوعيًا + ٤ مقالية). راجع الوكيل الخمسة والخمسين بنفسه: وافق ٤٩ على إجابة المصدر، وأكمل #٢٣، واستبعد #٢١ و#٥٥ لسببين مكتوبين.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ورقة الدور الثاني ٢٠٢٣ (٥٥ سؤالًا: ٥١ موضوعيًا + ٤ مقالية). راجع الوكيل الخمسة والخمسين بنفسه: وافق ٤٩ على إجابة المصدر، وأكمل #٢٣، واستبعد #٢١ و#٥٥ لسببين مكتوبين.",
    "qid": "q4db7aec7ffea-2"
   },
   {
@@ -105908,9 +105908,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ورقة الدور الثاني ٢٠٢٣ (٥٥ سؤالًا: ٥١ موضوعيًا + ٤ مقالية). راجع الوكيل الخمسة والخمسين بنفسه: وافق ٤٩ على إجابة المصدر، وأكمل #٢٣، واستبعد #٢١ و#٥٥ لسببين مكتوبين.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ورقة الدور الثاني ٢٠٢٣ (٥٥ سؤالًا: ٥١ موضوعيًا + ٤ مقالية). راجع الوكيل الخمسة والخمسين بنفسه: وافق ٤٩ على إجابة المصدر، وأكمل #٢٣، واستبعد #٢١ و#٥٥ لسببين مكتوبين.",
    "qid": "qf9b956a6ee07-2"
   },
   {
@@ -142911,9 +142911,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": " — الكتاب المدرسي — اللغة العربية — ص.149",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا |  — الكتاب المدرسي — اللغة العربية — ص.149",
    "qid": "q6c352fc05107"
   },
   {
@@ -156064,9 +156064,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة ٢٠٢٦/٢٠٢٧ — ص١٨٢ — بناء المضارع (PDF ١٨٧)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب الوزارة ٢٠٢٦/٢٠٢٧ — ص١٨٢ — بناء المضارع (PDF ١٨٧)",
    "qid": "q6a9531646b72"
   },
   {
@@ -220735,9 +220735,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q1b20bfa72b8d"
   },
   {
@@ -220803,9 +220803,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q4e57f7abe3f4-2"
   },
   {
@@ -220837,9 +220837,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q6ffcbb21cf6e-2"
   },
   {
@@ -220905,9 +220905,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q40ccd6a5185b-2"
   },
   {
@@ -220939,9 +220939,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q9e82a21abc18"
   },
   {
@@ -220973,9 +220973,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q4f2229034e43"
   },
   {
@@ -221075,9 +221075,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q3c07aa9e71ef-2"
   },
   {
@@ -221244,9 +221244,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "qd7ed4ef0a31e-2"
   },
   {
@@ -221278,9 +221278,9 @@
    "key_terms": [],
    "image": "/figures/biology_en_2025_guidance-89.png?v=db4cf879c0",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "note: الإجابة منقولة من مفتاح الورقة الأصلية.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | note: الإجابة منقولة من مفتاح الورقة الأصلية.",
    "qid": "qa6d6c294a84b-2"
   },
   {
@@ -221380,9 +221380,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "qbb191dd39f57-2"
   },
   {
@@ -221481,9 +221481,9 @@
    "key_terms": [],
    "image": "/figures/biology_en_2025_guidance-95.png?v=1b003375f9",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q6c81f6f9197b-2"
   },
   {
@@ -221515,9 +221515,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q5895a7bc6c6a-2"
   },
   {
@@ -221549,9 +221549,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "qf975f776722a-2"
   },
   {
@@ -221583,9 +221583,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q459acb520b45-2"
   },
   {
@@ -221617,9 +221617,9 @@
    "key_terms": [],
    "image": "/figures/biology_en_2025_guidance-99.png?v=ce1c5790da",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "qfe832623213f-2"
   },
   {
@@ -221685,9 +221685,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q77b150493a5b-2"
   },
   {
@@ -221719,9 +221719,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q6d563e0ce42f-2"
   },
   {
@@ -221753,9 +221753,9 @@
    "key_terms": [],
    "image": "/figures/biology_en_2025_guidance-103.png?v=3791e01d61",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q11aeb59f7e69"
   },
   {
@@ -221787,9 +221787,9 @@
    "key_terms": [],
    "image": "/figures/biology_en_2025_guidance-104.png?v=77e8b083b3",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q77f9a7b2fa85-2"
   },
   {
@@ -221855,9 +221855,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "qeaeea004b7a5-2"
   },
   {
@@ -221990,9 +221990,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "q33462451d4d3"
   },
   {
@@ -222058,9 +222058,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "in-PDF answer key (page 47-57)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | in-PDF answer key (page 47-57)",
    "qid": "qec38f6e1b9c3"
   },
   {
@@ -274416,9 +274416,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "مفتاح الإجابة المطبوع — chem-2021-first-session.pdf (شرح المفتاح: الإلكترونات تغادر القطب (A) فهو الأنود وتتأكسد ذراته، الخلية جلفانية ويزداد تركيز محلول (A))",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | مفتاح الإجابة المطبوع — chem-2021-first-session.pdf (شرح المفتاح: الإلكترونات تغادر القطب (A) فهو الأنود وتتأكسد ذراته، الخلية جلفانية ويزداد تركيز محلول (A))",
    "qid": "q03420e9a1325"
   },
   {
@@ -274688,9 +274688,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "مفتاح الإجابة المطبوع — chem-2021-first-session.pdf (شرح المفتاح: A جهد أكسدة 0.409 V وB جهد أكسدة −0.8 V، فالأنود A، وemf = 0.409 + 0.8 = 1.209 V)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | مفتاح الإجابة المطبوع — chem-2021-first-session.pdf (شرح المفتاح: A جهد أكسدة 0.409 V وB جهد أكسدة −0.8 V، فالأنود A، وemf = 0.409 + 0.8 = 1.209 V)",
    "qid": "qb63aab1218f7"
   },
   {
@@ -300249,9 +300249,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "needs_review:model_answer_textbook | [book_exercise: تقويم الكتاب — باب ٤] [book_page: PDF 101-103] [model_answer: من الكتاب المدرسي]",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | needs_review:model_answer_textbook | [book_exercise: تقويم الكتاب — باب ٤] [book_page: PDF 101-103] [model_answer: من الكتاب المدرسي]",
    "printed_number": null,
    "part": null,
    "needs_figure": false,
@@ -302553,9 +302553,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "needs_review:model_answer_textbook | [book_exercise: تقويم الكتاب — باب ٥، ص ١٤١] [model_answer: من الكتاب المدرسي]",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | needs_review:model_answer_textbook | [book_exercise: تقويم الكتاب — باب ٥، ص ١٤١] [model_answer: من الكتاب المدرسي]",
    "printed_number": null,
    "part": null,
    "needs_figure": false,
@@ -312045,9 +312045,9 @@
    ],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
    "qid": "q760098133951"
   },
   {
@@ -315353,9 +315353,9 @@
    ],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
    "qid": "q22ac98fe5c5e"
   },
   {
@@ -315389,9 +315389,9 @@
    ],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
    "qid": "q650d8882bf56"
   },
   {
@@ -322323,9 +322323,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q0e3a2905b5e5"
   },
   {
@@ -322357,9 +322357,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "qe5267818de34"
   },
   {
@@ -322527,9 +322527,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "qff46b5eaffe4"
   },
   {
@@ -325433,9 +325433,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q26838b3ec433"
   },
   {
@@ -325467,9 +325467,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q9344cf5d7397"
   },
   {
@@ -325535,9 +325535,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "qf992d9313ad0"
   },
   {
@@ -325705,9 +325705,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "qcf849768f8cb"
   },
   {
@@ -325875,9 +325875,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q81422cb81278"
   },
   {
@@ -325909,9 +325909,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q0f561b647e01"
   },
   {
@@ -325943,9 +325943,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q84975315de68"
   },
   {
@@ -325977,9 +325977,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q08abbb21868b"
   },
   {
@@ -326045,9 +326045,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q8e6573ef78e9"
   },
   {
@@ -326079,9 +326079,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "note: الإجابة منقولة من صفحة الإجابات المطبوعة في آخر الورقة الأصلية.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | note: الإجابة منقولة من صفحة الإجابات المطبوعة في آخر الورقة الأصلية.",
    "qid": "qeeda2498752b"
   },
   {
@@ -326147,9 +326147,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
    "qid": "q23c0c1d9d24a"
   },
   {
@@ -419755,9 +419755,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
    "qid": "qd3ef64d263de-2"
   },
   {
@@ -419789,9 +419789,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
    "qid": "qd3ef64d263de-3"
   },
   {
@@ -419823,9 +419823,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
    "qid": "qd3ef64d263de-4"
   },
   {
@@ -419857,9 +419857,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | source: كتاب الوزارة — English as a Second Foreign Language, First Term, Grade 12 (2026/2027), Unit 3 | url: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf | ministry_key: مفيش ورقة امتحان وزارية منشورة للغة الثانية؛ السؤال والإجابة من نص الكتاب وقواعده | checked: كل إجابة مطابقة لنص الدرس أو لقاعدة الوحدة",
    "qid": "qd3ef64d263de-5"
   },
   {
@@ -448961,9 +448961,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (j)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (j)",
    "qid": "q6fb5ec5b1ef2"
   },
   {
@@ -448995,9 +448995,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (n)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (n)",
    "qid": "q3d8b8fd8fe9d"
   },
   {
@@ -449029,9 +449029,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (k)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (k)",
    "qid": "q124fa3972967"
   },
   {
@@ -449063,9 +449063,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (l)",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب اللغة الفرنسية (لغة أولى) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ (Champion 3)، Cahier d'exercices، Leçon 4 « Quelle époque ! »، p.17، Ex. 1، البند (l)",
    "qid": "qcbf0ec8a24b3"
   },
   {
@@ -463173,9 +463173,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
    "qid": "q38e5c1b872df"
   },
   {
@@ -463207,9 +463207,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
    "qid": "qf598c9fc97c9"
   },
   {
@@ -463241,9 +463241,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
    "qid": "q36428ec69f4a"
   },
   {
@@ -463275,9 +463275,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | تدريبات من الكتاب المدرسي «Français LV1 — partie 2» (الوحدة ٢، الدرس ٣: Ville idéale)، ص.٧-١٤ و٦٦-٦٨. مفيش كتاب تقييمات وزارة منشور لجزء ٢، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب. | type: book_question",
    "qid": "q32584a20540b"
   },
   {
@@ -498465,9 +498465,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "مهمة منزل — Période 1 (Tâche à domicile) · ص ٨-١٠ · الوحدة ١ / الدرس ٢ «Les aliments et les boissons» — ورقة الأسبوع ٣: قراءة + مفردات (فواكه/خضار) + تصريف وأمر. بدون مفتاح رسمي.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | مهمة منزل — Période 1 (Tâche à domicile) · ص ٨-١٠ · الوحدة ١ / الدرس ٢ «Les aliments et les boissons» — ورقة الأسبوع ٣: قراءة + مفردات (فواكه/خضار) + تصريف وأمر. بدون مفتاح رسمي.",
    "qid": "qc295bd7abc16"
   },
   {
@@ -501525,9 +501525,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "مهمة منزل — Période 1 (Tâche à domicile) · ص ٣٥-٣٧ · الوحدة ٢ / الدرس ٣ «Les vêtements et les saisons» — ورقة الأسبوع ١٣: قراءة + تصنيف اللبس حسب الفصول + صفات الاستفهام. بدون مفتاح رسمي.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | مهمة منزل — Période 1 (Tâche à domicile) · ص ٣٥-٣٧ · الوحدة ٢ / الدرس ٣ «Les vêtements et les saisons» — ورقة الأسبوع ١٣: قراءة + تصنيف اللبس حسب الفصول + صفات الاستفهام. بدون مفتاح رسمي.",
    "qid": "q8f95dd4682dd"
   },
   {
@@ -501559,9 +501559,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "مهمة منزل — Période 1 (Tâche à domicile) · ص ٣٥-٣٧ · الوحدة ٢ / الدرس ٣ «Les vêtements et les saisons» — ورقة الأسبوع ١٣: قراءة + تصنيف اللبس حسب الفصول + صفات الاستفهام. بدون مفتاح رسمي.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | مهمة منزل — Période 1 (Tâche à domicile) · ص ٣٥-٣٧ · الوحدة ٢ / الدرس ٣ «Les vêtements et les saisons» — ورقة الأسبوع ١٣: قراءة + تصنيف اللبس حسب الفصول + صفات الاستفهام. بدون مفتاح رسمي.",
    "qid": "q58b10f307ddc"
   },
   {
@@ -589399,9 +589399,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "وزارة التربية والتعليم — «Leistungsaufgaben und Bewertung», Deutsch LV2, Baccalauréat Égyptien 2ème année secondaire, Première partie، ص.٤٠-٤٤. الورقة منشورة بدون مفتاح إجابة رسمي؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الورقة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | وزارة التربية والتعليم — «Leistungsaufgaben und Bewertung», Deutsch LV2, Baccalauréat Égyptien 2ème année secondaire, Première partie، ص.٤٠-٤٤. الورقة منشورة بدون مفتاح إجابة رسمي؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الورقة.",
    "qid": "q69c43e50e793-2"
   },
   {
@@ -594771,9 +594771,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "وزارة التربية والتعليم — «Leistungsaufgaben und Bewertung», Deutsch LV2, Baccalauréat Égyptien 2ème année secondaire, Première partie، ص.٦٢-٦٥. الورقة منشورة بدون مفتاح إجابة رسمي؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الورقة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | وزارة التربية والتعليم — «Leistungsaufgaben und Bewertung», Deutsch LV2, Baccalauréat Égyptien 2ème année secondaire, Première partie، ص.٦٢-٦٥. الورقة منشورة بدون مفتاح إجابة رسمي؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الورقة.",
    "qid": "qddc1b3eedf22"
   },
   {
@@ -601673,9 +601673,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "وزارة التربية والتعليم — «Leistungsaufgaben und Bewertung», Deutsch LV2, Baccalauréat Égyptien 2ème année secondaire, Première partie، ص.٨٥-٨٩. الورقة منشورة بدون مفتاح إجابة رسمي؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الورقة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | وزارة التربية والتعليم — «Leistungsaufgaben und Bewertung», Deutsch LV2, Baccalauréat Égyptien 2ème année secondaire, Première partie، ص.٨٥-٨٩. الورقة منشورة بدون مفتاح إجابة رسمي؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الورقة.",
    "qid": "q774f2c7f6732"
   },
   {
@@ -603339,9 +603339,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "تدريبات من الكتاب المدرسي «Dabei! A1.2 — Kursbuch (Deutsch LV2)» (كتاب الوزارة، طبعة Hueber)، ص.٣٧-٥٢. مفيش كتاب تقييمات وزارة منشور لـ Modul 7 و 8 (جرّبنا Assessments-2 وكل صيغ الاسم: 404)، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | تدريبات من الكتاب المدرسي «Dabei! A1.2 — Kursbuch (Deutsch LV2)» (كتاب الوزارة، طبعة Hueber)، ص.٣٧-٥٢. مفيش كتاب تقييمات وزارة منشور لـ Modul 7 و 8 (جرّبنا Assessments-2 وكل صيغ الاسم: 404)، فالصفحة دي تدريبات كتاب مش ورقة امتحان رسمية؛ الإجابة مكتوبة عندنا ومُراجَعة على نص الكتاب.",
    "qid": "qb4d2e57902c2"
   },
   {
@@ -609740,9 +609740,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "official_printed_model_in_pdf",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | official_printed_model_in_pdf",
    "qid": "qe40ece840c70-2"
   },
   {
@@ -610112,9 +610112,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "official_printed_model_in_pdf",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | official_printed_model_in_pdf",
    "qid": "q18d55ea73e89-2"
   },
   {
@@ -632465,9 +632465,9 @@
    ],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
    "qid": "q9fb9d3f370a3"
   },
   {
@@ -659955,9 +659955,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ص ٥٨-٦٠ · الأسبوع ١١ — الوحدة ٢، نهاية الدرس ٤: الهوايات والرياضة، الدعوة والقبول، حروف الجر مع المدن والبلاد. بدون مفتاح رسمي؛ مرجع القواعد: كتاب الطالب ص ٦٥-٧٢.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ص ٥٨-٦٠ · الأسبوع ١١ — الوحدة ٢، نهاية الدرس ٤: الهوايات والرياضة، الدعوة والقبول، حروف الجر مع المدن والبلاد. بدون مفتاح رسمي؛ مرجع القواعد: كتاب الطالب ص ٦٥-٧٢.",
    "qid": "qac9629511f49"
   },
   {
@@ -661927,9 +661927,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "[book_exercise: Italy-L2-EB-Assessments-1.txt — الأسبوع ١٣ — بند II «Scrivete la domanda adatta alla risposta»، بند ١] [model_answer: من الكتاب المدرسي] | تصحيح ٣١/١٢: كان صف بديل (placeholder) بنص بند المتاحف وإجابة عشوائية؛ اتعاد بناؤه من المصدر — النص والإجابة من الكتاب.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | [book_exercise: Italy-L2-EB-Assessments-1.txt — الأسبوع ١٣ — بند II «Scrivete la domanda adatta alla risposta»، بند ١] [model_answer: من الكتاب المدرسي] | تصحيح ٣١/١٢: كان صف بديل (placeholder) بنص بند المتاحف وإجابة عشوائية؛ اتعاد بناؤه من المصدر — النص والإجابة من الكتاب.",
    "qid": "qcb2b72d47345-2"
   },
   {
@@ -672399,9 +672399,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
    "qid": "q6862a4ae6848"
   },
   {
@@ -672433,9 +672433,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
    "qid": "q0f215ea51f89"
   },
   {
@@ -672467,9 +672467,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
    "qid": "q513fc5814a5b"
   },
   {
@@ -672501,9 +672501,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب الطالب — اللغة الإنجليزية، الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، الترم الثاني، الوحدة ١١ Literature — Vocabulary — Lesson 1، ص.٢٢٤",
    "qid": "qdc2e80883345"
   },
   {
@@ -708228,9 +708228,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "كتاب اللغة الفرنسية (لغة ثانية) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، Cahier d'exercices، Leçon 1 « Dire ce qu'on sait faire » ص.٩٦-٩٧",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | كتاب اللغة الفرنسية (لغة ثانية) — الصف الثالث الثانوي ٢٠٢٦/٢٠٢٧، Cahier d'exercices، Leçon 1 « Dire ce qu'on sait faire » ص.٩٦-٩٧",
    "qid": "qc1eea0562aa3"
   },
   {
@@ -730325,9 +730325,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q47bb250302ef"
   },
   {
@@ -738961,9 +738961,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qf7a4536b2689"
   },
   {
@@ -740355,9 +740355,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q3e1a2e9f9790"
   },
   {
@@ -742565,9 +742565,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qec7721abc71a"
   },
   {
@@ -743007,9 +743007,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qcf2660013d26"
   },
   {
@@ -748447,9 +748447,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q28c024441708"
   },
   {
@@ -754805,9 +754805,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qb46f5c0be60b"
   },
   {
@@ -756403,9 +756403,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qa4d119e1452a"
   },
   {
@@ -776634,9 +776634,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q13228b93586c"
   },
   {
@@ -782960,9 +782960,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qb5f1df7ac112"
   },
   {
@@ -782994,9 +782994,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q9cc6a2b2b5f5"
   },
   {
@@ -783028,9 +783028,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q7e72e9058465"
   },
   {
@@ -793949,9 +793949,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qac512a13f54a"
   },
   {
@@ -795581,9 +795581,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qb03ac4642cde"
   },
   {
@@ -796737,9 +796737,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "qf70efb438c52"
   },
   {
@@ -848335,9 +848335,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.48 — التقييم الأسبوعي المجموعة (أ) س.2؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set A) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي. فرق بين النسختين: الورقة الإنجليزية تختار g = GM/r² لأن نصها لا يذكر «فوق سطح الأرض»، والعربي يذكرها فالإجابة (ب)؛ أُدخل النص العربي وإجابته ولم يُنقل اختيار النسخة الإنجليزية.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.48 — التقييم الأسبوعي المجموعة (أ) س.2؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set A) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي. فرق بين النسختين: الورقة الإنجليزية تختار g = GM/r² لأن نصها لا يذكر «فوق سطح الأرض»، والعربي يذكرها فالإجابة (ب)؛ أُدخل النص العربي وإجابته ولم يُنقل اختيار النسخة الإنجليزية.",
    "qid": "qb2080a7997f3"
   },
   {
@@ -848711,9 +848711,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4 | الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4 | الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
    "qid": "q09fc51911397-2",
    "answer_source_type": "textbook"
   },
@@ -850176,9 +850176,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1 | الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1 | الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
    "qid": "qb6483eb083da",
    "answer_source_type": "textbook"
   },
@@ -850382,9 +850382,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.52 — الأداءات المنزلية (2) س.2؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.52 — الأداءات المنزلية (2) س.2؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
    "qid": "q92ed53a4d21c"
   },
   {
@@ -850756,9 +850756,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.57 — التقييم الأسبوعي المجموعة (ب) س.1؛ يطابق ورقة الأسبوع ١٢ في المادة الإنجليزية (physics_bac2_en — Set B) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.57 — التقييم الأسبوعي المجموعة (ب) س.1؛ يطابق ورقة الأسبوع ١٢ في المادة الإنجليزية (physics_bac2_en — Set B) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
    "qid": "qaea3c730a46c"
   },
   {
@@ -851232,9 +851232,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.55 — الأداءات الصفية (2) س.3 (مرقّم في الورقة بين قوسين [3])؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني)، والسؤال مترجم عنه.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.55 — الأداءات الصفية (2) س.3 (مرقّم في الورقة بين قوسين [3])؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني)، والسؤال مترجم عنه.",
    "qid": "qe3d28fc74ba4-2"
   },
   {
@@ -851471,9 +851471,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.55 — الأداءات المنزلية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني)، والسؤال مترجم عنه.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.55 — الأداءات المنزلية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني)، والسؤال مترجم عنه.",
    "qid": "q60cca871b0ff-2"
   },
   {
@@ -851709,9 +851709,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.56 — الأداءات المنزلية (2) س.2؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني)، والسؤال مترجم عنه.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.56 — الأداءات المنزلية (2) س.2؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني)، والسؤال مترجم عنه.",
    "qid": "q2848a9674b96"
   },
   {
@@ -857836,9 +857836,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — مراجعة الأسبوع ١٥ — ص.٨٧",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — مراجعة الأسبوع ١٥ — ص.٨٧",
    "qid": "qde133f6b422d-2"
   },
   {
@@ -860562,9 +860562,9 @@
    "key_terms": [],
    "image": "/figures/physics_bac2_week-4-c-6.webp?v=8872fe5f5d",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | agent_written_book_referenced",
    "qid": "q9ec84331bbe6-2"
   },
   {
@@ -861650,9 +861650,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.24 — المجموعة (ج) س.2؛ مطابق لورقة physics_bac2_en (أسبوع ٥ — Set C) س.2 ومترجم عنها.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.24 — المجموعة (ج) س.2؛ مطابق لورقة physics_bac2_en (أسبوع ٥ — Set C) س.2 ومترجم عنها.",
    "qid": "q82a3b7779af5"
   },
   {
@@ -862160,9 +862160,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-assess-1.webp?v=e314a12b0d",
    "image_alt": "كرة بيسبول تتحرك نحو مضرب في اتجاه، وبعد الضرب تتحرك في الاتجاه المعاكس، مع سهمين متعاكسين يوضحان قبل الضرب وبعده.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.30 — التقييم الأسبوعي المجموعة (أ) س.1؛ مقابلها في physics_bac2_en (أسبوع ٦ — Set A) س.1 بكتلة 0.15 kg ودفع 7.5 N·s مع نفس البدائل الأربعة. اختلاف بين النسختين: الكتلة في العربي 0.060 kg والإنجليزي 0.15 kg، وبالتالي الإجابة الصحيحة مختلفة (3.0 N·s مقابل 7.5 N·s)؛ أُدخل نص الكتاب العربي كما هو، والفرق مسجّل ولم يُدخل.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي ص.30 — التقييم الأسبوعي المجموعة (أ) س.1؛ مقابلها في physics_bac2_en (أسبوع ٦ — Set A) س.1 بكتلة 0.15 kg ودفع 7.5 N·s مع نفس البدائل الأربعة. اختلاف بين النسختين: الكتلة في العربي 0.060 kg والإنجليزي 0.15 kg، وبالتالي الإجابة الصحيحة مختلفة (3.0 N·s مقابل 7.5 N·s)؛ أُدخل نص الكتاب العربي كما هو، والفرق مسجّل ولم يُدخل.",
    "qid": "q1f15be047d25"
   },
   {
@@ -862365,9 +862365,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-assess-2-3.webp?v=8eba374d13",
    "image_alt": "جسم A كتلته 0.40 kg يتحرك بسرعة 6.0 m·s⁻¹ وجسم B كتلته 0.80 kg يتحرك في الاتجاه نفسه بسرعة 1.5 m·s⁻¹، وبعد التصادم ينحرف A بزاوية 53° أعلى الخط و B بزاوية 30° أسفله.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.32 — التقييم الأسبوعي المجموعة (ب) س.3؛ مطابق لورقة physics_bac2_en (أسبوع ٦ — Set B) س.3 ومترجم عنها.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي ص.32 — التقييم الأسبوعي المجموعة (ب) س.3؛ مطابق لورقة physics_bac2_en (أسبوع ٦ — Set B) س.3 ومترجم عنها.",
    "qid": "q33f690bcc102"
   },
   {
@@ -862773,9 +862773,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-1-1.webp?v=8f4dc55e07",
    "image_alt": "متزلجان: الشخص (A) كتلته m_A = 40 kg يتحرك بسرعة 3.0 m/s نحو اليمين، والشخص (B) كتلته m_B = 60 kg يتحرك بسرعة 2.0 m/s نحو اليسار.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.27 — الأداءات الصفية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي ص.27 (Lesson 1-7)، والسؤال مترجم عنه. ملاحظة: أرقام الشكل في الكتاب (3.0 m/s و 2.0 m/s) تخالف أرقام نص السؤال (0.3 m/s و 0.2 m/s)؛ أُدخل النص كما هو، والنتيجة واحدة في الحالتين (12 = 12).",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.27 — الأداءات الصفية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي ص.27 (Lesson 1-7)، والسؤال مترجم عنه. ملاحظة: أرقام الشكل في الكتاب (3.0 m/s و 2.0 m/s) تخالف أرقام نص السؤال (0.3 m/s و 0.2 m/s)؛ أُدخل النص كما هو، والنتيجة واحدة في الحالتين (12 = 12).",
    "qid": "q1feda13e2e91"
   },
   {
@@ -862807,9 +862807,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-1-3.webp?v=29109cd8e1",
    "image_alt": "كرة كتلتها m = 0.10 kg تتحرك قبل الضرب بسرعة 6 m/s شرقًا، وبعده تتحرك بسرعة 6 m/s شمالًا، مع مضرب بيسبول وبوصلة توضح شمال/شرق.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.27 — الأداءات الصفية (1) س.3؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.27 (Lesson 1-7)؛ لا ورقة إنجليزية مقابلة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي ص.27 — الأداءات الصفية (1) س.3؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.27 (Lesson 1-7)؛ لا ورقة إنجليزية مقابلة.",
    "qid": "qbfb53c78da3b"
   },
   {
@@ -862909,9 +862909,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-2-1.webp?v=efc1ecb28a",
    "image_alt": "راكب يقف في منتصف قارب خشبي في بحيرة هادئة، مع سهم يشير إلى اتجاه حركة الراكب نحو المقدمة وسهم معاكس لاتجاه حركة القارب نحو الخلف.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1 | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1 | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
    "qid": "qd6620600005f-2",
    "answer_source_type": "textbook"
   },
@@ -862944,9 +862944,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-2-2.webp?v=84545e6f11",
    "image_alt": "جسم أزرق كتلته m₁ = 0.50 kg يتحرك بسرعة v₁ = 6.00 m/s نحو جسم أحمر ساكن كتلته m₂ = 1.00 kg، وبعدهما الجسمان ملتحمان يتحران معًا بسرعة مطبوعة 4.00 m/s.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2 | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة. بند مشكوك: السرعة المشتركة المطبوعة في الشكل 4.00 m/s تخالف حفظ كمية الحركة (0.50 × 6.0 = 1.50 × v ← v = 2.0 m/s)، والورقة الإنجليزية (أسبوع ٦ — Set A س.4) تعطي 2 m/s. أُدخل النص كما هو، والفرق مسجّل. | تصحيح نصي (computed): السرعة المطبوعة 4.00 m/s مخالفة لحفظ كمية الحركة: 0.50 × 6.0 = 1.50 × v ⇒ v = 2.0 m/s. اتص",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2 | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة. بند مشكوك: السرعة المشتركة المطبوعة في الشكل 4.00 m/s تخالف حفظ كمية الحركة (0.50 × 6.0 = 1.50 × v ← v = 2.0 m/s)، والورقة الإنجليزية (أسبوع ٦ — Set A س.4) تعطي 2 m/s. أُدخل النص كما هو، والفرق مسجّل. | تصحيح نصي (computed): السرعة المطبوعة 4.00 m/s مخالفة لحفظ كمية الحركة: 0.50 × 6.0 = 1.50 × v ⇒ v = 2.0 m/s. اتص",
    "qid": "qe96f6a56b084",
    "answer_source_type": "textbook"
   },
@@ -863115,9 +863115,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.30 — الأداءات المنزلية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.30 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي ص.30 — الأداءات المنزلية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.30 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
    "qid": "q313b90a2d1a8"
   },
   {
@@ -863149,9 +863149,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-home-2-2.webp?v=086e6c4653",
    "image_alt": "جسم A كتلته 1.5 kg يتحرك بسرعة 6.0 m/s نحو جسم B كتلته 3.0 kg، وبعد التصادم ينحرف A بزاوية 30° فوق المحور الأفقي و B بزاوية 60° تحته.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.30 — الأداءات المنزلية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.30 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي ص.30 — الأداءات المنزلية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.30 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
    "qid": "q92af5160debe"
   },
   {
@@ -863728,9 +863728,9 @@
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-7-home-1-2.webp?v=1750a62b11",
    "image_alt": "كرة A كتلتها 2.0 kg تتحرك بسرعة 6.0 m/s نحو كرة B كتلتها 3.0 kg الساكنة، وبعد التصادم تتحرك الكرتان ملتصقتين بسرعة v'.",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.34-35 — الأداءات المنزلية (1) للدرس 9-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.34-35 (Lesson 1-9)؛ لا ورقة إنجليزية مقابلة.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي ص.34-35 — الأداءات المنزلية (1) للدرس 9-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.34-35 (Lesson 1-9)؛ لا ورقة إنجليزية مقابلة.",
    "qid": "qdcaccfabf433"
   },
   {
@@ -864546,9 +864546,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييميات» ص.43 — التقييم الأسبوعي المجموعة (أ) س.2؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set A) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييميات» ص.43 — التقييم الأسبوعي المجموعة (أ) س.2؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set A) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
    "qid": "qf4777b3b5905-2"
   },
   {
@@ -864751,9 +864751,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييميات» ص.44 — التقييم الأسبوعي المجموعة (ب) س.3؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set B) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييميات» ص.44 — التقييم الأسبوعي المجموعة (ب) س.3؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set B) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
    "qid": "q2c983ad3b0d5"
   },
   {
@@ -865296,9 +865296,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات المنزلية (1) س.2؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (Lesson 1-11)، والسؤال مترجم عنه.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات المنزلية (1) س.2؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (Lesson 1-11)، والسؤال مترجم عنه.",
    "qid": "q237992325875-2"
   },
   {
@@ -967472,9 +967472,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الأسبوع ١ — مراجعة افتتاحية للوحدة ١ (Tarea de clase 1 + Tarea de casa 1 + Tarea de clase 2 + Tarea de casa 2 + Evaluación semanal modelos A/B/C). كتاب التقييمات بدون مفتاح رسمي، والإجابات مشتقة من قواعد الوحدة ١ في كتاب الطالب ص ١٤-٥٠. | answer_source = computed_here (لا يوجد مفتاح رسمي منشور لهذه الورقة).",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الأسبوع ١ — مراجعة افتتاحية للوحدة ١ (Tarea de clase 1 + Tarea de casa 1 + Tarea de clase 2 + Tarea de casa 2 + Evaluación semanal modelos A/B/C). كتاب التقييمات بدون مفتاح رسمي، والإجابات مشتقة من قواعد الوحدة ١ في كتاب الطالب ص ١٤-٥٠. | answer_source = computed_here (لا يوجد مفتاح رسمي منشور لهذه الورقة).",
    "qid": "q02bd5e92e475"
   },
   {
@@ -971790,9 +971790,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الأسبوع ٤ — نهاية الدرس ٢ (Mi casa) وبداية الدرس ٣ (Mi ciudad): الغرض بـ para/porque، الكم، الحي. كتاب التقييمات بدون مفتاح رسمي؛ مرجع القواعد: كتاب الطالب ص ٢٢-٣٢. | answer_source = computed_here (لا يوجد مفتاح رسمي منشور لهذه الورقة).",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الأسبوع ٤ — نهاية الدرس ٢ (Mi casa) وبداية الدرس ٣ (Mi ciudad): الغرض بـ para/porque، الكم، الحي. كتاب التقييمات بدون مفتاح رسمي؛ مرجع القواعد: كتاب الطالب ص ٢٢-٣٢. | answer_source = computed_here (لا يوجد مفتاح رسمي منشور لهذه الورقة).",
    "qid": "qad71549e45ae"
   },
   {
@@ -973082,9 +973082,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "الأسبوع ٥ — الوحدة ١، الدرس ٣ (Mi ciudad): الحي والمدينة ووسائل النقل الحديثة. ملاحظة: الكتاب طبع عنوان «Tarea de casa 1» مرتين في هذا الأسبوع (عيب في المصدر)، والثانية هي مهمة المنزل ٢. بدون مفتاح رسمي؛ مرجع القواعد: كتاب الطالب ص ٣١-٤٠. | answer_source = computed_here (لا يوجد مفتاح رسمي منشور لهذه الورقة).",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | الأسبوع ٥ — الوحدة ١، الدرس ٣ (Mi ciudad): الحي والمدينة ووسائل النقل الحديثة. ملاحظة: الكتاب طبع عنوان «Tarea de casa 1» مرتين في هذا الأسبوع (عيب في المصدر)، والثانية هي مهمة المنزل ٢. بدون مفتاح رسمي؛ مرجع القواعد: كتاب الطالب ص ٣١-٤٠. | answer_source = computed_here (لا يوجد مفتاح رسمي منشور لهذه الورقة).",
    "qid": "qabc951305c1e"
   },
   {
@@ -993393,9 +993393,9 @@
    "key_terms": [],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "ورقة وزارة رسمية — الإحصاء. نص السؤال والأرقام مأخوذة من الطبقة النصية لنسخة الـ PDF المنشورة على أرشيف ثانوية AI ومُطابَقة على صورة الورقة. الإجابة محسوبة بالحل الكامل: صيغة المجموعة في الورقة المطبوعة مشوشة (تظهر ٢ مكررة)؛ أُخذت المجموعة {−١، ٢، م} والناتج ٢٫١ يطابق الخيار ج.",
+   "answer_provenance": "flag_reason: نسخة مكررة من سؤال آخر في نفس الورقة (تدقيق على الأصل المطبوع) — محجوب مؤقتًا | ورقة وزارة رسمية — الإحصاء. نص السؤال والأرقام مأخوذة من الطبقة النصية لنسخة الـ PDF المنشورة على أرشيف ثانوية AI ومُطابَقة على صورة الورقة. الإجابة محسوبة بالحل الكامل: صيغة المجموعة في الورقة المطبوعة مشوشة (تظهر ٢ مكررة)؛ أُخذت المجموعة {−١، ٢، م} والناتج ٢٫١ يطابق الخيار ج.",
    "source_url": "https://thanaweya.app/past-papers/eg-literary-statistics/2026-guidance-model-10.pdf",
    "source_page": 15,
    "qid": "qfe03a2474928"
