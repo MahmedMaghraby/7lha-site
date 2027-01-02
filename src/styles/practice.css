@@ -207,3 +207,5 @@ html.q-focus .q-enough{position:fixed;inset-inline-start:16px;bottom:calc(14px +
 .pq[dir="ltr"] .opt{flex-direction:row-reverse;text-align:left}
 /* الوقت: ما يتقطعش */
 .q-timerrow .q-timer{white-space:nowrap;overflow:visible}
+/* النص الإنجليزي: من الشمال، وعلامة الاستفهام تفضل في آخر السطر */
+.q-prac[dir="ltr"] .qc-q, .pq[dir="ltr"] .qtext, .q-prac[dir="ltr"] .qc-q *{text-align:left;direction:ltr;unicode-bidi:isolate}
