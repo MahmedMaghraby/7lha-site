@@ -396,11 +396,16 @@ sup{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;letter
 
 /* رأس الصفحة: عنوان الدرس في سطر واحد + بوكسات المصدر. مفيش عدّاد ولا وقت
    ولا شريط أرقام فوق السؤال — السؤال يبدأ عالي في الشاشة. */
-.q-head{padding:6px 0 0}
-.q-lesson{margin:0;font-size:16px;line-height:1.45;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.q-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.q-head{padding:0}
+.q-lesson{margin:0;font-size:16px;line-height:1.35;font-weight:700;color:var(--ink);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.q-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .q-chip{font-size:11.5px;line-height:1.5;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-soft,var(--fill));color:var(--ink2);white-space:nowrap}
 /* «الشرح» كلمة تحت الاختيارات: بتفتح الكارت، مش بيظهر لوحده */
 .q-solbtn{display:block;width:100%;min-height:46px;margin:14px 0 0;border:1px solid var(--border,var(--line));border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .16s,background .16s}
 .q-solbtn:hover{border-color:var(--surface-strong,var(--line2));background:var(--surface-soft,var(--fill))}
 @media (prefers-reduced-motion:reduce){.q-solbtn{transition:none}}
+
+/* صفحة الحل/التدريب: الهيدر يلزق في أول الشاشة — اسم الدرس أول سطر،
+   وبادج الورقة تحته على طول، والسؤال يبدأ عالي. */
+.q-prac{padding-top:0}
+.q-prac .q-qt{margin-top:10px}
