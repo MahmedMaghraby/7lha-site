@@ -190378,7 +190378,7 @@
    "chapter_number": 0,
    "chapter_name": "",
    "question_no": 47,
-   "marks": 1,
+   "marks": 2,
    "passage_id": "",
    "lesson": {
     "number": "",
@@ -190402,7 +190402,7 @@
    "image_alt": "شكل يوضح تراكيب جيولوجية مشار إليها بالرقمين (1) و(2)",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "سؤال جيولوجيا داخل ورقة أحياء — المصدر مفيهوش مفتاح إجابة؛ السؤال بيتعرض للتدريب من غير تصحيح",
+   "answer_provenance": "سؤال جيولوجيا داخل ورقة أحياء — المصدر مفيهوش مفتاح إجابة؛ السؤال بيتعرض للتدريب من غير تصحيح | printed_q=43 (السؤال المطبوع ٤٣، قسم الدرجتين يبدأ من ٤٣)",
    "qid": "",
    "needs_answer_key": true
   },
@@ -307998,9 +307998,9 @@
    ],
    "image": "",
    "image_alt": "",
-   "flagged": false,
+   "flagged": true,
    "has_dispute": false,
-   "answer_provenance": "إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
+   "answer_provenance": "flag_reason: نسخة مكررة من السؤال المطبوع ٤٤ (نفس الاختيارات والإجابة) — محجوب | إجابة النموذج معلَّمة في مصدر صفحة thanaweya.app (حقل isCorrect على الاختيار الصحيح، مقروء من بيانات السيرفر داخل الصفحة) — لا يوجد مفتاح وزارة PDF مستقل",
    "qid": "q7dfa4b0cc0bf"
   },
   {
@@ -919021,13 +919021,13 @@
    "solution_en": "(a) The induced emf is maximum when the plane of the coil is parallel to the field lines, that is when the angle between the plane and the field is zero. The emf is proportional to the sine of the angle between the normal to the plane and the field, and this angle is 90° when the plane is parallel to the field, so sin 90° = 1 and the rate at which the coil cuts the flux is maximum. (b) The maximum value of the induced emf increases, because emf_max = NABω, so it is directly proportional to the number of turns of the coil.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) The angle is zero — the plane of the coil is parallel to the field lines. Reason: the induced emf is proportional to the sine of the angle between the normal to the plane of the coil and the field; when the plane is parallel to the field that angle is 90° (sin 90° = 1), so the rate of cutting the flux Δφm/Δt is maximum.\n(b) The maximum induced emf increases, because emf_max = NBAω is directly proportional to the number of turns N.",
    "key_terms": [],
    "image": "/figures/physics_en_2026_first_session-24.webp?v=ee791ea388",
    "image_alt": "Figure for the question: The figure shows an AC dynamo whose coil rotates with angular velocity ( ω ) in the direction shown : (a)…",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
+   "answer_provenance": "official_key — نسخة الورقة المجابة المنشورة (وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣٠ من الـPDF) | مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
    "qid": "q68858e6e85c5"
   },
   {
@@ -919293,13 +919293,13 @@
    "solution_en": "(a) 1 - Zero, because the charge on the capacitor at t = 0 is maximum, so the current through the coil and the magnetic energy stored in it are zero. 2 - Zero, because the charge on the capacitor at t = t₃ is zero, so the electric energy stored in it is zero. (b) The frequency of the oscillation decreases to half, because f ∝ 1/√C and the capacitance becomes 4C: f' = 1/(2π√(4LC)) = f/2.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) 1 — Zero, because at t = 0 the charge on the capacitor is maximum, so the current through the coil is zero.  2 — Zero, because at t = t3 the charge on the capacitor is zero.\n(b) The frequency decreases to half, because f ∝ 1/√C and the capacitance becomes 4C: f' = 1/(2π√(4LC)) = f/2.",
    "key_terms": [],
    "image": "/figures/physics_en_2026_first_session-32.webp?v=41b91a8002",
    "image_alt": "Figure for the question: Figure (1) shows an oscillating circuit containing two fully charged capacitors (C) and (4C), two switches (…",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
+   "answer_provenance": "official_key — نسخة الورقة المجابة المنشورة (وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣١ من الـPDF) | مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
    "qid": "qaac0e71f9f31"
   },
   {
