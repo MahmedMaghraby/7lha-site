@@ -277,12 +277,14 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
 </QuestionCard>
 
 <div class="q-nav">
-  {/* أول سؤال مفيش «السابق» ومفيش زرار بديل — محمد طلب الزرار ده يتشال خالص. */}
-  {nb.prev && <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a>}
+  {/* «التالي» أول عنصر في الشريط — يعني ملزوق في اليمين دايمًا، و«السابق» في الآخر
+      على الشمال. الترتيب ده مقصود: الزرار مايتحركش لما «السابق» يظهر. */}
   {nb.next ? <a class="q-btn" href={questionUrl(nb.next)}>{isEn ? 'Next' : 'التالي'}</a> : <a class="q-btn" href={ch ? chapterUrl(q.subject, ch) : subjectUrl(q.subject)}>{isEn ? 'Done' : 'خلصت'}</a>}
   {/* زرار إنهاء ثانوي جنب «التالي»: بيسأل الطالب قبل ما يخرج، والتقدم محفوظ
       زي ما هو (الإجابات بتتسجل أول ما يجاوب، مش عند الخروج). */}
   <button type="button" class="q-btn q-finish" id="qFinish" aria-haspopup="dialog">{isEn ? 'Finish' : 'إنهاء'}</button>
+  {/* أول سؤال مفيش «السابق» — ولما يبقى موجود بينزل الشمال في مكانه. */}
+  {nb.prev && <a class="q-btn ghost" href={questionUrl(nb.prev)}>{isEn ? 'Previous' : 'السابق'}</a>}
 </div>
 
 <dialog id="qFinishDlg" class="q-finish-dlg" aria-labelledby="qFinishT">
@@ -543,7 +545,14 @@ a.qc-chip:hover{color:var(--gold-text)}
 .qc-next{background:transparent;color:var(--gold-text,var(--primary));border:1px solid var(--border);box-shadow:none}
 :root[data-theme="night"] #solNext,:root[data-theme="dark"] .qc-next{border-color:var(--line);color:var(--ink)}
 .qc-next:active{transform:translateY(1px)}
-.q-nav{margin-top:22px}
+.q-nav{margin-top:22px;position:static;bottom:auto;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;background:transparent;box-shadow:none}
+.q-nav .q-btn{min-width:0;padding-inline:12px;white-space:nowrap}
+.q-nav .q-btn:not(.ghost):not(.q-finish){margin-inline-end:auto}
+/* محمد: هوامش البوكس على الموبايل ٨px بس — الكلام يكسب عرض */
+@media (max-width:600px){
+  .qc{max-width:none;margin-inline:8px}
+  .qc-card{padding:14px 10px 12px}
+}
 /* زرار الإنهاء: ثانوي، صغير، مش بينافس «التالي». */
 .q-finish{flex:0 0 auto;min-width:0;padding-inline:14px;font-size:14px;font-weight:600;
   background:var(--surface);color:var(--ink2);border:1px solid var(--line)}

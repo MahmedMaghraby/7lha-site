@@ -456,13 +456,13 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
         <span className="q-timer" aria-live="off">الوقت <b>{clock}</b></span>
       </div>
       <div className="q-nav">
-        {/* على أول سؤال مفيش زرار رجوع — محمد شال زرار «باب ٧» خالص. */}
-        {pos > 0 && <button type="button" className="q-btn ghost" onClick={() => go(pos - 1)}>السابق</button>}
+        {/* «التالي» أول عنصر = ملزوق في اليمين دايمًا، و«السابق» آخر عنصر = الشمال. */}
         {last
           ? <button type="button" className="q-btn" onClick={() => go(0)}>من الأول</button>
           : <button type="button" className="q-btn" onClick={() => go(pos + 1)}>التالي</button>}
         {/* خروج ثانوي: بيسأل الأول، والتقدم محفوظ أصلاً لأن الإجابات بتتسجل وقتها. */}
         <button type="button" className="q-btn q-finish" onClick={() => setExitAsk(true)}>إنهاء</button>
+        {pos > 0 && <button type="button" className="q-btn ghost" onClick={() => go(pos - 1)}>السابق</button>}
       </div>
       {exitAsk && (
         <div className="q-finish-dlg" role="dialog" aria-modal="true">
