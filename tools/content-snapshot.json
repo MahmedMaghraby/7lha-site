@@ -311160,14 +311160,15 @@
    "solution_en": "(1) The anode is the electrode at which the oxidation of lithium occurs and from which the electrons leave to the external circuit, and it is the negative electrode in the battery. And the cathode is the positive electrode at which the lithium ions are reduced inside the battery. (2) The spontaneous reactions occur in the lithium cell, and it is a galvanic cell whose spontaneous reaction converts chemical energy into electrical energy. And the lead battery is also a galvanic cell in which the spontaneous reaction occurs on discharge, whereas on charging the reactions become non-spontaneous and an external source is needed.",
    "hint_en": "",
    "hint_ar": "تذكر أن الأنود دائماً هو قطب التأكسد حيث تخرج الإلكترونات، وأن الخلية التي تنتج تياراً هي التي يحدث فيها التفاعل التلقائي.",
-   "final_answer": "(1) الأنود: القطب السالب الذي يتأكسد عنده الليثيوم وتخرج منه الإلكترونات، والكاثود: القطب الموجب الذي تختزل عنده أيونات الليثيوم. (2) التفاعلات التلقائية تحدث في خلية الليثيوم، وكذلك في بطارية الرصاص أثناء التفريغ، لأن كلتيهما خلية جلفانية.",
+   "final_answer": "(١) في خلية الليثيوم: X هو الأنود (القطب السالب، الموصول بالطرف السالب A للمركم)، وY هو الكاثود (القطب الموجب، الموصول بالطرف الموجب B).\n(٢) التفاعلات التلقائية تحدث في مركم الرصاص: هو الخلية الجلفانية التي تفرّغ وتشحن الدائرة (خليتاه تعطيان جهدًا أعلى من خلية الليثيوم)، أما خلية الليثيوم فتُشحن، فتفاعلاتها غير تلقائية (إلكتروليتية).",
    "key_terms": [],
    "image": "/figures/chem_model3_2026-45.webp?v=1efe53df63",
    "image_alt": "قالبان معدنيان X وY متصلان بقطبين A وB في خلية تحليل كهربي.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
-   "qid": "q6af2103e2155"
+   "answer_provenance": "essay_answer[computed_review_needed] إجابة محسوبة — محتاجة مراجعة — نموذج ٣ ٢٠٢٦ كيمياء (عربي) — الإجابة القديمة كانت مخالفة واتغيّرت | ملاحظة المصدر (2026-12-30): لا تتوفر نسخة إنجليزية منشورة على مصدر رسمي متاح لهذه الورقة — صفحة النماذج الاسترشادية على المكتبة الإلكترونية أُزيلت ومسارات publish3 كلها 404، والنسخة الإنجليزية غير موجودة إلا على مواقع مدرسين محجوبة. الورقة عربية فقط.",
+   "qid": "q6af2103e2155",
+   "answer_source_type": "computed_review_needed"
   },
   {
    "external_id": "chem_model3_2026-46",
@@ -384272,14 +384273,15 @@
    "solution_en": "Analysis: Two cells are drawn: a Li+ cell with electrodes (X) and (Y), wired to a lead accumulator whose terminals are marked A (negative) and B (positive).\n(a) In a lithium cell the lithium metal is the anode: it gives up electrons and is oxidised, so it is the negative electrode. The metal oxide electrode is the cathode and is the positive electrode. Whichever electrode is wired to the negative terminal A is the anode and the one wired to the positive terminal B is the cathode, so read the anode and cathode off those two wires.\n(b) Spontaneous (galvanic) reactions occur in the lithium cell: it is the cell that drives electrons round the circuit, while the lead accumulator, joined to it, is being charged and therefore runs non-spontaneously.\nCommon mistakes: Calling the positive electrode the anode — in a discharging cell the anode is the negative one.\nWhat would change the answer: If the accumulator were the one discharging, the spontaneous reactions would be in the lead cell and the lithium cell would be electrolytic.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) In the lithium cell, X is the anode (the negative electrode, connected to the negative terminal A of the lead accumulator) and Y is the cathode (the positive electrode, connected to the positive terminal B).\n(b) The spontaneous reactions occur in the lead accumulator: it is the galvanic cell that is discharging and driving the circuit (its two cells give a higher emf than the lithium cell), while the lithium cell is being charged, so its reactions are non-spontaneous (electrolytic).",
    "key_terms": [],
    "image": "/figures/chem_model3_2026_en-45.webp?v=280047a12f",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "open_question",
-   "qid": "qaa2af318c9d4"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — نموذج ٣ ٢٠٢٦ كيمياء إنجليزي — الورقة أسئلة بس ومفيش مفتاح منشور | essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — نموذج ٣ ٢٠٢٦ كيمياء إنجليزي — الورقة أسئلة بس ومفيش مفتاح منشور | open_question",
+   "qid": "qaa2af318c9d4",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "chem_model3_2026_en-q46",
@@ -384303,14 +384305,15 @@
    "solution_en": "Analysis: (A) is used to preserve frozen fruit, so (A) is benzoic acid. Treating it with excess sodium hydroxide gives the salt, (B) = sodium benzoate, C6H5COONa. (F) comes from the catalytic hydration of propyne, which by Markovnikov's rule gives propanone, CH3COCH3.\n(1) Structural formulas: (B) C6H5—COO-Na+ (sodium benzoate); (D) is the compound both routes lead to — with (B) it is reached by heating the salt with soda lime (decarboxylation), which gives benzene, C6H6.\n(2) Names of the processes: (C) decarboxylation (dry distillation of sodium benzoate with soda lime) giving benzene; (E) must convert propanone into the same benzene, and no single standard step does that, so this branch of the diagram needs checking against the printed figure.\nCommon mistakes: Writing sodium benzoate as the preservative instead of benzoic acid, or forgetting that hydration of propyne gives a ketone and not an aldehyde.\nWhat would change the answer: If (A) were sodium benzoate itself, (B) would be the same salt after neutralisation and (D) would still be benzene.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(1) B = sodium citrate (the sodium salt of citric acid); D = propanone (acetone), CH₃COCH₃.\n(2) Process C = dry distillation of sodium citrate with soda lime; process E = oxidation of propan-2-ol.",
    "key_terms": [],
    "image": "/figures/chem_model3_2026_en-46.webp?v=fa93d2b3a0",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "open_question",
-   "qid": "q4d60f8739334"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — نموذج ٣ ٢٠٢٦ كيمياء إنجليزي — المخطط مقروء من الشكل | open_question",
+   "qid": "q4d60f8739334",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "chem_model4_2026_en-q1",
@@ -387329,14 +387332,15 @@
    "solution_en": "Benzene with chlorine and ferric chloride gives chlorobenzene, which is X, and chlorobenzene with chloromethane over anhydrous aluminium chloride gives chlorotoluene, which is Y and has the formula C₇H₇Cl. Chlorotoluene with sodium hydroxide at high temperature and pressure gives cresol, which is Z and has the formula C₇H₈O. Oxidation of the cresol with oxygen over vanadium pentoxide at 400°C gives salicylic acid, which is M, and M with acetic acid gives aspirin, the medicinal drug that is taken with plenty of water to protect the stomach, which is E. With methanol M gives methyl salicylate, the oil of wintergreen, which is F. So Z is C₇H₈O and Y is C₇H₇Cl, the acidic hydrolysis of F gives salicylic acid C₇H₆O₃, and one use of F is the relief of rheumatic pain.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(1) Y = chlorotoluene, C₆H₄(CH₃)Cl; Z = cresol (methylphenol), C₆H₄(CH₃)(OH).\n(2) The acid from the acidic hydrolysis of F is salicylic acid (2-hydroxybenzoic acid), C₇H₆O₃.\n(3) F is methyl salicylate (oil of wintergreen), used as a rubefacient in muscle and rheumatic pain.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "open_question",
-   "qid": "qaad50c1a3c4e"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — نموذج ٥ ٢٠٢٦ كيمياء إنجليزي — المخطط في نص السؤال نفسه | open_question",
+   "qid": "qaad50c1a3c4e",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "chemistry_en_model1-1",
@@ -388902,7 +388906,7 @@
    "solution_en": "(a) (A) is glucose and (D) is ethene. (b) Alcoholic fermentation converts glucose to (B) ethanol, and process (C) is dehydration with concentrated sulphuric acid at 180 °C, which gives (D) ethene. (c) Adding hydrogen peroxide to ethene gives (E) ethylene glycol, CnH2n+2O2. (d) Oxidation of the glycol gives (F) a dibasic carboxylic acid, that is oxalic acid.",
    "hint_en": "CnH2n+2O2 is a glycol, so ask which hydrocarbon gives a glycol in one step with hydrogen peroxide.",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) A = glucose (C₆H₁₂O₆); D = ethene (C₂H₄).\n(b) C = dehydration (of ethanol); E = oxidation.\n(The full chain: glucose → alcoholic fermentation → ethanol (B) → dehydration → ethene (D) → + H₂O₂ → ethylene glycol C₂H₆O₂, which is CₙH₂ₙ₊₂O₂ with n = 2 → oxidation → oxalic acid (F), a dibasic acid.)",
    "key_terms": [
     "glucose",
     "fermentation",
@@ -388917,8 +388921,9 @@
    "image_alt": "A scheme: A by alcoholic fermentation gives B, then C gives D, then with hydrogen peroxide gives CnH2n+2O2, then E gives F",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded",
-   "qid": "q290f5e539825"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — نموذج ١ كيمياء إنجليزي — المخطط مقروء من الشكل | provenance_not_recorded",
+   "qid": "q290f5e539825",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "chemistry_en_model2-1",
@@ -550577,14 +550582,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "المعدن الأشهر فى صناعة الزجاج والعدسات، ومكون من عنصرين.",
-   "final_answer": "",
+   "final_answer": "(١) الكوارتز. (٢) السيليكات. (٣) مكسر محاري. (٤) أبيض.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "السؤال مطابق نصًا لـgeo_2023_trial سؤال 8 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
-   "qid": "qfbdc8bf62502"
+   "answer_provenance": "essay_answer[official_key] إجابة رسمية — مفتاح الإجابات المطبوع مع ورقة الاختبار التجريبي ٢٠٢٣ (جيولوجيا) — ص٧ من ٧ | السؤال مطابق نصًا لـgeo_2023_trial سؤال 8 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
+   "qid": "qfbdc8bf62502",
+   "answer_source_type": "official_key"
   },
   {
    "external_id": "geo_2025_first_session-34",
@@ -554015,14 +554021,15 @@
    "solution_en": "1- Structure (Y) before tension: sedimentary layers bent upward into an anticline. 2- After tension: the layers broke and the middle block moved down between two normal faults, forming a graben (rift) or normal faults. 3- Structure (X): the surface separating the older tilted layers below from the younger horizontal layers above. 4- It is an angular unconformity, because the layers below are tilted and those above are horizontal.",
    "hint_en": "",
    "hint_ar": "(Y) طبقات انثنت، وبعد الشد اتكسرت ونزلت بين فالقين. و(X) سطح بين طبقات مائلة وأفقية.",
-   "final_answer": "",
+   "final_answer": "(١) طية محدبة. (٢) فالق خدقي (خسفي) أو فوالق عادية. (٣) عدم توافق. (٤) زاوي.",
    "key_terms": [],
    "image": "/figures/geology_2023_second_session-5.webp?v=64aaa2d380",
    "image_alt": "قطاع جيولوجي: طبقات أفقية أعلاها، وتحتها سطح عدم توافق عليه علامة (X)، ثم طبقات مائلة، مع كتلتين خضراوين من صخور نارية متداخلة وجسم بورفيري أسفل الوسط، والتركيب (Y) في الطبقات السفلية.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "السؤال مطابق نصًا لـgeology_2023_second_session سؤال 5 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
-   "qid": "qe808d35a43c5"
+   "answer_provenance": "essay_answer[official_key] إجابة رسمية — نموذج الإجابة المطبوع مع ورقة ٢٠٢٣ دور ثانٍ (جيولوجيا) — ص٦ من ٧ | السؤال مطابق نصًا لـgeology_2023_second_session سؤال 5 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
+   "qid": "qe808d35a43c5",
+   "answer_source_type": "official_key"
   },
   {
    "external_id": "geology_2023_second_session-6",
@@ -554491,7 +554498,7 @@
    "solution_en": "(1) The element (X) is the plane of the fault, that is the surface on which the movement took place. (2) The structure (Y) is a fault with a horizontal movement, because the blocks moved in a horizontal direction on its two sides. (3) The unconformity (Z) is an angular unconformity, because the old layers below the surface are inclined (they were folded) and the newer layers above them are horizontal.",
    "hint_en": "",
    "hint_ar": "ابدأ من السطح اللي بيقطع كل الطبقات: ده مستوى الحركة. بعدها شوف اتجاه حركة الكتل على الجانبين. وأخيرًا قارن ميل الطبقات تحت السطح وفوقه.",
-   "final_answer": "",
+   "final_answer": "(١) مستوى الفالق. (٢) فالق ذو حركة أفقية. (٣) عدم توافق زاوي.",
    "key_terms": [
     "مستوى الفالق",
     "فالق ذو حركة أفقية",
@@ -554501,8 +554508,9 @@
    "image_alt": "قطاع ثلاثي الأبعاد يوضح طبقات رسوبية مطوية وأفقية يقطعها سطح فالق مائل، مع مفتاح للطبقات وثلاثة أسئلة عن العنصر (X) والتركيب (Y) وعدم التوافق (Z)",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "السؤال مطابق نصًا لـgeology_2024 سؤال 5 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
-   "qid": "q1ad29feb3c36"
+   "answer_provenance": "essay_answer[official_key] إجابة رسمية — نموذج الإجابة المطبوع مع ورقة ٢٠٢٤ دور أول (جيولوجيا) — ص٥ | السؤال مطابق نصًا لـgeology_2024 سؤال 5 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
+   "qid": "q1ad29feb3c36",
+   "answer_source_type": "official_key"
   },
   {
    "external_id": "geology_2024-6",
@@ -555141,7 +555149,7 @@
    "solution_en": "(1) An angular unconformity, because it falls between older inclined sedimentary layers and newer horizontal sedimentary layers. (2) No, because (Y - Y) is an ordinary bedding plane between two parallel sedimentary layers, and not a surface of erosion. (3) The intrusion (M) is a cutting one (a vein) that runs across the layers and cuts them, and around it is a zone of contact metamorphism.",
    "hint_en": "",
    "hint_ar": "قارن ميل الطبقات فوق السطح وتحته: مائلة تحت وأفقية فوق = زاوي. وبعدها شوف (Y - Y): فيه اختلاف ميل أو سطح تعرية؟ وأخيرًا شكل (M): بيقطع الطبقات ولا بينهم بالتوازي؟",
-   "final_answer": "",
+   "final_answer": "(١) عدم توافق زاوي، لأنه يقع بين طبقات رسوبية مائلة أقدم عمرًا وطبقات رسوبية أفقية أحدث عمرًا. (٢) لا. (٣) قاطع (عرق).",
    "key_terms": [
     "عدم توافق زاوي",
     "قاطع",
@@ -555151,8 +555159,9 @@
    "image_alt": "قطاع رأسي لطبقات رسوبية مائلة (كونجلوميرات وحجر رملي وحجر جيري وحجر طيني) يقطعها قاطع ناري (M) بنطاق تحول حوله، وسطح عدم توافق (X - X) وسطح طبقي (Y - Y)، مع مفتاح للرموز",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "السؤال مطابق نصًا لـgeology_2024_2nd سؤال 12 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
-   "qid": "q4ede08770e0f"
+   "answer_provenance": "essay_answer[official_key] إجابة رسمية — نموذج الإجابة المطبوع مع ورقة ٢٠٢٤ دور ثانٍ (جيولوجيا) — ص٧ | السؤال مطابق نصًا لـgeology_2024_2nd سؤال 12 (مفتاح مطبوع مع الورقة). سؤال مقالي — مفيش إجابة نموذجية منشورة، فالإجابة فاضية.",
+   "qid": "q4ede08770e0f",
+   "answer_source_type": "official_key"
   },
   {
    "external_id": "geology_2024_2nd-13",
@@ -773948,14 +773957,15 @@
    "solution_en": "Δ = (m − 3)² − 4m = m² − 10m + 9 = (m − 1)(m − 9) > 0, so m < 1 or m > 9.\nα + β = 3 − m and αβ = m.\n(a) both positive: 3 − m > 0 and m > 0, together with Δ > 0, gives 0 < m < 1.\n(b) both negative: 3 − m < 0 and m > 0, together with Δ > 0, gives m > 9.\n(c) opposite signs: m < 0.",
    "hint_en": "Work through the three conditions for each case.",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "For x² + (m − 3)x + m = 0: D = (m − 3)² − 4m = m² − 10m + 9 = (m − 1)(m − 9). Distinct real roots require D > 0, i.e. m < 1 or m > 9.  (a) both roots positive: sum = 3 − m > 0 ⇒ m < 3, and product = m > 0 ⇒ 0 < m < 1.  (b) both roots negative: sum < 0 ⇒ m > 3, and product > 0 ⇒ m > 9.  (c) roots of opposite signs: product = m < 0 ⇒ m < 0.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qd0211525653c"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 10 — Homewo | agent_written_book_referenced",
+   "qid": "qd0211525653c",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-10-home-5-5",
@@ -778810,14 +778820,15 @@
    "solution_en": "(a) AB = 4, AC = BC = √8, so isosceles.\n(b) AB = 4, BC = 4, AC = √32 = 4√2; AB² + BC² = 32 = AC², so right angled at B and isosceles.\n(c) AB = 6, AC = BC = √18 = 3√2, so isosceles.\n(d) AB = 6, AC = √5, BC = √29; all different, and 5 + 29 ≠ 36, so scalene and not right angled.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) A(0,0), B(4,0), C(2,2): AC = BC = 2√2 and CA·CB = 0 ⇒ right-angled at C and isosceles.  (b) A(0,0), B(4,0), C(4,4): AB = BC = 4 and BA·BC = 0 ⇒ right-angled at B and isosceles.  (c) A(0,0), B(0,6), C(3,3): CA = CB = 3√2 and CA·CB = 0 ⇒ right-angled at C and isosceles.  (d) A(0,0), B(0,6), C(2,1): AB = 6, AC = √5, BC = √29; AB² = 36 > AC² + BC² = 34 ⇒ obtuse-angled at C, and the three sides are different ⇒ obtuse scalene.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qcc0a9abdcd8c"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 13 — Homewo | agent_written_book_referenced",
+   "qid": "qcc0a9abdcd8c",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-13-home-3-1",
@@ -780408,14 +780419,15 @@
    "solution_en": "(a) |3(2) + 4(−3) + 6|/5 = |6 − 12 + 6|/5 = 0, so the point lies on the line.\n(b) |4(0) + 3(0) − 10|/5 = 10/5 = 2.\n(c) |5(−2) − 12(1) + 13|/13 = |−10 − 12 + 13|/13 = 9/13.\n(d) |3(3) + 4(4) − 25|/5 = |9 + 16 − 25|/5 = 0, so the point lies on the line.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "d = |Ax₀ + By₀ + C| / √(A² + B²).\n(a) |3(2) + 4(−3) + 6| / 5 = 0 ⇒ the point lies on the line.  (b) |4(0) + 3(0) − 10| / 5 = 2.  (c) |5(−2) − 12(1) + 13| / 13 = 9/13 ≈ 0.692.  (d) |3(3) + 4(4) − 25| / 5 = 0 ⇒ the point lies on the line.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qb114257544d4"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 14 — Homewo | agent_written_book_referenced",
+   "qid": "qb114257544d4",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-14-home-3-1",
@@ -782414,14 +782426,15 @@
    "solution_en": "(a) x² + 9x² − 90x + 225 = 25, so x² − 9x + 20 = 0 = (x − 4)(x − 5); points (4, 3) and (5, 0).\n(b) (y + 3)² + y² = 17, so y² + 3y − 4 = 0 = (y + 4)(y − 1); points (4, 1) and (−1, −4).\n(c) x² + (6 − x)² = 50, so x² − 6x − 7 = 0 = (x − 7)(x + 1); points (7, −1) and (−1, 7).\n(d) x² + (2x − 1)² = 10, so 5x² − 4x − 9 = 0 = (5x − 9)(x + 1); points (9/5, 13/5) and (−1, −3).",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) x² + (−3x + 15)² = 25 ⇒ x² − 9x + 20 = 0 ⇒ x = 4, 5 ⇒ (4, 3) and (5, 0).\n(b) (y + 3)² + y² = 17 ⇒ y² + 3y − 4 = 0 ⇒ y = 1, −4 ⇒ (4, 1) and (−1, −4).\n(c) x² + (6 − x)² = 50 ⇒ x² − 6x − 7 = 0 ⇒ x = 7, −1 ⇒ (7, −1) and (−1, 7).\n(d) x² + (2x − 1)² = 10 ⇒ 5x² − 4x − 9 = 0 ⇒ x = 9/5, −1 ⇒ (9/5, 13/5) and (−1, −3).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qb1cd6a588fab"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 15 — Homewo | agent_written_book_referenced",
+   "qid": "qb1cd6a588fab",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-15-home-5-1",
@@ -783570,14 +783583,15 @@
    "solution_en": "Compare the distance between the centres with r₁ + r₂ and |r₁ − r₂|.\n(a) d = √8 ≈ 2.83 while r₁ + r₂ ≈ 4.47 and |r₁ − r₂| = 0, so two points.\n(b) d = √13 ≈ 3.61, r₁ + r₂ = 5, |r₁ − r₂| = 1, so two points.\n(c) d = 5 = 4 + 3, so they touch externally.\n(d) d = √18 ≈ 4.24 > r₁ + r₂ ≈ 2.73, so the circles are separate.",
    "hint_en": "d = r₁ + r₂ gives external tangency; d = |r₁ − r₂| gives internal tangency.",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "With centres C₁, C₂, radii r₁, r₂ and d = C₁C₂:\n(a) r₁ = r₂ = √5, d = 2√2 ≈ 2.83, 0 < d < r₁ + r₂ ⇒ the two circles cut each other in two points.\n(b) r₁ = 3, r₂ = 2, d = √13 ≈ 3.61, |r₁ − r₂| < d < r₁ + r₂ ⇒ two intersection points.\n(c) r₁ = 4, r₂ = 3, d = 5, |r₁ − r₂| < d < r₁ + r₂ ⇒ two intersection points.\n(d) r₁ = 1, r₂ = √3, d = 3√2 ≈ 4.24 > r₁ + r₂ ≈ 2.73 ⇒ the circles are external to each other, no intersection.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q77c6f94aa1a0"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 16 — Homewo | agent_written_book_referenced",
+   "qid": "q77c6f94aa1a0",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-16-home-2-3",
@@ -783706,14 +783720,15 @@
    "solution_en": "(a) 6x + 8y = 100, that is 3x + 4y = 50.\n(b) 4x + 3y = 25.\n(c) A line through (1, 5) is mx − y + (5 − m) = 0; tangency needs |5 − m|/√(m² + 1) = 3, so 8m² + 10m − 16 = 0 and m = (−5 ± √153)/8. Both tangents pass through (1, 5).\n(d) Here |6 − 2m|/√(m² + 1) = 4, so 12m² + 24m − 20 = 0, that is 3m² + 6m − 5 = 0 and m = −1 ± (2√6)/3.",
    "hint_en": "A tangent from an outside point has distance from the centre equal to the radius.",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) xx₀ + yy₀ = r² ⇒ 6x + 8y = 100, i.e. 3x + 4y = 50.\n(b) 4x + 3y = 25.\n(c) A line through (1, 5) is y − 5 = m(x − 1). Distance from the origin = 3: |5 − m| / √(m² + 1) = 3 ⇒ 4m² + 5m − 8 = 0 ⇒ m = (−5 ± √153)/8 ≈ 0.921 or −2.171 ⇒ y − 5 = 0.921(x − 1) and y − 5 = −2.171(x − 1).\n(d) |6 − 2m| / √(m² + 1) = 4 ⇒ 3m² + 6m − 5 = 0 ⇒ m = −1 ± (2√6)/3 ≈ 0.633 or −2.633 ⇒ y − 6 = 0.633(x − 2) and y − 6 = −2.633(x − 2).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q1f38300ae7dd"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 16 — Homewo | agent_written_book_referenced",
+   "qid": "q1f38300ae7dd",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-16-home-4-1",
@@ -784012,14 +784027,15 @@
    "solution_en": "(a) Subtract: 10x − 8y = −5 + 13, so 10x − 8y = 8 and 5x − 4y − 4 = 0.\n(b) Subtract: 6x − 12y = 0, so x = 2y.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "The common chord (radical axis) is found by subtracting the two equations.\n(a) (x² + y² − 10x + 8y − 5) − (x² + y² − 13) = 0 ⇒ −10x + 8y + 8 = 0 ⇒ 5x − 4y − 4 = 0.\n(b) (x² + y² + 6x − 12y − 9) − (x² + y² − 9) = 0 ⇒ 6x − 12y = 0 ⇒ x − 2y = 0.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q967dd2a96ec9"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 16 — Homewo | agent_written_book_referenced",
+   "qid": "q967dd2a96ec9",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-16-home-5-3",
@@ -784046,14 +784062,15 @@
    "solution_en": "(a) Expanding the second circle gives x² + y² = 4x + 2y − 1, so 8 = 4x + 2y − 1 and y = (9 − 4x)/2.\nSubstituting in x² + y² = 8 gives 20x² − 72x + 49 = 0, so x = (18 ± √79)/10 and y = (9 ∓ 2√79)/10.\n(b) Expanding gives x² + y² = −4x + 8y − 4, so 16 = −4x + 8y − 4 and x = 2y − 5.\nSubstituting gives 5y² − 20y + 9 = 0, so y = 2 ± √55/5 and x = −1 ± 2√55/5.",
    "hint_en": "Subtract to get a line, then substitute into one circle.",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) Subtract: (x² + y² − 4x − 2y + 5) − (x² + y²) = 4 − 8 ⇒ 4x + 2y = 9 ⇒ y = (9 − 4x)/2. Substituting: 20x² − 72x + 49 = 0 ⇒ x = (18 ± √79)/10, and y = (9 ∓ 2√79)/10 ⇒ the points ((18 + √79)/10, (9 − 2√79)/10) ≈ (2.689, −0.878) and ((18 − √79)/10, (9 + 2√79)/10) ≈ (0.911, 2.678).\n(b) Subtract: (x² + y² + 4x − 8y + 20) − (x² + y²) = 16 − 16 ⇒ x − 2y + 5 = 0 ⇒ x = 2y − 5. Substituting: 5y² − 20y + 9 = 0 ⇒ y = (10 ± √55)/5, and x = −1 ± (2√55)/5 ⇒ (−1 + 2√55/5, 2 + √55/5) ≈ (1.966, 3.483) and (−1 − 2√55/5, 2 − √55/5) ≈ (−3.966, 0.517).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qc9c573706cfc"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 16 — Homewo | agent_written_book_referenced",
+   "qid": "qc9c573706cfc",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-16-home-5-4",
@@ -784080,14 +784097,15 @@
    "solution_en": "(a) Expanding gives x² + y² = 2x + 4y, so 10 = 2x + 4y and x = 5 − 2y.\nSubstituting gives 5y² − 20y + 15 = 0, so y² − 4y + 3 = 0 and y = 1 or 3, giving (3, 1) and (−1, 3).\n(b) Expanding gives x² + y² = −6x + 8y, so 25 = −6x + 8y and x = (8y − 25)/6.\nSubstituting gives 4y² − 16y − 11 = 0, so y = 2 ± 3√3/2 and then x = −3/2 ± 2√3 with the same sign.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) Subtract: 2x + 4y = 10 ⇒ x = 5 − 2y. Substituting in x² + y² = 10: 5y² − 20y + 15 = 0 ⇒ y = 1, 3 ⇒ the points (3, 1) and (−1, 3).\n(b) Subtract: 6x − 8y + 25 = 0 ⇒ x = (8y − 25)/6. Substituting in x² + y² = 25: 4y² − 16y − 11 = 0 ⇒ y = (4 ± 3√3)/2, and x = (−3 ± 4√3)/2 ⇒ ((−3 + 4√3)/2, (4 + 3√3)/2) ≈ (1.964, 4.598) and ((−3 − 4√3)/2, (4 − 3√3)/2) ≈ (−4.964, −0.598).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qec46612f5c4e"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 16 — Homewo | agent_written_book_referenced",
+   "qid": "qec46612f5c4e",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-16-home-5-5",
@@ -784114,14 +784132,15 @@
    "solution_en": "(a) Expanding gives x² + y² = 8x + 4y − 4, so 20 = 8x + 4y − 4 and y = 6 − 2x.\nSubstituting gives 5x² − 24x + 16 = 0, so x = 4 or x = 4/5, giving (4, −2) and (4/5, 22/5).\n(b) Expanding gives x² + y² = −4x − 6y − 4, so 13 = −4x − 6y − 4 and x = (−17 − 6y)/4.\nSubstituting gives 52y² + 204y + 81 = 0, so y = (−51 ± 2√387)/26 and x = (−17 − 6y)/4.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) Subtract: 8x + 4y = 24 ⇒ y = 6 − 2x. Substituting in x² + y² = 20: 5x² − 24x + 16 = 0 ⇒ x = 4, 4/5 ⇒ the points (4, −2) and (4/5, 22/5).\n(b) Subtract: 4x + 6y = −17 ⇒ x = (−17 − 6y)/4. Substituting in x² + y² = 13: 52y² + 204y + 81 = 0 ⇒ y = (−51 ± 2√387)/26, and x = (−34 ∓ 3√387)/26 ⇒ ((−34 − 3√387)/26, (−51 + 2√387)/26) ≈ (−3.578, −0.448) and ((−34 + 3√387)/26, (−51 − 2√387)/26) ≈ (0.962, −3.475).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q6ffec23b3283"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 16 — Homewo | agent_written_book_referenced",
+   "qid": "q6ffec23b3283",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math-en-week-2-a-1",
@@ -796932,14 +796951,15 @@
    "solution_en": "The discriminant is (m + 2)² − 4(m − 2) = m² + 12, which is always positive.\nSo there are two distinct real roots for every real m, and no value of m gives a repeated or a non-real pair.",
    "hint_en": "Simplify the discriminant first.",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "For x² − (m + 2)x + (m − 2) = 0: D = (m + 2)² − 4(m − 2) = m² + 12.\nSince m² + 12 > 0 for every real m:  (a) two distinct real roots — for all real m.  (b) a repeated real root — no value of m (D = 0 would need m² = −12).  (c) two non-real complex roots — no value of m.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qa3af19ac17c8"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — كتاب الأداءات والتقييمات (النسخة الإنجليزية) — تمارين الأسبوع — Week 9 — Homewor | agent_written_book_referenced",
+   "qid": "qa3af19ac17c8",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "math_en_model1-1",
@@ -846375,14 +846395,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الاتزان الرأسي: N cos θ = mg.  (ب) القوة الجاذبة المركزية: N sin θ = m v²/r. وبالقسمة: tan θ = v²/(g r) ⇒ v = √(g r tan θ).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات الصفية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (Lesson 1-11)، والسؤال مترجم عنه.",
-   "qid": "qaa8b8b958f5b"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات الصفية (1) س.3 | الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات الصفية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (Lesson 1-11)، والسؤال مترجم عنه.",
+   "qid": "qaa8b8b958f5b",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-8-home-1-1",
@@ -846409,14 +846430,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) N = mg / sin θ.  (ب) v = √(g h) — لأن r = h tan θ، فـ v² = g r cot θ = g h.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (Lesson 1-11)، والسؤال مترجم عنه.",
-   "qid": "q0b85f8eb6d5b"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات المنزلية (1) س.1 | الكتاب العربي «الأداءات والتقييمات» ص.42 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (Lesson 1-11)، والسؤال مترجم عنه.",
+   "qid": "q0b85f8eb6d5b",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-8-home-1-2",
@@ -846579,14 +846601,15 @@
    "solution_en": "(أ) 250 m/s (ب) 37° شرق الشمال.",
    "hint_en": "",
    "hint_ar": "الريح عمودية على اتجاه الطائرة، فالمحصلة وتر مثلث قائم.",
-   "final_answer": "",
+   "final_answer": "(أ) v = √(200² + 150²) = 250 m/s.  (ب) tan θ = 150/200 = 0.75 ⇒ θ = 37° شرق الشمال.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-3.webp?v=d253c2ebe9",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q37d54121bf42"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q37d54121bf42",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-a-4",
@@ -846613,14 +846636,15 @@
    "solution_en": "(أ) 120 m (ب) النسبة 0.75 أي 3 : 4.",
    "hint_en": "",
    "hint_ar": "عرض النهر والانجراف ضلعا المثلث القائم والمسار هو الوتر.",
-   "final_answer": "",
+   "final_answer": "(أ) الانجراف x = √(200² − 160²) = 120 m.  (ب) v_water/v_boat = 120/160 = 0.75، أي النسبة 3 : 4.",
    "key_terms": [],
    "image": "/figures/physics_bac2_week-1-a-4.webp?v=98e727d3c9",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q51cb01f3fc1f"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q51cb01f3fc1f",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-a-5",
@@ -846749,14 +846773,15 @@
    "solution_en": "(أ) 37.5 s (ب) 225 m.",
    "hint_en": "",
    "hint_ar": "سرعة القارب المتغيرة تؤثر في الزمن فقط، والتيار ثابت طوال العبور.",
-   "final_answer": "",
+   "final_answer": "(أ) الزمن الكلي t = 100/8.0 + 100/4.0 = 12.5 + 25 = 37.5 s.  (ب) الانجراف x = 6.0 × 37.5 = 225 m شرقًا.",
    "key_terms": [],
    "image": "/figures/physics_bac2_week-1-b-3.webp?v=737ce6b94b",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q1f16b3baf6bd"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q1f16b3baf6bd",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-b-4",
@@ -846783,14 +846808,15 @@
    "solution_en": "(أ) 22.6° غرب الشمال (ب) 240 m/s.",
    "hint_en": "",
    "hint_ar": "المحصلة عمودية على سرعة الريح، فهي الضلع الآخر في مثلث قائم وتره 260.",
-   "final_answer": "",
+   "final_answer": "(أ) sin θ = 100/260 = 0.385 ⇒ θ ≈ 22.6° غرب الشمال.  (ب) v = √(260² − 100²) = 240 m/s بالنسبة إلى الأرض.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-2-4.webp?v=982c59de2b",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qa5eef0bb606f"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qa5eef0bb606f",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-b-5",
@@ -846919,14 +846945,15 @@
    "solution_en": "(أ) 1.5 × 10⁵ m (ب) 214 m/s بزاوية 16° شرق الشمال.",
    "hint_en": "",
    "hint_ar": "اجمع مركبتي كل مرحلة على حدة (الريح ثابتة في المرحلتين).",
-   "final_answer": "",
+   "final_answer": "(أ) الإزاحة الكلية r = √(144000² + 42000²) = 1.5 × 10⁵ m.  (ب) السرعة المتجهة المتوسطة = 150000/700 ≈ 214 m/s، باتجاه 16° شرق الشمال.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-3-3.webp?v=9c3061e035",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qd7e299426fa7"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qd7e299426fa7",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-c-4",
@@ -846953,14 +846980,15 @@
    "solution_en": "(أ) 37° (ب) 60 s.",
    "hint_en": "",
    "hint_ar": "الوصول للنقطة المقابلة يعني أن المركبة الأفقية للقارب تساوي سرعة التيار.",
-   "final_answer": "",
+   "final_answer": "(أ) sin θ = 3.0/5.0 = 0.6 ⇒ θ = 37° غرب العمودي على الضفة.  (ب) v⊥ = √(5² − 3²) = 4.0 m/s ⇒ زمن العبور = 240/4.0 = 60 s.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-3-4.webp?v=50062c4d7c",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q3b83da5fb62c"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q3b83da5fb62c",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-c-5",
@@ -847361,14 +847389,15 @@
    "solution_en": "(أ) 300 m (ب) 25 m/s بزاوية 53° جنوب الشرق.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) d = √(180² + 240²) = 300 m.  (ب) v_A/B = √(15² + 20²) = 25 m/s، باتجاه 53° جنوب الشرق.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-home-2-2.webp?v=602b400ea9",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q1463adf1004f"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — provenance_not_recorded | provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q1463adf1004f",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-home-2-3",
@@ -847395,14 +847424,15 @@
    "solution_en": "(أ) 10 m/s (ب) 37° (ج) تصبح المركبة الأفقية النسبية صفرًا فيظهر المطر رأسيًا، والزاوية مع الأفقي 90°.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) v = √(6² + 8²) = 10 m/s.  (ب) tan θ = 6/8 = 0.75 ⇒ θ = 37° مع اتجاه حركة القطار.  (ج) لو هبت رياح بنفس سرعة القطار تصبح المركبة الأفقية النسبية صفرًا، فيرى الراكب المطر ساقطًا رأسيًا (90° مع الأفق).",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-home-2-3.webp?v=9d1e569e33",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qbaef31963fd3"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — provenance_not_recorded | provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qbaef31963fd3",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-1-home-2-4",
@@ -847565,14 +847595,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "r v = ثابت في المدار الإهليلجي.",
-   "final_answer": "",
+   "final_answer": "(أ) من r₁v₁ = r₂v₂: v₂/v₁ = r₁/r₂ = 1/5 = 0.2.  (ب) v₂ = 30/5 = 6 km/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.48 (المجموعة أ، س4)",
-   "qid": "q2f74b1c918a1"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.48 (المجموعة أ، س4) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.48 (المجموعة أ، س4)",
+   "qid": "q2f74b1c918a1",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-10-a-5",
@@ -847735,14 +847766,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "استخدم F ∝ 1/r² و v = √(GM/r) و T² ∝ r³.",
-   "final_answer": "",
+   "final_answer": "(أ) F = G m₁m₂/r²؛ مضاعفة المسافة تجعل المقام 4r²، فتصبح القوة ربع قيمتها (F/4).  (ب) في المدار الأكبر: قوة الجذب أقل، والسرعة المدارية v = √(GM/r) تقل، والزمن الدوري T² ∝ r³ يزيد — فيدور القمر أبطأ ويكمل الدورة في زمن أطول.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.48 (المجموعة ب، س4)",
-   "qid": "q78fe8d71f2df"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.48 (المجموعة ب، س4) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.48 (المجموعة ب، س4)",
+   "qid": "q78fe8d71f2df",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-10-b-5",
@@ -847905,14 +847937,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "أ) 24 ساعة ونفس الاتجاه. ب) r v = ثابت.",
-   "final_answer": "",
+   "final_answer": "(أ) القمر المستقر يدور في مستوى خط الاستواء في اتجاه دوران الأرض بزمن دوري 24 ساعة، فتساوي سرعته الزاوية سرعة الأرض ويبقى فوق النقطة نفسها.  (ب) قانون كبلر الثاني: r v = ثابت، وعند الحضيض تكون r أصغر ما يمكن فتكون v أكبر ما يمكن.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.49 (المجموعة ج، س4)",
-   "qid": "q09fc51911397"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.49 (المجموعة ج، س4) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.49 (المجموعة ج، س4)",
+   "qid": "q09fc51911397",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-10-c-5",
@@ -847973,14 +848006,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) زمنه الدوري يساوي زمن دوران الأرض (24 ساعة) وفي الاتجاه نفسه وفي مستوى خط الاستواء ⇒ يبقى فوق النقطة نفسها.  (ب) قانون كبلر الثاني (r v = ثابت): عند أقرب مسافة r أصغر، فتكون v أكبر.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
-   "qid": "q09fc51911397-2"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4 | الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "qid": "q09fc51911397-2",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-10-class-1-1",
@@ -848143,14 +848177,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) التردد الطبيعي للمسطرة يعتمد على طول الجزء الحر وسمكه وصلابته وكتلته، لا على السعة؛ ومقاومة الهواء تخميد ينقص السعة فقط ويترك التردد ثابتًا تقريبًا.  (ب) تقصير الجزء الحر يقلل الكتلة الفعالة ويزيد الصلابة مقابل الانحناء، فيزيد التردد وترتفع طبقة النغمة.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-10-class-1-1.webp?v=5c448fdd8b",
    "image_alt": "مسطرة فولاذية مثبتة أسفل كتب على حافة طاولة، الجزء الحر خارج الحافة معلَّم بطول حر، وإصبع يضغط على طرفها الحر فتحدث طنينًا.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.50 — الأداءات الصفية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
-   "qid": "q495c972e6081"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.50 — الأداءات الصفية (1) س.1 | الكتاب العربي «الأداءات والتقييمات» ص.50 — الأداءات الصفية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "qid": "q495c972e6081",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-10-class-2-1",
@@ -849095,14 +849130,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(أ) T = 2π√(m/k) لا يعتمد على السعة؛ تناقص السعة بسبب مقاومة الهواء لا يغيّر الزمن الدوري ولا التردد.  (ب) تقصير الجزء البارز يزيد ثابت النابض الفعال k، فيقل T ويزيد التردد فترتفع الطبقة.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.50 (الأداءات الصفية ١، س1)",
-   "qid": "qdf42a2da3265"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.50 (الأداءات الصفية ١، س1) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.50 (الأداءات الصفية ١، س1)",
+   "qid": "qdf42a2da3265",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-11-class-1-2",
@@ -849435,14 +849471,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الزمن الدوري يزداد؛ T₂/T₁ = √(4m/m) = 2.  (ب) T₂ = 2 × 1.2 = 2.4 s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
-   "qid": "qb6483eb083da"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1 | الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "qid": "qb6483eb083da",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-11-home-1-7",
@@ -849469,14 +849506,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) منحنى جيبي كامل الدورة: يبدأ من x = 0 عند t = 0، ويبلغ +A عند T/4، ويعود إلى 0 عند T/2، ثم −A عند 3T/4، ثم 0 عند T.  (ب) السرعة أكبر ما يمكن عند مواضع الاتزان (t = 0، T/2، T)، وتنعدم عند أقصى الإزاحتين (t = T/4، 3T/4).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
-   "qid": "q1c1bbe58b68c"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.3 | الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "qid": "q1c1bbe58b68c",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-11-home-2-1",
@@ -850523,14 +850561,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) f = 1/T = 1/0.20 = 5 Hz.  (ب) v = f λ = 5 × 0.60 = 3.0 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.59 — الأداءات الصفية (2) س.1 (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
-   "qid": "qfb608b52de20"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.59 — الأداءات الصفية (2) س.1 (درس 4-2 «الم | الكتاب العربي «الأداءات والتقييمات» ص.59 — الأداءات الصفية (2) س.1 (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
+   "qid": "qfb608b52de20",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-12-class-2-6",
@@ -851067,14 +851106,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) PQ = λ/4 ⇒ λ = 4 × 2 = 8 m.  (ب) 0.1 s = T/4 ⇒ T = 0.4 s، و v = λ/T = 8/0.4 = 20 m/s.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-12-home-2-5.webp?v=86589380a2",
    "image_alt": "منحنى موجة جيبية على محور الموقع، النقطة P عند موضع الاتزان والنقطة Q عند أول قمة، والمسافة بينهما 2 m في زمن 0.1 sec.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.60 — الأداءات المنزلية (2) س.5 (سؤال الشكل) (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
-   "qid": "qa6d0e6748e28"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.60 — الأداءات المنزلية (2) س.5 (سؤال الشكل | الكتاب العربي «الأداءات والتقييمات» ص.60 — الأداءات المنزلية (2) س.5 (سؤال الشكل) (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
+   "qid": "qa6d0e6748e28",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-13-a-1",
@@ -851883,14 +851923,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(أ) تقل سرعة الموجات ويقل طولها الموجي، ويبقى التردد ثابتًا، وينحرف اتجاه انتشارها.  (ب) عمق الماء يقل تدريجيًا فيقل طول الموجة وسرعتها، والجزء الأقرب للشاطئ يتحرك أبطأ من البعيد، فتدور جبهة الموجة حتى تصبح موازية للساحل.  (ج) المفهوم: الانكسار — تغيّر اتجاه (وسرعة) الموجة عند انتقالها بين وسطين مختلفين.",
    "key_terms": [],
    "image": "/figures/phys_bac2_week-13-class-5-q1.webp?v=21ae2b8f8f",
    "image_alt": "صورة لأمواج بحر تقترب من الشاطئ وتنحرف جبهاتها لتصبح موازية لخط الساحل",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.66 (الأداءات الصفية ١، س1)",
-   "qid": "q583a4ab88302"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.66 (الأداءات الصفية ١، س1) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.66 (الأداءات الصفية ١، س1)",
+   "qid": "q583a4ab88302",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-13-class-5-2",
@@ -852291,14 +852332,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "فرق المسار = 37.5 − 30.0 = 7.5 cm = 1.5 λ.  (أ) مع نفس الطور: تداخل هدمي تام ⇒ السعة المحصلة = صفر.  (ب) مع طورين متعاكسين ينقلب الشرط ⇒ تداخل بناء تام ⇒ السعة = 2A = 2.0 cm.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.61 (الأداءات المنزلية ١، س3)",
-   "qid": "qdadcf9463b88"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.61 (الأداءات المنزلية ١، س3) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.61 (الأداءات المنزلية ١، س3)",
+   "qid": "qdadcf9463b88",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-13-home-3-4",
@@ -852427,14 +852469,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(أ) 9.0/3.0 = 3 أطوال موجية (عدد صحيح) ⇒ تداخل بناء تام، والسعة المحصلة = 2A = 0.80 cm.  (ب) 8.0/4.0 = 2 طولان موجيان مع تعاكس الطور ⇒ تداخل هدمي.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.62 (الأداءات المنزلية ٢، س3)",
-   "qid": "qb27ea432a9f3"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.62 (الأداءات المنزلية ٢، س3) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.62 (الأداءات المنزلية ٢، س3)",
+   "qid": "qb27ea432a9f3",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-13-home-4-4",
@@ -854263,14 +854306,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(أ) النجم X: زيادة الطول الموجي = إزاحة نحو الأحمر ⇒ ابتعاد عن المراقب. النجم Y: نقص الطول الموجي = إزاحة نحو الأزرق ⇒ اقتراب.  (ب) يقارن الفلكيون λ' بالطول المرجعي λ: v = c Δλ/λ، واتجاه الحركة من نوع الإزاحة (أحمر = ابتعاد، أزرق = اقتراب)، وكلما زادت الإزاحة زادت السرعة الشعاعية.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-٨ تأثير دوبلر للضوء — ص.٧٥",
-   "qid": "qba2b21711ab2"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-٨ تأثير دوبلر للضوء — ص | الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-٨ تأثير دوبلر للضوء — ص.٧٥",
+   "qid": "qba2b21711ab2",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-14-class-2-2",
@@ -854433,14 +854477,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(أ) أثناء الاقتراب تتقارب الموجات فيقل الطول الموجي الظاهري ويزيد التردد فتكون النغمة حادة، وبعد التجاوز تتباعد الموجات فيزيد الطول الظاهري ويقل التردد فتكون غليظة؛ والتحول مفاجئ لأن إشارة السرعة النسبية تنقلب من اقتراب إلى ابتعاد.  (ب) سرعة انتشار الصوت في الهواء لا تتغير، لأنها تعتمد على خصائص الوسط ودرجة حرارته لا على حركة المصدر أو المستمع.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-٧ تأثير دوبلر — ص.٧٤",
-   "qid": "qcad72cfb8fa4"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-٧ تأثير دوبلر — ص.٧٤ | الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-٧ تأثير دوبلر — ص.٧٤",
+   "qid": "qcad72cfb8fa4",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-14-home-2-1",
@@ -855351,14 +855396,15 @@
    "solution_en": "(a) convex lens: real inverted image; (b) concave lens: virtual upright diminished image.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) عدسة محدبة والجسم خارج البعد البؤري: شعاع موازٍ للمحور ينكسر مارًّا بـ F'، وشعاع مارّ بالمركز البصري يستمر دون انحراف ⇒ صورة حقيقية مقلوبة على الجهة الأخرى.  (b) عدسة مقعرة: الشعاع الموازي ينكسر مبتعدًا وكأنه صادر من F، والشعاع المارّ بالمركز يستمر دون انحراف ⇒ صورة تقديرية معتدلة مصغرة بين البؤرة والعدسة.",
    "key_terms": [],
    "image": "/figures/phys_bac2_week-15-class-3-q2.webp?v=834b0548b4",
    "image_alt": "شكلان: عدسة محدبة (a) وعدسة مقعرة (b) مع جسم على المحور الرئيسي وبؤرتين",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-١٠ العدسات والصور — ص.٨٣",
-   "qid": "q4c0ed383fc07"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-١٠ العدسات والصور — ص.٨ | الكتاب المدرسي — الفيزياء، الصف الثاني الثانوي — الدرس ٢-١٠ العدسات والصور — ص.٨٣",
+   "qid": "q4c0ed383fc07",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-15-class-3-3",
@@ -857561,14 +857607,15 @@
    "solution_en": "أ) ≈ 2.45 s  ب) ≈ 19.6 m",
    "hint_en": "",
    "hint_ar": "احسب الزمن من الارتفاع أولًا، ثم اضربه في السرعة الأفقية.",
-   "final_answer": "",
+   "final_answer": "(أ) t = √(2h/g) = √(2 × 30/10) = √6 ≈ 2.45 s.  (ب) x = v t = 8 × 2.45 ≈ 19.6 m.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qb5a7baa4d122"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qb5a7baa4d122",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-2-c-1",
@@ -857765,14 +857812,15 @@
    "solution_en": "أ) متساوية عند النقاط الثلاث. ب) عند النقطة 3. ج) AB = v·t = v√(2CB/g). د) CB = ½gt². هـ) الزمن لا يتغير والمدى يتضاعف.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) المركبة الأفقية متساوية عند النقاط 1 و2 و3، لأن الحركة الأفقية منتظمة.  (ب) المركبة الرأسية أكبر عند النقطة 3، لأن v_y = g t والنقطة 3 هي الأطول زمنًا.  (ج) AB = v × t = v √(2·CB/g).  (د) CB = ½ g t².  (هـ) مضاعفة السرعة لا تغيّر زمن الوصول للأرض (t = √(2h/g))، لكنها تضاعف المدى الأفقي.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-2-class-1-1.webp?v=87da5b6d6c",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded",
-   "qid": "qf940bb5815c1"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — provenance_not_recorded | provenance_not_recorded",
+   "qid": "qf940bb5815c1",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-2-class-1-2",
@@ -857799,14 +857847,15 @@
    "solution_en": "أ) 2.0 s ب) 29.4 m ج) 24.5 m/s بزاوية 53° أسفل الأفق.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) t = √(2 × 19.6/9.8) = 2.0 s.  (ب) x = 14.7 × 2.0 = 29.4 m.  (ج) v_y = 9.8 × 2.0 = 19.6 m/s ⇒ v = √(14.7² + 19.6²) = 24.5 m/s بزاوية 53° أسفل الأفق.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded",
-   "qid": "q7eb7f9870424"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — provenance_not_recorded | provenance_not_recorded",
+   "qid": "q7eb7f9870424",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-2-class-2-1",
@@ -858853,14 +858902,15 @@
    "solution_en": "أ) v₀cosθ ب) v₀sinθ − gt₁ ج) √(vₓ₁²+vᵧ₁²) د) v₀cosθ·t₁ هـ) v₀sinθ·t₁ − ½gt₁²",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) vₓ₁ = v₀ cos θ (ثابتة في كل المواضع).  (ب) vᵧ₁ = v₀ sin θ − g t₁.  (ج) v₁ = √((v₀cosθ)² + (v₀sinθ − g t₁)²).  (د) X = v₀ cos θ × t₁.  (هـ) Y = v₀ sin θ × t₁ − ½ g t₁².",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-3-class-1-1.webp?v=77c4f858c9",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded",
-   "qid": "q33ed2098c418"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — provenance_not_recorded | provenance_not_recorded",
+   "qid": "q33ed2098c418",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-3-class-1-5",
@@ -859227,14 +859277,15 @@
    "solution_en": "أ) 1.30 s ب) 2.60 s ج) 19.5 m د) ≈ 8.44 m",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "v₀ₓ = 7.5 m/s، v₀ᵧ = 12.99 m/s.  (أ) زمن الصعود = 12.99/10 = 1.30 s.  (ب) زمن التحليق = 2.60 s.  (ج) المدى = 7.5 × 2.60 = 19.5 m.  (د) أقصى ارتفاع = 12.99²/20 ≈ 8.44 m.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-3-home-1-3.webp?v=0fef4e8f89",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q1cc9d72cc4bb"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — provenance_not_recorded | provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q1cc9d72cc4bb",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-3-home-2-1",
@@ -859329,14 +859380,15 @@
    "solution_en": "أ) 1.77 s ب) 3.53 s ج) 35.3 m د) 15.3 m",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "v₀ₓ = 10 m/s، v₀ᵧ = 17.32 m/s.  (أ) t = 17.32/9.8 ≈ 1.77 s.  (ب) زمن التحليق ≈ 3.53 s.  (ج) المدى = 10 × 3.53 ≈ 35.3 m.  (د) أقصى ارتفاع = 300/19.6 ≈ 15.3 m.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qdc38e34bf4d2"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — provenance_not_recorded | provenance_not_recorded | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qdc38e34bf4d2",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-4-a-1",
@@ -861573,14 +861625,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "لا توجد قوة خارجية أفقية مؤثرة، فكمية التحرك محفوظة.",
-   "final_answer": "",
+   "final_answer": "(أ) قبل الإطلاق المدفع والقذيفة ساكنان ⇒ كمية التحرك الكلية = صفر.  (ب) من الحفظ: m v + M V = 0 ⇒ V = m v / M؛ فيرتد المدفع في الاتجاه المضاد لحركة القذيفة، وسرعة الارتداد تتناسب عكسيًا مع كتلته.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-assess-2-4.webp?v=6e3957df5b",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q2bb577e94aae"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q2bb577e94aae",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-6-b-5",
@@ -862151,14 +862204,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) قبل المشي: الراكب والقارب ساكنان ⇒ كمية التحرك الكلية = صفر.  (ب) القوى بين القدم وسطح القارب داخلية ولا توجد قوة خارجية أفقية محصلة، فتبقى الكمية صفرًا: m v + M V = 0 ⇒ يتحرك القارب عكس اتجاه مشي الراكب.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-2-1.webp?v=efc1ecb28a",
    "image_alt": "راكب يقف في منتصف قارب خشبي في بحيرة هادئة، مع سهم يشير إلى اتجاه حركة الراكب نحو المقدمة وسهم معاكس لاتجاه حركة القارب نحو الخلف.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "qd6620600005f-2"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1 | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "qd6620600005f-2",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-6-class-2-4",
@@ -862185,14 +862239,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الكمية قبل التصادم = 0.50 × 6.0 = 3.0 kg·m/s. وبحفظ كمية الحركة تكون السرعة المشتركة 3.0/1.50 = 2.0 m/s، فتكون الكمية بعده 3.0 kg·m/s — أي مساوية للكمية قبله. (السرعة 4.00 m/s المطبوعة في الشكل تخالف الحفظ ولا تصلح.)  (ب) تبقى ثابتة، لأن قوى التصادم داخلية ولا توجد قوة خارجية محصلة.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-2-2.webp?v=84545e6f11",
    "image_alt": "جسم أزرق كتلته m₁ = 0.50 kg يتحرك بسرعة v₁ = 6.00 m/s نحو جسم أحمر ساكن كتلته m₂ = 1.00 kg، وبعدهما الجسمان ملتحمان يتحران معًا بسرعة مطبوعة 4.00 m/s.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة. بند مشكوك: السرعة المشتركة المطبوعة في الشكل 4.00 m/s تخالف حفظ كمية الحركة (0.50 × 6.0 = 1.50 × v ← v = 2.0 m/s)، والورقة الإنجليزية (أسبوع ٦ — Set A س.4) تعطي 2 m/s. أُدخل النص كما هو، والفرق مسجّل.",
-   "qid": "qe96f6a56b084"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2 | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة. بند مشكوك: السرعة المشتركة المطبوعة في الشكل 4.00 m/s تخالف حفظ كمية الحركة (0.50 × 6.0 = 1.50 × v ← v = 2.0 m/s)، والورقة الإنجليزية (أسبوع ٦ — Set A س.4) تعطي 2 m/s. أُدخل النص كما هو، والفرق مسجّل.",
+   "qid": "qe96f6a56b084",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-6-home-1-1",
@@ -862729,14 +862784,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "[أ] من الحفظ: 1000 × 20 = 4000 v ⇒ v = 5.0 m/s نحو الشرق.  [ب] e = (5.0 − 5.0)/(20 − 0) = 0 ⇒ تصادم غير مرن تمامًا (التحام تام).  [ج] KE قبل = 2.0 × 10⁵ J وبعد = 5.0 × 10⁴ J ⇒ الطاقة المفقودة = 1.5 × 10⁵ J.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.34 — الأداءات الصفية (1) للدرس 9-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.34 (Lesson 1-9)؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q06dbcaffd8a5"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.34 — الأداءات الصفية (1) للدرس 9-1 س.2 | الكتاب العربي ص.34 — الأداءات الصفية (1) للدرس 9-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.34 (Lesson 1-9)؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q06dbcaffd8a5",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-7-class-2-1",
@@ -863375,14 +863431,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "استخدم v = ω r و a = ω² r و F = m ω² r.",
-   "final_answer": "",
+   "final_answer": "(أ) باختفاء الشد تختفي القوة المركزية، فتتحرك الكرة في خط مستقيم مماسي للدائرة بسرعة ثابتة (قانون نيوتن الأول).  (ب) عند ثبات ω: v = ω r و a = ω² r و F = m ω² r — الثلاثة تزيد طرديًا مع نصف القطر، فمضاعفة r تضاعف السرعة الخطية والعجلة والقوة المطلوبة.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.40 (المجموعة ب، س4)",
-   "qid": "q1ec8c7acb5f6"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.40 (المجموعة ب، س4) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.40 (المجموعة ب، س4)",
+   "qid": "q1ec8c7acb5f6",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-8-b-5",
@@ -863545,14 +863602,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "من الذي يؤثر على من؟ وأين القوة الحقيقية؟",
-   "final_answer": "",
+   "final_answer": "(أ) تغيّر اتجاه السرعة مع ثبات مقدارها تغيّر في السرعة المتجهة ⇒ تسارع مركزي مقداره v²/r موجه نحو المركز.  (ب) القوة المؤثرة على الجسم هي محصلة نحو المركز (شد أو احتكاك أو رد فعل سطح)؛ ولا يوجد جسم يدفعه للخارج. الشعور بالاندفاع للخارج ناتج عن القصور الذاتي في إطار دوّار، وهو قوة وهمية لا تظهر في إطار قصوري.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.41 (المجموعة ج، س4)",
-   "qid": "qb45f02abfb86"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.41 (المجموعة ج، س4) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.41 (المجموعة ج، س4)",
+   "qid": "qb45f02abfb86",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-8-c-5",
@@ -863919,14 +863977,15 @@
    "solution_en": "أ) الماء يسقط لأن v < √(gr). ب) يزيد r و v و T و a.",
    "hint_en": "",
    "hint_ar": "اربط كل حالة بمعادلة: v_min = √(g r)، و r = L sinθ، و T = mg/cosθ.",
-   "final_answer": "",
+   "final_answer": "(أ) إذا كانت السرعة عند أعلى نقطة أقل من v_min = √(g r) تصبح القوة المركزية المطلوبة أصغر من الوزن، فلا تكفي قوة لإبقاء الماء في مساره، فينفصل ويسقط قبل القمة (الماء «ينسكب»).  (ب) بزيادة θ مع ثبات ω: r = l sin θ يزيد، و v = ω r يزيد، والشد T = mg/cos θ يزيد، و a = ω² r يزيد — فيبتعد الخيط عن الرأس ويصبح أكبر شدًا.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.44 (الأسبوع 9 — المجموعة ب، س4)",
-   "qid": "q7ce13c6458c1"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.44 (الأسبوع 9 — المجموعة ب، س4) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.44 (الأسبوع 9 — المجموعة ب، س4)",
+   "qid": "q7ce13c6458c1",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-9-b-5",
@@ -864157,14 +864216,15 @@
    "solution_en": "أ) لتغيير نصف القطر تدريجيًا والتحكم في العجلة المركزية. ب) لأن T = mg + mv²/r عند أدنى نقطة.",
    "hint_en": "",
    "hint_ar": "قارن معادلة القوة المركزية عند النقطتين.",
-   "final_answer": "",
+   "final_answer": "(أ) لأن نصف قطر الانحناء يتغير تدريجيًا فيتحكم في العجلة المركزية a = v²/r التي يشعر بها الراكب؛ فالدائرة التامة تفرض عجلة ثابتة ومفاجئة عند القمة والقاع، أما شكل قطرة الدمعة فيوزعها بسلاسة ويقلل القوى على الركاب.  (ب) لأن الشد عند أدنى نقطة يحمل الوزن إضافة إلى توفير القوة المركزية: T = mg + m v²/r، فيكون أكبر ما يمكن عند أدنى نقطة وأصغر ما يمكن عند أعلى نقطة (T = m v²/r − mg).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.45 (الأسبوع 9 — المجموعة ج، س4)",
-   "qid": "qdec658e2da79"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.45 (الأسبوع 9 — المجموعة ج، س4) | كتاب الوزارة — فيزياء الصف الثاني الثانوي — ص.45 (الأسبوع 9 — المجموعة ج، س4)",
+   "qid": "qdec658e2da79",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_week-9-c-5",
@@ -864735,14 +864795,15 @@
    "solution_en": "(أ) 250 m/s (ب) 37° شرق الشمال.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) v = √(200² + 150²) = 250 m/s.  (ب) tan θ = 150/200 = 0.75 ⇒ θ = 37° شرق الشمال.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-3.webp?v=d253c2ebe9",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qef7440aa4b57"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qef7440aa4b57",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-assess-4",
@@ -864769,14 +864830,15 @@
    "solution_en": "(أ) 120 m (ب) النسبة 0.75 أي 3 : 4.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الانجراف x = √(200² − 160²) = 120 m.  (ب) v_water/v_boat = 120/160 = 0.75، أي النسبة 3 : 4.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-4.webp?v=7f90904167",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qf553ce14fa87"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qf553ce14fa87",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-assess-5",
@@ -864905,14 +864967,15 @@
    "solution_en": "(أ) 37.5 s (ب) 225 m.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الزمن الكلي t = 100/8.0 + 100/4.0 = 12.5 + 25 = 37.5 s.  (ب) الانجراف x = 6.0 × 37.5 = 225 m شرقًا.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-2-3.webp?v=05846031f4",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qa9e0b546c063"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qa9e0b546c063",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-assess-2-4",
@@ -864939,14 +865002,15 @@
    "solution_en": "(أ) 22.6° غرب الشمال (ب) 240 m/s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) sin θ = 100/260 = 0.385 ⇒ θ ≈ 22.6° غرب الشمال.  (ب) v = √(260² − 100²) = 240 m/s بالنسبة إلى الأرض.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-2-4.webp?v=982c59de2b",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q48a51fe360b0"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q48a51fe360b0",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-assess-2-5",
@@ -865075,14 +865139,15 @@
    "solution_en": "(أ) 1.5 × 10⁵ m (ب) 214 m/s بزاوية 16° شرق الشمال.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الإزاحة الكلية r = √(144000² + 42000²) = 1.5 × 10⁵ m.  (ب) السرعة المتجهة المتوسطة = 150000/700 ≈ 214 m/s، باتجاه 16° شرق الشمال.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-3-3.webp?v=9c3061e035",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qce48a3d97379"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qce48a3d97379",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-assess-3-4",
@@ -865109,14 +865174,15 @@
    "solution_en": "(أ) 37° (ب) 60 s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) sin θ = 3.0/5.0 = 0.6 ⇒ θ = 37° غرب العمودي على الضفة.  (ب) v⊥ = √(5² − 3²) = 4.0 m/s ⇒ زمن العبور = 240/4.0 = 60 s.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-assess-3-4.webp?v=50062c4d7c",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q8f8139b57bdd"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q8f8139b57bdd",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-assess-3-5",
@@ -865517,14 +865583,15 @@
    "solution_en": "(أ) 300 m (ب) 25 m/s بزاوية 53° جنوب الشرق.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) d = √(180² + 240²) = 300 m.  (ب) v_A/B = √(15² + 20²) = 25 m/s، باتجاه 53° جنوب الشرق.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-home-2-2.webp?v=602b400ea9",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qed9a174cc92f"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qed9a174cc92f",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-home-2-3",
@@ -865551,14 +865618,15 @@
    "solution_en": "(أ) 10 m/s (ب) 37° (ج) تصبح المركبة الأفقية النسبية صفرًا فيظهر المطر رأسيًا، والزاوية مع الأفقي 90°.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) v = √(6² + 8²) = 10 m/s.  (ب) tan θ = 6/8 = 0.75 ⇒ θ = 37° مع اتجاه حركة القطار.  (ج) لو هبت رياح بنفس سرعة القطار تصبح المركبة الأفقية النسبية صفرًا، فيرى الراكب المطر ساقطًا رأسيًا (90° مع الأفق).",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-1-home-2-3.webp?v=9d1e569e33",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q8a59df6a07d6"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q8a59df6a07d6",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-1-home-2-4",
@@ -866129,14 +866197,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) التردد الطبيعي للمسطرة يعتمد على طول الجزء الحر وسمكه وصلابته وكتلته، لا على السعة؛ ومقاومة الهواء تخميد ينقص السعة فقط ويترك التردد ثابتًا تقريبًا.  (ب) تقصير الجزء الحر يقلل الكتلة الفعالة ويزيد الصلابة مقابل الانحناء، فيزيد التردد وترتفع طبقة النغمة.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-10-class-1-1.webp?v=5c448fdd8b",
    "image_alt": "مسطرة فولاذية مثبتة أسفل كتب على حافة طاولة، الجزء الحر خارج الحافة معلَّم بطول حر، وإصبع يضغط على طرفها الحر فتحدث طنينًا.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.50 — الأداءات الصفية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
-   "qid": "q58b3c45910be"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.50 — الأداءات الصفية (1) س.1؛ لا توجد ورقة | الكتاب العربي «الأداءات والتقييمات» ص.50 — الأداءات الصفية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "qid": "q58b3c45910be",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-10-class-1-2",
@@ -866265,14 +866334,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الزمن الدوري يزداد؛ T₂/T₁ = √(4m/m) = 2.  (ب) T₂ = 2 × 1.2 = 2.4 s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
-   "qid": "q4e0ed1102319"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1؛ لا توجد ور | الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.1؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "qid": "q4e0ed1102319",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-10-home-1-2",
@@ -866333,14 +866403,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) منحنى جيبي كامل الدورة: يبدأ من x = 0 عند t = 0، ويبلغ +A عند T/4، ويعود إلى 0 عند T/2، ثم −A عند 3T/4، ثم 0 عند T.  (ب) السرعة أكبر ما يمكن عند مواضع الاتزان (t = 0، T/2، T)، وتنعدم عند أقصى الإزاحتين (t = T/4، 3T/4).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
-   "qid": "q7c240a77d48c"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.3؛ لا توجد ور | الكتاب العربي «الأداءات والتقييمات» ص.51 — الأداءات المنزلية (1) س.3؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — المقابل هو نفس القسم في الكتاب الإنجليزي (الفصل الثاني — الحركة التوافقية البسيطة)، والسؤال مترجم عنه.",
+   "qid": "q7c240a77d48c",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-10-home-1-4",
@@ -867995,14 +868066,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) f = 1/T = 1/0.20 = 5 Hz.  (ب) v = f λ = 5 × 0.60 = 3.0 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.59 — الأداءات الصفية (2) س.1 (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
-   "qid": "q58f9635c453e"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.59 — الأداءات الصفية (2) س.1 (درس 4-2 «الم | الكتاب العربي «الأداءات والتقييمات» ص.59 — الأداءات الصفية (2) س.1 (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
+   "qid": "q58f9635c453e",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-12-class-2-2",
@@ -868335,14 +868407,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) PQ = λ/4 ⇒ λ = 4 × 2 = 8 m.  (ب) 0.1 s = T/4 ⇒ T = 0.4 s، و v = λ/T = 8/0.4 = 20 m/s.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-12-home-2-5.webp?v=86589380a2",
    "image_alt": "منحنى موجة جيبية على محور الموقع، النقطة P عند موضع الاتزان والنقطة Q عند أول قمة، والمسافة بينهما 2 m في زمن 0.1 sec.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.60 — الأداءات المنزلية (2) س.5 (سؤال الشكل) (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
-   "qid": "qae87babb600e"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.60 — الأداءات المنزلية (2) س.5 (سؤال الشكل | الكتاب العربي «الأداءات والتقييمات» ص.60 — الأداءات المنزلية (2) س.5 (سؤال الشكل) (درس 4-2 «الموجات الجيبية»)؛ لا توجد ورقة إنجليزية مقابلة لهذه الورقة — والمقابل في الكتاب الإنجليزي مرتبط بمحتواه العربي الصحيح لا بترقيم الأسابيع (ترقيم الكتاب الإنجليزي متأخر أسبوعًا، ولا ينطبق على هذا الدرس)؛ السؤال مترجم عن القسم المقابل.",
+   "qid": "qae87babb600e",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_ar-week-13-assess-1",
@@ -871259,14 +871332,15 @@
    "solution_en": "أ) ≈ 2.45 s  ب) ≈ 19.6 m",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) t = √(2h/g) = √(2 × 30/10) = √6 ≈ 2.45 s.  (ب) x = v t = 8 × 2.45 ≈ 19.6 m.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q22f658411fc0"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q22f658411fc0",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-2-assess-3-1",
@@ -871463,14 +871537,15 @@
    "solution_en": "أ) متساوية عند النقاط الثلاث. ب) عند النقطة 3. ج) AB = v·t = v√(2CB/g). د) CB = ½gt². هـ) الزمن لا يتغير والمدى يتضاعف.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) المركبة الأفقية متساوية عند النقاط 1 و2 و3، لأن الحركة الأفقية منتظمة.  (ب) المركبة الرأسية أكبر عند النقطة 3، لأن v_y = g t والنقطة 3 هي الأطول زمنًا.  (ج) AB = v × t = v √(2·CB/g).  (د) CB = ½ g t².  (هـ) مضاعفة السرعة لا تغيّر زمن الوصول للأرض (t = √(2h/g))، لكنها تضاعف المدى الأفقي.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-2-class-1-1.webp?v=87da5b6d6c",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q21df2bdfe0ad"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q21df2bdfe0ad",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-2-class-1-2",
@@ -871497,14 +871572,15 @@
    "solution_en": "أ) 2.0 s ب) 29.4 m ج) 24.5 m/s بزاوية 53° أسفل الأفق.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) t = √(2 × 19.6/9.8) = 2.0 s.  (ب) x = 14.7 × 2.0 = 29.4 m.  (ج) v_y = 9.8 × 2.0 = 19.6 m/s ⇒ v = √(14.7² + 19.6²) = 24.5 m/s بزاوية 53° أسفل الأفق.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q1fe84863be91"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q1fe84863be91",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-2-class-2-1",
@@ -872925,14 +873001,15 @@
    "solution_en": "أ) 1.30 s ب) 2.60 s ج) 19.5 m د) ≈ 8.44 m",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "v₀ₓ = 7.5 m/s، v₀ᵧ = 12.99 m/s.  (أ) زمن الصعود = 12.99/10 = 1.30 s.  (ب) زمن التحليق = 2.60 s.  (ج) المدى = 7.5 × 2.60 = 19.5 m.  (د) أقصى ارتفاع = 12.99²/20 ≈ 8.44 m.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-3-home-1-3.webp?v=0fef4e8f89",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "q6284e1ef0697"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "q6284e1ef0697",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-3-home-2-1",
@@ -873027,14 +873104,15 @@
    "solution_en": "أ) 1.77 s ب) 3.53 s ج) 35.3 m د) 15.3 m",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "v₀ₓ = 10 m/s، v₀ᵧ = 17.32 m/s.  (أ) t = 17.32/9.8 ≈ 1.77 s.  (ب) زمن التحليق ≈ 3.53 s.  (ج) المدى = 10 × 3.53 ≈ 35.3 m.  (د) أقصى ارتفاع = 300/19.6 ≈ 15.3 m.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
-   "qid": "qac894577526e"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced | same question, different option order across model variants (أ/ب/ج) — each key points to the option whose text equals final_answer; verified against printed assessment book",
+   "qid": "qac894577526e",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_ar-week-4-assess-1",
@@ -874421,14 +874499,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) قبل الإطلاق المدفع والقذيفة ساكنان ⇒ كمية التحرك الكلية = صفر.  (ب) من الحفظ: m v + M V = 0 ⇒ V = m v / M؛ فيرتد المدفع في الاتجاه المضاد لحركة القذيفة، وسرعة الارتداد تتناسب عكسيًا مع كتلته.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-assess-2-4.webp?v=6e3957df5b",
    "image_alt": "جندي يطلق مدفعًا ميدانيًا على أرض مستوية، مع سهم يشير إلى اتجاه حركة القذيفة نحو الشرق.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.32 — التقييم الأسبوعي المجموعة (ب) س.4؛ مطابق لورقة physics_bac2_en (أسبوع ٦ — Set B) س.4 ومترجم عنها.",
-   "qid": "qb14b36c2a251"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.32 — التقييم الأسبوعي المجموعة (ب) س.4؛ مطابق لورقة physics_bac2 | الكتاب العربي ص.32 — التقييم الأسبوعي المجموعة (ب) س.4؛ مطابق لورقة physics_bac2_en (أسبوع ٦ — Set B) س.4 ومترجم عنها.",
+   "qid": "qb14b36c2a251",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-6-assess-3-1",
@@ -874659,14 +874738,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الوسادة تطيل زمن التوقف Δt، والتغير في كمية التحرك Δp واحد في الحالتين، فمن الدفع F = Δp/Δt تقل القوة المتوسطة على الوسادة. (ب) إذا تضاعف زمن التوقف مع بقاء Δp ثابتًا، تقل القوة المتوسطة إلى النصف.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-1-2.webp?v=db60a14561",
    "image_alt": "هاتفان يسقطان من الارتفاع نفسه: الأول على وسادة (زمن أطول) والثاني على أرضية صلبة (زمن أقصر)، مع سهم v لأسفل في الحالتين.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.27 — الأداءات الصفية (1) س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.27 (Lesson 1-7)؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q4a7c991f41b2"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.27 — الأداءات الصفية (1) س.2؛ مترجم عن نفس القسم في الكتاب الإنج | الكتاب العربي ص.27 — الأداءات الصفية (1) س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.27 (Lesson 1-7)؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q4a7c991f41b2",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-6-class-1-3",
@@ -874727,14 +874807,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) قبل المشي: الراكب والقارب ساكنان ⇒ كمية التحرك الكلية = صفر.  (ب) القوى بين القدم وسطح القارب داخلية ولا توجد قوة خارجية أفقية محصلة، فتبقى الكمية صفرًا: m v + M V = 0 ⇒ يتحرك القارب عكس اتجاه مشي الراكب.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-2-1.webp?v=efc1ecb28a",
    "image_alt": "راكب يقف في منتصف قارب خشبي في بحيرة هادئة، مع سهم يشير إلى اتجاه حركة الراكب نحو المقدمة وسهم معاكس لاتجاه حركة القارب نحو الخلف.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q741a437c71d1"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في ال | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.1؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q741a437c71d1",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-6-class-2-2",
@@ -874761,14 +874842,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الكمية قبل التصادم = 0.50 × 6.0 = 3.0 kg·m/s. وبحفظ كمية الحركة تكون السرعة المشتركة 3.0/1.50 = 2.0 m/s، فتكون الكمية بعده 3.0 kg·m/s — أي مساوية للكمية قبله. (السرعة 4.00 m/s المطبوعة في الشكل تخالف الحفظ ولا تصلح.)  (ب) تبقى ثابتة، لأن قوى التصادم داخلية ولا توجد قوة خارجية محصلة.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-class-2-2.webp?v=84545e6f11",
    "image_alt": "جسم أزرق كتلته m₁ = 0.50 kg يتحرك بسرعة v₁ = 6.00 m/s نحو جسم أحمر ساكن كتلته m₂ = 1.00 kg، وبعدهما الجسمان ملتحمان يتحران معًا بسرعة مطبوعة 4.00 m/s.",
    "flagged": false,
    "has_dispute": true,
-   "answer_provenance": "الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة. بند مشكوك: السرعة المشتركة المطبوعة في الشكل 4.00 m/s تخالف حفظ كمية الحركة (0.50 × 6.0 = 1.50 × v ← v = 2.0 m/s)، والورقة الإنجليزية (أسبوع ٦ — Set A س.4) تعطي 2 m/s. أُدخل النص كما هو، والفرق مسجّل.",
-   "qid": "q5abaa3300d71"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في ال | الكتاب العربي ص.29 — الأداءات الصفية (1) للدرس 8-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.29 (Lesson 1-8)؛ لا ورقة إنجليزية مقابلة. بند مشكوك: السرعة المشتركة المطبوعة في الشكل 4.00 m/s تخالف حفظ كمية الحركة (0.50 × 6.0 = 1.50 × v ← v = 2.0 m/s)، والورقة الإنجليزية (أسبوع ٦ — Set A س.4) تعطي 2 m/s. أُدخل النص كما هو، والفرق مسجّل.",
+   "qid": "q5abaa3300d71",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-6-home-1-1",
@@ -874829,14 +874911,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) الدفع يساوي المساحة المحصورة بين منحنى القوة–الزمن والمحور الأفقي من لحظة التلامس إلى لحظة الانفصال. (ب) المصد الأكثر ليونة يطيل زمن التصادم، فتنخفض القوة العظمى ويصبح المنحنى أعرض وأقل ارتفاعًا مع بقاء المساحة تحته (الدفع) ثابتة.",
    "key_terms": [],
    "image": "/figures/phys_bac2_ar-week-6-home-1-2.webp?v=d4ecad1bb5",
    "image_alt": "عربة ديناميكية زرقاء تصطدم بمصد متصل بمستشعر قوة مثبت على المسار، وأسفلهما منحنى القوة (N) مع الزمن (s) على شكل نبضة جرسية تبدأ وتنتهي عند الصفر.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.28 — الأداءات المنزلية (1) س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.28 (Lesson 1-7)؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q5252536abecf"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.28 — الأداءات المنزلية (1) س.2؛ مترجم عن نفس القسم في الكتاب الإ | الكتاب العربي ص.28 — الأداءات المنزلية (1) س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.28 (Lesson 1-7)؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q5252536abecf",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-6-home-2-1",
@@ -875237,14 +875320,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) T = 2π/ω = 2π/(4π) = 0.50 s. (ب) v = ω r = 4π × 0.30 ≈ 3.77 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.39 — تقييم درس 10-1 المجموعة (أ) س.3؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "qdf49b96d45ac"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.39 — تقييم درس 10-1 المجموعة (أ) س.3؛ لا ورقة إنجليزية مقابلة. | الكتاب العربي ص.39 — تقييم درس 10-1 المجموعة (أ) س.3؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "qdf49b96d45ac",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-7-assess-3-4",
@@ -875305,14 +875389,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) ω = 2π/T = 1.57 rad/s ⇒ a_c = ω² r ≈ 4.93 m/s². (ب) F = m a_c = 3.0 × 4.93 ≈ 14.8 N نحو المركز.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.39 — تقييم درس 10-1 المجموعة (أ) س.5؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q17f247a71782"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.39 — تقييم درس 10-1 المجموعة (أ) س.5؛ لا ورقة إنجليزية مقابلة. | الكتاب العربي ص.39 — تقييم درس 10-1 المجموعة (أ) س.5؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q17f247a71782",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-7-assess-3-6",
@@ -875441,14 +875526,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) باختفاء شد الخيط تختفي القوة المركزية، فتتحرك الكرة في خط مستقيم مماسي للمسار بالسرعة المماسية عند نقطة الانقطاع. (ب) بثبات ω: v = ωr و a = ω²r و F = mω²r تزيد كلها طرديًا مع زيادة نصف القطر.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.40 — تقييم درس 10-1 المجموعة (ب) س.4؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q5d58c0a6dcdb"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.40 — تقييم درس 10-1 المجموعة (ب) س.4؛ لا ورقة إنجليزية مقابلة. | الكتاب العربي ص.40 — تقييم درس 10-1 المجموعة (ب) س.4؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q5d58c0a6dcdb",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-7-assess-3-10",
@@ -875475,14 +875561,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) T = 3.0/15 = 0.20 s، والتردد f = 1/T = 5.0 Hz. (ب) v = 2πr/T = (2π × 0.30)/0.20 ≈ 9.42 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.40 — تقييم درس 10-1 المجموعة (ب) س.5؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q6855a64a2daa"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.40 — تقييم درس 10-1 المجموعة (ب) س.5؛ لا ورقة إنجليزية مقابلة. | الكتاب العربي ص.40 — تقييم درس 10-1 المجموعة (ب) س.5؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q6855a64a2daa",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-7-assess-3-11",
@@ -875611,14 +875698,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) اتجاه السرعة يتغير باستمرار، والسرعة كمية متجهة، فتغير الاتجاه تسارع مركزي مقداره v²/r نحو المركز. (ب) المحصلة الحقيقية للقوى في الحركة الدائرية نحو المركز فقط (شد أو رد فعل أو جاذبية)، ولا يوجد مصدر فيزيائي لقوة دافعة للخارج؛ و«القوة الطاردة المركزية» إحساس قصوري في إطار مرجعي دوّار وليست قوة حقيقية.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.41 — تقييم درس 10-1 المجموعة (ج) س.4؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q1426ad17cac4"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.41 — تقييم درس 10-1 المجموعة (ج) س.4؛ لا ورقة إنجليزية مقابلة. | الكتاب العربي ص.41 — تقييم درس 10-1 المجموعة (ج) س.4؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q1426ad17cac4",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-7-assess-3-15",
@@ -875645,14 +875733,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) a_c = v²/r = (2.0)²/0.50 = 8.0 m/s². (ب) F = m a_c = 0.40 × 8.0 = 3.2 N نحو مركز المسار.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.41 — تقييم درس 10-1 المجموعة (ج) س.5؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q7bceb322302b"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.41 — تقييم درس 10-1 المجموعة (ج) س.5؛ لا ورقة إنجليزية مقابلة. | الكتاب العربي ص.41 — تقييم درس 10-1 المجموعة (ج) س.5؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q7bceb322302b",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-7-class-1-1",
@@ -875713,14 +875802,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "[أ] من الحفظ: 1000 × 20 = 4000 v ⇒ v = 5.0 m/s نحو الشرق.  [ب] e = (5.0 − 5.0)/(20 − 0) = 0 ⇒ تصادم غير مرن تمامًا (التحام تام).  [ج] KE قبل = 2.0 × 10⁵ J وبعد = 5.0 × 10⁴ J ⇒ الطاقة المفقودة = 1.5 × 10⁵ J.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي ص.34 — الأداءات الصفية (1) للدرس 9-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.34 (Lesson 1-9)؛ لا ورقة إنجليزية مقابلة.",
-   "qid": "q66c28737c042"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي ص.34 — الأداءات الصفية (1) للدرس 9-1 س.2؛ مترجم عن نفس القسم في ال | الكتاب العربي ص.34 — الأداءات الصفية (1) للدرس 9-1 س.2؛ مترجم عن نفس القسم في الكتاب الإنجليزي ص.34 (Lesson 1-9)؛ لا ورقة إنجليزية مقابلة.",
+   "qid": "q66c28737c042",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-7-class-2-1",
@@ -876325,14 +876415,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) عند القمة يحتاج الماء إلى قوة لأسفل مقدارها mv²/r؛ فإذا كانت السرعة أقل من √(gr) صار mv²/r أصغر من الوزن mg، فتزيد القوة عن المطلوب ويترك الماء المسار ويسقط من الدلو (ينسكب). (ب) بزيادة θ: r = l sinθ و v = ωr يزيدان، والاتزان الرأسي يشترط T = mg/cosθ الذي يزيد بزيادة θ؛ فمع بقاء ω ثابتة لا يستقر الثقل عند الزاوية الأكبر ويلزم زيادة ω.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييميات» ص.44 — التقييم الأسبوعي المجموعة (ب) س.4؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set B) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
-   "qid": "q0bc8d9c146f9"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييميات» ص.44 — التقييم الأسبوعي المجموعة (ب) س.4؛ ي | الكتاب العربي «الأداءات والتقييميات» ص.44 — التقييم الأسبوعي المجموعة (ب) س.4؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set B) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "qid": "q0bc8d9c146f9",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-8-assess-2-5",
@@ -876495,14 +876586,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) في الشكل الشبيه بقطرة الدمعة يتغير نصف قطر الانحناء تدريجيًا (كبير أسفل وضيق عند القمة)، فبما أن a = v²/r يمنع ذلك القفزات المفاجئة في التسارع المركزي والقوى على الركاب. (ب) عند أدنى نقطة T = mv²/r + mg (أكبر ما يمكن)، وعند القمة T = mv²/r − mg (أصغر ما يمكن).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييميات» ص.45 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
-   "qid": "q118d790e514d"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييميات» ص.45 — التقييم الأسبوعي المجموعة (ج) س.4؛ ي | الكتاب العربي «الأداءات والتقييميات» ص.45 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "qid": "q118d790e514d",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-8-assess-3-5",
@@ -876529,14 +876621,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) T cos 30° = mg = 2.94 N ⇒ T ≈ 3.4 N. (ب) r = L sin 30° = 0.40 m، ومن T sin 30° = m v²/r ⇒ v ≈ 1.5 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييميات» ص.45 — التقييم الأسبوعي المجموعة (ج) س.5؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
-   "qid": "q9140e2bf3f5d"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييميات» ص.45 — التقييم الأسبوعي المجموعة (ج) س.5؛ ي | الكتاب العربي «الأداءات والتقييميات» ص.45 — التقييم الأسبوعي المجموعة (ج) س.5؛ يطابق ورقة الأسبوع ٩ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال بنفس المعطيات والبدائل؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "qid": "q9140e2bf3f5d",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-8-class-1-1",
@@ -876869,14 +876962,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) من r₁v₁ = r₂v₂: v₂/v₁ = r₁/r₂ = 1/5 = 0.2.  (ب) v₂ = 30/5 = 6 km/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.48 — التقييم الأسبوعي المجموعة (أ) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set A) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
-   "qid": "qa58b877864f8"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.48 — التقييم الأسبوعي المجموعة (أ) س.4؛ يط | الكتاب العربي «الأداءات والتقييمات» ص.48 — التقييم الأسبوعي المجموعة (أ) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set A) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "qid": "qa58b877864f8",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-9-assess-2-1",
@@ -877175,14 +877269,15 @@
    "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(أ) زمنه الدوري يساوي زمن دوران الأرض (24 ساعة) وفي الاتجاه نفسه وفي مستوى خط الاستواء ⇒ يبقى فوق النقطة نفسها.  (ب) قانون كبلر الثاني (r v = ثابت): عند أقرب مسافة r أصغر، فتكون v أكبر.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
-   "qid": "q60963538a49c"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4؛ يط | الكتاب العربي «الأداءات والتقييمات» ص.49 — التقييم الأسبوعي المجموعة (ج) س.4؛ يطابق ورقة الأسبوع ١٠ في المادة الإنجليزية (physics_bac2_en — Set C) سؤالًا بسؤال؛ ترقيم الكتاب الإنجليزي متأخر أسبوعًا عن الكتاب العربي.",
+   "qid": "q60963538a49c",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_ar-week-9-assess-3-5",
@@ -877682,17 +877777,18 @@
    "solution_en": "Case (a): a convex lens with the object farther from the lens than the focal length (outside the focus).\nDraw a ray parallel to the principal axis; it refracts through the focal point F′. Draw a ray through the optical centre O; it passes undeviated. The two refracted rays meet on the other side ⇒ a real, inverted, diminished image between F′ and 2F′.\n\nCase (b): a concave lens with the object between the focal point F and the lens.\nThe ray parallel to the axis refracts away as if it came from F (on the same side as the object), and the ray through the optical centre passes undeviated; the two refracted rays diverge and do not meet, and their backward extensions meet on the same side as the object ⇒ a virtual, upright, diminished image.\n\nFull mark: drawing both cases and stating the type and properties of each image.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "Case (a), convex lens with the object beyond F: the ray parallel to the axis passes through F′ and the ray through the optical centre goes straight, so the image is real, inverted and diminished, between F′ and 2F′ (at 2F it falls at 2F′ and is the same size). Case (b), concave lens with the object between F and the lens: the refracted rays diverge and their backward extensions meet on the same side as the object, giving a virtual, upright and diminished image between F and the lens.",
    "key_terms": [],
    "image": "/figures/physics_bac2_en-phys-lenses-class-1-2.webp",
    "image_alt": "Two small grid diagrams side by side: (a) a convex lens on the principal axis with the focal points F and F′ marked and a green arrow object standing to the left of F; (b) a concave lens with F and F′ marked and a green arrow object standing between F and the lens.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.84 — Period, Lesson (2-10) Lenses and Images, Classroom Performances, Q2; taken from the official English book (no translation).",
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.84 — Period, Lesson (2-10) Lenses and Images, Classroom Performances, Q2; taken from the official English book (no translation).",
    "qid": "q791bdf9fbe23",
    "printed_number": 2,
    "part": "Classroom Performances",
-   "needs_figure": true
+   "needs_figure": true,
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "physics_bac2_en-phys-lenses-class-1-3",
@@ -878297,14 +878393,15 @@
    "solution_en": "(a) 250 m/s. (b) 37 degrees east of north.\n\nSolution: the air velocity and the wind velocity are perpendicular, so\n(a) v = sqrt(200^2 + 150^2) = sqrt(40000 + 22500) = sqrt(62500) = 250 m/s.\n(b) tan(theta) = (wind speed)/(air speed) = 150/200 = 0.75, so theta = 36.87 degrees, which is 37 degrees to the nearest degree, measured from north toward the east.",
    "hint_en": "Add the aircraft velocity to the wind velocity as perpendicular vectors, then find the angle of the resultant.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "v = √(200² + 150²) = 250 m/s; tan θ = 150/200 = 0.75 ⇒ θ ≈ 37° east of north.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q08f324962775"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q08f324962775",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-1-A-4",
@@ -878331,14 +878428,15 @@
    "solution_en": "(a) 120 m. (b) 0.75 (that is, 3 : 4).\n\nSolution: the path relative to the bank is the hypotenuse of a right triangle whose perpendicular side is the river width.\n(a) distance carried = sqrt(200^2 - 160^2) = sqrt(40000 - 25600) = sqrt(14400) = 120 m.\n(b) the crossing time is the same for both components, so the ratio of the speeds equals the ratio of the distances: v_current / v_boat = 120/160 = 0.75.",
    "hint_en": "Compare the actual path length with the river width to get the current speed, then find the crossing time from the perpendicular component.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "Drift = √(200² − 160²) = 120 m; v_current : v_boat = 120 : 160 = 0.75, i.e. 3 : 4.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qa2e447fb186a"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qa2e447fb186a",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-1-A-5",
@@ -878467,14 +878565,15 @@
    "solution_en": "(a) 25 s. (b) 125 m eastward.\n\nSolution: the current is parallel to the bank and has no component across it, so the crossing speed is the boat's own 8 m/s throughout.\nFirst half: t1 = 100/8 = 12.5 s; second half: t2 = 100/8 = 12.5 s; total t = 25 s.\nEastward displacement: d = 4 x 12.5 + 6 x 12.5 = 50 + 75 = 125 m.",
    "hint_en": "Find the crossing time for each half separately, then the drift in each half.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "t = 100/8 + 100/8 = 25 s; eastward drift = 4 × 12.5 + 6 × 12.5 = 125 m.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q9e849876594e"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q9e849876594e",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-1-B-4",
@@ -878501,14 +878600,15 @@
    "solution_en": "(a) 22.6 degrees, about 23 degrees, west of north. (b) 240 m/s.\n\nSolution: the westward component of the aircraft's velocity must cancel the wind, so\n(a) sin(theta) = 100/260 = 0.3846, theta = 22.6 degrees.\n(b) the northward component is the resultant: v = sqrt(260^2 - 100^2) = sqrt(67600 - 10000) = sqrt(57600) = 240 m/s.",
    "hint_en": "The aircraft must aim upstream so that the wind component cancels its eastward drift.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "sin θ = 100/260 = 0.385 ⇒ θ ≈ 22.6° (≈ 23°) west of north; v = √(260² − 100²) ≈ 240 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qb130ad0ac59a"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qb130ad0ac59a",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-1-B-5",
@@ -878637,14 +878737,15 @@
    "solution_en": "(a) 150 km, at about 16 degrees east of north. (b) 214 m/s, at about 16 degrees east of north.\n\nSolution:\nNorthward displacement = 180 x 400 + 240 x 300 = 72000 + 72000 = 144000 m = 144 km.\nEastward displacement from the wind = 60 x (400 + 300) = 60 x 700 = 42000 m = 42 km.\n(a) magnitude = sqrt(144^2 + 42^2) km = sqrt(20736 + 1764) = sqrt(22500) = 150 km; direction tan(theta) = 42/144 = 0.2917, theta = 16.3 degrees east of north.\n(b) average velocity = total displacement / total time = 150000/700 = 214 m/s in the same direction.",
    "hint_en": "Handle each stage separately: find the resultant velocity relative to the ground for each.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "Northward displacement 144 km and eastward 42 km ⇒ resultant ≈ 150 km at tan⁻¹(42/144) ≈ 16° east of north; average velocity = 150 km / 700 s ≈ 214 m/s in the same direction.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qa83683d657b3"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qa83683d657b3",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-1-C-4",
@@ -878671,14 +878772,15 @@
    "solution_en": "(a) 37 degrees west of the perpendicular. (b) 60 s.\n\nSolution: the westward component must cancel the current, so\n(a) sin(theta) = 3/5 = 0.6, theta = 36.87 degrees, about 37 degrees.\n(b) the useful component is the one perpendicular to the bank: v = sqrt(5^2 - 3^2) = sqrt(25 - 9) = 4 m/s, so t = 240/4 = 60 s.",
    "hint_en": "The upstream component of the boat velocity must cancel the current so the boat lands directly opposite.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "sin θ = 3/5 = 0.6 ⇒ θ ≈ 37° west of the perpendicular; crossing speed = √(5² − 3²) = 4 m/s ⇒ t = 240/4 = 60 s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q5fbf7969fe7b"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q5fbf7969fe7b",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-1-C-5",
@@ -878739,14 +878841,15 @@
    "solution_en": "(a) In still water the only velocity the boat has is its velocity relative to the water, and since the bow is directed perpendicular to the banks the boat travels straight across and lands directly opposite its starting point.\n\nIn flowing water the boat's velocity relative to the Earth is the vector sum of its velocity relative to the water and the velocity of the current. The current carries the boat downstream while it is crossing, so the boat follows a slanted path and lands at a point downstream of the point directly opposite.\n\n(b) The current adds a component along its own direction, so the resultant velocity is tilted towards the direction of the current. The speed of the boat relative to the water and the direction in which the bow points are unchanged, but the actual direction of motion relative to the Earth changes.\n\nFull mark: stating the vector sum of the two velocities in (a), and that the current changes the direction (not the crossing speed) in (b).",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) In still water the boat's only velocity is its velocity relative to the water, so it lands directly opposite; in flowing water its velocity relative to the Earth is the vector sum of that velocity and the current, which carries it downstream, so it lands downstream of the opposite point. (b) The current adds a component along its own direction, so the resultant velocity is tilted toward the current's direction, while the speed relative to the water and the direction of the bow stay unchanged.",
    "key_terms": [],
    "image": "/figures/phys_bac2_en-week-1-class-1-1.webp?v=205a96f491",
    "image_alt": "Two pictures side by side: a boat crossing still water in a straight line to the opposite bank, and the same boat in flowing water drifting downstream along a slanted path with an arrow for the direction of the current.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.3 — First Period, Classroom Performances, Q1; taken from the official English book (no translation).",
-   "qid": "q7b91ce8aafc7"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.3 — First Period, Classroom Performances, Q1; taken from the official English book (no translation).",
+   "qid": "q7b91ce8aafc7",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-1-class-1-2",
@@ -879079,14 +879182,15 @@
    "solution_en": "(a) Distance of A after 12 s = 15 × 12 = 180 m; distance of B after 12 s = 20 × 12 = 240 m. The roads are perpendicular, so the distance between them is the hypotenuse:\n\nd = √(180² + 240²) = √(32400 + 57600) = √90000 = 300 m.\n\n(b) The velocity of B relative to A is the vector difference of the two perpendicular velocities:\n\n|v_B/A| = √(15² + 20²) = √(225 + 400) = √625 = 25 m/s, directed north-west (away from A at an angle tan θ = 20/15 = 1.33 with the westward direction).\n\nFull mark: 300 m and 25 m/s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) d = √(180² + 240²) = 300 m. (b) |v_B/A| = √(15² + 20²) = 25 m/s, directed north-west (53° north of west).",
    "key_terms": [],
    "image": "/figures/phys_bac2_en-week-1-home-2-2.webp?v=6e9b122cdd",
    "image_alt": "Two perpendicular roads: car A moving east at 15 m/s and car B moving north at 20 m/s from the same intersection.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.5 — Second Period, Homework Performances, Q2; taken from the official English book (no translation).",
-   "qid": "q04fb3ca7508b"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.5 — Second Period, Homework Performances, Q2; taken from the official English book (no translation).",
+   "qid": "q04fb3ca7508b",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-1-home-2-3",
@@ -879113,14 +879217,15 @@
    "solution_en": "(a) Relative to the passenger the rain has a downward component of 6 m/s and a backward (westward) component of 8 m/s, so:\n\nv = √(6² + 8²) = 10 m/s.\n\n(b) The angle with the direction of motion of the train (the horizontal, pointing backwards):\n\ntan θ = 6/8 = 0.75 → θ = 36.9°.\n\n(Equivalently, the velocity of the rain relative to the passenger makes 53.1° with the vertical.)\n\n(c) A wind blowing at 8 m/s in the direction of motion of the train adds 8 m/s eastward to the rain. This exactly cancels the train's 8 m/s eastward velocity in the relative velocity, so the horizontal component of the rain's velocity relative to the passenger becomes zero and the rain appears to fall vertically: the angle with the horizontal becomes 90°.\n\nFull mark: 10 m/s, 36.9°, and the vertical fall (90°) in (c).",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) v = √(6² + 8²) = 10 m/s. (b) tan θ = 6/8 = 0.75 ⇒ θ ≈ 36.9° with the direction of motion (53.1° with the vertical). (c) With a wind of 8 m/s along the train's motion the horizontal component relative to the passenger cancels, so the rain appears to fall vertically and the angle with the horizontal becomes 90°.",
    "key_terms": [],
    "image": "/figures/phys_bac2_en-week-1-home-2-3.webp?v=408cefe01e",
    "image_alt": "A red train moving east at 8.0 m/s with rain falling vertically at 6.0 m/s, and a compass showing the directions.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.5 — Second Period, Homework Performances, Q3; taken from the official English book (no translation).",
-   "qid": "q948c4425aec4"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.5 — Second Period, Homework Performances, Q3; taken from the official English book (no translation).",
+   "qid": "q948c4425aec4",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-10-A-1",
@@ -879249,14 +879354,15 @@
    "solution_en": "a) 0.2 (one fifth)  b) 6 km/s\n\n(a) Kepler's second law keeps the angular momentum constant, so r_a v_a = r_p v_p, and v_a / v_p = r_p / r_a = 1/5 = 0.2.\n(b) v_a = 0.2 × 30 = 6 km/s.",
    "hint_en": "Compare the speeds at the two points using the inverse relation between speed and distance, then the time ratio.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) v_a/v_p = r_p/r_a = 1/5 = 0.2. (b) v_a = 0.2 × 30 = 6 km/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qc619cdc1ce86"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qc619cdc1ce86",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-10-B-1",
@@ -880677,14 +880783,15 @@
    "solution_en": "The period of a mass–spring system is:\n\nT = 2π √(m/k)\n\n(a) Replacing m by 4m gives:\n\nT2 = 2π √(4m/k) = 2π × 2 √(m/k) = 2 T1\n\nSo the period increases (the larger mass oscillates more slowly), and the ratio is T2/T1 = √4 = 2.\n\n(b) T2 = 2 × T1 = 2 × 1.2 = 2.4 s\n\nFull mark: T ∝ √m, T2/T1 = 2, and T2 = 2.4 s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) The period increases; T₂/T₁ = √(4m/m) = √4 = 2. (b) T₂ = 2 × 1.2 = 2.4 s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.50 — First Period, Lesson (2-1), Homework Performances, Q1 (the question starts on p.50 and parts (a) and (b) continue on p.51); taken from the official English book (no translation).",
-   "qid": "qec753c4789ac"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.50 — First Period, Lesson (2-1), Homework Performances, Q1 (the question starts on p.50 and parts (a) and (b) continue on p.51); taken from the official English book (no translation).",
+   "qid": "qec753c4789ac",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-11-home-1-2",
@@ -880745,14 +880852,15 @@
    "solution_en": "a) The displacement–time graph is a sine curve: it starts at x = 0 when t = 0, rises to x = +A at t = T/4, comes back to x = 0 at t = T/2, goes down to x = −A at t = 3T/4, and returns to x = 0 at t = T. The points x = +A and x = −A are the positions of maximum displacement (the amplitude), and x = 0 is the equilibrium position, crossed at t = 0, T/2 and T.\n\nb) The speed is the magnitude of the slope of the graph. The slope is steepest at the equilibrium position, so the speed is maximum at:\n\nt = 0, T/2, T\n\nThe slope is zero at the extreme positions, so the speed is zero at:\n\nt = T/4 and t = 3T/4\n\nFull mark: a correct sine curve with +A, −A and 0 labelled at the right times, maximum speed at 0, T/2, T, and zero speed at T/4, 3T/4.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) A sine curve: x = 0 at t = 0, +A at t = T/4, 0 at t = T/2, −A at t = 3T/4, 0 at t = T. (b) The speed is maximum at the equilibrium positions (t = 0, T/2, T) and zero at the extremes (t = T/4, 3T/4).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.51 — First Period, Lesson (2-1), Homework Performances, Q3; taken from the official English book (no translation).",
-   "qid": "qf660b51c0274"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.51 — First Period, Lesson (2-1), Homework Performances, Q3; taken from the official English book (no translation).",
+   "qid": "qf660b51c0274",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-11-home-1-4",
@@ -882037,14 +882145,15 @@
    "solution_en": "Step 1: the first minimum needs a path difference of λ/2, and pulling the tube out by X adds 2X to that path.\nStep 2: so 2X = λ/2, which gives λ = 4X = 4 × 0.10 = 0.40 m.\nStep 3: then f = v/λ = 330 / 0.40 = 825 Hz.\nFull marks: the λ = 4X step explained, the wavelength, and the frequency with the unit Hz.",
    "hint_en": "Link the change in path difference to the wavelength to decide where maxima and minima occur.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "2X = λ/2 ⇒ λ = 4X = 4 × 0.10 = 0.40 m; f = v/λ = 330/0.40 = 825 Hz.",
    "key_terms": [],
    "image": "/figures/phys_bac2_week-13-A-4.webp?v=4c6202690b",
    "image_alt": "A diagram: an elongated U-shaped Quincke tube. Sound enters through the opening P at the bottom, splits along two paths and recombines at the opening Q at the top. The right arm B is a different colour because it slides in and out, and the two paths are equal in length when B is pushed fully in.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qeb18be90d646"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qeb18be90d646",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-13-A-5",
@@ -882173,14 +882282,15 @@
    "solution_en": "Step 1: the first minimum needs a path difference of λ/2, and pulling the tube out by X adds 2X to that path.\nStep 2: so 2X = λ/2, giving λ = 4X = 4 × 0.12 = 0.48 m.\nStep 3: then v = f λ = 1000 × 0.48 = 480 m/s.\nFull marks: the λ = 4X step explained, the wavelength, and the speed with its unit.",
    "hint_en": "Track the extra path length added by moving tube B and compare it with the wavelength.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "2X = λ/2 ⇒ λ = 4 × 0.12 = 0.48 m; v = f λ = 1000 × 0.48 = 480 m/s.",
    "key_terms": [],
    "image": "/figures/phys_bac2_week-13-B-3.webp?v=4c6202690b",
    "image_alt": "A diagram: an elongated U-shaped Quincke tube. Sound enters through the opening P at the bottom, splits along two paths and recombines at the opening Q at the top. The right arm B is a different colour because it slides in and out, and the two paths are equal in length when B is pushed fully in.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q0936c8458400"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q0936c8458400",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-13-B-4",
@@ -882343,14 +882453,15 @@
    "solution_en": "a) λ = v/f = 360/1200 = 0.30 m\nb) The first minimum needs a path difference of λ/2 = 0.15 m, and pulling the tube out by X adds 2X, so 2X = 0.15 and X = 0.075 m (7.5 cm).",
    "hint_en": "Relate the extra path length to the wavelength to find the maxima and minima.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "λ = v/f = 360/1200 = 0.30 m; the first minimum needs λ/2 = 0.15 m = 2X ⇒ X = 0.075 m (7.5 cm).",
    "key_terms": [],
    "image": "/figures/phys_bac2_week-13-C-3.webp?v=4c6202690b",
    "image_alt": "A diagram: an elongated U-shaped Quincke tube. Sound enters through the opening P at the bottom, splits along two paths and recombines at the opening Q at the top. The right arm B is a different colour because it slides in and out, and the two paths are equal in length when B is pushed fully in.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qe6ab3bbb0ae2"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qe6ab3bbb0ae2",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-13-C-4",
@@ -882513,14 +882624,15 @@
    "solution_en": "(a) The frequency is the reciprocal of the periodic time:\nf = 1/T = 1/0.2 = 5 Hz.\n\n(b) The wave speed is the wavelength divided by the periodic time:\nv = λ/T = 0.6/0.2 = 3 m/s, which is the same as v = λf = 0.6 × 5 = 3 m/s.\n\nFull mark: 5 Hz and 3 m/s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "f = 1/T = 1/0.2 = 5 Hz; v = λ f = 0.6 × 5 = 3 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.60 — Period 2, Lesson (2 – 4) Sine Waves, Classroom Performances, printed Q1; taken from the official English book (no translation).",
-   "qid": "qbc74056fda81"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.60 — Period 2, Lesson (2 – 4) Sine Waves, Classroom Performances, printed Q1; taken from the official English book (no translation).",
+   "qid": "qbc74056fda81",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-13-class-2-2",
@@ -882717,14 +882829,15 @@
    "solution_en": "(a) When the waves move from deep water into shallow water the wave speed decreases, because the depth decreases. The wavelength decreases with it, while the frequency stays the same because it is fixed by the source. The direction of propagation changes too: the crests bend until they become nearly parallel to the coastline.\n\n(b) The crests meet the shallow water at an angle, so the end of a crest nearest the shore enters the shallow water first and slows down, while the far end is still in deeper, faster water. The two ends of the same crest therefore move at different speeds and the crest turns until it lies parallel to the shore — the same behaviour as light refracting at the boundary between two media.\n\n(c) The phenomenon is the refraction of waves: a change in the direction of propagation of a wave when it passes from one medium to another whose properties are different, accompanied by a change in its speed and wavelength while its frequency stays constant.\n\nFull mark: the three parts — the change in speed, wavelength and direction; the reason for the bending (different speeds along the same crest); and the definition of refraction.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) The wave speed and the wavelength decrease and the direction of propagation changes, while the frequency stays constant. (b) The part of the crest nearer the shore enters shallow water first and slows down while the far part is still fast, so the crest rotates until it is parallel to the coastline. (c) The phenomenon is refraction: the change in direction (and speed) of a wave when it passes from one medium to another with different properties, with the frequency unchanged.",
    "key_terms": [],
    "image": "/figures/phys_bac2_en-week-13-class-5-1.webp?v=308afe0314",
    "image_alt": "A photograph of a beach seen from above: sea waves far from the shore travel in one direction, and near the shoreline their crests bend until they run parallel to the beach; three labels mark the deep-water direction, the bending region and the shoreline.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.66 — Period 2, Lesson (2 – 6) Wave Refraction, Classroom Performances, printed Q1; taken from the official English book (no translation).",
-   "qid": "qfd36351310ed"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.66 — Period 2, Lesson (2 – 6) Wave Refraction, Classroom Performances, printed Q1; taken from the official English book (no translation).",
+   "qid": "qfd36351310ed",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-13-class-5-2",
@@ -883159,14 +883272,15 @@
    "solution_en": "(a) P is at the start of the wave and Q is at the first maximum, so the distance between them is a quarter of a wavelength:\nλ/4 = 2 m ⇒ λ = 8 m.\n\n(b) The phase takes a quarter of a periodic time to travel from P to Q:\nT/4 = 0.1 s ⇒ T = 0.4 s, and therefore v = λ/T = 8/0.4 = 20 m/s.\n(Directly: v = distance/time = 2/0.1 = 20 m/s.)\n\nFull mark: λ = 8 m and v = 20 m/s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "PQ = λ/4 ⇒ λ = 4 × 2 = 8 m; T/4 = 0.1 s ⇒ T = 0.4 s ⇒ v = λ/T = 8/0.4 = 20 m/s.",
    "key_terms": [],
    "image": "/figures/phys_bac2_en-week-13-home-2-5.webp?v=0b38d1e49c",
    "image_alt": "A displacement–position curve of a sinusoidal wave; two points P and Q are marked on the curve 2 m apart, and a time interval of 0.1 s is written on the figure.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.61 — Period 2, Lesson (2 – 4) Sine Waves, Homework Performances (continued from p.60), printed Q3; taken from the official English book (no translation).",
-   "qid": "qfaae00c28a06"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.61 — Period 2, Lesson (2 – 4) Sine Waves, Homework Performances (continued from p.60), printed Q3; taken from the official English book (no translation).",
+   "qid": "qfaae00c28a06",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-13-home-3-1",
@@ -883261,14 +883375,15 @@
    "solution_en": "The path difference is:\nΔd = 37.5 − 30.0 = 7.5 cm = 1.5λ = 3(λ/2), an odd number of half wavelengths.\n\n(a) With the two sources in the same phase an odd number of half wavelengths gives destructive interference, so the resultant amplitude is A − A = 1 − 1 = 0.\n\n(b) With the two sources in opposite phase the extra phase difference of π turns the interference into constructive, so the resultant amplitude is A + A = 1 + 1 = 2 cm.\n\nFull mark: zero in (a) and 2 cm in (b).",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "Δd = 37.5 − 30.0 = 7.5 cm = 1.5 λ. (a) Sources in the same phase ⇒ destructive interference ⇒ resultant amplitude = 0. (b) Sources in opposite phases ⇒ constructive interference ⇒ resultant amplitude = 2 cm.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.62 — Period 2, Lesson (2 – 5) Interference of Waves and Standing Waves, Homework Performances (continued from p.61), printed Q3; taken from the official English book (no translation).",
-   "qid": "q99c7c7326764"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.62 — Period 2, Lesson (2 – 5) Interference of Waves and Standing Waves, Homework Performances (continued from p.61), printed Q3; taken from the official English book (no translation).",
+   "qid": "q99c7c7326764",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-13-home-3-4",
@@ -883295,14 +883410,15 @@
    "solution_en": "(a) The path difference is:\nΔd = 35 − 20 = 15 cm.\n\n(b) The half wavelength is λ/2 = 3 cm, so:\nΔd/(λ/2) = 15/3 = 5 half wavelengths, an odd number.\nThe two sources are in phase, so the interference at P is destructive and the resultant amplitude is A − A = 0.4 − 0.4 = 0.\n\nFull mark: Δd = 15 cm and a resultant amplitude of zero.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "Δd = 35 − 20 = 15 cm = 5(λ/2), an odd number of half wavelengths, and the sources are in phase ⇒ destructive interference ⇒ resultant amplitude = 0.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.62 — Period 2, Lesson (2 – 5) Interference of Waves and Standing Waves, Homework Performances (continued from p.61), printed Q2; taken from the official English book (no translation).",
-   "qid": "q0a7393b6849c"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.62 — Period 2, Lesson (2 – 5) Interference of Waves and Standing Waves, Homework Performances (continued from p.61), printed Q2; taken from the official English book (no translation).",
+   "qid": "q0a7393b6849c",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-13-home-3-5",
@@ -884451,14 +884567,15 @@
    "solution_en": "a) Star (X): its wavelength increased (shifted toward the longer-wavelength, red end of the spectrum), so this is a redshift. Star (Y): its wavelength decreased (shifted toward the shorter-wavelength, blue end), so this is a blueshift.\n\nb) The shift is compared with the same spectral line measured in the laboratory. The fractional shift gives the radial velocity:\n\nv/c = ∆λ/λ   →   v = c ∆λ / λ\n\nand the direction of the shift gives the direction of the motion: a redshift means the star (or galaxy) is moving away from the observer, and a blueshift means it is approaching. The larger the shift, the greater the speed along the line of sight. In this way astronomers measure both the speed and the direction of motion of stars and galaxies — which is how the expansion of the universe was discovered.\n\nFull mark: (a) X redshift, Y blueshift; (b) v = cΔλ/λ and the sign of the shift gives the direction.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) Star X: wavelength increased ⇒ redshift ⇒ moving away. Star Y: wavelength decreased ⇒ blueshift ⇒ approaching. (b) v = c Δλ/λ, and the direction of the shift gives the direction of motion (redshift = receding, blueshift = approaching); the larger the shift, the greater the radial speed.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.75 — Period 2, Lesson 2-8, Classroom Performances, Q1; taken from the official English book (no translation).",
-   "qid": "q27e6756528f2"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.75 — Period 2, Lesson 2-8, Classroom Performances, Q1; taken from the official English book (no translation).",
+   "qid": "q27e6756528f2",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-14-class-2-2",
@@ -884621,14 +884738,15 @@
    "solution_en": "a. The change is the Doppler effect. While the ambulance approaches, each crest is emitted from a point closer to the girl, so the crests reach her closer together: the observed wavelength is shorter and the observed frequency (pitch) is higher. As soon as it passes and moves away, each crest is emitted from a point farther away, the crests are stretched, the observed wavelength becomes longer and the observed frequency drops — which the ear hears as a sudden fall to a deeper tone. The jump is sudden because the direction of the source's velocity relative to the listener reverses at that moment.\n\nb. The speed of sound in air does not change during the process. It is determined by the properties of the air itself (its temperature, density and elasticity), not by the motion of the source or of the listener. What changes is the observed frequency and wavelength, not the speed of the waves through the air.\n\nFull mark: (a) the Doppler explanation of the compression and stretching of the wave fronts and the reversal at passing; (b) the speed of sound in air stays constant.\n\nNote: the printed question speaks of «relativistic motion» although the situation is an ordinary (non-relativistic) Doppler effect for sound; the question is kept as printed.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) Doppler effect: while the ambulance approaches the wavefronts are compressed (shorter observed wavelength, higher pitch), and after it passes they are stretched (longer wavelength, lower pitch); the change is sudden because the relative velocity reverses at that instant. (b) The speed of sound in air does not change, because it depends on the properties of the air, not on the motion of the source or the listener.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.74 — Period 1, Lesson 2-8, Homework Performances, Q4 (the question says «relativistic motion»; kept as printed); taken from the official English book (no translation).",
-   "qid": "qfbe77cf79a54"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.74 — Period 1, Lesson 2-8, Homework Performances, Q4 (the question says «relativistic motion»; kept as printed); taken from the official English book (no translation).",
+   "qid": "qfbe77cf79a54",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-14-home-2-1",
@@ -886423,14 +886541,15 @@
    "solution_en": "a. t = √(2h/g):\nt₁ = √(2 × 20 / 10) = 2 s; t₂ = √(2 × 80 / 10) = 4 s → t₁ : t₂ = 2 : 4 = 1 : 2.\n\nb. x = v_x t:\nx₁ = 10 × 2 = 20 m; x₂ = 20 × 4 = 80 m → x₁ : x₂ = 20 : 80 = 1 : 4.\n\nFull mark: 1 : 2 and 1 : 4.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "t₁ = √(2×20/10) = 2 s and t₂ = √(2×80/10) = 4 s ⇒ t₁ : t₂ = 1 : 2; x₁ = 10 × 2 = 20 m and x₂ = 20 × 4 = 80 m ⇒ x₁ : x₂ = 1 : 4.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.10 — Second Period (The laws of horizontal projectiles), Classroom Performances, Q1; taken from the official English book (no translation).",
-   "qid": "q88ca81b7526a"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.10 — Second Period (The laws of horizontal projectiles), Classroom Performances, Q1; taken from the official English book (no translation).",
+   "qid": "q88ca81b7526a",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-2-class-2-2",
@@ -886729,14 +886848,15 @@
    "solution_en": "a. t = √(2h/g):\nt₁ = √(2h/g); t₂ = √(2 × 4h/g) = 2√(2h/g) → t₁ : t₂ = 1 : 2.\n\nb. x = v_x t:\nx₁ = v √(2h/g); x₂ = 2v × 2√(2h/g) = 4v √(2h/g) → x₁ : x₂ = 1 : 4.\n\nFull mark: 1 : 2 and 1 : 4.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "t₁ = √(2h/g) and t₂ = 2√(2h/g) ⇒ t₁ : t₂ = 1 : 2; x₁ = v√(2h/g) and x₂ = 2v × 2√(2h/g) ⇒ x₁ : x₂ = 1 : 4.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.11 — Second Period, Homework Performances, Q3; taken from the official English book (no translation).",
-   "qid": "q864d812650c9"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.11 — Second Period, Homework Performances, Q3; taken from the official English book (no translation).",
+   "qid": "q864d812650c9",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-2-home-2-4",
@@ -890631,14 +890751,15 @@
    "solution_en": "Step 1 (a): T = 2π/ω = 2π/(4π) = 0.5 s.\nStep 2 (b): v = ω r = (4π)(0.30) ≈ 3.8 m/s.\nStep 3: state the direction: the linear velocity is tangent to the rim at each instant.\nFull marks: the period, the linear velocity with its unit, and the tangential direction.",
    "hint_en": "Get the period from the angular velocity, then the linear speed from v = omega r.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) T = 2π/ω = 2π/(4π) = 0.5 s. (b) v = ω r = 4π × 0.30 ≈ 3.8 m/s, tangent to the rim.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q7f159c61119e"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q7f159c61119e",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-8-A-4",
@@ -890699,14 +890820,15 @@
    "solution_en": "(a) 4.9 m/s^2. (b) About 15 N.\n\nSolution:\nv = 2 pi r / T = 2(3.14)(2.0)/4.0 = 3.14 m/s.\na = v^2 / r = (3.14)^2 / 2.0 = 4.93 m/s^2, about 4.9 m/s^2.\nF = m a = 3.0 x 4.93 = 14.8 N, about 15 N.",
    "hint_en": "Get the angular velocity from the period, then the acceleration and the force.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "v = 2πr/T = 2(3.14)(2.0)/4.0 = 3.14 m/s. (a) a = v²/r = 3.14²/2.0 ≈ 4.9 m/s². (b) F = m a = 3.0 × 4.9 ≈ 15 N.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qd35099037a48"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qd35099037a48",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-8-B-1",
@@ -891107,14 +891229,15 @@
    "solution_en": "a) The period is the time of one complete revolution:\n\nT = total time / number of revolutions = 2.0 / 10 = 0.20 s\n\nb) The angular velocity is the angle swept per unit time. One revolution is 2π radians, so:\n\nω = 2π / T = 2π / 0.20 = 31.4 rad/s\n\n(or ω = 2π × 5 = 31.4 rad/s, since the frequency is 5 rev/s.)\n\nFull mark: T = 0.20 s and ω = 31.4 rad/s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) T = 2.0/10 = 0.20 s. (b) ω = 2π/T = 2π/0.20 ≈ 31.4 rad/s.",
    "key_terms": [],
    "image": "/figures/phys_bac2_en-week-8-class-1-2.webp?v=235c2e9dbd",
    "image_alt": "A body moving on a circular path of radius 0.40 m about the center C, with the velocity vector v tangent to the path and the centripetal acceleration vector a_c directed toward the center.",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.35 — Second Period, Lesson 1-10, Classroom Performances, Q2 (with the circular-path figure); taken from the official English book (no translation).",
-   "qid": "qcda12786bfaf"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.35 — Second Period, Lesson 1-10, Classroom Performances, Q2 (with the circular-path figure); taken from the official English book (no translation).",
+   "qid": "qcda12786bfaf",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-8-class-1-3",
@@ -891175,14 +891298,15 @@
    "solution_en": "a) The period is the time of one revolution:\n\nT = 5.0 / 20 = 0.25 s\n\nb) The speed is the distance travelled in one revolution divided by the period:\n\nv = 2πr / T = (2π × 0.20) / 0.25 = 1.257 / 0.25 = 5.0 m/s\n\n(or v = ωr with ω = 2π/T = 25.1 rad/s, giving the same 5.0 m/s.)\n\nFull mark: T = 0.25 s and v = 5.0 m/s.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) T = 5.0/20 = 0.25 s. (b) v = 2πr/T = (2π × 0.20)/0.25 = 5.0 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.36 — Second Period, Lesson 1-10, Homework Performances, Q1; taken from the official English book (no translation).",
-   "qid": "q248bfbf81c0a"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.36 — Second Period, Lesson 1-10, Homework Performances, Q1; taken from the official English book (no translation).",
+   "qid": "q248bfbf81c0a",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-8-home-1-2",
@@ -891209,14 +891333,15 @@
    "solution_en": "a) The speed is the angular velocity times the radius:\n\nv = ω r = 3.0 × 2.0 = 6.0 m/s\n\nb) The required force is the centripetal force, directed toward the center:\n\nF_c = m v² / r = 0.50 × 36 / 2.0 = 9.0 N\n\n(or F_c = m ω² r = 0.50 × 9.0 × 2.0 = 9.0 N.)\n\nFull mark: v = 6.0 m/s and F_c = 9.0 N toward the center.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) v = ω r = 3.0 × 2.0 = 6.0 m/s. (b) F = m v²/r = 0.50 × 36/2.0 = 9.0 N toward the centre.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.36 — Second Period, Lesson 1-10, Homework Performances, Q2; taken from the official English book (no translation).",
-   "qid": "q2a3302f336f5"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.36 — Second Period, Lesson 1-10, Homework Performances, Q2; taken from the official English book (no translation).",
+   "qid": "q2a3302f336f5",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-8-home-1-3",
@@ -891549,14 +891674,15 @@
    "solution_en": "a) The water leaves the bucket. At the top the required centripetal force is m v^2/r, supplied by the weight plus the bucket's push. If the speed is too low, the weight alone is more than the force needed to keep the water in a circle, so the water cannot follow the path and falls out. It does not fly outward; it simply follows a path of greater radius than the bucket's, which takes it out of the bucket.\n\nb) The tension stays the same, but the angle cannot actually be increased while the angular velocity is held constant. For a conical pendulum, T = m omega^2 L, which depends only on the mass, the angular velocity and the length, and the angle is fixed by cos(theta) = g/(omega^2 L). Increasing the angle requires decreasing the angular velocity, and with omega fixed the pendulum settles at one angle.",
    "hint_en": "For (a) compare the required centripetal force with the weight; for (b) see how the radius and the tension change.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) If the speed at the top is below √(g r) the weight alone exceeds the centripetal force needed, so the water cannot follow the circular path and leaves the bucket. (b) With ω constant, tan θ = ω²r/g, so a larger angle means a larger radius and the bob rises, with the tension T = mg/cos θ increasing.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "qc96ccde205ef"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "qc96ccde205ef",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_week-9-B-5",
@@ -891753,14 +891879,15 @@
    "solution_en": "a) T = 3.4 N. b) v = 1.5 m/s.\n\nSolution:\na) The vertical component of the tension balances the weight: T cos 30 = mg = 0.30 x 9.8 = 2.94 N, so T = 2.94/0.866 = 3.39 N.\nb) The radius of the circle is r = L sin 30 = 0.80 x 0.5 = 0.40 m. The horizontal component provides the centripetal force: T sin 30 = m v^2/r, so 3.39 x 0.5 = 0.30 v^2/0.40, giving v^2 = 2.26 and v = 1.50 m/s.\nThe same result follows from v = sqrt(g r tan 30).",
    "hint_en": "Resolve the tension vertically to balance the weight, then use the horizontal part for the radius and the speed.",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) T cos 30° = mg = 2.94 N ⇒ T ≈ 3.4 N. (b) r = L sin 30° = 0.40 m; T sin 30° = m v²/r ⇒ v ≈ 1.5 m/s.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "agent_written_book_referenced",
-   "qid": "q843cb092e097"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — agent_written_book_referenced | agent_written_book_referenced",
+   "qid": "q843cb092e097",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-9-class-1-1",
@@ -891957,14 +892084,15 @@
    "solution_en": "The normal force N is perpendicular to the slanted side of the cone, and since that side makes an angle θ with the horizontal, N makes the same angle θ with the vertical.\n\na) Vertical equilibrium — the vertical component of N balances the weight:\n\nN cos θ = m g\n\nb) The horizontal component of N provides the centripetal force:\n\nN sin θ = m v² / r = m ω² r\n\nFull mark: N cosθ = mg for the vertical equilibrium, and N sinθ = mv²/r for the centripetal force.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) N cos θ = m g. (b) N sin θ = m v²/r = m ω² r.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.42 — Second Period, Lesson 1-11, Classroom Performances, Q3; taken from the official English book (no translation).",
-   "qid": "q654f82f41e71"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.42 — Second Period, Lesson 1-11, Classroom Performances, Q3; taken from the official English book (no translation).",
+   "qid": "q654f82f41e71",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-9-home-1-1",
@@ -891987,18 +892115,19 @@
    "choice_d": null,
    "choice_e": "",
    "correct_choice": null,
-   "solution_ar": "The ball moves in a horizontal circle on the smooth inner surface, so two forces act on it: the weight m g downward and the normal force N perpendicular to the surface.\n\na) Vertical equilibrium: the vertical component of N balances the weight. The normal is perpendicular to the generatrix, so the angle it makes with the vertical equals θ:\n\nN cos θ = m g   →   N = m g / cos θ\n\nb) The horizontal component provides the centripetal force:\n\nN sin θ = m v² / r\n\nWith N = mg/cosθ this gives m g tan θ = m v² / r, so v² = r g tan θ. The radius of the horizontal circle at height h is r = h tan θ, hence:\n\nv² = h g tan² θ   →   v = tan θ √(g h)\n\nFull mark: N = mg/cosθ and v = tanθ √(gh).",
-   "solution_en": "The ball moves in a horizontal circle on the smooth inner surface, so two forces act on it: the weight m g downward and the normal force N perpendicular to the surface.\n\na) Vertical equilibrium: the vertical component of N balances the weight. The normal is perpendicular to the generatrix, so the angle it makes with the vertical equals θ:\n\nN cos θ = m g   →   N = m g / cos θ\n\nb) The horizontal component provides the centripetal force:\n\nN sin θ = m v² / r\n\nWith N = mg/cosθ this gives m g tan θ = m v² / r, so v² = r g tan θ. The radius of the horizontal circle at height h is r = h tan θ, hence:\n\nv² = h g tan² θ   →   v = tan θ √(g h)\n\nFull mark: N = mg/cosθ and v = tanθ √(gh).",
+   "solution_ar": "",
+   "solution_en": "",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) N = m g / sin θ. (b) v = √(g h) — with r = h tan θ and N cos θ = m v²/r this gives m g cot θ = m v²/(h tan θ), so v² = g h.",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.42 — First Period, Lesson 1-11, Homework Performances, Q1; taken from the official English book (no translation).",
-   "qid": "q639fe641f8f1"
+   "answer_provenance": "flag_reason: الحل المخزّن كان مقلوبًا (cos/sin) — اتشال لحد ما يتصلّح | essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — Physics — Performances and Assessments, English edition, p.42 — First Period, Le | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.42 — First Period, Lesson 1-11, Homework Performances, Q1; taken from the official English book (no translation).",
+   "qid": "q639fe641f8f1",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "phys_bac2_en-week-9-home-1-2",
@@ -892127,14 +892256,15 @@
    "solution_en": "The radius of the circular path is r = L sin θ.\n\na) The horizontal component of the tension provides the centripetal force:\n\nT sin θ = m ω² r = m ω² L sin θ   →   T = m ω² L\n\n(The same result follows from the vertical equation T cos θ = m g together with cos θ = g/(ω²L).)\n\nb) With a horizontal surface also acting on the ball, the vertical forces are the tension's upward component, the normal force and the weight:\n\nT cos θ + N = m g   →   N = m g − T cos θ = m g − m ω² L cos θ\n\nIf this gives a negative value, the ball has left the surface (N = 0).\n\nFull mark: (a) T = mω²L; (b) N = mg − mω²L cosθ.",
    "hint_en": "",
    "hint_ar": "",
-   "final_answer": "",
+   "final_answer": "(a) T = m ω² L. (b) N = m g − m ω² L cos θ (and N = 0 once the ball has left the surface).",
    "key_terms": [],
    "image": "",
    "image_alt": "",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.43 — Second Period, Lesson 1-11, Homework Performances, Q2 (the printed text shows a stray dot before ω: «the angular velocity is .ω»; kept as printed); taken from the official English book (no translation).",
-   "qid": "q03a136b02200"
+   "answer_provenance": "essay_answer[textbook] إجابة من كتاب الوزارة — Physics — Performances and Assessments, English edition (Ministry of Education a | Physics — Performances and Assessments, English edition (Ministry of Education and Technical Education, October 2026), p.43 — Second Period, Lesson 1-11, Homework Performances, Q2 (the printed text shows a stray dot before ω: «the angular velocity is .ω»; kept as printed); taken from the official English book (no translation).",
+   "qid": "q03a136b02200",
+   "answer_source_type": "textbook"
   },
   {
    "external_id": "phys_bac2_en-week-9-home-2-3",
@@ -919027,8 +919157,9 @@
    "image_alt": "Figure for the question: The figure shows an AC dynamo whose coil rotates with angular velocity ( ω ) in the direction shown : (a)…",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "official_key — نسخة الورقة المجابة المنشورة (وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣٠ من الـPDF) | مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
-   "qid": "q68858e6e85c5"
+   "answer_provenance": "essay_answer[official_key] إجابة رسمية — وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣٠ من الـPDF | official_key — نسخة الورقة المجابة المنشورة (وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣٠ من الـPDF) | مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
+   "qid": "q68858e6e85c5",
+   "answer_source_type": "official_key"
   },
   {
    "external_id": "physics_2026_first_session_en-25",
@@ -919299,8 +919430,9 @@
    "image_alt": "Figure for the question: Figure (1) shows an oscillating circuit containing two fully charged capacitors (C) and (4C), two switches (…",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "official_key — نسخة الورقة المجابة المنشورة (وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣١ من الـPDF) | مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
-   "qid": "qaac0e71f9f31"
+   "answer_provenance": "essay_answer[official_key] إجابة رسمية — وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣١ من الـPDF | official_key — نسخة الورقة المجابة المنشورة (وزارة ٢٠٢٦ دور أول — نسخة مجابة منشورة، ص٣١ من الـPDF) | مفتاح الإجابات من نسخة الورقة الإنجليزية المجابة المنشورة على thanawiya-archive.com (https://thanawiya-archive.com/solve/en/physics/past-exams/2026/first-session/physics-2026-first-session-en.pdf)؛ النص مستخرج آليًا من الـPDF في ٣٠ ديسمبر ٢٠٢٦ ومحتاج مراجعة بشرية قبل النشر",
+   "qid": "qaac0e71f9f31",
+   "answer_source_type": "official_key"
   },
   {
    "external_id": "physics_2026_first_session_en-33",
@@ -924305,16 +924437,17 @@
    "correct_choice": null,
    "solution_ar": "",
    "solution_en": "",
-   "final_answer": "",
+   "final_answer": "(a) emf = B L v = 0.8 × 1.25 × 2 = 2 V.\n(b) No, the lamp does not light. The wire moves to the right cutting the field, so by Lenz's law the induced emf opposes the battery and its value equals the battery emf (2 V); the net emf in the loop is zero, so no current flows through the lamp.",
    "hint_ar": "",
    "hint_en": "",
    "image": "/figures/physics_en_model10_q45.png",
    "image_alt": "",
    "has_dispute": false,
    "flagged": false,
-   "answer_provenance": "translated_from_ar — سؤال مقالي، الورقة الرسمية أسئلة بس ومفيش مفتاح (الشرح سايب فاضي)",
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — الورقة الرسمية أسئلة بس ومفيش مفتاح منشور — الإجابة محسوبة من نص السؤال والشكل | translated_from_ar — سؤال مقالي، الورقة الرسمية أسئلة بس ومفيش مفتاح (الشرح سايب فاضي)",
    "qid": "",
-   "key_terms": []
+   "key_terms": [],
+   "answer_source_type": "computed"
   },
   {
    "external_id": "physics_en_model10-46",
@@ -924336,16 +924469,17 @@
    "correct_choice": null,
    "solution_ar": "",
    "solution_en": "",
-   "final_answer": "",
+   "final_answer": "For the Paschen series 1/λ = R(1/3² − 1/n²), n = 4, 5, …\nThe shortest wavelength is the n → ∞ limit: 1/λ1 = R/9. The longest is n = 4: 1/λ2 = R(1/9 − 1/16) = 7R/144.\nλ1/λ2 = (7/144) ÷ (1/9) = 7/16 = 0.4375.",
    "hint_ar": "",
    "hint_en": "",
    "image": "",
    "image_alt": "",
    "has_dispute": false,
    "flagged": false,
-   "answer_provenance": "translated_from_ar — سؤال مقالي، الورقة الرسمية أسئلة بس ومفيش مفتاح (الشرح سايب فاضي)",
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — الورقة الرسمية أسئلة بس ومفيش مفتاح منشور — الإجابة محسوبة من قوانين سلسلة باشن | translated_from_ar — سؤال مقالي، الورقة الرسمية أسئلة بس ومفيش مفتاح (الشرح سايب فاضي)",
    "qid": "",
-   "key_terms": []
+   "key_terms": [],
+   "answer_source_type": "computed"
   },
   {
    "external_id": "physics_en_model2-1",
@@ -927442,14 +927576,15 @@
    "solution_en": "(a) The straight wire passes through the centre of the ring, and the magnetic flux density produced by a long straight wire at any point on its own axis is zero, so the wire contributes nothing at the centre. The resultant flux density at the centre is therefore due to the ring alone. The current in the ring circulates clockwise, so by the right-hand grip rule the field at its centre is perpendicular to the plane of the ring and directed into the page.\n(b) B = μ₀ I / (2r), where r = 2.5 cm = 0.025 m and I = 2 A. B = (4π × 10⁻⁷ × 2)/(2 × 0.025) = 1.6π × 10⁻⁵ T ≈ 5.0 × 10⁻⁵ T, directed into the page.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) The ring carries a clockwise current, so its field at the centre is perpendicular to the page and into the page. The straight wire carries current to the right and the centre of the ring lies below it, so its field is also into the page. The two fields are in the same direction, so the resultant is into the page (away from the observer).\n(b) R = 5 cm and the wire is 2.5 cm above the centre. B_ring = µ₀I/2R = (4π×10⁻⁷ × 2)/(2 × 0.05) = 2.5 × 10⁻⁵ T. B_wire = µ₀I/2πd = (4π×10⁻⁷ × 2)/(2π × 0.025) = 1.6 × 10⁻⁵ T. Resultant B = 2.5 × 10⁻⁵ + 1.6 × 10⁻⁵ = 4.1 × 10⁻⁵ T into the page.",
    "key_terms": [],
    "image": "/figures/phy_en_m4_q45.webp?v=4df51ca505",
    "image_alt": "Figure for question 45",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "note: الإجابة محسوبة بالفيزياء من نص السؤال، مش منقولة من مفتاح وزارة.",
-   "qid": "q225eff1af926"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — الورقة أسئلة بس ومفيش مفتاح منشور — الإجابة محسوبة من الشكل وقانوني المجال | note: الإجابة محسوبة بالفيزياء من نص السؤال، مش منقولة من مفتاح وزارة.",
+   "qid": "q225eff1af926",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "physics_en_model4-46",
@@ -927476,14 +927611,15 @@
    "solution_en": "(a) For an ideal transformer the voltage ratio equals the turns ratio, V_s/V_p = N_s/N_p, so N_p = N_s × V_p/V_s = 200 × 250/10 = 5000 turns.\n(b) The input power is P_p = V_p I_p = 250 × 0.5 = 125 W. At 80% efficiency the output power is P_s = 0.8 × 125 = 100 W, so the secondary current is I_s = P_s/V_s = 100/10 = 10 A. The resistance connected across the secondary is R = V_s/I_s = 10/10 = 1 Ω.",
    "hint_en": "",
    "hint_ar": null,
-   "final_answer": "",
+   "final_answer": "(a) Vs/Vp = Ns/Np ⇒ Np = Ns × Vp/Vs = 200 × 250/10 = 5000 turns.\n(b) Input power = Vp Ip = 250 × 0.5 = 125 W; output power = 0.8 × 125 = 100 W ⇒ R = Vs²/P = 10²/100 = 1 Ω.",
    "key_terms": [],
    "image": "/figures/physics_en_model4-46.webp?v=15d860c402",
    "image_alt": "Figure for question 46",
    "flagged": false,
    "has_dispute": false,
-   "answer_provenance": "note: الإجابة محسوبة بالفيزياء من نص السؤال، مش منقولة من مفتاح وزارة.",
-   "qid": "q2005aca6f8c7"
+   "answer_provenance": "essay_answer[computed] إجابة محسوبة — مش منقولة من مفتاح — الورقة أسئلة بس ومفيش مفتاح منشور — الإجابة محسوبة من معطيات السؤال | note: الإجابة محسوبة بالفيزياء من نص السؤال، مش منقولة من مفتاح وزارة.",
+   "qid": "q2005aca6f8c7",
+   "answer_source_type": "computed"
   },
   {
    "external_id": "physics_en_model5-1",
