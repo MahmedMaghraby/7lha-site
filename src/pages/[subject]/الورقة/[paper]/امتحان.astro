@@ -3,6 +3,7 @@ import { isEnglishSubject } from '../../../../lib/subject-lang.js';
 import Base from '../../../../layouts/Base.astro';
 import PracticeApp from '../../../../components/PracticeApp.jsx';
 import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperShortLabel, paperUrl, subjectUrl, questionUrl, num, ar, figureExists, gradeShort, subjectPath } from '../../../../data/index.js';
+import '../../../../styles/practice.css';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => papersOf(s.id)

@@ -4,6 +4,7 @@ import Quiet from '../../../layouts/Quiet.astro';
 import Practice from '../../../components/Practice.jsx';
 import { allSubjects, subjectInfo, chaptersOf, chapterQuestions, ar, num, qWord, subjectUrl, chapterUrl, practiceUrl, unitWord, subjectPath, slug, gradeShort } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
+import '../../../styles/practice.css';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => chaptersOf(s.id).map((c) => ({

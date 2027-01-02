@@ -6,6 +6,7 @@ import Practice from '../../../components/Practice.jsx';
 import { allSubjects, subjectInfo, papersOf, paperQuestions, paperOf, paperCleanLabel, paperIsOfficial, paperIsGuidanceModel, heldCountOfPaper, ar, num, qWord, subjectUrl, paperUrl, subjectPath, gradeShort, questionUrl, chapterById } from '../../../data/index.js';
 import { qForClient } from '../../../lib/qa.js';
 import { quizLd, questionLd } from '../../../lib/schema.js';
+import '../../../styles/practice.css';
 
 export function getStaticPaths() {
   return allSubjects().flatMap((s) => papersOf(s.id).map((pid) => ({
