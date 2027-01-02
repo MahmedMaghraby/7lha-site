@@ -1,9 +1,9 @@
 ---
 // بوابة الدخول: بتتحط في <head> عشان تشتغل قبل أي رسم (مفيش وميض).
 // بتعلّم الصفحة guest ولا signed، وبتحوّل الزائر على اللاندنج لو الصفحة مش مفتوحة.
-import { PUBLIC_PATHS } from '../lib/access.js';
+import { PUBLIC_PATHS, PUBLIC_PREFIXES } from '../lib/access.js';
 ---
-<script is:inline define:vars={{ PUBLIC_PATHS }}>
+<script is:inline define:vars={{ PUBLIC_PATHS, PUBLIC_PREFIXES }}>
 // مفتاح الرجوع: خليه false عشان ترجع سلوك البوابة زي ما كان بالظبط.
 var GATE_FAIL_OPEN = true;
 (function () {
@@ -26,6 +26,10 @@ var GATE_FAIL_OPEN = true;
     if (path.charAt(0) !== '/') path = '/' + path;
     if (path.charAt(path.length - 1) !== '/') path += '/';
     if (PUBLIC_PATHS.indexOf(path) !== -1) return;
+    // صفحات الأوراق والأسئلة عرض عام للزائر (جوجل واللينكات) — الحماية على الأفعال.
+    for (var pi = 0; pi < PUBLIC_PREFIXES.length; pi++) {
+      if (path.indexOf(PUBLIC_PREFIXES[pi]) !== -1) return;
+    }
     location.replace('/?from=' + encodeURIComponent(path));
   } catch (e) {
     // البوابة نفسها وقعت: الزائر يشوف الموقع ويحل عادي.

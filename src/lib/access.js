@@ -5,6 +5,10 @@
 // الاستثناءات: القراءة القانونية والدخول/التسجيل (الناس بتقرا الشروط قبل
 // ما تسجل)، ولينك السؤال كمان ورا الدخول — ده قرار محمد.
 export const GUEST_LANDING = '/';
+// صفحات الأوراق والأسئلة: عرض عام للزائر (قرار محمد ٢ يناير — جوجل واللينكات).
+// الحماية بتبقى على الأفعال (حل · حفظ · إجابة نموذجية) مش على العرض نفسه.
+export const PUBLIC_PREFIXES = ['/الورقة/'];
+
 
 export const PUBLIC_PATHS = [
   '/',
@@ -25,4 +29,8 @@ const normalize = (path) => {
   return p;
 };
 
-export const isPublicPath = (path) => PUBLIC_PATHS.indexOf(normalize(path)) !== -1;
+export const isPublicPath = (path) => {
+  const p = normalize(path);
+  if (PUBLIC_PATHS.indexOf(p) !== -1) return true;
+  return PUBLIC_PREFIXES.some((pre) => p.indexOf(pre) !== -1);
+};
