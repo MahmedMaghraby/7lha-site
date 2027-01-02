@@ -88,8 +88,6 @@ const lessonsOf = (list) => {
 <p class="q-crumb"><a href="/المواد/">موادك</a></p>
 <h1 class="q-h1">{info.name}</h1>
 <p class="q-sub" dir={isEn ? 'ltr' : 'rtl'}>{num(chapters.length, sid)} {unitWord(sid, true)} · {num(qs.length, sid)} {qWord(sid)}</p>
-{isEn && <p class="q-enlink"><a href="/نماذج-الكتابة/">نماذج الكتابة (Writing)</a></p>}
-<p class="q-enlink"><a href="/تريكات/">تريكات المادة — العلاقات والرسومات اللي بتتكرر</a></p>
 
 <div class="q-seg" role="tablist" aria-label={isEn ? 'Practice mode' : 'طريقة الحل'}>
   <button type="button" role="tab" aria-selected="true" data-panel="ch">{isEn ? unitWord(sid, true) : 'شباتر'}</button>
@@ -103,13 +101,13 @@ const lessonsOf = (list) => {
   const lessons = lessonsOf(list);
   return (
     <div class="q-acc" data-acc>
-      <button class="q-row" type="button" aria-expanded="true">
+      <button class="q-row" type="button" aria-expanded="false">
         <span class="q-n">{num(c.id, sid)}</span>
         <span class="q-t">{c.name}</span>
         <span class="q-m">{num(list.length, sid)}</span>
         <svg class="q-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"></path></svg>
       </button>
-      <div class="q-acc-body">
+      <div class="q-acc-body" hidden>
         {list.length === 0 ? (
           <p class="q-sub">{isEn ? 'No questions here yet.' : `مفيش أسئلة في ${unitWord(sid)} ده لسه.`}</p>
         ) : (
@@ -152,14 +150,14 @@ const lessonsOf = (list) => {
               <>
                 {l.group && l.group !== (lessons[i - 1] || {}).group ? <p class="q-lgroup">{l.group}</p> : null}
                 <label class="q-lesson">
-                  <input type="checkbox" checked value={l.key} data-lesson />
+                  <input type="checkbox" value={l.key} data-lesson />
                   <span>{l.title}</span>
                   <span class="q-m">{num(list.filter((q) => lkeyOf(q.lesson) === l.key).length, sid)}</span>
                 </label>
               </>
             )) : (
               <label class="q-lesson">
-                <input type="checkbox" checked value="" data-lesson />
+                <input type="checkbox" value="" data-lesson />
                 <span>{isEn ? 'All questions' : 'كل الأسئلة'}</span>
                 <span class="q-m">{num(list.length, sid)}</span>
               </label>
@@ -235,6 +233,11 @@ const lessonsOf = (list) => {
         var href = base;
         if (!anyPlain && picked.length) href = base + '?l=' + encodeURIComponent(picked.join(','));
         start.setAttribute('href', href);
+        // مفيش درس متحدد = مفيش حاجة نبدأها: الزرار بيقفل بدل ما يفتح الباب كله.
+        var none = !anyPlain && !picked.length;
+        start.classList.toggle('is-off', none);
+        if (none) start.setAttribute('aria-disabled', 'true');
+        else start.removeAttribute('aria-disabled');
       };
       acc.addEventListener('change', sync);
       sync();
@@ -266,6 +269,13 @@ const lessonsOf = (list) => {
 })();
 </script>
 <style>
+/* عنوان الدرس بيلتف على سطرين بدل ما يتقطع من أوله (RTL) — والمسافة
+   بين العنوان والرقم والـcheckbox تفضل ثابتة. */
+.q-lesson{align-items:flex-start;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5;padding:8px 0}
+.q-lesson > span:not(.q-m){flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.q-lesson .q-m{flex:0 0 auto;white-space:nowrap;margin-inline-start:12px}
+.q-btn.is-off{opacity:.45;pointer-events:none}
+
 /* ── دفعة التصميم: صفحة المادة ─────────────────────────────────────────
    نفس توكنز اللاندنج على صفوف الفصول والأوراق: حد 1px #DDE4EF، راديوس 18،
    ظل ناعم، وإيقاع ١٢ بين الصفوف. الأخضر/الأحمر مش هنا أصلاً. */
