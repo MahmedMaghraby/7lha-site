@@ -91,7 +91,8 @@ export const GROUPS = {
   biology: groupOf(biology, 'chapter'),
   math: groupOf(mathPureRows.concat(mathAppliedRows), 'chapter'),
   statistics: groupOf(statRows.concat(lawRows), 'chapter'),
-  arabic: groupOf(arabic, 'unit'),
+  // كروت النحو الـ١٨ بقت جوه نفس التجميع: التريكات بتحمل unit (النحو — الوحدة …).
+  arabic: groupOf(arabic.concat(tricks), 'unit'),
 };
 
 export const SUBJECTS = [
