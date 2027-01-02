@@ -313,7 +313,8 @@ html[data-auth="signed"] .guest-only { display: none !important; }
 .app-main-inner { max-width: 920px; margin: 0 auto; }
 
 /* وضع التركيز: الهيكل كله يختفي (شاشة السؤال) */
-body.focus-mode .app-bottomnav,
+/* وضع التركيز بيخفي البار العلوي والسايدبار بس. البار السفلي بيفضل ظاهر
+   (قرار محمد ٢ يناير: عايزه يفضل وهو بيحل). */
 body.focus-mode .app-sidebar,
 body.focus-mode .app-topbar { display: none !important; }
 body.focus-mode .app-main {
