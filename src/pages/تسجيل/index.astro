@@ -56,11 +56,6 @@ const tracks = TRACKS.map((t) => {
         <label>الموبايل <input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
         <label>الإيميل <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
         <label>الباسورد <input name="password" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل" minlength="8" required /></label>
-        <label>السنة
-          <select name="year">
-            <option value="2026" selected>٢٠٢٥/٢٠٢٦</option>
-          </select>
-        </label>
         <label>كود الدعوة <span class="sg-opt">(اختياري)</span>
           <input name="refcode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="لو معاك كود من سنترك أو مدرسك" />
         </label>
@@ -301,7 +296,7 @@ nextBtn.addEventListener('click', async () => {
     name: f.name.value.trim(),
     phone: f.phone.value.trim(),
     track: state.track || null,
-    year: String(f.year.value || '') || null,
+    year: '2026',
     explain_lang: state.lang === 'en' ? 'en' : 'ar',
   };
   const prof = await saveProfile(profilePayload);
