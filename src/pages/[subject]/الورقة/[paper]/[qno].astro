@@ -206,6 +206,7 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
       </button>
     </div>
+    {showHint && <div class="q-hintbox" id="hintBox" hidden>{hintTxt || (isEn ? 'No hint for this question.' : 'مفيش تلميح للسؤال ده.')}</div>}
   </Fragment>
   {choices.length > 0 && (
     <Fragment slot="options">
@@ -233,7 +234,6 @@ const passageParas = String((passagesRaw && passagesRaw[q.id]) || '')
   </div>
 )}
 
-{showHint && <p class="q-hint" id="hintBox" hidden>{hintTxt || (isEn ? 'No hint for this question.' : 'مفيش تلميح للسؤال ده.')}</p>}
 
 <div class="q-wall" id="wallMsg" hidden>
   <p class="q-wall-t">{isEn ? 'You finished your 5 free questions.' : 'خلصت الـ٥ أسئلة المجانية.'}</p>

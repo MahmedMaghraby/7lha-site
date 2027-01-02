@@ -608,3 +608,14 @@ a.qc-chip:hover{color:var(--primary);border-color:var(--primary)}
 .qc-tools .qc-star[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--surface-soft)}
 .qc-details .qc-prog{flex:1 1 100%;width:auto;min-width:0}
 .qc-details>*{min-width:0}
+
+/* ── زرار التلميح: اللمبة بتنوّر وبوكس صغير بيطلع تحته وبيزق الاختيارات لتحت ── */
+.q-tools-wrap{margin:0}
+.q-hintbox{position:relative;margin:10px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface-soft,#F7F9FC);font-size:14.5px;line-height:1.85;color:var(--ink2);
+  box-shadow:0 12px 26px -24px rgba(50,43,31,.55)}
+.q-hintbox::before{content:"";position:absolute;top:-6px;inset-inline-start:96px;width:10px;height:10px;
+  background:inherit;border-inline-start:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.q-act.is-on,
+.qc-tool[aria-expanded="true"]{color:#C9971A;border-color:#E8C14A;background:#FFF8E1}
+.q-act.is-on svg{fill:currentColor;fill-opacity:.22}

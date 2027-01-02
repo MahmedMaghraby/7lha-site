@@ -316,6 +316,7 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
           </figure>
         ) : null}
         tools={(
+          <div className="q-tools-wrap">
           <div className="q-actions q-actions-bar">
             <button type="button" className="q-act" onClick={toggleSave} aria-pressed={isSaved} aria-label="احفظ السؤال" title="احفظ">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"></path></svg>
@@ -324,10 +325,12 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path></svg>
             </button>
             {!hideHint && (
-              <button type="button" className="q-act" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} aria-label="تلميح" title="تلميح">
+              <button type="button" className={'q-act' + (hintOpen ? ' is-on' : '')} onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} aria-label="تلميح" title="تلميح">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"></path></svg>
               </button>
             )}
+          </div>
+          {hintOpen && <div className="q-hintbox">{hintTxt || 'مفيش تلميح للسؤال ده.'}</div>}
           </div>
         )}
       />
@@ -410,8 +413,6 @@ export default function Practice({ questions: all = [], storageKey = 'x', gate =
       {has && q.stats && q.stats.n >= MIN_SAMPLE && (
         <p className="q-firsttry">{`${Math.round((q.stats.ok / q.stats.n) * 100)}٪ حلّوه صح من أول مرة · ${q.stats.n} محاولة`}</p>
       )}
-      {hintOpen && <p className="q-hint">{hintTxt || 'مفيش تلميح للسؤال ده.'}</p>}
-      {hintOpen && hintFallback && <p className="q-note">التلميح الإنجليزي لسه مش متاح للسؤال ده — ده العربي.</p>}
       <dialog className="q-modal" ref={dlgRef} aria-labelledby="reportTitle" onClick={(e) => { if (e.target === dlgRef.current) closeReport(); }}>
         <div className="q-card">
           <h2 id="reportTitle">فيه مشكلة في السؤال؟</h2>
