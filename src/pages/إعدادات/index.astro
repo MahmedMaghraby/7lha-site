@@ -70,8 +70,8 @@ import PrefsForm from '../../components/PrefsForm.astro';
   // تفويض الدوس على المستند: بيفضل شغال حتى لو الصفحة اتغيّرت من غير إعادة تحميل.
   // الخروج لازم يخلّي الصفحة guest بجد: الجلسة + أي بيانات حساب محفوظة محليًا.
   // تفضيلات الجهاز (الثيم/الخط/اللغة/الشعبة/طريقة العرض) بتفضل — دي مش بتاعة الحساب.
-  var DROP_KEYS = [SITE_KEY, ADMIN_KEY, 'halha:user', 'halha:acc', 'halha:name', 'halha:bm', 'halha:clearedAt', 'halha:trialDone', 'halha:trial', 'halha:ref'];
-  var DROP_PREFIX = ['halha:p:', 'halha:q:', 'solved:'];
+  var DROP_KEYS = [SITE_KEY, ADMIN_KEY, 'halha:user', 'halha:acc', 'halha:name', 'halha:bm', 'halha:clearedAt', 'halha:trialDone', 'halha:trial', 'halha:ref', 'halha:pending-attempts'];
+  var DROP_PREFIX = ['halha:p:', 'halha:q:', 'halha:qs:', 'halha:ex:', 'halha:plan:', 'solved:'];
   document.addEventListener('click', function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest('#signOutBtn') : null;
     if (!btn) return;
